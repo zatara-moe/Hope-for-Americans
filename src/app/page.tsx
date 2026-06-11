@@ -1,102 +1,98 @@
 import { ToolCard } from "@/components/ToolCard";
 import { VoteCard } from "@/components/VoteCard";
+import { TrustBar } from "@/components/TrustBar";
+import { SavedShell } from "@/components/SavedShell";
+import { SavedNavButton } from "@/components/SavedNavButton";
 import { TOOLS, NEXT_PROJECTS, TOWN, STATE } from "@/data/tools";
 
-function SectionLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="text-[11px] font-bold uppercase tracking-[0.13em] text-ink-3">
-      {children}
-    </span>
-  );
-}
+const liveCount = TOOLS.filter((t) => t.status === "live").length;
 
 export default function Home() {
   return (
-    <div className="mx-auto min-h-screen max-w-[440px] bg-sand">
-      {/* nav */}
-      <nav className="sticky top-0 z-10 flex h-[62px] items-center justify-between border-b border-line bg-sand/90 px-5 backdrop-blur-md">
-        <div className="flex items-center gap-[9px]">
-          <span className="flex h-7 w-7 items-center justify-center rounded-[9px] bg-brand shadow-cta">
-            <i className="ti ti-heart text-[15px] text-white" aria-hidden="true" />
-          </span>
-          <span className="text-[15px] font-extrabold tracking-tightest text-ink">
-            Hope for Americans
-          </span>
+    <div id="top" className="min-h-screen bg-sand">
+      <nav className="sticky top-0 z-30 border-b border-line bg-sand/90 backdrop-blur-md">
+        <div className="mx-auto flex h-[60px] max-w-5xl items-center justify-between px-5 sm:px-8">
+          <div className="flex items-center gap-[9px]">
+            <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-ink">
+              <i className="ti ti-heart text-[15px] text-white" aria-hidden="true" />
+            </span>
+            <span className="text-[14px] font-bold uppercase tracking-[0.08em] text-ink">
+              Hope for Americans
+            </span>
+          </div>
+
+          <div className="hidden items-center gap-[26px] md:flex">
+            <a href="#open-now" className="text-[14px] font-semibold text-ink-2 transition-colors hover:text-ink">Tools</a>
+            <a href="#build-next" className="text-[14px] font-semibold text-ink-2 transition-colors hover:text-ink">What&apos;s next</a>
+            <a href="#support" className="text-[14px] font-semibold text-ink-2 transition-colors hover:text-ink">How we work</a>
+            <SavedNavButton />
+            <a href="#support" className="flex h-[38px] items-center rounded-full border-[1.5px] border-gold bg-white px-[18px] text-[14px] font-bold text-ink transition-colors hover:bg-gold-soft">Support</a>
+          </div>
+
+          <a href="#support" className="flex h-[38px] items-center rounded-full border-[1.5px] border-gold bg-white px-[18px] text-[14px] font-bold text-ink md:hidden">Support</a>
         </div>
-        <a
-          href="#support"
-          className="flex h-10 items-center rounded-full bg-brand px-[18px] text-[14px] font-semibold text-white shadow-cta transition-[transform,box-shadow] duration-150 hover:-translate-y-[1px] hover:shadow-cta-hover"
-        >
-          Support
-        </a>
       </nav>
 
-      {/* hero */}
-      <header className="px-[22px] pb-7 pt-10">
-        <h1 className="mb-[14px] text-[36px] font-extrabold leading-[1.06] tracking-tightest text-ink">
-          We do the digging so you don&apos;t have to.
-        </h1>
-        <p className="text-[15px] leading-[1.55] text-ink-2">
-          Free resources from {TOWN}. Funded by the community, never by ads.
-        </p>
-      </header>
+      <TrustBar />
 
-      {/* live shelf */}
-      <section className="px-[22px]" aria-labelledby="open-now">
-        <div className="pb-[14px]">
-          <SectionLabel>
-            <span id="open-now">Open now</span>
-          </SectionLabel>
-        </div>
-        <div className="flex flex-col gap-[14px] pb-[30px]">
-          {TOOLS.map((tool) => (
-            <ToolCard key={tool.url} tool={tool} />
-          ))}
-        </div>
-      </section>
-
-      {/* vote */}
-      <section className="px-[22px]" aria-labelledby="build-next">
-        <div className="pb-[14px]">
-          <SectionLabel>
-            <span id="build-next">What we build next</span>
-          </SectionLabel>
-          <p className="mt-[5px] text-[13px] text-ink-3">
-            The community picks the order.
+      <main className="mx-auto max-w-5xl px-[22px] pb-24 sm:px-8 sm:pb-12">
+        <header className="pb-8 pt-10 sm:pb-12 sm:pt-16">
+          <h1 className="mb-[14px] max-w-[16ch] text-[38px] font-extrabold leading-[1.05] tracking-tightest text-ink sm:text-[52px] lg:text-[58px]">
+            We do the digging so you don&apos;t have to.
+          </h1>
+          <p className="max-w-[48ch] text-[16px] leading-[1.55] text-ink-2 sm:text-[18px]">
+            A small team in northern Arizona that builds free things for the people who live here. No ads. No data sold. Just the things a town actually needs.
           </p>
-        </div>
-        <div className="flex flex-col gap-[14px] pb-[30px]">
-          {NEXT_PROJECTS.map((project) => (
-            <VoteCard key={project.name} project={project} />
-          ))}
-        </div>
-      </section>
+        </header>
 
-      {/* trust */}
-      <section id="support" className="px-[22px]">
-        <div className="rounded-tile bg-paper p-[22px] shadow-card">
-          <p className="text-[14px] font-semibold leading-[1.5] text-ink">
-            Every one is free, and free of ads and tracking.
-          </p>
-          <p className="mt-[6px] text-[14px] leading-[1.5] text-ink-2">
-            We&apos;re funded by the community we build for.
-          </p>
-        </div>
-      </section>
+        <section id="open-now" aria-labelledby="open-now-label" className="scroll-mt-24">
+          <div className="flex items-center gap-2 pb-[14px]">
+            <span className="h-[7px] w-[7px] rounded-full bg-live" aria-hidden="true" />
+            <span id="open-now-label" className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-ink-3">
+              Live now · {liveCount} tools
+            </span>
+          </div>
+          <div className="grid grid-cols-1 items-stretch gap-[14px] pb-[40px] sm:grid-cols-2 sm:gap-5">
+            {TOOLS.map((tool) => (<ToolCard key={tool.url} tool={tool} />))}
+          </div>
+        </section>
 
-      {/* footer */}
-      <footer className="mt-[30px] bg-ink px-[22px] py-[30px]">
-        <p className="mb-[6px] text-[14px] font-semibold text-white">
-          Built for people, by people.
-        </p>
-        <p className="mb-[16px] text-[13px] text-[#cfc8bd]">
-          Made with <span className="text-moe-red">&#9829;</span> in {TOWN}
-        </p>
-        <div className="mb-[16px] h-px bg-[#3a3530]" />
-        <span className="text-[12px] text-[#cfc8bd]">
-          Hope for Americans · {TOWN}, {STATE}
-        </span>
+        <section id="build-next" aria-labelledby="build-next-label" className="scroll-mt-24">
+          <div className="pb-[14px]">
+            <span id="build-next-label" className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-ink-3">
+              What we build next · community votes
+            </span>
+          </div>
+          <div className="grid grid-cols-1 items-stretch gap-[14px] pb-[40px] sm:grid-cols-2 sm:gap-5">
+            {NEXT_PROJECTS.map((project) => (<VoteCard key={project.name} project={project} />))}
+          </div>
+        </section>
+
+        <section id="support" className="scroll-mt-24">
+          <div className="rounded-[16px] bg-ink p-[26px] shadow-[0_4px_16px_rgba(31,28,23,0.1)] sm:p-8">
+            <p className="text-[18px] font-bold leading-[1.3] tracking-tightest text-white">
+              If one earns a place in your life, you can support it.
+            </p>
+            <p className="mt-[8px] max-w-[52ch] text-[14px] leading-[1.55] text-[#cfc8bd] sm:text-[15px]">
+              No ads, no subscriptions, no data sold. We&apos;re stewarded by a community in {TOWN} and funded by the people we build for. Support keeps every tool free, for good.
+            </p>
+            <a href="#" className="mt-[18px] inline-flex h-[46px] items-center rounded-full border-[1.5px] border-gold px-[24px] text-[15px] font-bold text-gold-soft transition-colors hover:bg-[rgba(184,146,74,0.16)]">
+              Support the work
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer className="bg-ink">
+        <div className="mx-auto max-w-5xl px-[22px] py-[30px] pb-[110px] sm:px-8 sm:pb-[30px]">
+          <p className="mb-[6px] text-[14px] font-semibold text-white">Built for people, by people.</p>
+          <p className="mb-[16px] text-[13px] text-[#cfc8bd]">Made with <span className="text-moe-red">&#9829;</span> in {TOWN}</p>
+          <div className="mb-[16px] h-px bg-[#3a3530]" />
+          <span className="font-mono text-[11px] tracking-[0.04em] text-[#cfc8bd]">Hope for Americans &middot; {TOWN}, {STATE}</span>
+        </div>
       </footer>
+
+      <SavedShell />
     </div>
   );
 }

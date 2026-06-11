@@ -3,19 +3,15 @@ export type VoteStatus = "leading" | "open";
 
 export type Tool = {
   name: string;
-  /** Renders the MOE superscript-x mark when true */
   wordmarkX?: boolean;
-  /** Category pill shown above the name */
   pill: string;
-  /** One hook line in the HfA voice: the mess, what we did, what you get */
-  hook: string;
+  /** The frustration the visitor recognizes (muted, leads the card) */
+  problem: string;
+  /** What we did / what they get (confident, closes the card) */
+  solution: string;
   url: string;
-  /** Tabler icon name without the ti- prefix */
-  icon: string;
-  /** Accent color: stripe + icon glyph. One value brands the card. */
+  /** Accent color: drives kicker, dot, hover border, save button */
   accent: string;
-  /** Soft tint behind the icon chip */
-  tint: string;
   status: ToolStatus;
 };
 
@@ -23,10 +19,8 @@ export type NextProject = {
   name: string;
   hook: string;
   accent: string;
-  /** Illustrative vote share, 0-100 */
   share: number;
   status: VoteStatus;
-  /** true while the hook is still being written */
   pending?: boolean;
 };
 
@@ -38,52 +32,68 @@ export const TOOLS: Tool[] = [
   {
     name: "Mama Shepherd",
     pill: "For new mothers",
-    hook: "We connected the two things that never talk to each other: the plain answer, and a verse for the hard moment. Pick the baby's age and topic, the local help is right there.",
+    problem:
+      "Search one question at 3am and you get 40 tabs. The clinical sites are national and cold; the church pages never say where the help actually is.",
+    solution:
+      "The plain answer, the verified Flagstaff help, and a verse for the hard moment, on one screen, organized by the baby's age.",
     url: "mamashepherd.com",
-    icon: "baby-carriage",
     accent: "#2d6a4f",
-    tint: "#e7f1ec",
     status: "live",
   },
   {
     name: "MOE",
     wordmarkX: true,
     pill: "For parents",
-    hook: "A diagnosis lands and the Googling never ends. We sorted the research into six profiles and built a 12-question quiz that names which one fits your child.",
+    problem:
+      "A diagnosis lands, then months of Googling and intake calls that go nowhere, and no way to tell a good provider from one billing your insurance.",
+    solution:
+      "A 12-question quiz names which of six profiles fits your child, what they need, and the red flags to watch before you sign anything.",
     url: "ilovemoe.com",
-    icon: "stars",
-    accent: "#1f86b0",
-    tint: "#e3f3fb",
+    accent: "#15607f",
     status: "live",
   },
   {
     name: "Free Scripture",
     pill: "Bible reader",
-    hook: "Most Bible sites bury the words under ads and signup walls. We took all of it out. Three translations, and a way to find a verse for whatever you're carrying.",
+    problem:
+      "The world's most popular Bible app is owned by a gaming company in Beijing. It asks for 33 permissions and shows an ad when you press \u201cAmen.\u201d",
+    solution:
+      "So we built a reader where the only thing between you and the text is the text. Three translations, organized by the kind of reading it is.",
     url: "freescripture.org",
-    icon: "book",
     accent: "#7a4f02",
-    tint: "#f6eed9",
     status: "live",
   },
   {
     name: "Free Constitution",
     pill: "Civic",
-    hook: "We organized the founding documents so you can find what you need and read what they actually say.",
+    problem:
+      "People argue about the founding documents far more than they actually read them.",
+    solution:
+      "Organized and searchable, so you can find what you need and read what it actually says, in plain words, with nothing added.",
     url: "freeconstitution.org",
-    icon: "scale",
     accent: "#1a5596",
-    tint: "#e6edf7",
+    status: "live",
+  },
+  {
+    name: "Bless Americans",
+    pill: "For a loved one",
+    problem:
+      "Eleanor turned ninety. Getting 40 people to record a video meant a group text, mismatched clips, and someone editing in iMovie at midnight.",
+    solution:
+      "Now it's one link. Everyone records in their browser, we weave it into one blessing, her name fading in before she presses play.",
+    url: "blessamericans.com",
+    accent: "#9333ea",
     status: "live",
   },
   {
     name: "Shepherd Flagstaff",
     pill: "Local help",
-    hook: "Finding help here usually means a friend's text, or a page that died in 2019. We pulled every real free resource in the county into one tappable place.",
+    problem:
+      "Finding help here usually means a friend's text, or a county page that died in 2019.",
+    solution:
+      "Every real free resource in the county, food, shelter, money, health care, crisis lines, pulled into one place and made tappable.",
     url: "shepherdflagstaff.com",
-    icon: "map-pin",
-    accent: "#9a958e",
-    tint: "#f0ece4",
+    accent: "#6b655c",
     status: "almost-ready",
   },
 ];
@@ -93,22 +103,14 @@ export const NEXT_PROJECTS: NextProject[] = [
     name: "Made in Flagstaff",
     hook: "Every locally owned kitchen's published menu, broken down by ingredient and allergen, so you know what's in it before you go.",
     accent: "#1a5596",
-    share: 58,
+    share: 62,
     status: "leading",
   },
   {
     name: "NeighborTable",
     hook: "Most giving disappears the moment it leaves your hands. This one you get to watch land.",
     accent: "#b85c38",
-    share: 31,
+    share: 38,
     status: "open",
-  },
-  {
-    name: "Bless Americans",
-    hook: "",
-    accent: "#d4322b",
-    share: 11,
-    status: "open",
-    pending: true,
   },
 ];

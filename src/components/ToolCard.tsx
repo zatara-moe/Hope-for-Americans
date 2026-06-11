@@ -1,11 +1,12 @@
 import type { Tool } from "@/data/tools";
+import { SaveButton } from "./SaveButton";
 
 function Wordmark({ tool }: { tool: Tool }) {
   if (tool.wordmarkX) {
     return (
       <span>
         {tool.name}
-        <sup className="align-super text-[13px] font-bold leading-none text-moe-red">
+        <sup className="align-super text-[16px] font-bold leading-none text-flag">
           x
         </sup>
       </span>
@@ -22,49 +23,66 @@ export function ToolCard({ tool }: { tool: Tool }) {
       href={`https://${tool.url}`}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Open ${tool.name}, ${tool.pill}`}
-      className="group relative block overflow-hidden rounded-tile bg-paper pl-[26px] pr-[22px] pb-5 pt-[22px] shadow-card transition-[transform,box-shadow] duration-150 ease-out hover:-translate-y-[3px] hover:shadow-card-lift active:-translate-y-[1px]"
+      aria-label={`Open ${tool.name}`}
+      className="group flex h-full flex-col rounded-[16px] border border-[#e7e1d4] bg-white p-6 shadow-[0_1px_3px_rgba(31,28,23,0.04)] transition-[transform,box-shadow,border-color] duration-150 hover:-translate-y-[2px] hover:shadow-[0_6px_22px_rgba(31,28,23,0.09)]"
+      style={{ ["--accent" as string]: tool.accent }}
     >
-      <span
-        aria-hidden="true"
-        className="absolute inset-y-0 left-0 w-[5px]"
-        style={{ background: tool.accent }}
-      />
-
-      <span
-        aria-hidden="true"
-        className="mb-[14px] flex h-[50px] w-[50px] items-center justify-center rounded-chip"
-        style={{ background: tool.tint }}
-      >
-        <i
-          className={`ti ti-${tool.icon} text-[25px]`}
+      <div className="mb-4 flex items-center justify-between">
+        <span
+          className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.07em]"
           style={{ color: tool.accent }}
-        />
-      </span>
+        >
+          <span
+            className="h-[7px] w-[7px] rounded-full"
+            style={{ background: tool.accent }}
+            aria-hidden="true"
+          />
+          {tool.pill}
+          {almostReady && " · almost ready"}
+        </span>
+        <SaveButton toolName={tool.name} accent={tool.accent} />
+      </div>
 
-      <span className="mb-[10px] inline-block rounded-full bg-[#f3efe7] px-[11px] py-[3px] text-[11px] font-semibold text-ink-2">
-        {tool.pill}
-        {almostReady && " · almost ready"}
-      </span>
+      <p className="mb-[10px] text-[14px] leading-[1.5] text-ink-3">
+        {tool.problem}
+      </p>
 
-      <h3 className="text-[21px] font-extrabold leading-[1.1] tracking-tightest text-ink">
+      <h3 className="mb-[9px] text-[27px] font-extrabold leading-[1.05] tracking-tightest text-ink">
         <Wordmark tool={tool} />
       </h3>
 
-      <p className="mt-[7px] text-[14px] leading-[1.5] text-ink-2">{tool.hook}</p>
+      <p className="text-[15px] font-medium leading-[1.5] text-[#3f3a32]">
+        {tool.solution}
+      </p>
 
-      <span
-        className="mt-[14px] inline-flex items-center gap-[6px] text-[14px] font-semibold"
-        style={{ color: almostReady ? "#9a958e" : tool.accent }}
-      >
-        {almostReady ? tool.url : `Open ${tool.url}`}
-        {!almostReady && (
-          <i
-            className="ti ti-arrow-right text-[15px] transition-transform duration-150 group-hover:translate-x-[3px]"
-            aria-hidden="true"
-          />
+      <div className="mt-[18px] flex items-center justify-between border-t border-[#f0ebe0] pt-4">
+        {almostReady ? (
+          <>
+            <span className="font-mono text-[11px] tracking-[0.04em] text-ink-3">
+              {tool.url}
+            </span>
+            <span className="font-mono text-[11px] tracking-[0.04em] text-[#857e72]">
+              almost ready
+            </span>
+          </>
+        ) : (
+          <>
+            <span
+              className="inline-flex items-center gap-[6px] text-[13px] font-bold"
+              style={{ color: tool.accent }}
+            >
+              Open
+              <i
+                className="ti ti-arrow-right text-[14px] transition-transform duration-150 group-hover:translate-x-[3px]"
+                aria-hidden="true"
+              />
+            </span>
+            <span className="font-mono text-[11px] tracking-[0.04em] text-ink-3">
+              {tool.url}
+            </span>
+          </>
         )}
-      </span>
+      </div>
     </a>
   );
 }

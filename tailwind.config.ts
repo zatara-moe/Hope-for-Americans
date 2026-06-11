@@ -6,7 +6,7 @@ export default {
     extend: {
       colors: {
         // warm civic surface system
-        sand: "#faf8f3",
+        sand: "#f4f1ea",
         paper: "#ffffff",
         line: "#ece7dd",
         ink: "#1f1c17",
@@ -17,6 +17,9 @@ export default {
         "brand-deep": "#123f73",
         "brand-tint": "#e6edf7",
         flag: "#d4322b",
+        gold: "#b8924a",
+        "gold-soft": "#f3e9d2",
+        live: "#00c853",
         // per-tool accents (forkable: one value brands a card)
         "moe-sky": "#1f86b0",
         "mama-green": "#2d6a4f",
@@ -26,6 +29,7 @@ export default {
       },
       fontFamily: {
         sans: ["var(--font-dm-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-dm-mono)", "ui-monospace", "monospace"],
       },
       borderRadius: {
         tile: "20px",

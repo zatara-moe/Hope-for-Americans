@@ -11,7 +11,7 @@ html {
 }
 
 body {
-  background: #faf8f3;
+  background: #f4f1ea;
   color: #1f1c17;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -27,6 +27,17 @@ body {
   border-radius: 6px;
 }
 
+/* card hover picks up the tool's accent border */
+a.group:hover {
+  border-color: var(--accent);
+}
+
+@keyframes hfapop {
+  0% { transform: scale(0.8); }
+  55% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -40,4 +51,14 @@ body {
 .ti {
   font-size: inherit;
   line-height: 1;
+}
+
+@keyframes hfaslideup {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes hfafade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
