@@ -1,7 +1,7 @@
 const PROMISES = [
-  "No ads",
-  "No tracking",
-  "No subscriptions",
+  "Free always",
+  "Private by design",
+  "Yours to keep",
   "Community-governed",
 ];
 

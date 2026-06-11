@@ -1,9 +1,11 @@
-import { ToolCard } from "@/components/ToolCard";
+import Link from "next/link";
+import { ToolShelf } from "@/components/ToolShelf";
 import { VoteCard } from "@/components/VoteCard";
 import { TrustBar } from "@/components/TrustBar";
 import { SavedShell } from "@/components/SavedShell";
 import { SavedNavButton } from "@/components/SavedNavButton";
 import { TOOLS, NEXT_PROJECTS, TOWN, STATE } from "@/data/tools";
+import { SITE_SUMMARY } from "@/data/site";
 
 const liveCount = TOOLS.filter((t) => t.status === "live").length;
 
@@ -11,7 +13,7 @@ export default function Home() {
   return (
     <div id="top" className="min-h-screen bg-sand">
       <nav className="sticky top-0 z-30 border-b border-line bg-sand/90 backdrop-blur-md">
-        <div className="mx-auto flex h-[60px] max-w-5xl items-center justify-between px-5 sm:px-8">
+        <div className="mx-auto flex h-[60px] max-w-6xl items-center justify-between px-5 sm:px-8">
           <div className="flex items-center gap-[9px]">
             <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-ink">
               <i className="ti ti-heart text-[15px] text-white" aria-hidden="true" />
@@ -26,42 +28,45 @@ export default function Home() {
             <a href="#build-next" className="text-[14px] font-semibold text-ink-2 transition-colors hover:text-ink">What&apos;s next</a>
             <a href="#support" className="text-[14px] font-semibold text-ink-2 transition-colors hover:text-ink">How we work</a>
             <SavedNavButton />
-            <a href="#support" className="flex h-[38px] items-center rounded-full border-[1.5px] border-gold bg-white px-[18px] text-[14px] font-bold text-ink transition-colors hover:bg-gold-soft">Support</a>
+            <Link href="/support" className="flex h-[38px] items-center rounded-full border-[1.5px] border-gold bg-white px-[18px] text-[14px] font-bold text-ink transition-colors hover:bg-gold-soft">Support</Link>
           </div>
 
-          <a href="#support" className="flex h-[38px] items-center rounded-full border-[1.5px] border-gold bg-white px-[18px] text-[14px] font-bold text-ink md:hidden">Support</a>
+          <Link href="/support" className="flex h-[38px] items-center rounded-full border-[1.5px] border-gold bg-white px-[18px] text-[14px] font-bold text-ink md:hidden">Support</Link>
         </div>
       </nav>
 
       <TrustBar />
 
-      <main className="mx-auto max-w-5xl px-[22px] pb-24 sm:px-8 sm:pb-12">
+      <main className="mx-auto max-w-6xl px-[22px] pb-24 sm:px-8 sm:pb-12">
         <header className="pb-8 pt-10 sm:pb-12 sm:pt-16">
           <h1 className="mb-[14px] max-w-[16ch] text-[38px] font-extrabold leading-[1.05] tracking-tightest text-ink sm:text-[52px] lg:text-[58px]">
             We do the digging so you don&apos;t have to.
           </h1>
           <p className="max-w-[48ch] text-[16px] leading-[1.55] text-ink-2 sm:text-[18px]">
-            A small team in northern Arizona that builds free things for the people who live here. No ads. No data sold. Just the things a town actually needs.
+            A small team in northern Arizona that builds free things for the people who live here, the kind of things a town actually needs.
+          </p>
+          <p className="sr-only">
+            {SITE_SUMMARY}
           </p>
         </header>
 
         <section id="open-now" aria-labelledby="open-now-label" className="scroll-mt-24">
           <div className="flex items-center gap-2 pb-[14px]">
             <span className="h-[7px] w-[7px] rounded-full bg-live" aria-hidden="true" />
-            <span id="open-now-label" className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-ink-3">
-              Live now · {liveCount} tools
-            </span>
+            <h2 id="open-now-label" className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-ink-3">
+              Live now · {liveCount} tools · tap to open
+            </h2>
           </div>
-          <div className="grid grid-cols-1 items-stretch gap-[14px] pb-[40px] sm:grid-cols-2 sm:gap-5">
-            {TOOLS.map((tool) => (<ToolCard key={tool.url} tool={tool} />))}
+          <div className="pb-[40px]">
+            <ToolShelf tools={TOOLS} />
           </div>
         </section>
 
         <section id="build-next" aria-labelledby="build-next-label" className="scroll-mt-24">
           <div className="pb-[14px]">
-            <span id="build-next-label" className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-ink-3">
+            <h2 id="build-next-label" className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-ink-3">
               What we build next · community votes
-            </span>
+            </h2>
           </div>
           <div className="grid grid-cols-1 items-stretch gap-[14px] pb-[40px] sm:grid-cols-2 sm:gap-5">
             {NEXT_PROJECTS.map((project) => (<VoteCard key={project.name} project={project} />))}
@@ -74,17 +79,17 @@ export default function Home() {
               If one earns a place in your life, you can support it.
             </p>
             <p className="mt-[8px] max-w-[52ch] text-[14px] leading-[1.55] text-[#cfc8bd] sm:text-[15px]">
-              No ads, no subscriptions, no data sold. We&apos;re stewarded by a community in {TOWN} and funded by the people we build for. Support keeps every tool free, for good.
+              Free always, private by design, and funded by the people we build for. We&apos;re stewarded by a community in {TOWN}, and your support keeps every tool free, for good.
             </p>
-            <a href="#" className="mt-[18px] inline-flex h-[46px] items-center rounded-full border-[1.5px] border-gold px-[24px] text-[15px] font-bold text-gold-soft transition-colors hover:bg-[rgba(184,146,74,0.16)]">
+            <Link href="/support" className="mt-[18px] inline-flex h-[46px] items-center rounded-full border-[1.5px] border-gold px-[24px] text-[15px] font-bold text-gold-soft transition-colors hover:bg-[rgba(184,146,74,0.16)]">
               Support the work
-            </a>
+            </Link>
           </div>
         </section>
       </main>
 
       <footer className="bg-ink">
-        <div className="mx-auto max-w-5xl px-[22px] py-[30px] pb-[110px] sm:px-8 sm:pb-[30px]">
+        <div className="mx-auto max-w-6xl px-[22px] py-[30px] pb-[110px] sm:px-8 sm:pb-[30px]">
           <p className="mb-[6px] text-[14px] font-semibold text-white">Built for people, by people.</p>
           <p className="mb-[16px] text-[13px] text-[#cfc8bd]">Made with <span className="text-moe-red">&#9829;</span> in {TOWN}</p>
           <div className="mb-[16px] h-px bg-[#3a3530]" />

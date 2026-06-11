@@ -4,13 +4,16 @@ export type VoteStatus = "leading" | "open";
 export type Tool = {
   name: string;
   wordmarkX?: boolean;
+  /** Category, shown on the cover and in the detail hero */
   pill: string;
-  /** The frustration the visitor recognizes (muted, leads the card) */
+  /** One short line on the cover (the hook) */
+  tagline: string;
+  /** The situation, calm and recognizable (detail view) */
   problem: string;
-  /** What we did / what they get (confident, closes the card) */
+  /** What it does (detail view) */
   solution: string;
   url: string;
-  /** Accent color: drives kicker, dot, hover border, save button */
+  /** Accent color: brands the cover and detail hero */
   accent: string;
   status: ToolStatus;
 };
@@ -21,7 +24,6 @@ export type NextProject = {
   accent: string;
   share: number;
   status: VoteStatus;
-  pending?: boolean;
 };
 
 /** Edit TOWN to fork the library to a new community. */
@@ -32,10 +34,11 @@ export const TOOLS: Tool[] = [
   {
     name: "Mama Shepherd",
     pill: "For new mothers",
+    tagline: "The early weeks, with the local help in one place.",
     problem:
-      "Search one question at 3am and you get 40 tabs. The clinical sites are national and cold; the church pages never say where the help actually is.",
+      "At 3am with a new baby, the answers you find are national, and they rarely point to anyone here in town.",
     solution:
-      "The plain answer, the verified Flagstaff help, and a verse for the hard moment, on one screen, organized by the baby's age.",
+      "The plain answer, the local Flagstaff help, and a verse for the hard moment, together on one screen, sorted by your baby's age.",
     url: "mamashepherd.com",
     accent: "#2d6a4f",
     status: "live",
@@ -44,10 +47,11 @@ export const TOOLS: Tool[] = [
     name: "MOE",
     wordmarkX: true,
     pill: "For parents",
+    tagline: "Understand how your child learns, and where the good help is.",
     problem:
-      "A diagnosis lands, then months of Googling and intake calls that go nowhere, and no way to tell a good provider from one billing your insurance.",
+      "A diagnosis arrives, and then come months of searching, calls, and waiting, with no map for what your child actually needs.",
     solution:
-      "A 12-question quiz names which of six profiles fits your child, what they need, and the red flags to watch before you sign anything.",
+      "A short quiz points to which of six profiles fits your child, what helps them, and good questions to ask before you choose a provider.",
     url: "ilovemoe.com",
     accent: "#15607f",
     status: "live",
@@ -55,10 +59,11 @@ export const TOOLS: Tool[] = [
   {
     name: "Free Scripture",
     pill: "Bible reader",
+    tagline: "A clean place to read, just the text.",
     problem:
-      "The world's most popular Bible app is owned by a gaming company in Beijing. It asks for 33 permissions and shows an ad when you press \u201cAmen.\u201d",
+      "Most Bible apps are crowded. Pop-ups, sign-ups, and trackers sit between you and the words you came to read.",
     solution:
-      "So we built a reader where the only thing between you and the text is the text. Three translations, organized by the kind of reading it is.",
+      "This one is just the text. Three translations, sorted by the kind of reading each book is, so you read it the way it was written.",
     url: "freescripture.org",
     accent: "#7a4f02",
     status: "live",
@@ -66,10 +71,11 @@ export const TOOLS: Tool[] = [
   {
     name: "Free Constitution",
     pill: "Civic",
+    tagline: "The founding documents, in plain order.",
     problem:
-      "People argue about the founding documents far more than they actually read them.",
+      "The founding documents shape a lot of conversations, and they can be hard to actually sit down and read.",
     solution:
-      "Organized and searchable, so you can find what you need and read what it actually says, in plain words, with nothing added.",
+      "Here they are in full, searchable and in plain order, so you can find a passage and read what it actually says.",
     url: "freeconstitution.org",
     accent: "#1a5596",
     status: "live",
@@ -77,10 +83,11 @@ export const TOOLS: Tool[] = [
   {
     name: "Bless Americans",
     pill: "For a loved one",
+    tagline: "A video blessing from everyone who loves them.",
     problem:
-      "Eleanor turned ninety. Getting 40 people to record a video meant a group text, mismatched clips, and someone editing in iMovie at midnight.",
+      "Eleanor turned ninety. Gathering a video from everyone who loves her used to mean a group text, mismatched clips, and a long night of editing.",
     solution:
-      "Now it's one link. Everyone records in their browser, we weave it into one blessing, her name fading in before she presses play.",
+      "Now it is one link. Everyone records in their browser, you receive one woven-together blessing, her name rising on the screen before she presses play.",
     url: "blessamericans.com",
     accent: "#9333ea",
     status: "live",
@@ -88,27 +95,28 @@ export const TOOLS: Tool[] = [
   {
     name: "Shepherd Flagstaff",
     pill: "Local help",
+    tagline: "Every local resource, gathered in one place.",
     problem:
-      "Finding help here usually means a friend's text, or a county page that died in 2019.",
+      "When you need help in Flagstaff, the hardest part is often just finding where to start.",
     solution:
-      "Every real free resource in the county, food, shelter, money, health care, crisis lines, pulled into one place and made tappable.",
+      "Every free local resource gathered in one place: food, shelter, money help, health care, and crisis lines, each one current and ready to tap.",
     url: "shepherdflagstaff.com",
     accent: "#6b655c",
-    status: "almost-ready",
+    status: "live",
   },
 ];
 
 export const NEXT_PROJECTS: NextProject[] = [
   {
     name: "Made in Flagstaff",
-    hook: "Every locally owned kitchen's published menu, broken down by ingredient and allergen, so you know what's in it before you go.",
+    hook: "Locally owned kitchens, every dish broken down by ingredient and allergen.",
     accent: "#1a5596",
     share: 62,
     status: "leading",
   },
   {
     name: "NeighborTable",
-    hook: "Most giving disappears the moment it leaves your hands. This one you get to watch land.",
+    hook: "See what a neighbor needs, send it, and watch it land.",
     accent: "#b85c38",
     share: 38,
     status: "open",

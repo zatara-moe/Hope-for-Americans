@@ -64,6 +64,21 @@ Warm editorial system with per-tool accent color, grafted with the strongest exp
 - The Support CTA inverts the hierarchy: every other action is solid, but Support is pale with a gold trim that asks rather than demands. Gold (`#b8924a`) appears only on Support, nowhere else.
 - Cards stretch to equal height in the grid so rows stay aligned regardless of copy length.
 
+## Search and AI engines (SEO and GEO)
+
+All discovery metadata lives in `src/data/site.ts`, the forkable single source. Update `SITE_URL` and the copy there when forking.
+
+- Rich metadata in `layout.tsx`: title template, description, keywords, Open Graph, Twitter card, canonical, robots directives.
+- JSON-LD structured data renders in the page head: an `Organization` schema and an `ItemList` of every tool. This is what lets Google show rich results and lets AI engines (ChatGPT, Claude, Perplexity, Google AI Overviews) summarize the site accurately. The tool list is generated from `TOOLS`, so adding a tool updates the structured data automatically.
+- `sitemap.ts` and `robots.ts` are Next 15 native files; the build emits `/sitemap.xml` and `/robots.txt`. Crawlers, including AI crawlers, are allowed.
+- A plain-language `SITE_SUMMARY` is included as crawlable text so engines have readable prose, not only interactive cards.
+- All copy follows the voice: humanized, no em dashes, and stated as what each thing is rather than what it removes.
+
+## Share image and Support
+
+- `opengraph-image.tsx` generates the 1200×630 link-preview card from code at build time, pulling the name, tagline, and promises from `site.ts`. It serves both Open Graph and Twitter previews, so forking a town updates the share card automatically. No image file to maintain.
+- `/support` is a real page explaining how the community-funded model works. The Support button (nav, mobile, and the dark block) points here. When a Stripe or Ko-fi link is ready, paste it into `SUPPORT_URL` in `site.ts` and the donation button activates everywhere; until then the page shows a calm "on the way" state rather than a dead link.
+
 ## Accessibility floor
 
 - Visible keyboard focus on every interactive element (`:focus-visible` ring)

@@ -20,11 +20,8 @@ export function VoteCard({ project }: { project: NextProject }) {
         )}
       </div>
 
-      <p
-        className="text-[14px] leading-[1.5]"
-        style={{ color: project.pending ? "#b0aca4" : "#6b6459" }}
-      >
-        {project.pending ? "Coming soon" : project.hook}
+      <p className="text-[14px] leading-[1.5] text-ink-2">
+        {project.hook}
       </p>
 
       <div
