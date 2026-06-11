@@ -141,18 +141,29 @@ export function ToolGrid({ tools }: { tools: Tool[] }) {
 
             <div className="px-6 py-6">
               <p className="mb-[6px] text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-3">
-                The situation
+                The moment
               </p>
               <p className="mb-[18px] text-[15px] leading-[1.6] tracking-[-0.2px] text-ink-2">
-                {active.problem}
+                {active.moment}
               </p>
 
               <p className="mb-[6px] text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-3">
                 What it does
               </p>
-              <p className="mb-6 text-[16px] font-medium leading-[1.6] tracking-[-0.2px] text-ink">
+              <p className="mb-[18px] text-[16px] font-medium leading-[1.6] tracking-[-0.2px] text-ink">
                 {active.solution}
               </p>
+
+              {active.why && (
+                <div className="mb-6 rounded-[12px] border-l-[3px] border-navy bg-stone px-[15px] py-[13px]">
+                  <p className="mb-[4px] text-[11px] font-semibold uppercase tracking-[0.08em] text-navy">
+                    Why no one else does this
+                  </p>
+                  <p className="text-[14px] leading-[1.55] tracking-[-0.2px] text-ink-2">
+                    {active.why}
+                  </p>
+                </div>
+              )}
 
               <div className="flex items-center gap-[8px]">
                 <a

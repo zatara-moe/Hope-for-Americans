@@ -9,7 +9,7 @@ export type ToolTag = {
 
 /** Optional urgent affordance, shown as a red inline strip (e.g. crisis lines). */
 export type ToolUrgent = {
-  /** Tabler icon name for the strip, e.g. "urgent" */
+  /** Tabler icon name for the strip, e.g. "alert-triangle" */
   icon: string;
   /** Short prompt, e.g. "In crisis right now? Connect to a live line." */
   text: string;
@@ -27,12 +27,19 @@ export type Tool = {
   audience: string;
   /** Tabler icon name for the logo tile, e.g. "baby-carriage" -> ti-baby-carriage */
   icon: string;
-  /** One-line plain description on the card face */
+  /** Short line on the card face (the hook). Keep it scannable. */
   description: string;
-  /** The situation, calm and recognizable (detail view) */
-  problem: string;
-  /** What it does (detail view) */
+  /**
+   * Voice = the commons. Three calm beats, shown in the detail view:
+   *  moment   = the harm, named in plain human terms (one moment, not a thesis)
+   *  solution = the well reopened. what it does, stated as fact, never sold.
+   *  why      = what the big institutions structurally cannot do here. the proof.
+   * Rules: sentence case, one idea per sentence, no metaphor to decode, no em dashes.
+   */
+  moment: string;
   solution: string;
+  /** The quiet proof line. Optional, but every live tool has one. */
+  why?: string;
   /** Two or three scannable facts shown as pills */
   tags: ToolTag[];
   url: string;
@@ -59,10 +66,11 @@ export const TOOLS: Tool[] = [
     icon: "baby-carriage",
     description:
       "The plain answer, the local help, and a verse for the hard moment, sorted by your baby's age.",
-    problem:
-      "At 3 a.m. with a new baby, the answers you find are national, and they rarely point to anyone here in town.",
+    moment:
+      "At 3 in the morning with a new baby, the answers you find are written for everyone and meant for no one.",
     solution:
-      "The plain answer, the local Flagstaff help, and a verse for the hard moment, together on one screen, sorted by your baby's age.",
+      "The plain answer, the help that is actually here in town, and a verse for the hard moment. Sorted by your baby's age.",
+    why: "A national parenting app cannot point you to the lactation nurse two miles away, and it makes its money off knowing you are awake.",
     tags: [
       { icon: "map-pin", label: "Flagstaff-local" },
       { icon: "clock-hour-4", label: "By baby's age" },
@@ -78,10 +86,11 @@ export const TOOLS: Tool[] = [
     icon: "puzzle",
     description:
       "A short quiz points to which of six profiles fits your child, and the questions to ask any provider.",
-    problem:
-      "A diagnosis arrives, and then come months of searching, calls, and waiting, with no map for what your child actually needs.",
+    moment:
+      "A diagnosis arrives, and then come months of phone calls, waitlists, and no map for what your child actually needs.",
     solution:
-      "A short quiz points to which of six profiles fits your child, what helps them, and good questions to ask before you choose a provider.",
+      "A few questions point to which of six profiles fits your child, what helps them, and the right questions to ask any provider before you commit.",
+    why: "The systems that diagnose your child are not built to hand you a plain map afterward. We are.",
     tags: [
       { icon: "list-check", label: "6-profile quiz" },
       { icon: "message-circle", label: "Provider questions" },
@@ -91,14 +100,15 @@ export const TOOLS: Tool[] = [
   },
   {
     name: "Free Scripture",
-    audience: "Bible reader",
+    audience: "A place to read",
     icon: "book-2",
     description:
       "Just the text. Three translations, sorted by the kind of reading each book is.",
-    problem:
-      "Most Bible apps are crowded. Pop-ups, sign-ups, and trackers sit between you and the words you came to read.",
+    moment:
+      "You open a Bible app to read, and first you have to get past the pop-ups, the sign-up, and the trackers.",
     solution:
-      "This one is just the text. Three translations, sorted by the kind of reading each book is, so you read it the way it was written.",
+      "Just the text. Three translations, sorted by the kind of reading each book is, so you read it the way it was written.",
+    why: "Most Bible apps make money from your attention, so they are built to keep you tapping, not reading.",
     tags: [
       { icon: "language", label: "3 translations" },
       { icon: "search", label: "Full search" },
@@ -109,14 +119,15 @@ export const TOOLS: Tool[] = [
   },
   {
     name: "Free Constitution",
-    audience: "Civic",
+    audience: "The founding documents",
     icon: "building-bank",
     description:
       "The founding documents in full, searchable and in plain order.",
-    problem:
-      "The founding documents shape a lot of conversations, and they can be hard to actually sit down and read.",
+    moment:
+      "The founding documents shape a lot of arguments, and almost no one has actually sat down and read them.",
     solution:
-      "Here they are in full, searchable and in plain order, so you can find a passage and read what it actually says.",
+      "The full text, searchable and in plain order, so you can find a passage and read what it really says for yourself.",
+    why: "No ads, no commentary leaning on you, no one deciding which parts you see. Just the documents.",
     tags: [
       { icon: "file-text", label: "Full text" },
       { icon: "search", label: "Searchable" },
@@ -127,14 +138,15 @@ export const TOOLS: Tool[] = [
   },
   {
     name: "Bless Americans",
-    audience: "For a loved one",
+    audience: "For someone you love",
     icon: "video",
     description:
       "One link. Everyone records in their browser, you receive one woven-together blessing.",
-    problem:
-      "Gathering a video from everyone who loves her used to mean a group text, mismatched clips, and a long night of editing.",
+    moment:
+      "You want a video from everyone who loves her for her ninetieth, and it turns into a group text, mismatched clips, and a long night of editing.",
     solution:
-      "One link. Everyone records in their browser. You receive one woven-together blessing, her name rising on the screen before she presses play.",
+      "One link. Everyone records right in their browser, and you receive a single woven-together blessing, her name rising on the screen before she presses play.",
+    why: "The big platforms want her birthday to become content. This is just for her, and then it is yours to keep.",
     tags: [
       { icon: "link", label: "One link" },
       { icon: "browser", label: "Records in-browser" },
@@ -149,10 +161,11 @@ export const TOOLS: Tool[] = [
     icon: "map-2",
     description:
       "Every free local resource gathered in one place: food, shelter, money help, health care.",
-    problem:
-      "When you need help in Flagstaff, the hardest part is often just finding where to start.",
+    moment:
+      "When you need help in Flagstaff, the hardest part is often just knowing where to start.",
     solution:
-      "Every free local resource gathered in one place: food, shelter, money help, health care, and crisis lines, each one current and ready to tap.",
+      "Every free local resource in one place. Food, shelter, money help, health care, and crisis lines, each one current and ready to call.",
+    why: "A search engine sells the top spot to whoever pays. This list answers to the town, not to advertisers.",
     tags: [
       { icon: "basket", label: "Food & shelter" },
       { icon: "heart-handshake", label: "Health care" },
@@ -180,5 +193,34 @@ export const NEXT_PROJECTS: NextProject[] = [
     hook: "See what a neighbor needs, send it, and watch it land.",
     share: 38,
     status: "open",
+  },
+];
+
+export type FaqItem = {
+  q: string;
+  a: string;
+};
+
+/** Plain answers in the commons voice. Edit freely when forking. */
+export const FAQ: FaqItem[] = [
+  {
+    q: "Is everything really free?",
+    a: "Yes. Every tool is free always, with no ads and no tracking. We are funded by the community we build for, not by selling your attention.",
+  },
+  {
+    q: "Do I need an account?",
+    a: "No. Nothing here has a sign-up wall. You open a tool and use it. Saving a tool to your shelf stays on your own device.",
+  },
+  {
+    q: "What is the catch?",
+    a: "There is none. We do not make money off the people who use these tools. If one earns a place in your life, you can support it, and that keeps it free for the next person.",
+  },
+  {
+    q: "Who builds these?",
+    a: "A small team in Flagstaff, Arizona. We build the kind of free help a town actually needs, then we share it so other towns can have their own copy.",
+  },
+  {
+    q: "How do you decide what to build next?",
+    a: "The community votes. The leading idea moves up. You can see the current votes on this page under what we build next.",
   },
 ];
