@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 function H2({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="mb-[10px] mt-[36px] text-[22px] font-extrabold tracking-tightest text-ink">
+    <h2 className="mb-[10px] mt-[36px] text-[22px] font-bold tracking-tightest text-ink">
       {children}
     </h2>
   );
@@ -32,7 +32,7 @@ export default function HowWeWork() {
         <p className="mb-[10px] font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-ink-3">
           How we work
         </p>
-        <h1 className="mb-[20px] max-w-[20ch] text-[32px] font-extrabold leading-[1.08] tracking-tightest text-ink sm:text-[40px]">
+        <h1 className="mb-[20px] max-w-[20ch] text-[32px] font-bold leading-[1.1] tracking-tightest text-ink sm:text-[40px]">
           Some things should belong to the town, not be sold to it.
         </h1>
 

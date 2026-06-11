@@ -89,7 +89,7 @@ export function SavedShell() {
           />
           <div className="relative max-h-[80vh] overflow-y-auto rounded-t-[22px] bg-sand p-[22px] pb-[34px] shadow-[0_-8px_40px_rgba(0,0,0,0.18)] motion-safe:animate-[hfaslideup_0.28s_cubic-bezier(0.25,1,0.4,1)]">
             <div className="mb-5 flex items-center justify-between">
-              <h2 className="text-[20px] font-extrabold tracking-tightest text-ink">
+              <h2 className="text-[20px] font-bold tracking-tightest text-ink">
                 Saved
               </h2>
               <button

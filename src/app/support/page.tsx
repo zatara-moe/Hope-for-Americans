@@ -37,7 +37,7 @@ export default function SupportPage() {
         <p className="mb-3 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-ink-3">
           Support the work
         </p>
-        <h1 className="mb-5 max-w-[18ch] text-[34px] font-extrabold leading-[1.06] tracking-tightest text-ink sm:text-[44px]">
+        <h1 className="mb-5 max-w-[18ch] text-[34px] font-bold leading-[1.08] tracking-tightest text-ink sm:text-[44px]">
           If one of these earns a place in your life, you can help keep it free.
         </h1>
 

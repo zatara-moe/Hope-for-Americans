@@ -1,6 +1,16 @@
 export type ToolStatus = "live" | "almost-ready";
 export type VoteStatus = "leading" | "open";
 
+/** Theme buckets for the filter pills. Forkable: rename freely. */
+export type ToolCategory = "family" | "faith" | "wellbeing" | "civic";
+
+export const CATEGORIES: { id: ToolCategory; label: string }[] = [
+  { id: "family", label: "Family" },
+  { id: "faith", label: "Faith" },
+  { id: "wellbeing", label: "Wellbeing" },
+  { id: "civic", label: "Civic" },
+];
+
 export type ToolTag = {
   /** Tabler icon name, e.g. "map-pin" -> ti-map-pin */
   icon: string;
@@ -25,6 +35,8 @@ export type Tool = {
   wordmarkX?: boolean;
   /** Who it's for / the category line under the name */
   audience: string;
+  /** Theme bucket, drives the filter pills */
+  category: ToolCategory;
   /** Tabler icon name for the logo tile, e.g. "baby-carriage" -> ti-baby-carriage */
   icon: string;
   /** Short line on the card face (the hook). Keep it scannable. */
@@ -63,6 +75,7 @@ export const TOOLS: Tool[] = [
   {
     name: "Mama Shepherd",
     audience: "For new mothers",
+    category: "family",
     icon: "baby-carriage",
     description:
       "The plain answer, the local help, and a verse for the hard moment, sorted by your baby's age.",
@@ -83,6 +96,7 @@ export const TOOLS: Tool[] = [
     name: "MOE",
     wordmarkX: true,
     audience: "For parents",
+    category: "family",
     icon: "puzzle",
     description:
       "A short quiz points to which of six profiles fits your child, and the questions to ask any provider.",
@@ -101,6 +115,7 @@ export const TOOLS: Tool[] = [
   {
     name: "Free Scripture",
     audience: "A place to read",
+    category: "faith",
     icon: "book-2",
     description:
       "Just the text. Three translations, sorted by the kind of reading each book is.",
@@ -120,6 +135,7 @@ export const TOOLS: Tool[] = [
   {
     name: "Free Constitution",
     audience: "The founding documents",
+    category: "civic",
     icon: "building-bank",
     description:
       "The founding documents in full, searchable and in plain order.",
@@ -139,6 +155,7 @@ export const TOOLS: Tool[] = [
   {
     name: "Bless Americans",
     audience: "For someone you love",
+    category: "civic",
     icon: "video",
     description:
       "One link. Everyone records in their browser, you receive one woven-together blessing.",
@@ -158,6 +175,7 @@ export const TOOLS: Tool[] = [
   {
     name: "Shepherd Flagstaff",
     audience: "Local help",
+    category: "wellbeing",
     icon: "map-2",
     description:
       "Every free local resource gathered in one place: food, shelter, money help, health care.",

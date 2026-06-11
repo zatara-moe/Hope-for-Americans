@@ -10,7 +10,7 @@ export function VoteCard({ project }: { project: NextProject }) {
       }`}
     >
       <div className="mb-[6px] flex items-center justify-between gap-[10px]">
-        <h3 className="text-[18px] font-extrabold leading-[1.1] tracking-tightest text-ink">
+        <h3 className="text-[18px] font-bold leading-[1.15] tracking-[-0.02em] text-ink">
           {project.name}
         </h3>
         {leading && (

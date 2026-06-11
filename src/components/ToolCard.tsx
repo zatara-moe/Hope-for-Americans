@@ -109,12 +109,7 @@ export function ToolCard({
 
       {/* footer */}
       <div className="mt-4 flex items-center gap-[10px] border-t border-stone-2 px-5 py-[18px]">
-        <span className="flex min-w-0 flex-1 items-center gap-[7px]">
-          <i className="ti ti-world text-[15px] text-ink-3" aria-hidden="true" />
-          <span className="truncate text-[13px] tracking-[-0.14px] text-ink-3">
-            {tool.url}
-          </span>
-        </span>
+        <span className="min-w-0 flex-1" aria-hidden="true" />
 
         <button
           type="button"

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import type { Tool } from "@/data/tools";
+import type { Tool, ToolCategory } from "@/data/tools";
+import { CATEGORIES } from "@/data/tools";
 import { ToolCard } from "./ToolCard";
 
 // Unified with SavedNavButton: both read/write the same key and listen for the
@@ -23,6 +24,10 @@ function Wordmark({ tool }: { tool: Tool }) {
 export function ToolGrid({ tools }: { tools: Tool[] }) {
   const [saved, setSaved] = useState<string[]>([]);
   const [detailIdx, setDetailIdx] = useState<number | null>(null);
+  const [filter, setFilter] = useState<ToolCategory | "all">("all");
+
+  const shownTools =
+    filter === "all" ? tools : tools.filter((t) => t.category === filter);
 
   // load saved set once on mount (client only)
   useEffect(() => {
@@ -96,8 +101,64 @@ export function ToolGrid({ tools }: { tools: Tool[] }) {
 
   return (
     <>
+      <div className="mb-[18px] flex flex-wrap gap-[8px]" role="group" aria-label="Filter tools by theme">
+        {(() => {
+          const counts = (id: ToolCategory) =>
+            tools.filter((t) => t.category === id).length;
+          const allActive = filter === "all";
+          return (
+            <>
+              <button
+                type="button"
+                onClick={() => setFilter("all")}
+                aria-pressed={allActive}
+                className={`inline-flex items-center gap-[7px] rounded-full border px-[15px] py-[8px] text-[14px] font-medium transition-colors ${
+                  allActive
+                    ? "border-navy bg-navy text-white"
+                    : "border-hairline bg-white text-ink-2 hover:border-stone-2 hover:bg-stone"
+                }`}
+              >
+                All tools
+                <span
+                  className={`rounded-full px-[7px] py-[1px] text-[12px] ${
+                    allActive ? "bg-white/20 text-white" : "bg-stone text-ink-3"
+                  }`}
+                >
+                  {tools.length}
+                </span>
+              </button>
+              {CATEGORIES.filter((c) => counts(c.id) > 0).map((c) => {
+                const on = filter === c.id;
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => setFilter(c.id)}
+                    aria-pressed={on}
+                    className={`inline-flex items-center gap-[7px] rounded-full border px-[15px] py-[8px] text-[14px] font-medium transition-colors ${
+                      on
+                        ? "border-navy bg-navy text-white"
+                        : "border-hairline bg-white text-ink-2 hover:border-stone-2 hover:bg-stone"
+                    }`}
+                  >
+                    {c.label}
+                    <span
+                      className={`rounded-full px-[7px] py-[1px] text-[12px] ${
+                        on ? "bg-white/20 text-white" : "bg-stone text-ink-3"
+                      }`}
+                    >
+                      {counts(c.id)}
+                    </span>
+                  </button>
+                );
+              })}
+            </>
+          );
+        })()}
+      </div>
+
       <div className="grid grid-cols-1 gap-[14px] lg:grid-cols-2">
-        {tools.map((tool) => (
+        {shownTools.map((tool) => (
           <ToolCard
             key={tool.url}
             tool={tool}
@@ -107,6 +168,9 @@ export function ToolGrid({ tools }: { tools: Tool[] }) {
           />
         ))}
       </div>
+      {shownTools.length === 0 && (
+        <p className="py-[18px] text-[14px] text-ink-3">No tools in this theme yet.</p>
+      )}
 
       {active && detailIdx !== null && (
         <div

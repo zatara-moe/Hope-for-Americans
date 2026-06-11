@@ -19,11 +19,11 @@ export default function Home() {
 
       <main className="mx-auto max-w-3xl px-[22px] pb-24 sm:pb-12">
         <header className="pb-8 pt-10 sm:pb-12 sm:pt-14">
-          <h1 className="mb-[14px] max-w-[18ch] text-[32px] font-extrabold leading-[1.06] tracking-tightest text-ink sm:text-[40px] lg:text-[44px]">
-            Free tools for everyday life in {TOWN}.
+          <h1 className="mb-[14px] max-w-[22ch] text-[32px] font-bold leading-[1.08] tracking-tightest text-ink sm:text-[40px] lg:text-[44px]">
+            The handy neighbors who build things for your town.
           </h1>
-          <p className="max-w-[52ch] text-[16px] leading-[1.6] text-ink-2 sm:text-[18px]">
-            Made by neighbors, for the people who live here. No ads, no sign-up, no cost.
+          <p className="max-w-[54ch] text-[16px] leading-[1.6] text-ink-2 sm:text-[18px]">
+            A small team in {TOWN}, making the tools your neighbors need and giving them away.
           </p>
           <p className="sr-only">{SITE_SUMMARY}</p>
         </header>
