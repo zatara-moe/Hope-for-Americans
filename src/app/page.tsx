@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ToolGrid } from "@/components/ToolGrid";
 import { VoteCard } from "@/components/VoteCard";
-import { TrustBar } from "@/components/TrustBar";
 import { SavedShell } from "@/components/SavedShell";
 import { SiteNav } from "@/components/SiteNav";
 import { FaqList } from "@/components/FaqList";
@@ -14,8 +13,6 @@ export default function Home() {
   return (
     <div id="top" className="min-h-screen bg-sand">
       <SiteNav />
-
-      <TrustBar />
 
       <main className="mx-auto max-w-3xl px-[22px] pb-24 sm:pb-12">
         <header className="pb-8 pt-10 sm:pb-12 sm:pt-14">
@@ -68,7 +65,7 @@ export default function Home() {
               If one earns a place in your life, you can support it.
             </p>
             <p className="mt-[8px] max-w-[52ch] text-[14px] leading-[1.55] text-[#c9d1e6] sm:text-[15px]">
-              Free always, private by design, and funded by the people we build for. Your support is what keeps every tool free, for good.
+              We don&apos;t run on ads or sell what we learn about you. The tools are funded by the people who find them worth keeping.
             </p>
             <Link href="/how-we-work" className="mt-[18px] inline-flex h-[46px] items-center rounded-full border-[1.5px] border-white px-[24px] text-[15px] font-bold text-white transition-colors hover:bg-[rgba(255,255,255,0.1)]">
               How we work

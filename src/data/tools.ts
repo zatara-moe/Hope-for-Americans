@@ -101,7 +101,6 @@ export const TOOLS: Tool[] = [
     tags: [
       { icon: "map-pin", label: "Flagstaff-local" },
       { icon: "clock-hour-4", label: "By baby's age" },
-      { icon: "shield-lock", label: "No sign-up" },
     ],
     url: "mamashepherd.com",
     status: "live",
@@ -145,7 +144,6 @@ export const TOOLS: Tool[] = [
     tags: [
       { icon: "language", label: "3 translations" },
       { icon: "search", label: "Full search" },
-      { icon: "ad-off", label: "Ad-free" },
     ],
     url: "freescripture.org",
     status: "live",
@@ -161,7 +159,7 @@ export const TOOLS: Tool[] = [
       "The founding documents shape a lot of arguments, and almost no one has actually sat down and read them.",
     solution:
       "The full text, searchable and in plain order, so you can find a passage and read what it really says for yourself.",
-    why: "No ads, no commentary leaning on you, no one deciding which parts you see. Just the documents.",
+    why: "The text stands on its own here. You read the documents and decide what they say, with nothing steering you.",
     tags: [
       { icon: "file-text", label: "Full text" },
       { icon: "search", label: "Searchable" },
@@ -242,23 +240,15 @@ export type FaqItem = {
 /** Plain answers in the commons voice. Edit freely when forking. */
 export const FAQ: FaqItem[] = [
   {
-    q: "Is everything really free?",
-    a: "Yes. Every tool is free always, with no ads and no tracking. We are funded by the community we build for, not by selling your attention.",
-  },
-  {
-    q: "Do I need an account?",
-    a: "No. Nothing here has a sign-up wall. You open a tool and use it. Saving a tool to your shelf stays on your own device.",
-  },
-  {
-    q: "What is the catch?",
-    a: "There is none. We do not make money off the people who use these tools. If one earns a place in your life, you can support it, and that keeps it free for the next person.",
-  },
-  {
     q: "Who builds these?",
-    a: "A small team in Flagstaff, Arizona. We build the kind of free help a town actually needs, then we share it so other towns can have their own copy.",
+    a: "A small group of neurodivergent developers and marketers, working out of Flagstaff. We have built for large companies and for local shops, and we wanted to put that work toward something a town can keep.",
   },
   {
-    q: "How do you decide what to build next?",
-    a: "The community votes. The leading idea moves up. You can see the current votes on this page under what we build next.",
+    q: "How do you choose what to build next?",
+    a: "We watch for the places where people keep hitting the same wall, then build the tool that clears it. Each one carries a note on why it exists.",
+  },
+  {
+    q: "How is this paid for?",
+    a: "By the people who find a tool worth keeping. We do not run ads and we do not sell what we learn about you, so support from the people we build for is what keeps the work going.",
   },
 ];
