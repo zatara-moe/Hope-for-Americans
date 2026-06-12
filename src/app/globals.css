@@ -27,11 +27,6 @@ body {
   border-radius: 6px;
 }
 
-/* card hover picks up the tool's accent border */
-a.group:hover {
-  border-color: var(--accent);
-}
-
 @keyframes hfapop {
   0% { transform: scale(0.8); }
   55% { transform: scale(1.18); }

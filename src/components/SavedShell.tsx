@@ -89,7 +89,7 @@ export function SavedShell() {
           />
           <div className="relative max-h-[80vh] overflow-y-auto rounded-t-[22px] bg-sand p-[22px] pb-[34px] shadow-[0_-8px_40px_rgba(0,0,0,0.18)] motion-safe:animate-[hfaslideup_0.28s_cubic-bezier(0.25,1,0.4,1)]">
             <div className="mb-5 flex items-center justify-between">
-              <h2 className="text-[20px] font-extrabold tracking-tightest text-ink">
+              <h2 className="text-[20px] font-bold tracking-tightest text-ink">
                 Saved
               </h2>
               <button
@@ -121,11 +121,11 @@ export function SavedShell() {
                   <li key={tool.name}>
                     <div
                       className="flex items-center gap-3 rounded-[14px] border border-[#e7e1d4] bg-white p-[14px_16px]"
-                      style={{ ["--accent" as string]: tool.accent }}
+                      style={{ ["--accent" as string]: "#1b2a56" }}
                     >
                       <span
                         className="h-[10px] w-[10px] shrink-0 rounded-full"
-                        style={{ background: tool.accent }}
+                        style={{ background: "#1b2a56" }}
                         aria-hidden="true"
                       />
                       <div className="min-w-0 flex-1">
@@ -150,7 +150,7 @@ export function SavedShell() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex h-9 items-center rounded-full px-4 text-[13px] font-bold text-white"
-                        style={{ background: tool.accent }}
+                        style={{ background: "#1b2a56" }}
                       >
                         Open
                       </a>
