@@ -10,14 +10,14 @@ export function SiteNav() {
   return (
     <nav className="sticky top-0 z-50 border-b border-hairline bg-canvas/92 backdrop-blur-md">
       <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between px-[22px] py-[14px]">
-        <div className="flex items-center gap-[9px]">
+        <Link href="/" className="flex items-center gap-[9px]">
           <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-navy">
-            <i className="ti ti-heart text-[15px] text-white" aria-hidden="true" />
+            <i className="ti ti-focus-2 text-[15px] text-white" aria-hidden="true" />
           </span>
           <span className="text-[14px] font-bold uppercase tracking-[0.08em] text-ink">
             Hope for Americans
           </span>
-        </div>
+        </Link>
 
         {/* hamburger, shown under 768px via the md: breakpoint */}
         <button
@@ -60,7 +60,7 @@ export function SiteNav() {
               onClick={() => setOpen(false)}
               className="mt-1 flex h-[38px] items-center justify-center gap-[6px] rounded-full border-[1.5px] border-navy bg-white px-[16px] text-[14px] font-bold text-navy hover:bg-stone md:mt-0"
             >
-              <i className="ti ti-heart text-[15px]" aria-hidden="true" />
+              <i className="ti ti-focus-2 text-[15px]" aria-hidden="true" />
               Support
             </Link>
           </li>

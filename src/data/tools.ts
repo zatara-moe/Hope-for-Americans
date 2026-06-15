@@ -2,13 +2,14 @@ export type ToolStatus = "live" | "almost-ready";
 export type VoteStatus = "leading" | "open";
 
 /** Theme buckets for the filter pills. Forkable: rename freely. */
-export type ToolCategory = "family" | "faith" | "wellbeing" | "civic";
+export type ToolCategory = "family" | "faith" | "wellbeing" | "civic" | "discovery";
 
 export const CATEGORIES: { id: ToolCategory; label: string }[] = [
   { id: "family", label: "Family" },
   { id: "faith", label: "Faith" },
   { id: "wellbeing", label: "Wellbeing" },
   { id: "civic", label: "Civic" },
+  { id: "discovery", label: "Discovery" },
 ];
 
 export type ToolTag = {
@@ -214,6 +215,28 @@ export const TOOLS: Tool[] = [
       cta: "Crisis lines",
       href: "shepherdflagstaff.com",
     },
+  },
+  {
+    name: "Numbers World",
+    audience: "Pythagorean numerology",
+    category: "discovery",
+    icon: "numbers",
+    description:
+      "Build your birth chart, explore the nine numbers, decode any date. The whole system, sourced and explained.",
+    moment:
+      "You look up numerology and land in a maze of pop-ups, paywalls, and vague one-liners designed to keep you clicking.",
+    solution:
+      "The full Pythagorean system in one place. Enter your birth date and watch the chart build itself, step by step, with the reasoning visible.",
+    why: "Most numerology sites are built to sell readings. This one is built to teach you the system so you can read it yourself.",
+    fieldNote:
+      "No systemic issue here. Just a subject people are curious about, buried under ad-heavy sites that gate the interesting parts behind paywalls. We built a cleaner room for it.",
+    tags: [
+      { icon: "chart-dots-3", label: "Birth chart" },
+      { icon: "compass", label: "Nine numbers" },
+      { icon: "calendar-event", label: "Date decoder" },
+    ],
+    url: "numbersworld.org",
+    status: "live",
   },
 ];
 

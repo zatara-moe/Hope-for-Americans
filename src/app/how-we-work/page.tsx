@@ -83,7 +83,7 @@ export default function HowWeWork() {
             href="/support"
             className="mt-[18px] inline-flex h-[46px] items-center gap-[7px] rounded-full border-[1.5px] border-white px-[24px] text-[15px] font-bold text-white transition-colors hover:bg-[rgba(255,255,255,0.1)]"
           >
-            <i className="ti ti-heart text-[16px]" aria-hidden="true" />
+            <i className="ti ti-focus-2 text-[16px]" aria-hidden="true" />
             Support the work
           </Link>
         </div>

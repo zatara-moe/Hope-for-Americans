@@ -17,7 +17,7 @@ export default function SupportPage() {
         <div className="mx-auto flex h-[60px] max-w-3xl items-center justify-between px-5 sm:px-8">
           <Link href="/" className="flex items-center gap-[9px]">
             <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-ink">
-              <i className="ti ti-heart text-[15px] text-white" aria-hidden="true" />
+              <i className="ti ti-focus-2 text-[15px] text-white" aria-hidden="true" />
             </span>
             <span className="text-[14px] font-bold uppercase tracking-[0.08em] text-ink">
               {SITE_NAME}
