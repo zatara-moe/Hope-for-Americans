@@ -42,9 +42,9 @@ export default {
         live: "#00c853",
       },
       fontFamily: {
-        // DM Sans stays the HfA primary across the whole portfolio
         sans: ["var(--font-dm-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-dm-mono)", "ui-monospace", "monospace"],
+        serif: ["Georgia", "Cambria", "Times New Roman", "serif"],
       },
       borderRadius: {
         tile: "20px",
