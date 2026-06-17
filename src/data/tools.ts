@@ -1,4 +1,4 @@
-export type ToolStatus = "live" | "almost-ready";
+export type ToolStatus = "live" | "building";
 export type VoteStatus = "leading" | "open";
 
 /** Theme buckets for the filter pills. Forkable: rename freely. */
@@ -20,13 +20,9 @@ export type ToolTag = {
 
 /** Optional urgent affordance, shown as a red inline strip (e.g. crisis lines). */
 export type ToolUrgent = {
-  /** Tabler icon name for the strip, e.g. "alert-triangle" */
   icon: string;
-  /** Short prompt, e.g. "In crisis right now? Connect to a live line." */
   text: string;
-  /** Button label, e.g. "Crisis lines" */
   cta: string;
-  /** Where the urgent button goes (defaults to the tool URL) */
   href?: string;
 };
 
@@ -51,41 +47,34 @@ export type Tool = {
    */
   moment: string;
   solution: string;
-  /** The quiet proof line. Optional, but every live tool has one. */
   why?: string;
-  /**
-   * The field note. Analyst-insider voice: why this tool exists, the issue named
-   * precisely. Shown in the detail view only, under a "Why we built this" header.
-   * Weight varies on purpose: some tools answer a real systemic problem, others
-   * honestly admit they are just a cleaner experience. That honesty is what makes
-   * the heavy ones believable. Observe the mechanism, never name a villain.
-   */
   fieldNote?: string;
-  /**
-   * Optional hard evidence behind the field note. Only use a real, citable figure.
-   * Never fabricate precision. If there is no defensible number, omit this and let
-   * the field note carry the qualitative observation instead.
-   */
   evidence?: { stat: string; source: string; sourceUrl?: string };
   /** Two or three scannable facts shown as pills */
   tags: ToolTag[];
   url: string;
   status: ToolStatus;
+  /**
+   * For building tools only: the short, honest state line shown on the card
+   * (e.g. "In build", "Coming to Flagstaff"). Never a fake date you can't keep.
+   */
+  buildNote?: string;
   /** Optional red urgent strip (crisis resources only) */
   urgent?: ToolUrgent;
-};
-
-export type NextProject = {
-  name: string;
-  hook: string;
-  share: number;
-  status: VoteStatus;
 };
 
 /** Edit TOWN to fork the library to a new community. */
 export const TOWN = "Flagstaff";
 export const STATE = "Arizona";
 
+/**
+ * One shelf. Every tool is one object with the same rich shape.
+ * `status` decides which section it shows in:
+ *   live     -> "Live now"  (open it today)
+ *   building -> "What we build next" (full story, honest in-build state, no Open)
+ * To add a tool, add one object. To launch a building tool, change "building"
+ * to "live" and give it a real url. That is the whole workflow.
+ */
 export const TOOLS: Tool[] = [
   {
     name: "Mama Shepherd",
@@ -170,26 +159,6 @@ export const TOOLS: Tool[] = [
     status: "live",
   },
   {
-    name: "Bless Americans",
-    audience: "For someone you love",
-    category: "civic",
-    icon: "video",
-    description:
-      "One link. Everyone records in their browser, you receive one woven-together blessing.",
-    moment:
-      "You want a video from everyone who loves her for her ninetieth, and it turns into a group text, mismatched clips, and a long night of editing.",
-    solution:
-      "One link. Everyone records right in their browser, and you receive a single woven-together blessing, her name rising on the screen before she presses play.",
-    why: "The big platforms want her birthday to become content. This is just for her, and then it is yours to keep.",
-    tags: [
-      { icon: "link", label: "One link" },
-      { icon: "browser", label: "Records in-browser" },
-      { icon: "gift", label: "Woven together" },
-    ],
-    url: "blessamericans.com",
-    status: "live",
-  },
-  {
     name: "Shepherd Flagstaff",
     audience: "Local help",
     category: "wellbeing",
@@ -220,7 +189,7 @@ export const TOOLS: Tool[] = [
     name: "Numbers World",
     audience: "Pythagorean numerology",
     category: "discovery",
-    icon: "numbers",
+    icon: "math-symbols",
     description:
       "Build your birth chart, explore the nine numbers, decode any date. The whole system, sourced and explained.",
     moment:
@@ -229,7 +198,7 @@ export const TOOLS: Tool[] = [
       "The full Pythagorean system in one place. Enter your birth date and watch the chart build itself, step by step, with the reasoning visible.",
     why: "Most numerology sites are built to sell readings. This one is built to teach you the system so you can read it yourself.",
     fieldNote:
-      "No systemic issue here. Just a subject people are curious about, buried under ad-heavy sites that gate the interesting parts behind paywalls. We built a cleaner room for it.",
+      "No systemic issue here. Just a subject people are curious about, buried under ad-heavy sites that gate the interesting parts behind paywalls. We built a cleaner room for it, and we show the traditions side by side rather than telling you which one is true.",
     tags: [
       { icon: "chart-dots-3", label: "Birth chart" },
       { icon: "compass", label: "Nine numbers" },
@@ -238,22 +207,103 @@ export const TOOLS: Tool[] = [
     url: "numbersworld.org",
     status: "live",
   },
-];
 
-export const NEXT_PROJECTS: NextProject[] = [
+  // ── live, newest ───────────────────────────────────────────────────
+  {
+    name: "Fable Pixels",
+    audience: "Puzzles for classic stories",
+    category: "discovery",
+    icon: "crossword",
+    description:
+      "Free word search and crosswords starring the classic characters you already know. A new puzzle every day.",
+    moment:
+      "You want a puzzle to wind down with, and every free site buries the grid under pop-ups, sign-ups, and a wall of ads.",
+    solution:
+      "Free word search and crosswords built around the public-domain stories you grew up on. A new one every day, a stamp to collect for each world, and nothing in the way of the grid.",
+    why: "The big puzzle apps make their money from your attention, so they are built to interrupt you. This one is built to let you sit with the puzzle and then put it down.",
+    fieldNote:
+      "No systemic harm here, just a calmer room to play in. The stories are public domain, the type is set in a high-legibility face so it works for younger and older eyes alike, and there is nothing to dodge. Stewarded by Shepherd of the Hills here in Flagstaff.",
+    tags: [
+      { icon: "calendar-event", label: "Daily puzzle" },
+      { icon: "stamp", label: "Collect stamps" },
+      { icon: "accessible", label: "High-legibility" },
+    ],
+    url: "fablepixels.com",
+    status: "live",
+  },
+  // ── what we build next ─────────────────────────────────────────────
+  {
+    name: "Bless Americans",
+    audience: "For someone you love",
+    category: "civic",
+    icon: "video",
+    description:
+      "One link. Everyone records in their browser, you receive one woven-together blessing.",
+    moment:
+      "You want a video from everyone who loves her for her ninetieth, and it turns into a group text, mismatched clips, and a long night of editing.",
+    solution:
+      "One link. Everyone records right in their browser, and you receive a single woven-together blessing, her name rising on the screen before she presses play.",
+    why: "The big platforms want her birthday to become content. This is just for her, and then it is yours to keep.",
+    tags: [
+      { icon: "link", label: "One link" },
+      { icon: "browser", label: "Records in-browser" },
+      { icon: "gift", label: "Woven together" },
+    ],
+    url: "blessamericans.com",
+    status: "building",
+    buildNote: "In build",
+  },
   {
     name: "Made in Flagstaff",
-    hook: "Locally owned kitchens, every dish broken down by ingredient and allergen.",
-    share: 62,
-    status: "leading",
+    audience: "Local kitchens, by the dish",
+    category: "discovery",
+    icon: "tools-kitchen-2",
+    description:
+      "Every locally owned kitchen in town, searchable down to the dish, the ingredient, and the allergen.",
+    moment:
+      "You have an allergy, or a kid who eats three things, and finding a safe meal in town means calling five restaurants to read you their menu.",
+    solution:
+      "Every locally owned kitchen in town, indexed down to the dish. Search by ingredient or allergen and find what is safe to eat before you leave the house.",
+    why: "The big directories index the restaurant. We index the dish, because that is the thing you actually need to know about.",
+    fieldNote:
+      "Large directories rank the place and sell the top spot. The thing a person actually needs is the dish: what is in it, what it costs, whether it is safe for their kid. That data has to come from the kitchen, so it is the one thing the national sites cannot fake.",
+    tags: [
+      { icon: "map-pin", label: "Locally owned" },
+      { icon: "salad", label: "By ingredient" },
+      { icon: "alert-circle", label: "Allergen aware" },
+    ],
+    url: "madeinflagstaff.com",
+    status: "building",
+    buildNote: "In build",
   },
   {
     name: "NeighborTable",
-    hook: "See what a neighbor needs, send it, and watch it land.",
-    share: 38,
-    status: "open",
+    audience: "Give to a neighbor in need",
+    category: "civic",
+    icon: "gift",
+    description:
+      "See exactly what a neighbor needs, send that one thing, and watch it land. No fee skimmed off the top.",
+    moment:
+      "A family nearby is short on what they need this week, and the giving sites take a cut and turn it into a campaign.",
+    solution:
+      "See the exact thing a neighbor needs, send it directly, and watch it land. The money routes straight to the cause, with no platform fee taken out.",
+    why: "Crowdfunding sites profit from the ask. This is a registry, not a campaign, so what you give is the thing that arrives.",
+    fieldNote:
+      "Most giving platforms are built around the campaign and take a percentage off the top. This is a plain registry: a specific need, a direct route to the charity's own account, and an Arizona tax-credit receipt at the end. Zero platform fee.",
+    tags: [
+      { icon: "building-bank", label: "Straight to charity" },
+      { icon: "receipt", label: "AZ tax credit" },
+      { icon: "circle-check", label: "No platform fee" },
+    ],
+    url: "neighbortable.org",
+    status: "building",
+    buildNote: "In build",
   },
 ];
+
+/** Convenience views so pages and structured data stay in sync with one array. */
+export const LIVE_TOOLS = TOOLS.filter((t) => t.status === "live");
+export const BUILDING_TOOLS = TOOLS.filter((t) => t.status === "building");
 
 export type FaqItem = {
   q: string;

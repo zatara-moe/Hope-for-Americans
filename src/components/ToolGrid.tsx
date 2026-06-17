@@ -21,7 +21,13 @@ function Wordmark({ tool }: { tool: Tool }) {
   return <>{tool.name}</>;
 }
 
-export function ToolGrid({ tools }: { tools: Tool[] }) {
+export function ToolGrid({
+  tools,
+  showFilters = true,
+}: {
+  tools: Tool[];
+  showFilters?: boolean;
+}) {
   const [saved, setSaved] = useState<string[]>([]);
   const [detailIdx, setDetailIdx] = useState<number | null>(null);
   const [filter, setFilter] = useState<ToolCategory | "all">("all");
@@ -101,7 +107,8 @@ export function ToolGrid({ tools }: { tools: Tool[] }) {
 
   return (
     <>
-      <div className="mb-[18px] flex flex-wrap gap-[8px]" role="group" aria-label="Filter tools by theme">
+      {showFilters && (
+        <div className="mb-[18px] flex flex-wrap gap-[8px]" role="group" aria-label="Filter tools by theme">
         {(() => {
           const counts = (id: ToolCategory) =>
             tools.filter((t) => t.category === id).length;
@@ -155,7 +162,8 @@ export function ToolGrid({ tools }: { tools: Tool[] }) {
             </>
           );
         })()}
-      </div>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 gap-[14px] lg:grid-cols-2">
         {shownTools.map((tool) => (
@@ -264,15 +272,22 @@ export function ToolGrid({ tools }: { tools: Tool[] }) {
               )}
 
               <div className="flex items-center gap-[8px]">
-                <a
-                  href={`https://${active.url}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex h-[48px] flex-1 items-center justify-center gap-[7px] rounded-full bg-navy text-[15px] font-medium text-white transition-colors hover:bg-navy-deep"
-                >
-                  Open {active.name}
-                  <i className="ti ti-arrow-up-right text-[16px]" aria-hidden="true" />
-                </a>
+                {active.status === "live" ? (
+                  <a
+                    href={`https://${active.url}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-[48px] flex-1 items-center justify-center gap-[7px] rounded-full bg-navy text-[15px] font-medium text-white transition-colors hover:bg-navy-deep"
+                  >
+                    Open {active.name}
+                    <i className="ti ti-arrow-up-right text-[16px]" aria-hidden="true" />
+                  </a>
+                ) : (
+                  <span className="flex h-[48px] flex-1 items-center justify-center gap-[7px] rounded-full bg-stone text-[15px] font-medium text-ink-3">
+                    <i className="ti ti-progress text-[16px]" aria-hidden="true" />
+                    {active.buildNote ?? "In build"}
+                  </span>
+                )}
                 <button
                   type="button"
                   onClick={() => navDetail(-1)}

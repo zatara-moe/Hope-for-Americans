@@ -55,7 +55,7 @@ export function ToolCard({
               ) : (
                 <i className="ti ti-progress text-[12px]" aria-hidden="true" />
               )}
-              {live ? "Live" : "Almost ready"}
+              {live ? "Live" : tool.buildNote ?? "In build"}
             </span>
           </div>
           <p className="mt-[1px] text-[14px] font-medium tracking-[-0.14px] text-ink-2">
@@ -134,15 +134,25 @@ export function ToolCard({
           Details
         </button>
 
-        <a
-          href={`https://${tool.url}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex h-[42px] items-center gap-[6px] rounded-full bg-navy px-[20px] text-[15px] font-medium tracking-[-0.2px] text-white shadow-cta transition-colors hover:bg-navy-deep active:translate-y-[1px]"
-        >
-          Open
-          <i className="ti ti-arrow-up-right text-[16px]" aria-hidden="true" />
-        </a>
+        {live ? (
+          <a
+            href={`https://${tool.url}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-[42px] items-center gap-[6px] rounded-full bg-navy px-[20px] text-[15px] font-medium tracking-[-0.2px] text-white shadow-cta transition-colors hover:bg-navy-deep active:translate-y-[1px]"
+          >
+            Open
+            <i className="ti ti-arrow-up-right text-[16px]" aria-hidden="true" />
+          </a>
+        ) : (
+          <span
+            className="inline-flex h-[42px] items-center gap-[6px] rounded-full bg-stone px-[18px] text-[14px] font-medium tracking-[-0.2px] text-ink-3"
+            aria-label="This tool is in build and not open yet"
+          >
+            <i className="ti ti-progress text-[15px]" aria-hidden="true" />
+            In build
+          </span>
+        )}
       </div>
     </article>
   );

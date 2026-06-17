@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { ToolGrid } from "@/components/ToolGrid";
-import { VoteCard } from "@/components/VoteCard";
 import { SavedShell } from "@/components/SavedShell";
 import { SiteNav } from "@/components/SiteNav";
 import { FaqList } from "@/components/FaqList";
-import { TOOLS, NEXT_PROJECTS, TOWN, STATE } from "@/data/tools";
+import { LIVE_TOOLS, BUILDING_TOOLS, TOWN, STATE } from "@/data/tools";
 import { SITE_SUMMARY } from "@/data/site";
 
-const liveCount = TOOLS.filter((t) => t.status === "live").length;
+const liveCount = LIVE_TOOLS.length;
+const buildingCount = BUILDING_TOOLS.length;
 
 export default function Home() {
   return (
@@ -33,18 +33,18 @@ export default function Home() {
             </h2>
           </div>
           <div className="pb-[40px]">
-            <ToolGrid tools={TOOLS} />
+            <ToolGrid tools={LIVE_TOOLS} />
           </div>
         </section>
 
         <section id="build-next" aria-labelledby="build-next-label" className="scroll-mt-24">
           <div className="pb-[14px]">
             <h2 id="build-next-label" className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-ink-3">
-              What we build next · community votes
+              What we build next · {buildingCount} in the workshop
             </h2>
           </div>
-          <div className="grid grid-cols-1 items-stretch gap-[14px] pb-[40px] sm:grid-cols-2 sm:gap-5">
-            {NEXT_PROJECTS.map((project) => (<VoteCard key={project.name} project={project} />))}
+          <div className="pb-[40px]">
+            <ToolGrid tools={BUILDING_TOOLS} showFilters={false} />
           </div>
         </section>
 

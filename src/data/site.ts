@@ -1,4 +1,4 @@
-import { TOWN, STATE, TOOLS } from "./tools";
+import { TOWN, STATE, LIVE_TOOLS } from "./tools";
 
 /** Change this when forking, and update the deploy domain. */
 export const SITE_URL = "https://hopeforamericans.net";
@@ -18,7 +18,7 @@ export const SITE_TAGLINE = "We do the digging so you do not have to.";
 export const SITE_DESCRIPTION = `${SITE_NAME} is a small team in northern Arizona that builds free, community funded tools for the people who live here. Free always, private by design, and yours to keep.`;
 
 /** A plain, crawlable summary AI engines and search can lift directly. */
-export const SITE_SUMMARY = `${SITE_NAME} builds free digital tools for everyday life in ${TOWN}, ${STATE}. The collection includes a reader for new mothers, a guide for parents of neurodivergent children, an ad free Bible reader, a plain reader for the founding documents, a group video blessing tool, and a directory of free local resources. Every tool is free always, funded by the community, and built to stay simple and private.`;
+export const SITE_SUMMARY = `${SITE_NAME} builds free digital tools for everyday life in ${TOWN}, ${STATE}. The live collection includes a reader for new mothers, a guide for parents of neurodivergent children, an ad free Bible reader, a plain reader for the founding documents, a directory of free local resources, and a numerology encyclopedia. More tools are in build, including free puzzles for classic stories, a group video blessing, a local food directory indexed by dish and allergen, and a no fee neighbor giving registry. Every tool is free always, funded by the community, and built to stay simple and private.`;
 
 export const SITE_KEYWORDS = [
   "free community tools",
@@ -59,7 +59,7 @@ export function buildStructuredData() {
     "@type": "ItemList",
     name: `${SITE_NAME} tools`,
     description: `Free tools built for ${TOWN}, ${STATE}.`,
-    itemListElement: TOOLS.map((tool, i) => ({
+    itemListElement: LIVE_TOOLS.map((tool, i) => ({
       "@type": "ListItem",
       position: i + 1,
       item: {
