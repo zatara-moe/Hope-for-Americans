@@ -15,7 +15,7 @@ export default function Home() {
         Free tools for everyday life, built by a small team in {TOWN} for the people who need them.
       </p>
       <p className="mb-8 max-w-[42ch] text-[14px] leading-[1.6] text-ink-3">
-        Community funded. No ads. No data sold. Each tool exists because the normal way to get this help is either too expensive or too full of things designed to waste your time.
+        Community funded and built to stay that way. Each tool exists because the straightforward way to get this help is either buried under ads or locked behind a paywall.
       </p>
       <Link
         href="/tools"

@@ -5,7 +5,7 @@ import { TOWN } from "@/data/tools";
 
 export const metadata: Metadata = {
   title: "Support the work",
-  description: `Help keep every ${SITE_NAME} tool free, for good. Free always, private by design, and funded by the people we build for.`,
+  description: `Help keep every ${SITE_NAME} tool free, for good. Community funded and built to stay that way.`,
 };
 
 export default function SupportPage() {
@@ -43,7 +43,7 @@ export default function SupportPage() {
 
         <div className="max-w-[60ch] space-y-4 text-[16px] leading-[1.6] text-ink-2">
           <p>
-            Everything we build is free always, private by design, and yours to
+            Everything we build is free always, community funded, and yours to
             keep. We pay for it the simple way: people who find one of these
             tools useful chip in so the next person finds it free too.
           </p>

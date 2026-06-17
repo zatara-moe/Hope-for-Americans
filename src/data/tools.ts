@@ -263,7 +263,7 @@ export const TOOLS: Tool[] = [
     moment:
       "A family nearby is short on what they need this week, and the giving sites take a cut and turn it into a campaign.",
     solution:
-      "See the exact thing a neighbor needs, send it directly, and watch it land. The money routes straight to the cause, with no platform fee taken out.",
+      "See the exact thing a neighbor needs, send it directly, and watch it land. Every dollar routes straight to the cause.",
     why: "Crowdfunding sites profit from the ask. This is a registry, not a campaign, so what you give is the thing that arrives.",
     fieldNote:
       "Most giving platforms are built around the campaign and take a percentage off the top. This is a plain registry: a specific need, a direct route to the charity's own account, and an Arizona tax-credit receipt at the end. Zero platform fee.",

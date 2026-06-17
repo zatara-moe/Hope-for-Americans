@@ -84,7 +84,7 @@ export function ToolSidebar() {
         })}
         <div className="px-4 py-5 text-center">
           <p className="mx-auto max-w-[28ch] text-[12px] leading-[1.5] text-ink-3">
-            Community funded. No ads, no data sold. Built by a small team in Flagstaff.
+            Community funded. Built by a small team in Flagstaff, for the people who live here.
           </p>
           <Link
             href="/support"
