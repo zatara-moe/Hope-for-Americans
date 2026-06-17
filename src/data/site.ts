@@ -1,24 +1,13 @@
-import { TOWN, STATE, LIVE_TOOLS } from "./tools";
+import { TOWN, STATE, LIVE_TOOLS, TOOLS } from "./tools";
 
-/** Change this when forking, and update the deploy domain. */
 export const SITE_URL = "https://hopeforamericans.net";
-
-/**
- * Where the Support button sends people.
- * When the Stripe or Ko-fi link is ready, paste it here and the whole site
- * updates. Until then, leave it empty and the Support page shows a
- * "coming soon" state instead of a broken link.
- */
 export const SUPPORT_URL = "";
-
 export const SITE_NAME = "Hope for Americans";
-
-export const SITE_TAGLINE = "We do the digging so you do not have to.";
+export const SITE_TAGLINE = "Free tools for everyday life, built for the people who need them.";
 
 export const SITE_DESCRIPTION = `${SITE_NAME} is a small team in northern Arizona that builds free, community funded tools for the people who live here. Free always, private by design, and yours to keep.`;
 
-/** A plain, crawlable summary AI engines and search can lift directly. */
-export const SITE_SUMMARY = `${SITE_NAME} builds free digital tools for everyday life in ${TOWN}, ${STATE}. The live collection includes a reader for new mothers, a guide for parents of neurodivergent children, an ad free Bible reader, a plain reader for the founding documents, a directory of free local resources, and a numerology encyclopedia. More tools are in build, including free puzzles for classic stories, a group video blessing, a local food directory indexed by dish and allergen, and a no fee neighbor giving registry. Every tool is free always, funded by the community, and built to stay simple and private.`;
+export const SITE_SUMMARY = `${SITE_NAME} builds free digital tools for everyday life in ${TOWN}, ${STATE}. The live collection includes a reader for new mothers, a guide for parents of neurodivergent children, an ad free Bible reader, a plain reader for the founding documents, a directory of free local resources, a numerology encyclopedia, and free puzzles for classic stories. More tools are in build, including a local food directory indexed by dish and allergen, a group video blessing tool, and a no fee neighbor giving registry. Every tool is free always, funded by the community, and built to stay simple and private.`;
 
 export const SITE_KEYWORDS = [
   "free community tools",
@@ -29,13 +18,17 @@ export const SITE_KEYWORDS = [
   "help for new mothers",
   "support for neurodivergent children",
   "founding documents reader",
-  "group video blessing",
+  "free word search puzzles",
+  "free numerology calculator",
   "community funded software",
 ];
 
-/** JSON-LD: Organization + the full list of tools, for rich results and GEO. */
-export function buildStructuredData() {
-  const organization = {
+export function toolUrl(slug: string) {
+  return `${SITE_URL}/tools/${slug}`;
+}
+
+export function buildOrganizationSchema() {
+  return {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: SITE_NAME,
@@ -53,8 +46,10 @@ export function buildStructuredData() {
     areaServed: { "@type": "City", name: TOWN },
     nonprofitStatus: "Community funded",
   };
+}
 
-  const itemList = {
+export function buildToolListSchema() {
+  return {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: `${SITE_NAME} tools`,
@@ -69,14 +64,37 @@ export function buildStructuredData() {
         operatingSystem: "Web",
         url: `https://${tool.url}`,
         description: tool.solution,
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "USD",
-        },
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       },
     })),
   };
+}
 
-  return [organization, itemList];
+export function buildToolPageSchema(tool: (typeof TOOLS)[number]) {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name: tool.name + (tool.wordmarkX ? "x" : ""),
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Web",
+      url: `https://${tool.url}`,
+      description: tool.solution,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      creator: {
+        "@type": "Organization",
+        name: SITE_NAME,
+        url: SITE_URL,
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: SITE_NAME, item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Tools", item: `${SITE_URL}/tools` },
+        { "@type": "ListItem", position: 3, name: tool.name + (tool.wordmarkX ? "x" : ""), item: toolUrl(tool.slug) },
+      ],
+    },
+  ];
 }

@@ -1,24 +1,20 @@
 export type ToolStatus = "live" | "building";
-export type VoteStatus = "leading" | "open";
 
-/** Theme buckets for the filter pills. Forkable: rename freely. */
-export type ToolCategory = "family" | "faith" | "wellbeing" | "civic" | "discovery";
+export type ToolCategory = "family" | "reading" | "local" | "discovery" | "community";
 
-export const CATEGORIES: { id: ToolCategory; label: string }[] = [
-  { id: "family", label: "Family" },
-  { id: "faith", label: "Faith" },
-  { id: "wellbeing", label: "Wellbeing" },
-  { id: "civic", label: "Civic" },
-  { id: "discovery", label: "Discovery" },
+export const CATEGORIES: { id: ToolCategory; label: string; color: string; soft: string; ink: string }[] = [
+  { id: "family", label: "For your family", color: "#c2715a", soft: "#f6ece6", ink: "#6b3a28" },
+  { id: "reading", label: "Reading & reflection", color: "#b8924a", soft: "#f5edda", ink: "#6b5020" },
+  { id: "local", label: "Flagstaff local", color: "#4f8a6a", soft: "#e4f0e8", ink: "#2a5540" },
+  { id: "discovery", label: "For the curious", color: "#7a6b9a", soft: "#eee9f4", ink: "#3e3458" },
+  { id: "community", label: "Community", color: "#5a7fa0", soft: "#e6eef5", ink: "#2c4a66" },
 ];
 
 export type ToolTag = {
-  /** Tabler icon name, e.g. "map-pin" -> ti-map-pin */
   icon: string;
   label: string;
 };
 
-/** Optional urgent affordance, shown as a red inline strip (e.g. crisis lines). */
 export type ToolUrgent = {
   icon: string;
   text: string;
@@ -27,56 +23,31 @@ export type ToolUrgent = {
 };
 
 export type Tool = {
+  slug: string;
   name: string;
-  /** Renders a small superscript "x" after the name (e.g. MOEx) */
   wordmarkX?: boolean;
-  /** Who it's for / the category line under the name */
   audience: string;
-  /** Theme bucket, drives the filter pills */
   category: ToolCategory;
-  /** Tabler icon name for the logo tile, e.g. "baby-carriage" -> ti-baby-carriage */
   icon: string;
-  /** Short line on the card face (the hook). Keep it scannable. */
   description: string;
-  /**
-   * Voice = the commons. Three calm beats, shown in the detail view:
-   *  moment   = the harm, named in plain human terms (one moment, not a thesis)
-   *  solution = the well reopened. what it does, stated as fact, never sold.
-   *  why      = what the big institutions structurally cannot do here. the proof.
-   * Rules: sentence case, one idea per sentence, no metaphor to decode, no em dashes.
-   */
   moment: string;
   solution: string;
   why?: string;
   fieldNote?: string;
   evidence?: { stat: string; source: string; sourceUrl?: string };
-  /** Two or three scannable facts shown as pills */
   tags: ToolTag[];
   url: string;
   status: ToolStatus;
-  /**
-   * For building tools only: the short, honest state line shown on the card
-   * (e.g. "In build", "Coming to Flagstaff"). Never a fake date you can't keep.
-   */
   buildNote?: string;
-  /** Optional red urgent strip (crisis resources only) */
   urgent?: ToolUrgent;
 };
 
-/** Edit TOWN to fork the library to a new community. */
 export const TOWN = "Flagstaff";
 export const STATE = "Arizona";
 
-/**
- * One shelf. Every tool is one object with the same rich shape.
- * `status` decides which section it shows in:
- *   live     -> "Live now"  (open it today)
- *   building -> "What we build next" (full story, honest in-build state, no Open)
- * To add a tool, add one object. To launch a building tool, change "building"
- * to "live" and give it a real url. That is the whole workflow.
- */
 export const TOOLS: Tool[] = [
   {
+    slug: "mama-shepherd",
     name: "Mama Shepherd",
     audience: "For new mothers",
     category: "family",
@@ -96,6 +67,7 @@ export const TOOLS: Tool[] = [
     status: "live",
   },
   {
+    slug: "moex",
     name: "MOE",
     wordmarkX: true,
     audience: "For parents",
@@ -118,9 +90,10 @@ export const TOOLS: Tool[] = [
     status: "live",
   },
   {
+    slug: "free-scripture",
     name: "Free Scripture",
     audience: "A place to read",
-    category: "faith",
+    category: "reading",
     icon: "book-2",
     description:
       "Just the text. Three translations, sorted by the kind of reading each book is.",
@@ -139,9 +112,10 @@ export const TOOLS: Tool[] = [
     status: "live",
   },
   {
+    slug: "free-constitution",
     name: "Free Constitution",
     audience: "The founding documents",
-    category: "civic",
+    category: "reading",
     icon: "building-bank",
     description:
       "The founding documents in full, searchable and in plain order.",
@@ -159,9 +133,10 @@ export const TOOLS: Tool[] = [
     status: "live",
   },
   {
+    slug: "shepherd-flagstaff",
     name: "Shepherd Flagstaff",
     audience: "Local help",
-    category: "wellbeing",
+    category: "local",
     icon: "map-2",
     description:
       "Every free local resource gathered in one place: food, shelter, money help, health care.",
@@ -186,6 +161,7 @@ export const TOOLS: Tool[] = [
     },
   },
   {
+    slug: "numbers-world",
     name: "Numbers World",
     audience: "Pythagorean numerology",
     category: "discovery",
@@ -207,9 +183,8 @@ export const TOOLS: Tool[] = [
     url: "numbersworld.org",
     status: "live",
   },
-
-  // ── live, newest ───────────────────────────────────────────────────
   {
+    slug: "fable-pixels",
     name: "Fable Pixels",
     audience: "Puzzles for classic stories",
     category: "discovery",
@@ -231,32 +206,11 @@ export const TOOLS: Tool[] = [
     url: "fablepixels.com",
     status: "live",
   },
-  // ── what we build next ─────────────────────────────────────────────
   {
-    name: "Bless Americans",
-    audience: "For someone you love",
-    category: "civic",
-    icon: "video",
-    description:
-      "One link. Everyone records in their browser, you receive one woven-together blessing.",
-    moment:
-      "You want a video from everyone who loves her for her ninetieth, and it turns into a group text, mismatched clips, and a long night of editing.",
-    solution:
-      "One link. Everyone records right in their browser, and you receive a single woven-together blessing, her name rising on the screen before she presses play.",
-    why: "The big platforms want her birthday to become content. This is just for her, and then it is yours to keep.",
-    tags: [
-      { icon: "link", label: "One link" },
-      { icon: "browser", label: "Records in-browser" },
-      { icon: "gift", label: "Woven together" },
-    ],
-    url: "blessamericans.com",
-    status: "building",
-    buildNote: "In build",
-  },
-  {
+    slug: "made-in-flagstaff",
     name: "Made in Flagstaff",
     audience: "Local kitchens, by the dish",
-    category: "discovery",
+    category: "local",
     icon: "tools-kitchen-2",
     description:
       "Every locally owned kitchen in town, searchable down to the dish, the ingredient, and the allergen.",
@@ -277,9 +231,32 @@ export const TOOLS: Tool[] = [
     buildNote: "In build",
   },
   {
+    slug: "bless-americans",
+    name: "Bless Americans",
+    audience: "For someone you love",
+    category: "community",
+    icon: "video",
+    description:
+      "One link. Everyone records in their browser, you receive one woven-together blessing.",
+    moment:
+      "You want a video from everyone who loves her for her ninetieth, and it turns into a group text, mismatched clips, and a long night of editing.",
+    solution:
+      "One link. Everyone records right in their browser, and you receive a single woven-together blessing, her name rising on the screen before she presses play.",
+    why: "The big platforms want her birthday to become content. This is just for her, and then it is yours to keep.",
+    tags: [
+      { icon: "link", label: "One link" },
+      { icon: "browser", label: "Records in-browser" },
+      { icon: "gift", label: "Woven together" },
+    ],
+    url: "blessamericans.com",
+    status: "building",
+    buildNote: "In build",
+  },
+  {
+    slug: "neighbortable",
     name: "NeighborTable",
     audience: "Give to a neighbor in need",
-    category: "civic",
+    category: "community",
     icon: "gift",
     description:
       "See exactly what a neighbor needs, send that one thing, and watch it land. No fee skimmed off the top.",
@@ -301,16 +278,19 @@ export const TOOLS: Tool[] = [
   },
 ];
 
-/** Convenience views so pages and structured data stay in sync with one array. */
 export const LIVE_TOOLS = TOOLS.filter((t) => t.status === "live");
 export const BUILDING_TOOLS = TOOLS.filter((t) => t.status === "building");
 
-export type FaqItem = {
-  q: string;
-  a: string;
-};
+export function getToolBySlug(slug: string): Tool | undefined {
+  return TOOLS.find((t) => t.slug === slug);
+}
 
-/** Plain answers in the commons voice. Edit freely when forking. */
+export function getCategoryMeta(id: ToolCategory) {
+  return CATEGORIES.find((c) => c.id === id)!;
+}
+
+export type FaqItem = { q: string; a: string };
+
 export const FAQ: FaqItem[] = [
   {
     q: "Who builds these?",
