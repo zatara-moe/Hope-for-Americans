@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LIVE_TOOLS, TOWN } from "@/data/tools";
 import { SITE_NAME, SITE_SUMMARY } from "@/data/site";
+import { ToolMarquee } from "@/components/ToolMarquee";
 
 export default function Home() {
   return (
@@ -28,7 +29,10 @@ export default function Home() {
         <span className="h-[7px] w-[7px] rounded-full bg-live-dot" aria-hidden="true" />
         {LIVE_TOOLS.length} tools live now
       </p>
-      <div className="mt-8 flex gap-4">
+      <div className="mt-8 w-full">
+        <ToolMarquee />
+      </div>
+      <div className="mt-6 flex gap-4">
         <Link href="/how-we-work" className="text-[14px] font-medium text-ink-3 transition-colors hover:text-ink">
           How we work
         </Link>

@@ -74,12 +74,17 @@ export default {
           from: { opacity: "0", transform: "scale(0.96)" },
           to: { opacity: "1", transform: "scale(1)" },
         },
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
+        },
       },
       animation: {
         livepulse: "livepulse 2.2s infinite",
         hfafade: "hfafade 0.25s ease",
         hfaslideup: "hfaslideup 0.35s cubic-bezier(0.22,1,0.36,1)",
         hfapop: "hfapop 0.25s ease",
+        marquee: "marquee 30s linear infinite",
       },
     },
   },
