@@ -5,26 +5,26 @@ export default {
   theme: {
     extend: {
       colors: {
-        // ── canvas system ──
-        canvas: "#ffffff",
-        sand: "#f4f1ea",
-        paper: "#ffffff",
-        stone: "#f2efe7",
-        "stone-2": "#e7e3d9",
-        hairline: "#dad6cc",
-        line: "#ece7dd",
-        // ── ink ──
-        ink: "#191919",
-        "ink-2": "#434343",
-        "ink-3": "#7a7468",
-        // ── navy: brand + action voltage ──
-        navy: "#1b2a56",
-        "navy-deep": "#142042",
-        "navy-soft": "#2a3e6e",
+        // ── canvas system (Sherwood cool-neutral palette) ──
+        canvas: "#FAFBFB",
+        sand: "#F6F8F8",
+        paper: "#FAFBFB",
+        stone: "#EFF2F3",
+        "stone-2": "#DFE5E7",
+        hairline: "#DAE1E3",
+        line: "#EFF2F3",
+        // ── ink (Sherwood teal-tinted ink) ──
+        ink: "#1A2B30",
+        "ink-2": "#3A4E54",
+        "ink-3": "#5E7278",
+        // ── navy token retargeted to Sherwood teal (kept as `navy` so components need no edits) ──
+        navy: "#2A6475",
+        "navy-deep": "#1D4E5C",
+        "navy-soft": "#3D7D8F",
         // brand aliases kept so existing pages that reference `brand` keep working
-        brand: "#1b2a56",
-        "brand-deep": "#142042",
-        "brand-tint": "#e6edf7",
+        brand: "#2A6475",
+        "brand-deep": "#1D4E5C",
+        "brand-tint": "#EEF5F7",
         // ── flag red: held in reserve (crisis only) ──
         flag: "#b11226",
         "flag-deep": "#9c1020",
@@ -42,19 +42,20 @@ export default {
         live: "#00c853",
       },
       fontFamily: {
+        // DM Sans stays the HfA primary across the whole portfolio; JetBrains Mono for structural labels (Sherwood system)
         sans: ["var(--font-dm-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-dm-mono)", "ui-monospace", "monospace"],
-        serif: ["Georgia", "Cambria", "Times New Roman", "serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       borderRadius: {
-        tile: "20px",
-        chip: "15px",
+        // Sherwood two-radius system: 12px containers (cards), 8px controls (chips/buttons)
+        tile: "12px",
+        chip: "8px",
       },
       boxShadow: {
-        card: "0 1px 2px rgba(25,25,25,0.04), 0 4px 16px rgba(25,25,25,0.05)",
+        card: "0 1px 2px rgba(26,43,48,0.04), 0 4px 16px rgba(26,43,48,0.05)",
         "card-lift":
-          "0 2px 4px rgba(25,25,25,0.04), 0 14px 32px rgba(27,42,86,0.10)",
-        cta: "0 1px 2px rgba(27,42,86,0.25), inset 0 1px 0 rgba(255,255,255,0.12)",
+          "0 2px 4px rgba(26,43,48,0.04), 0 14px 32px rgba(42,100,117,0.10)",
+        cta: "0 1px 2px rgba(42,100,117,0.25), inset 0 1px 0 rgba(255,255,255,0.12)",
       },
       letterSpacing: {
         tightest: "-0.04em",
@@ -74,17 +75,12 @@ export default {
           from: { opacity: "0", transform: "scale(0.96)" },
           to: { opacity: "1", transform: "scale(1)" },
         },
-        marquee: {
-          from: { transform: "translateX(0)" },
-          to: { transform: "translateX(-50%)" },
-        },
       },
       animation: {
         livepulse: "livepulse 2.2s infinite",
         hfafade: "hfafade 0.25s ease",
         hfaslideup: "hfaslideup 0.35s cubic-bezier(0.22,1,0.36,1)",
         hfapop: "hfapop 0.25s ease",
-        marquee: "marquee 30s linear infinite",
       },
     },
   },

@@ -1,53 +1,93 @@
-export type ToolStatus = "live" | "building";
+export type ToolStatus = "live" | "almost-ready";
+export type VoteStatus = "leading" | "open";
 
-export type ToolCategory = "family" | "reading" | "local" | "discovery" | "community";
+/** Theme buckets for the filter pills. Forkable: rename freely. */
+export type ToolCategory = "family" | "faith" | "wellbeing" | "civic" | "discovery";
 
-export const CATEGORIES: { id: ToolCategory; label: string; color: string; soft: string; ink: string }[] = [
-  { id: "family", label: "For your family", color: "#c2715a", soft: "#f6ece6", ink: "#6b3a28" },
-  { id: "reading", label: "Reading & reflection", color: "#b8924a", soft: "#f5edda", ink: "#6b5020" },
-  { id: "local", label: "Flagstaff local", color: "#4f8a6a", soft: "#e4f0e8", ink: "#2a5540" },
-  { id: "discovery", label: "For the curious", color: "#7a6b9a", soft: "#eee9f4", ink: "#3e3458" },
-  { id: "community", label: "Community", color: "#5a7fa0", soft: "#e6eef5", ink: "#2c4a66" },
+export const CATEGORIES: { id: ToolCategory; label: string }[] = [
+  { id: "family", label: "Family" },
+  { id: "faith", label: "Faith" },
+  { id: "wellbeing", label: "Wellbeing" },
+  { id: "civic", label: "Civic" },
+  { id: "discovery", label: "Discovery" },
 ];
 
 export type ToolTag = {
+  /** Tabler icon name, e.g. "map-pin" -> ti-map-pin */
   icon: string;
   label: string;
 };
 
+/** Optional urgent affordance, shown as a red inline strip (e.g. crisis lines). */
 export type ToolUrgent = {
+  /** Tabler icon name for the strip, e.g. "alert-triangle" */
   icon: string;
+  /** Short prompt, e.g. "In crisis right now? Connect to a live line." */
   text: string;
+  /** Button label, e.g. "Crisis lines" */
   cta: string;
+  /** Where the urgent button goes (defaults to the tool URL) */
   href?: string;
 };
 
 export type Tool = {
-  slug: string;
   name: string;
+  /** Renders a small superscript "x" after the name (e.g. MOEx) */
   wordmarkX?: boolean;
+  /** Who it's for / the category line under the name */
   audience: string;
+  /** Theme bucket, drives the filter pills */
   category: ToolCategory;
+  /** Tabler icon name for the logo tile, e.g. "baby-carriage" -> ti-baby-carriage */
   icon: string;
+  /** Short line on the card face (the hook). Keep it scannable. */
   description: string;
+  /**
+   * Voice = the commons. Three calm beats, shown in the detail view:
+   *  moment   = the harm, named in plain human terms (one moment, not a thesis)
+   *  solution = the well reopened. what it does, stated as fact, never sold.
+   *  why      = what the big institutions structurally cannot do here. the proof.
+   * Rules: sentence case, one idea per sentence, no metaphor to decode, no em dashes.
+   */
   moment: string;
   solution: string;
+  /** The quiet proof line. Optional, but every live tool has one. */
   why?: string;
+  /**
+   * The field note. Analyst-insider voice: why this tool exists, the issue named
+   * precisely. Shown in the detail view only, under a "Why we built this" header.
+   * Weight varies on purpose: some tools answer a real systemic problem, others
+   * honestly admit they are just a cleaner experience. That honesty is what makes
+   * the heavy ones believable. Observe the mechanism, never name a villain.
+   */
   fieldNote?: string;
+  /**
+   * Optional hard evidence behind the field note. Only use a real, citable figure.
+   * Never fabricate precision. If there is no defensible number, omit this and let
+   * the field note carry the qualitative observation instead.
+   */
   evidence?: { stat: string; source: string; sourceUrl?: string };
+  /** Two or three scannable facts shown as pills */
   tags: ToolTag[];
   url: string;
   status: ToolStatus;
-  buildNote?: string;
+  /** Optional red urgent strip (crisis resources only) */
   urgent?: ToolUrgent;
 };
 
+export type NextProject = {
+  name: string;
+  hook: string;
+  share: number;
+  status: VoteStatus;
+};
+
+/** Edit TOWN to fork the library to a new community. */
 export const TOWN = "Flagstaff";
 export const STATE = "Arizona";
 
 export const TOOLS: Tool[] = [
   {
-    slug: "mama-shepherd",
     name: "Mama Shepherd",
     audience: "For new mothers",
     category: "family",
@@ -67,7 +107,6 @@ export const TOOLS: Tool[] = [
     status: "live",
   },
   {
-    slug: "moex",
     name: "MOE",
     wordmarkX: true,
     audience: "For parents",
@@ -90,10 +129,9 @@ export const TOOLS: Tool[] = [
     status: "live",
   },
   {
-    slug: "free-scripture",
     name: "Free Scripture",
     audience: "A place to read",
-    category: "reading",
+    category: "faith",
     icon: "book-2",
     description:
       "Just the text. Three translations, sorted by the kind of reading each book is.",
@@ -112,10 +150,9 @@ export const TOOLS: Tool[] = [
     status: "live",
   },
   {
-    slug: "free-constitution",
     name: "Free Constitution",
     audience: "The founding documents",
-    category: "reading",
+    category: "civic",
     icon: "building-bank",
     description:
       "The founding documents in full, searchable and in plain order.",
@@ -133,10 +170,29 @@ export const TOOLS: Tool[] = [
     status: "live",
   },
   {
-    slug: "shepherd-flagstaff",
+    name: "Bless Americans",
+    audience: "For someone you love",
+    category: "civic",
+    icon: "video",
+    description:
+      "One link. Everyone records in their browser, you receive one woven-together blessing.",
+    moment:
+      "You want a video from everyone who loves her for her ninetieth, and it turns into a group text, mismatched clips, and a long night of editing.",
+    solution:
+      "One link. Everyone records right in their browser, and you receive a single woven-together blessing, her name rising on the screen before she presses play.",
+    why: "The big platforms want her birthday to become content. This is just for her, and then it is yours to keep.",
+    tags: [
+      { icon: "link", label: "One link" },
+      { icon: "browser", label: "Records in-browser" },
+      { icon: "gift", label: "Woven together" },
+    ],
+    url: "blessamericans.com",
+    status: "live",
+  },
+  {
     name: "Shepherd Flagstaff",
     audience: "Local help",
-    category: "local",
+    category: "wellbeing",
     icon: "map-2",
     description:
       "Every free local resource gathered in one place: food, shelter, money help, health care.",
@@ -161,11 +217,10 @@ export const TOOLS: Tool[] = [
     },
   },
   {
-    slug: "numbers-world",
     name: "Numbers World",
     audience: "Pythagorean numerology",
     category: "discovery",
-    icon: "math-symbols",
+    icon: "numbers",
     description:
       "Build your birth chart, explore the nine numbers, decode any date. The whole system, sourced and explained.",
     moment:
@@ -174,7 +229,7 @@ export const TOOLS: Tool[] = [
       "The full Pythagorean system in one place. Enter your birth date and watch the chart build itself, step by step, with the reasoning visible.",
     why: "Most numerology sites are built to sell readings. This one is built to teach you the system so you can read it yourself.",
     fieldNote:
-      "No systemic issue here. Just a subject people are curious about, buried under ad-heavy sites that gate the interesting parts behind paywalls. We built a cleaner room for it, and we show the traditions side by side rather than telling you which one is true.",
+      "No systemic issue here. Just a subject people are curious about, buried under ad-heavy sites that gate the interesting parts behind paywalls. We built a cleaner room for it.",
     tags: [
       { icon: "chart-dots-3", label: "Birth chart" },
       { icon: "compass", label: "Nine numbers" },
@@ -183,118 +238,33 @@ export const TOOLS: Tool[] = [
     url: "numbersworld.org",
     status: "live",
   },
+];
+
+export const NEXT_PROJECTS: NextProject[] = [
   {
-    slug: "fable-pixels",
-    name: "Fable Pixels",
-    audience: "Puzzles for classic stories",
-    category: "discovery",
-    icon: "crossword",
-    description:
-      "Free word search and crosswords starring the classic characters you already know. A new puzzle every day.",
-    moment:
-      "You want a puzzle to wind down with, and every free site buries the grid under pop-ups, sign-ups, and a wall of ads.",
-    solution:
-      "Free word search and crosswords built around the public-domain stories you grew up on. A new one every day, a stamp to collect for each world, and nothing in the way of the grid.",
-    why: "The big puzzle apps make their money from your attention, so they are built to interrupt you. This one is built to let you sit with the puzzle and then put it down.",
-    fieldNote:
-      "No systemic harm here, just a calmer room to play in. The stories are public domain, the type is set in a high-legibility face so it works for younger and older eyes alike, and there is nothing to dodge. Stewarded by Shepherd of the Hills here in Flagstaff.",
-    tags: [
-      { icon: "calendar-event", label: "Daily puzzle" },
-      { icon: "stamp", label: "Collect stamps" },
-      { icon: "accessible", label: "High-legibility" },
-    ],
-    url: "fablepixels.com",
-    status: "live",
-  },
-  {
-    slug: "made-in-flagstaff",
     name: "Made in Flagstaff",
-    audience: "Local kitchens, by the dish",
-    category: "local",
-    icon: "tools-kitchen-2",
-    description:
-      "Every locally owned kitchen in town, searchable down to the dish, the ingredient, and the allergen.",
-    moment:
-      "You have an allergy, or a kid who eats three things, and finding a safe meal in town means calling five restaurants to read you their menu.",
-    solution:
-      "Every locally owned kitchen in town, indexed down to the dish. Search by ingredient or allergen and find what is safe to eat before you leave the house.",
-    why: "The big directories index the restaurant. We index the dish, because that is the thing you actually need to know about.",
-    fieldNote:
-      "Large directories rank the place and sell the top spot. The thing a person actually needs is the dish: what is in it, what it costs, whether it is safe for their kid. That data has to come from the kitchen, so it is the one thing the national sites cannot fake.",
-    tags: [
-      { icon: "map-pin", label: "Locally owned" },
-      { icon: "salad", label: "By ingredient" },
-      { icon: "alert-circle", label: "Allergen aware" },
-    ],
-    url: "madeinflagstaff.com",
-    status: "building",
-    buildNote: "In build",
+    hook: "Locally owned kitchens, every dish broken down by ingredient and allergen.",
+    share: 62,
+    status: "leading",
   },
   {
-    slug: "bless-americans",
-    name: "Bless Americans",
-    audience: "For someone you love",
-    category: "community",
-    icon: "video",
-    description:
-      "One link. Everyone records in their browser, you receive one woven-together blessing.",
-    moment:
-      "You want a video from everyone who loves her for her ninetieth, and it turns into a group text, mismatched clips, and a long night of editing.",
-    solution:
-      "One link. Everyone records right in their browser, and you receive a single woven-together blessing, her name rising on the screen before she presses play.",
-    why: "The big platforms want her birthday to become content. This is just for her, and then it is yours to keep.",
-    tags: [
-      { icon: "link", label: "One link" },
-      { icon: "browser", label: "Records in-browser" },
-      { icon: "gift", label: "Woven together" },
-    ],
-    url: "blessamericans.com",
-    status: "building",
-    buildNote: "In build",
-  },
-  {
-    slug: "neighbortable",
     name: "NeighborTable",
-    audience: "Give to a neighbor in need",
-    category: "community",
-    icon: "gift",
-    description:
-      "See exactly what a neighbor needs, send that one thing, and watch it land. No fee skimmed off the top.",
-    moment:
-      "A family nearby is short on what they need this week, and the giving sites take a cut and turn it into a campaign.",
-    solution:
-      "See the exact thing a neighbor needs, send it directly, and watch it land. Every dollar routes straight to the cause.",
-    why: "Crowdfunding sites profit from the ask. This is a registry, not a campaign, so what you give is the thing that arrives.",
-    fieldNote:
-      "Most giving platforms are built around the campaign and take a percentage off the top. This is a plain registry: a specific need, a direct route to the charity's own account, and an Arizona tax-credit receipt at the end. Zero platform fee.",
-    tags: [
-      { icon: "building-bank", label: "Straight to charity" },
-      { icon: "receipt", label: "AZ tax credit" },
-      { icon: "circle-check", label: "No platform fee" },
-    ],
-    url: "neighbortable.org",
-    status: "building",
-    buildNote: "In build",
+    hook: "See what a neighbor needs, send it, and watch it land.",
+    share: 38,
+    status: "open",
   },
 ];
 
-export const LIVE_TOOLS = TOOLS.filter((t) => t.status === "live");
-export const BUILDING_TOOLS = TOOLS.filter((t) => t.status === "building");
+export type FaqItem = {
+  q: string;
+  a: string;
+};
 
-export function getToolBySlug(slug: string): Tool | undefined {
-  return TOOLS.find((t) => t.slug === slug);
-}
-
-export function getCategoryMeta(id: ToolCategory) {
-  return CATEGORIES.find((c) => c.id === id)!;
-}
-
-export type FaqItem = { q: string; a: string };
-
+/** Plain answers in the commons voice. Edit freely when forking. */
 export const FAQ: FaqItem[] = [
   {
     q: "Who builds these?",
-    a: "A small group of neurodivergent developers and marketers, working out of Flagstaff. We have built for large companies and for local shops, and we wanted to put that work toward something a town can keep.",
+    a: "A small group of people in Flagstaff who believe the skills they were given were never meant to stay locked away for pay alone. We have built for large companies and for the shops down the street, and we wanted that same craft put toward something a town can keep.",
   },
   {
     q: "How do you choose what to build next?",

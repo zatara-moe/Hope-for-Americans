@@ -5,7 +5,7 @@ import { TOWN } from "@/data/tools";
 
 export const metadata: Metadata = {
   title: "Support the work",
-  description: `Help keep every ${SITE_NAME} tool free, for good. Community funded and built to stay that way.`,
+  description: `Help keep every ${SITE_NAME} tool free, for good. Free always, private by design, and funded by the people we build for.`,
 };
 
 export default function SupportPage() {
@@ -16,8 +16,10 @@ export default function SupportPage() {
       <nav className="border-b border-line bg-sand/90 backdrop-blur-md">
         <div className="mx-auto flex h-[60px] max-w-3xl items-center justify-between px-5 sm:px-8">
           <Link href="/" className="flex items-center gap-[9px]">
-            <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-ink">
-              <i className="ti ti-focus-2 text-[15px] text-white" aria-hidden="true" />
+            <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-navy">
+              <svg width="14" height="16" viewBox="0 0 20 22" aria-hidden="true">
+                <path d="M10 1L1 8h3l-3 5h4l-3 5h6v3h4v-3h6l-3-5h4l-3-5h3L10 1z" fill="#ffffff" />
+              </svg>
             </span>
             <span className="text-[14px] font-bold uppercase tracking-[0.08em] text-ink">
               {SITE_NAME}
@@ -43,7 +45,7 @@ export default function SupportPage() {
 
         <div className="max-w-[60ch] space-y-4 text-[16px] leading-[1.6] text-ink-2">
           <p>
-            Everything we build is free always, community funded, and yours to
+            Everything we build is free always, private by design, and yours to
             keep. We pay for it the simple way: people who find one of these
             tools useful chip in so the next person finds it free too.
           </p>

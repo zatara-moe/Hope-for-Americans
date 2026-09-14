@@ -9,9 +9,9 @@ export const contentType = "image/png";
 
 const PROMISES = [
   "Free always",
-  "Community funded",
+  "Private by design",
   "Yours to keep",
-  "Built with care",
+  "Community-governed",
 ];
 
 export default function OgImage() {

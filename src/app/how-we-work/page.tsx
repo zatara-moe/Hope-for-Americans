@@ -6,7 +6,7 @@ import { TOWN, STATE } from "@/data/tools";
 export const metadata: Metadata = {
   title: "How we work",
   description:
-    "Some things should belong to the town, not be sold to it. How Hope for Americans builds free, community funded tools for the people who live here.",
+    "Some things should belong to the town, not be sold to it. How Hope for Americans builds free, community funded tools with no ads and no tracking.",
 };
 
 function H2({ children }: { children: React.ReactNode }) {
@@ -45,7 +45,7 @@ export default function HowWeWork() {
 
         <H2>What that means in practice</H2>
         <P>
-          We build free tools for everyday life, and we mean free for good. Every tool is community funded and built to stay that way. You are a neighbor, not a number, and we are not in the business of turning attention into revenue.
+          We build free tools for everyday life, and we mean free for good. No ads. No tracking. No sign-up walls. No selling what we learn about you, because there is nothing to sell. You are a neighbor, not a number.
         </P>
         <P>
           We do not make money off the people who use these tools. A town that values its well keeps the well in good repair, together. If one of these earns a place in your life, you can support it. That support keeps it free for the next person.
@@ -69,7 +69,7 @@ export default function HowWeWork() {
 
         <H2>Take it with you</H2>
         <P>
-          Everything we make can be forked. If your town wants its own copy, you can have it. A town that runs its own tools is not a user. It is a co-owner. That is the point. The peace we are trying to give people is the older feeling that this place is looking out for you.
+          Everything we make can be forked. If your town wants its own copy, you can have it. A town that runs its own tools is not a user. It is a co-owner. That is the point. The peace we are trying to give people is not only the quiet of no ads. It is the older feeling that this place is looking out for you.
         </P>
 
         <div className="mt-[36px] rounded-[16px] bg-navy p-[26px] sm:p-8">
@@ -77,7 +77,7 @@ export default function HowWeWork() {
             If one earns a place in your life, you can support it.
           </p>
           <p className="mt-[8px] max-w-[52ch] text-[14px] leading-[1.55] text-[#c9d1e6] sm:text-[15px]">
-            Free always, community funded, and built for the people who use it. Your support keeps every tool free, for good.
+            Free always, private by design, and funded by the people we build for. Your support keeps every tool free, for good.
           </p>
           <Link
             href="/support"
@@ -95,6 +95,7 @@ export default function HowWeWork() {
           <p className="mb-[16px] text-[13px] text-[#cfc8bd]">Made with <span className="text-moe-red">&#9829;</span> in {TOWN}</p>
           <div className="mb-[16px] h-px bg-[#3a3530]" />
           <span className="font-mono text-[11px] tracking-[0.04em] text-[#cfc8bd]">Hope for Americans &middot; {TOWN}, {STATE}</span>
+          <p className="mt-[10px] font-mono text-[11px] tracking-[0.04em] text-[#8a8378]">A Sherwood Digital program</p>
         </div>
       </footer>
     </div>
