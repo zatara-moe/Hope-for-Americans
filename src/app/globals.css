@@ -4,6 +4,10 @@
 
 :root {
   color-scheme: light;
+  /* Supplied directly now that fonts load from @fontsource rather than
+     next/font, which used to inject these variables itself. */
+  --font-dm-sans: "DM Sans";
+  --font-mono: "JetBrains Mono";
 }
 
 html {

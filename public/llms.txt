@@ -1,0 +1,41 @@
+# Hope for Americans
+
+> Free, community funded web tools for everyday life in Flagstaff, Arizona. Every tool is free with no account required, carries no ads, and collects nothing about the person using it. Funded by the people who find a tool worth keeping, never by advertisers and never by selling data. Built to be forked: the whole library is driven by one data file, so another town can take the code and change the town name.
+
+Hope for Americans is a program of Sherwood Digital, a 501(c)(3) nonprofit. The team is a small group in northern Arizona who have built for large companies and for the shops down the street, and wanted that craft put toward something a town can keep. Tools are chosen by watching for the places where people keep hitting the same wall; each one carries a note on why it exists.
+
+## The tools
+
+- [Home](/): the full library, filterable by theme
+- Each tool entry states the moment it was built for, what it does, and why it exists, rather than listing features
+
+## How this works
+
+- [How we work](/how-we-work/): why the tools are free, how they are chosen, and what happens to them over time
+- [Support](/support/): how the work is paid for
+
+## What the team is building
+
+Projects in progress and queued are listed on the home page under "What the team is building." Each is labeled as software (something we build and run) or directory (an index that catalogues and links out to sources we do not host). There is no public voting; the list is a record of what the group is working on.
+
+## Principles
+
+- Free always: no tool sits behind a subscription or a cost that could rise later
+- No ads, and nothing learned about a visitor is sold or shared
+- No account required to use a tool
+- Crisis resources are marked plainly and are never placed behind a signup
+- Forkable: TOWN and STATE are constants in one file, so the library can be rebuilt for another community
+
+## Related properties
+
+Hope for Americans is a program of Sherwood Digital, which also operates:
+
+- Sherwood Digital (sherwooddigital.org): the parent nonprofit; free books, podcasts, courses, and shops for people who have something worth sharing and no budget to publish it
+- Digital Lutheran Church (digitallutheranchurch.com): a digital worshiping community offering daily prayer, the appointed readings, and a source-checked library of Lutheran writing
+
+## What Hope for Americans does not do
+
+- Does not run ads or sell data
+- Does not require accounts, and saved tools are kept in the browser rather than on a server
+- Does not charge for any tool, now or later
+- Does not staff a support line; it is a small volunteer team

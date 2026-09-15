@@ -15,7 +15,7 @@ export const SITE_NAME = "Hope for Americans";
 
 export const SITE_TAGLINE = "We do the digging so you do not have to.";
 
-export const SITE_DESCRIPTION = `${SITE_NAME} is a small team in northern Arizona that builds free, community funded tools for the people who live here. Free always, private by design, and yours to keep.`;
+export const SITE_DESCRIPTION = `Free, community funded tools for everyday life in northern Arizona. Free always, private by design, and yours to keep.`;
 
 /** A plain, crawlable summary AI engines and search can lift directly. */
 export const SITE_SUMMARY = `${SITE_NAME} builds free digital tools for everyday life in ${TOWN}, ${STATE}. The collection includes a reader for new mothers, a guide for parents of neurodivergent children, an ad free Bible reader, a plain reader for the founding documents, a group video blessing tool, and a directory of free local resources. Every tool is free always, funded by the community, and built to stay simple and private.`;

@@ -1,5 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, JetBrains_Mono } from "next/font/google";
+// Fonts come from @fontsource packages rather than next/font/google so the
+// build makes no network call. A build that fetches from fonts.googleapis.com
+// fails in any sandboxed or offline CI, and pins nothing.
+import "@fontsource/dm-sans/400.css";
+import "@fontsource/dm-sans/500.css";
+import "@fontsource/dm-sans/600.css";
+import "@fontsource/dm-sans/700.css";
+import "@fontsource/dm-sans/800.css";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/500.css";
 import "./globals.css";
 import {
   SITE_URL,
@@ -9,21 +18,6 @@ import {
   SITE_KEYWORDS,
   buildStructuredData,
 } from "@/data/site";
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
-
-// Sherwood uses JetBrains Mono for structural labels (status badges, section eyebrows, footer headers)
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -77,7 +71,7 @@ export default function RootLayout({
 }) {
   const structuredData = buildStructuredData();
   return (
-    <html lang="en" className={`${dmSans.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en">
       <head>
         <link
           href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.24.0/tabler-icons.min.css"
