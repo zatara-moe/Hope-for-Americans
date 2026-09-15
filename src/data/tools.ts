@@ -170,26 +170,6 @@ export const TOOLS: Tool[] = [
     status: "live",
   },
   {
-    name: "Bless Americans",
-    audience: "For someone you love",
-    category: "civic",
-    icon: "video",
-    description:
-      "One link. Everyone records in their browser, you receive one woven-together blessing.",
-    moment:
-      "You want a video from everyone who loves her for her ninetieth, and it turns into a group text, mismatched clips, and a long night of editing.",
-    solution:
-      "One link. Everyone records right in their browser, and you receive a single woven-together blessing, her name rising on the screen before she presses play.",
-    why: "The big platforms want her birthday to become content. This is just for her, and then it is yours to keep.",
-    tags: [
-      { icon: "link", label: "One link" },
-      { icon: "browser", label: "Records in-browser" },
-      { icon: "gift", label: "Woven together" },
-    ],
-    url: "blessamericans.com",
-    status: "live",
-  },
-  {
     name: "Shepherd Flagstaff",
     audience: "Local help",
     category: "wellbeing",
@@ -251,6 +231,12 @@ export const NEXT_PROJECTS: NextProject[] = [
     name: "NeighborTable",
     hook: "See what a neighbor needs, send it, and watch it land.",
     share: 38,
+    status: "open",
+  },
+  {
+    name: "Bless Americans",
+    hook: "One link gathers a blessing from everyone who loves them, woven into a single video to keep.",
+    share: 21,
     status: "open",
   },
 ];

@@ -76,7 +76,7 @@ export default function HowWeWork() {
           <p className="text-[18px] font-bold leading-[1.3] tracking-tightest text-white">
             If one earns a place in your life, you can support it.
           </p>
-          <p className="mt-[8px] max-w-[52ch] text-[14px] leading-[1.55] text-[#c9d1e6] sm:text-[15px]">
+          <p className="mt-[8px] max-w-[52ch] text-[14px] leading-[1.55] text-[#C9DEE3] sm:text-[15px]">
             Free always, private by design, and funded by the people we build for. Your support keeps every tool free, for good.
           </p>
           <Link
@@ -92,10 +92,10 @@ export default function HowWeWork() {
       <footer className="bg-ink">
         <div className="mx-auto max-w-3xl px-[22px] py-[30px]">
           <p className="mb-[6px] text-[14px] font-semibold text-white">Built for people, by people.</p>
-          <p className="mb-[16px] text-[13px] text-[#cfc8bd]">Made with <span className="text-moe-red">&#9829;</span> in {TOWN}</p>
-          <div className="mb-[16px] h-px bg-[#3a3530]" />
-          <span className="font-mono text-[11px] tracking-[0.04em] text-[#cfc8bd]">Hope for Americans &middot; {TOWN}, {STATE}</span>
-          <p className="mt-[10px] font-mono text-[11px] tracking-[0.04em] text-[#8a8378]">A Sherwood Digital program</p>
+          <p className="mb-[16px] text-[13px] text-[#B9C6C9]">Made with <span className="text-moe-red">&#9829;</span> in {TOWN}</p>
+          <div className="mb-[16px] h-px bg-[#2A3E44]" />
+          <span className="font-mono text-[11px] tracking-[0.04em] text-[#B9C6C9]">Hope for Americans &middot; {TOWN}, {STATE}</span>
+          <p className="mt-[10px] font-mono text-[11px] tracking-[0.04em] text-[#7A8C91]">A Sherwood Digital program</p>
         </div>
       </footer>
     </div>

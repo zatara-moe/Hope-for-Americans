@@ -120,12 +120,12 @@ export function SavedShell() {
                 {savedTools.map((tool) => (
                   <li key={tool.name}>
                     <div
-                      className="flex items-center gap-3 rounded-[14px] border border-[#e7e1d4] bg-white p-[14px_16px]"
-                      style={{ ["--accent" as string]: "#1b2a56" }}
+                      className="flex items-center gap-3 rounded-[14px] border border-[#DFE5E7] bg-white p-[14px_16px]"
+                      style={{ ["--accent" as string]: "#2A6475" }}
                     >
                       <span
                         className="h-[10px] w-[10px] shrink-0 rounded-full"
-                        style={{ background: "#1b2a56" }}
+                        style={{ background: "#2A6475" }}
                         aria-hidden="true"
                       />
                       <div className="min-w-0 flex-1">
@@ -150,7 +150,7 @@ export function SavedShell() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex h-9 items-center rounded-full px-4 text-[13px] font-bold text-white"
-                        style={{ background: "#1b2a56" }}
+                        style={{ background: "#2A6475" }}
                       >
                         Open
                       </a>

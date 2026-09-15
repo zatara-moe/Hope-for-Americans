@@ -24,7 +24,7 @@ export default function OgImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#f4f1ea",
+          background: "#F6F8F8",
           padding: "72px 80px",
         }}
       >
@@ -35,15 +35,18 @@ export default function OgImage() {
               width: 64,
               height: 64,
               borderRadius: 16,
-              background: "#1f1c17",
+              background: "#2A6475",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              color: "#fff",
-              fontSize: 38,
             }}
           >
-            ♥
+            <svg width="28" height="31" viewBox="0 0 20 22">
+              <path
+                d="M10 1L1 8h3l-3 5h4l-3 5h6v3h4v-3h6l-3-5h4l-3-5h3L10 1z"
+                fill="#ffffff"
+              />
+            </svg>
           </div>
           <div
             style={{
@@ -51,7 +54,7 @@ export default function OgImage() {
               fontWeight: 700,
               letterSpacing: "0.08em",
               textTransform: "uppercase",
-              color: "#1f1c17",
+              color: "#1A2B30",
             }}
           >
             {SITE_NAME}
@@ -66,7 +69,7 @@ export default function OgImage() {
             fontWeight: 800,
             letterSpacing: "-0.04em",
             lineHeight: 1.05,
-            color: "#1f1c17",
+            color: "#1A2B30",
             maxWidth: 900,
           }}
         >
@@ -83,7 +86,7 @@ export default function OgImage() {
                     width: 6,
                     height: 6,
                     borderRadius: 3,
-                    background: "#c8c2b5",
+                    background: "#C3D0D3",
                   }}
                 />
               )}
@@ -93,7 +96,7 @@ export default function OgImage() {
                   fontWeight: 600,
                   letterSpacing: "0.04em",
                   textTransform: "uppercase",
-                  color: "#9a9183",
+                  color: "#5E7278",
                 }}
               >
                 {p}
@@ -104,7 +107,7 @@ export default function OgImage() {
             style={{
               marginLeft: "auto",
               fontSize: 22,
-              color: "#9a9183",
+              color: "#5E7278",
             }}
           >
             {TOWN}

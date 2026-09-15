@@ -6,7 +6,7 @@ export function VoteCard({ project }: { project: NextProject }) {
   return (
     <div
       className={`overflow-hidden rounded-[16px] bg-white p-[20px_22px] shadow-[0_1px_3px_rgba(31,28,23,0.04)] ${
-        leading ? "border-[1.5px] border-brand" : "border border-[#e7e1d4]"
+        leading ? "border-[1.5px] border-brand" : "border border-[#DFE5E7]"
       }`}
     >
       <div className="mb-[6px] flex items-center justify-between gap-[10px]">
@@ -25,13 +25,13 @@ export function VoteCard({ project }: { project: NextProject }) {
       </p>
 
       <div
-        className="mt-[12px] h-[7px] overflow-hidden rounded-[4px] bg-[#ece5d8]"
+        className="mt-[12px] h-[7px] overflow-hidden rounded-[4px] bg-[#DFE5E7]"
         role="img"
         aria-label={`${project.share} percent of community votes`}
       >
         <div
           className="h-full rounded-[4px]"
-          style={{ width: `${project.share}%`, background: "#1b2a56" }}
+          style={{ width: `${project.share}%`, background: "#2A6475" }}
         />
       </div>
     </div>

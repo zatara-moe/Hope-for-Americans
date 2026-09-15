@@ -56,7 +56,7 @@ export default function SupportPage() {
           </p>
         </div>
 
-        <div className="mt-9 rounded-[16px] border border-[#e7e1d4] bg-white p-[24px] shadow-[0_1px_3px_rgba(31,28,23,0.04)] sm:p-8">
+        <div className="mt-9 rounded-[16px] border border-[#DFE5E7] bg-white p-[24px] shadow-[0_1px_3px_rgba(31,28,23,0.04)] sm:p-8">
           {ready ? (
             <>
               <p className="mb-1 text-[16px] font-bold text-ink">

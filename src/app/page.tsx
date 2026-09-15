@@ -64,7 +64,7 @@ export default function Home() {
             <p className="text-[18px] font-bold leading-[1.3] tracking-tightest text-white">
               If one earns a place in your life, you can support it.
             </p>
-            <p className="mt-[8px] max-w-[52ch] text-[14px] leading-[1.55] text-[#c9d1e6] sm:text-[15px]">
+            <p className="mt-[8px] max-w-[52ch] text-[14px] leading-[1.55] text-[#C9DEE3] sm:text-[15px]">
               We don&apos;t run on ads or sell what we learn about you. The tools are funded by the people who find them worth keeping.
             </p>
             <Link href="/how-we-work" className="mt-[18px] inline-flex h-[46px] items-center rounded-full border-[1.5px] border-white px-[24px] text-[15px] font-bold text-white transition-colors hover:bg-[rgba(255,255,255,0.1)]">
@@ -77,10 +77,10 @@ export default function Home() {
       <footer className="bg-ink">
         <div className="mx-auto max-w-3xl px-[22px] py-[30px] pb-[110px] sm:pb-[30px]">
           <p className="mb-[6px] text-[14px] font-semibold text-white">Built for people, by people.</p>
-          <p className="mb-[16px] text-[13px] text-[#cfc8bd]">Made with <span className="text-moe-red">&#9829;</span> in {TOWN}</p>
-          <div className="mb-[16px] h-px bg-[#3a3530]" />
-          <span className="font-mono text-[11px] tracking-[0.04em] text-[#cfc8bd]">Hope for Americans &middot; {TOWN}, {STATE}</span>
-          <p className="mt-[10px] font-mono text-[11px] tracking-[0.04em] text-[#8a8378]">A Sherwood Digital program</p>
+          <p className="mb-[16px] text-[13px] text-[#B9C6C9]">Made with <span className="text-moe-red">&#9829;</span> in {TOWN}</p>
+          <div className="mb-[16px] h-px bg-[#2A3E44]" />
+          <span className="font-mono text-[11px] tracking-[0.04em] text-[#B9C6C9]">Hope for Americans &middot; {TOWN}, {STATE}</span>
+          <p className="mt-[10px] font-mono text-[11px] tracking-[0.04em] text-[#7A8C91]">A Sherwood Digital program</p>
         </div>
       </footer>
 
