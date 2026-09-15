@@ -63,7 +63,7 @@ export function SavedShell() {
       badge: saved.length,
       action: () => setOpen(true),
     },
-    { label: "Vote", icon: "checkbox", action: () => scrollTo("#build-next") },
+    { label: "Projects", icon: "stack-2", action: () => scrollTo("#build-next") },
     { label: "Support", icon: "heart", action: () => scrollTo("#support") },
   ];
 

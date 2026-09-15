@@ -52,7 +52,7 @@ export default function SupportPage() {
           <p>
             We are a small team in northern Arizona, stewarded by a community in{" "}
             {TOWN}. Your support goes to keeping the tools running and building
-            the next one the community votes for. That is the whole model.
+            the next one the team takes on. That is the whole model.
           </p>
         </div>
 

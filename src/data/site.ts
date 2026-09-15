@@ -38,9 +38,20 @@ export function buildStructuredData() {
   const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
     name: SITE_NAME,
     url: SITE_URL,
     description: SITE_SUMMARY,
+    // Sherwood Digital is the 501(c)(3) parent. Declaring the relationship in
+    // both directions (subOrganization there, parentOrganization here) lets the
+    // sibling domains resolve to one organization rather than unrelated sites.
+    parentOrganization: {
+      "@type": "Organization",
+      "@id": "https://sherwooddigital.org/#organization",
+      name: "Sherwood Digital",
+      url: "https://sherwooddigital.org",
+    },
+    sameAs: ["https://sherwooddigital.org"],
     foundingLocation: {
       "@type": "Place",
       address: {

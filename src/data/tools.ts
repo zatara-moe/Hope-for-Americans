@@ -1,5 +1,4 @@
 export type ToolStatus = "live" | "almost-ready";
-export type VoteStatus = "leading" | "open";
 
 /** Theme buckets for the filter pills. Forkable: rename freely. */
 export type ToolCategory = "family" | "faith" | "wellbeing" | "civic" | "discovery";
@@ -75,11 +74,19 @@ export type Tool = {
   urgent?: ToolUrgent;
 };
 
-export type NextProject = {
+/** A project the team is building or has queued. No voting: this is a
+ *  centralized record of what the group is working on. `kind` separates
+ *  software we build from directory/index tools that catalogue other sources. */
+export type ProjectKind = "software" | "directory";
+export type ProjectStage = "building" | "queued";
+
+export type Project = {
   name: string;
   hook: string;
-  share: number;
-  status: VoteStatus;
+  kind: ProjectKind;
+  stage: ProjectStage;
+  /** Set once there is something live to link to. */
+  url?: string;
 };
 
 /** Edit TOWN to fork the library to a new community. */
@@ -220,24 +227,30 @@ export const TOOLS: Tool[] = [
   },
 ];
 
-export const NEXT_PROJECTS: NextProject[] = [
+export const PROJECTS: Project[] = [
   {
     name: "Made in Flagstaff",
     hook: "Locally owned kitchens, every dish broken down by ingredient and allergen.",
-    share: 62,
-    status: "leading",
+    kind: "directory",
+    stage: "building",
   },
   {
     name: "NeighborTable",
     hook: "See what a neighbor needs, send it, and watch it land.",
-    share: 38,
-    status: "open",
+    kind: "software",
+    stage: "building",
   },
   {
     name: "Bless Americans",
     hook: "One link gathers a blessing from everyone who loves them, woven into a single video to keep.",
-    share: 21,
-    status: "open",
+    kind: "software",
+    stage: "building",
+  },
+  {
+    name: "First People's Library",
+    hook: "An index of what Native nations publish about themselves, linking out rather than retelling.",
+    kind: "directory",
+    stage: "queued",
   },
 ];
 
