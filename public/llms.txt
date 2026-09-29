@@ -6,7 +6,7 @@ The hub is at https://hopeforamericans.net. It groups the websites into shelves 
 
 ## Faith
 
-- [Free Scripture](https://freescripture.org): a free Bible reader with three translations and full search. No pop-ups.
+- [Free Scripture](https://freescripture.org): a free Bible reader with three translations and full search. No ads.
 - [Luther's World](https://luthersworld.com): lessons, games and a plain-language glossary for learning the Small Catechism. Built for confirmation students, newcomers and neurodivergent learners. Also in Spanish at https://luthersworld.com/es
 - [Digital Lutheran Church](https://digitallutheranchurch.com): a digital worshiping community with daily prayer, the appointed readings and a source-checked library of Lutheran writing.
 

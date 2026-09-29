@@ -107,7 +107,7 @@ export const TOOLS: Tool[] = [
     shelf: "faith",
     kind: "Read",
     description:
-      "A free Bible reader with three translations and full search. No pop-ups and no sign-up.",
+      "A free Bible reader with three translations and full search. No ads and no sign-up.",
     audience: "For anyone who wants to read",
     seoTitle: "Free Scripture: read the Bible with no ads",
     url: "freescripture.org",
@@ -140,7 +140,7 @@ export const TOOLS: Tool[] = [
     shelf: "faith",
     kind: "Learn",
     description:
-      "Lessons, games and a plain-language glossary. Listen, tap any church word to explain it, and answer by typing, picking or drawing.",
+      "Lessons, games and a plain-language glossary. Tap any church word to see what it means.",
     audience: "For confirmation, newcomers and neurodivergent learners",
     seoTitle: "Luther's World: learn the Small Catechism",
     url: "luthersworld.com",
@@ -174,7 +174,7 @@ export const TOOLS: Tool[] = [
     shelf: "faith",
     kind: "Pray",
     description:
-      "A digital worshiping community with daily prayer, the appointed readings and a source-checked library of Lutheran writing.",
+      "Daily prayer, the appointed readings and a library of Lutheran writing, all in one place.",
     audience: "For anyone who wants to pray daily",
     seoTitle: "Digital Lutheran Church: daily prayer online",
     url: "digitallutheranchurch.com",
@@ -356,8 +356,7 @@ export const TOOLS: Tool[] = [
     kind: "Publish free",
     description:
       "We help you turn what you know into a book, podcast or course. It costs you nothing.",
-    audience:
-      "For people with something worth sharing and no budget to publish it",
+    audience: "For people with something to share and no budget",
     seoTitle: "Sherwood Digital: publish a book or podcast free",
     url: "sherwooddigital.org",
     schemaType: "Organization",

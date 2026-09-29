@@ -105,9 +105,12 @@ export default function Home() {
           </div>
         </section>
 
-        <div id="shelves" className="grid scroll-mt-6 gap-9 lg:grid-cols-[200px_minmax(0,1fr)]">
+        <div id="shelves" className="grid scroll-mt-6 gap-9 lg:grid-cols-[15rem_minmax(0,1fr)]">
           <ShelfIndex shelves={SHELVES} />
-          <div className="grid min-w-0 gap-10">
+          <div className="grid min-w-0 gap-12">
+            <p className="text-base text-ink-3">
+              Every site opens in a new tab, so you can close it and come back here.
+            </p>
             {SHELVES.map((shelf) => (
               <ShelfSection key={shelf.id} shelf={shelf} />
             ))}
