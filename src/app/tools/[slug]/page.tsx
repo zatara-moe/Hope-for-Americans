@@ -92,7 +92,7 @@ export default async function ToolPage({
             rel="noopener noreferrer"
             className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-navy px-6 text-base font-semibold text-white hover:bg-navy-deep"
           >
-            Open <Wordmark tool={{ name: tool.name }} />
+            Open <Wordmark tool={tool} />
             <Icon name="arrow" className="h-4 w-4" />
             <span className="sr-only">(opens in a new tab)</span>
           </a>

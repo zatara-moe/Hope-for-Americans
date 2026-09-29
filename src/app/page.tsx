@@ -130,13 +130,6 @@ export default function Home() {
           </div>
         </div>
 
-        <section id="questions" aria-labelledby="questions-h" className="scroll-mt-6 pt-14">
-          <h2 id="questions-h" className="mb-2 text-2xl font-bold text-ink">
-            Questions
-          </h2>
-          <FaqList items={FAQ} />
-        </section>
-
         <section id="support" className="scroll-mt-6 pt-12">
           <div className="rounded-tile bg-navy p-6 sm:p-8">
             <h2 className="text-xl font-bold leading-snug text-white">
@@ -153,6 +146,13 @@ export default function Home() {
               How we work
             </Link>
           </div>
+        </section>
+
+        <section id="questions" aria-labelledby="questions-h" className="scroll-mt-6 pt-14">
+          <h2 id="questions-h" className="mb-2 text-2xl font-bold text-ink">
+            Questions
+          </h2>
+          <FaqList items={FAQ} />
         </section>
       </main>
 

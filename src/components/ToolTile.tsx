@@ -11,7 +11,7 @@ import { Wordmark } from "./Wordmark";
  */
 export function ToolTile({ tool }: { tool: Tool }) {
   return (
-    <li className="grid gap-4 p-5 md:grid-cols-[minmax(0,1fr)_13rem] md:items-center md:gap-8">
+    <li className="grid gap-4 p-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-8">
       <div className="min-w-0">
         <p className="mb-1 text-base font-semibold text-brand-deep">{tool.kind}</p>
         <h3 className="mb-1 text-xl font-bold leading-tight text-ink">
@@ -28,11 +28,11 @@ export function ToolTile({ tool }: { tool: Tool }) {
           href={`https://${tool.url}`}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Open ${tool.name}${tool.wordmarkX ? "x" : ""} (opens in a new tab)`}
-          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-navy px-5 text-base font-semibold text-white hover:bg-navy-deep"
+          className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-navy px-5 text-base font-semibold text-white hover:bg-navy-deep"
         >
-          Open site
+          Open <Wordmark tool={tool} />
           <Icon name="arrow" className="h-4 w-4" />
+          <span className="sr-only">(opens in a new tab)</span>
         </a>
         <div className="flex flex-wrap gap-x-4 md:flex-col md:gap-x-0">
           <Link
