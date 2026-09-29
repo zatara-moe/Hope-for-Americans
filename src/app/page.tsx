@@ -10,7 +10,7 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { Icon } from "@/components/Icon";
-import { SHELVES, PROJECTS, FAQ } from "@/data/tools";
+import { SHELVES, PROJECTS, FAQ, getTool } from "@/data/tools";
 import type { IconName } from "@/data/tools";
 import {
   SITE_NAME,
@@ -19,7 +19,7 @@ import {
   buildHomeData,
 } from "@/data/site";
 
-const fullTitle = `${SITE_NAME}, free websites for everyday life`;
+const fullTitle = `${SITE_NAME}: free websites for the moments that matter`;
 
 export const metadata: Metadata = {
   title: { absolute: fullTitle },
@@ -40,13 +40,19 @@ export const metadata: Metadata = {
   },
 };
 
-/** "Not sure where to start?" picks. Each one jumps to a shelf. */
-const PICKS: { label: string; shelf: string }[] = [
-  { label: "I want to read or pray", shelf: "faith" },
-  { label: "I'm raising a child", shelf: "family" },
-  { label: "I need help nearby", shelf: "help" },
-  { label: "I'm curious", shelf: "explore" },
-  { label: "I have something to share", shelf: "share" },
+/** Three featured sites that show — not tell — what HfA is. */
+const HERO_PICKS: { slug: string; verb: string; icon: IconName }[] = [
+  { slug: "free-scripture", verb: "Read the Bible", icon: "faith" },
+  { slug: "mama-shepherd", verb: "Get answers at 3 a.m.", icon: "family" },
+  { slug: "shepherd-flagstaff", verb: "Find help nearby", icon: "help" },
+];
+
+/** Quick-jump chips for the remaining shelves. */
+const JUMP_CHIPS: { label: string; shelf: string; icon: IconName }[] = [
+  { label: "Learn your faith", shelf: "faith", icon: "faith" },
+  { label: "Raising a child", shelf: "family", icon: "family" },
+  { label: "Read and explore", shelf: "explore", icon: "explore" },
+  { label: "Share what you know", shelf: "share", icon: "share" },
 ];
 
 export default function Home() {
@@ -54,63 +60,75 @@ export default function Home() {
     <div id="top" className="min-h-screen bg-sand">
       <JsonLd data={buildHomeData()} />
       <SiteNav />
+      <MobileShelfBar shelves={SHELVES} />
 
       <main className="mx-auto max-w-5xl px-[22px] pb-16">
-        <section aria-labelledby="hero" className="grid gap-4 pb-8 pt-10 sm:pt-14">
-          <h1
-            id="hero"
-            className="max-w-[16ch] text-[2.4rem] font-bold leading-[1.08] tracking-[-0.02em] text-ink sm:text-5xl"
-          >
-            {SITE_TAGLINE}
-          </h1>
-          <p className="max-w-[58ch] text-lg leading-relaxed text-ink-2">
-            Hope for Americans is a collection of free websites. Read the Bible,
-            learn your faith, pray, raise a family, find help nearby or share
-            what you know. None of them has ads.
-          </p>
-          <p className="font-semibold text-navy-deep">
-            Free always. No ads. We never sell your information.
-          </p>
-        </section>
-
-        <section
-          aria-label="Where to start"
-          className="grid gap-4 pb-10 md:grid-cols-2"
-        >
-          <div className="grid content-start gap-3 rounded-tile border border-hairline bg-white p-5">
-            <h2 className="text-xl font-bold text-ink">I know what I want</h2>
-            <p className="text-base text-ink-2">
-              Every site is on a shelf below, grouped by what you want to do.
-            </p>
-            <a
-              href="#shelves"
-              className="inline-flex min-h-[44px] w-max items-center rounded-full bg-navy px-5 text-base font-semibold text-white hover:bg-navy-deep"
+        {/* ── Hero ── */}
+        <section aria-labelledby="hero" className="grid gap-6 pb-10 pt-10 sm:pt-14">
+          <div className="grid gap-3">
+            <h1
+              id="hero"
+              className="max-w-[20ch] text-[2.4rem] font-bold leading-[1.08] tracking-[-0.02em] text-ink sm:text-5xl"
             >
-              Browse the shelves
-            </a>
-          </div>
-          <div className="grid content-start gap-3 rounded-tile border border-hairline bg-white p-5">
-            <h2 className="text-xl font-bold text-ink">Not sure where to start?</h2>
-            <p className="text-base text-ink-2">
-              Pick the one that sounds closest. It takes you to that shelf.
+              {SITE_TAGLINE}
+            </h1>
+            <p className="max-w-[58ch] text-lg leading-relaxed text-ink-2">
+              Read the Bible, pray, get answers at 3&nbsp;a.m. with a new baby,
+              find free help in your town, or publish what you know. Pick one
+              and open it. Every site works on its own.
             </p>
-            <ul className="flex flex-wrap gap-2">
-              {PICKS.map((p) => (
-                <li key={p.shelf}>
-                  <a
-                    href={`#shelf-${p.shelf}`}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border-[1.5px] border-navy bg-white px-4 text-base font-semibold text-navy-deep hover:bg-brand-tint"
-                  >
-                    <Icon name={p.shelf as IconName} className="h-4 w-4 shrink-0" />
-                    {p.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <p className="inline-flex items-center gap-2 rounded-chip bg-amber-soft px-3 py-1 text-sm font-semibold text-amber-deep w-max">
+              <span aria-hidden="true" className="text-amber">&#9679;</span>
+              Free always · No ads · We never sell your information
+            </p>
+          </div>
+
+          {/* Three featured sites — immediately show what you can do */}
+          <div className="grid gap-3 sm:grid-cols-3">
+            {HERO_PICKS.map((pick) => {
+              const tool = getTool(pick.slug)!;
+              return (
+                <a
+                  key={pick.slug}
+                  href={`https://${tool.url}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group grid gap-2 rounded-tile border border-hairline bg-white p-5 hover:border-navy/30 hover:shadow-card-lift"
+                >
+                  <span className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-brand-tint text-navy">
+                    <Icon name={pick.icon} className="h-5 w-5" />
+                  </span>
+                  <span className="text-lg font-bold text-ink group-hover:text-navy-deep">
+                    {pick.verb}
+                  </span>
+                  <span className="text-sm leading-relaxed text-ink-3">
+                    {tool.description}
+                  </span>
+                  <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-navy">
+                    Open {tool.name}
+                    <Icon name="arrow" className="h-3.5 w-3.5" />
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+
+          {/* Quick-jump chips for the other shelves */}
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-sm font-semibold text-ink-3">More:</span>
+            {JUMP_CHIPS.map((c) => (
+              <a
+                key={c.shelf}
+                href={`#shelf-${c.shelf}`}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border-[1.5px] border-navy/40 bg-white px-4 text-sm font-semibold text-navy-deep hover:border-navy hover:bg-brand-tint"
+              >
+                <Icon name={c.icon} className="h-4 w-4 shrink-0" />
+                {c.label}
+              </a>
+            ))}
           </div>
         </section>
-
-        <MobileShelfBar shelves={SHELVES} />
 
         <div id="shelves" className="grid scroll-mt-6 gap-9 lg:grid-cols-[15rem_minmax(0,1fr)]">
           <ShelfIndex shelves={SHELVES} />
@@ -140,11 +158,11 @@ export default function Home() {
         <section id="support" className="scroll-mt-6 pt-12">
           <div className="rounded-tile bg-navy p-6 sm:p-8">
             <h2 className="text-xl font-bold leading-snug text-white">
-              If one earns a place in your life, you can support it.
+              If one of these earns a place in your life, you can keep it going.
             </h2>
             <p className="mt-2 max-w-[52ch] text-base leading-relaxed text-[#DCEBEF]">
-              We don&apos;t run on ads or sell what we learn about you. Support
-              keeps every site free for the next person.
+              No ads, no data sales. Your support is what keeps every site free
+              for the next person who needs it.
             </p>
             <Link
               href="/how-we-work"

@@ -14,10 +14,10 @@ export const SUPPORT_URL = "";
 
 export const SITE_NAME = "Hope for Americans";
 
-export const SITE_TAGLINE = "Free websites for everyday life.";
+export const SITE_TAGLINE = "Nine free websites, built for the moments that matter.";
 
 export const SITE_DESCRIPTION =
-  "Free websites to read Scripture, learn the Lutheran faith, pray, raise a family, find local help and share what you know. No ads, and nothing sold.";
+  "Read the Bible, pray, get answers at 3 a.m. with a new baby, find free help in your town, or publish what you know. Nine free websites, no ads, nothing sold.";
 
 /** A plain, crawlable summary AI engines and search can lift directly. */
 export const SITE_SUMMARY = `${SITE_NAME} is a collection of free websites for everyday life in America. The collection includes a free Bible reader, a Small Catechism study site with a Spanish edition, a digital Lutheran worshiping community, a reader for new mothers, a guide for parents of neurodivergent children, a directory of free local resources in ${TOWN}, ${STATE}, a plain reader for the founding documents, a numerology site, and free publishing help. Every site is free and has no ads.`;

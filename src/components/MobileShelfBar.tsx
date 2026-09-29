@@ -57,9 +57,8 @@ export function MobileShelfBar({ shelves }: { shelves: Shelf[] }) {
   return (
     <nav
       aria-label="Jump to shelf"
-      className={`sticky top-0 z-30 border-b border-hairline bg-canvas/95 backdrop-blur-sm transition-transform duration-200 lg:hidden ${
-        visible ? "translate-y-0" : "-translate-y-full"
-      }`}
+      style={{ maxHeight: visible ? "60px" : "0px" }}
+      className="sticky top-0 z-30 overflow-hidden border-b border-hairline bg-canvas/95 backdrop-blur-sm transition-[max-height] duration-200 lg:hidden"
     >
       <div className="no-scrollbar flex gap-1 overflow-x-auto px-3 py-2">
         {shelves.map((s) => {

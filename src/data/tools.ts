@@ -28,31 +28,31 @@ export const SHELVES: Shelf[] = [
   {
     id: "faith",
     title: "Faith",
-    sub: "Read Scripture, learn the Lutheran faith, or pray daily.",
+    sub: "When you want to sit down with Scripture, learn what Lutherans believe, or just pray.",
     icon: "faith",
   },
   {
     id: "family",
     title: "Family",
-    sub: "Plain answers for hard seasons of parenting.",
+    sub: "For the 3 a.m. questions, the new diagnosis, and the seasons nobody warned you about.",
     icon: "family",
   },
   {
     id: "help",
     title: "Help nearby",
-    sub: "Free local resources, each one dated.",
+    sub: "When you need food, shelter, or care in your town and don't know where to start.",
     icon: "help",
   },
   {
     id: "explore",
     title: "Read and explore",
-    sub: "Original texts and curious subjects, with no paywall.",
+    sub: "Read the founding documents, explore numerology, or follow your curiosity without a paywall.",
     icon: "explore",
   },
   {
     id: "share",
     title: "Share what you know",
-    sub: "For people who make things.",
+    sub: "You know something worth sharing. We help you turn it into a book, a podcast, or a course.",
     icon: "share",
   },
 ];

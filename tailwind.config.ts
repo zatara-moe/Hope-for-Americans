@@ -5,18 +5,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        // ── canvas system (Sherwood cool-neutral palette) ──
-        canvas: "#FAFBFB",
-        sand: "#F6F8F8",
-        paper: "#FAFBFB",
-        stone: "#EFF2F3",
-        "stone-2": "#DFE5E7",
-        hairline: "#DAE1E3",
-        line: "#EFF2F3",
-        // ── ink (Sherwood teal-tinted ink) ──
+        // ── canvas system (warm neutral palette) ──
+        canvas: "#FDFCFA",
+        sand: "#F8F6F2",
+        paper: "#FDFCFA",
+        stone: "#F0EEED",
+        "stone-2": "#E3DFDD",
+        hairline: "#DDD8D5",
+        line: "#F0EEED",
+        // ── ink (warm-tinted ink) ──
         ink: "#1A2B30",
         "ink-2": "#3A4E54",
-        "ink-3": "#4F646A",
+        "ink-3": "#5C6B6F",
         // ── navy token retargeted to Sherwood teal (kept as `navy` so components need no edits) ──
         navy: "#2A6475",
         "navy-deep": "#1D4E5C",
@@ -25,6 +25,16 @@ export default {
         brand: "#2A6475",
         "brand-deep": "#1D4E5C",
         "brand-tint": "#EEF5F7",
+        // ── warm accent: amber for emotional moments ──
+        amber: "#D4A853",
+        "amber-soft": "#FBF5E8",
+        "amber-deep": "#B8922F",
+        // ── shelf tints: subtle background washes per shelf ──
+        "tint-faith": "#FDF8EE",
+        "tint-family": "#FDF1F0",
+        "tint-help": "#EFF6F0",
+        "tint-explore": "#EEF4FA",
+        "tint-share": "#FDF5EE",
         // ── flag red: reserved for the MOEx wordmark "x" only ──
         flag: "#b11226",
         // ── accents retained for any legacy surfaces ──
