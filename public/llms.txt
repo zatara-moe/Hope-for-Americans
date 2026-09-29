@@ -1,41 +1,53 @@
 # Hope for Americans
 
-> Free, community funded web tools for everyday life in Flagstaff, Arizona. Every tool is free with no account required, carries no ads, and collects nothing about the person using it. Funded by the people who find a tool worth keeping, never by advertisers and never by selling data. Built to be forked: the whole library is driven by one data file, so another town can take the code and change the town name.
+> Hope for Americans is a collection of free websites for everyday life in America. Every site is free and has no ads. Funded by the people who find a site worth keeping, never by advertisers and never by selling data. Built to be forked: the whole library is driven by one data file, so another community can take the code and change the details.
 
-Hope for Americans is a program of Sherwood Digital, a 501(c)(3) nonprofit. The team is a small group in northern Arizona who have built for large companies and for the shops down the street, and wanted that craft put toward something a town can keep. Tools are chosen by watching for the places where people keep hitting the same wall; each one carries a note on why it exists.
+The hub is at https://hopeforamericans.net. It groups the websites into shelves by what a visitor wants to do, and gives each website its own page with a plain description and answers to common questions. Each website is a separate site with its own address and its own purpose. The team is a small group of volunteers.
 
-## The tools
+## Faith
 
-- [Home](/): the full library, filterable by theme
-- Each tool entry states the moment it was built for, what it does, and why it exists, rather than listing features
+- [Free Scripture](https://freescripture.org): a free Bible reader with three translations and full search. No pop-ups.
+- [Luther's World](https://luthersworld.com): lessons, games and a plain-language glossary for learning the Small Catechism. Built for confirmation students, newcomers and neurodivergent learners. Also in Spanish at https://luthersworld.com/es
+- [Digital Lutheran Church](https://digitallutheranchurch.com): a digital worshiping community with daily prayer, the appointed readings and a source-checked library of Lutheran writing.
 
-## How this works
+## Family
 
-- [How we work](/how-we-work/): why the tools are free, how they are chosen, and what happens to them over time
-- [Support](/support/): how the work is paid for
+- [Mama Shepherd](https://mamashepherd.com): plain answers, local help and a verse for new mothers, sorted by baby's age.
+- [MOEx](https://ilovemoe.com): a short quiz that points parents of neurodivergent children to one of six profiles, with questions to ask any provider.
+
+## Help nearby
+
+- [Shepherd Flagstaff](https://shepherdflagstaff.com): free local resources in Flagstaff, Arizona: food, shelter, money help and health care, each entry dated.
+
+## Read and explore
+
+- [Free Constitution](https://freeconstitution.org): the founding documents in full, searchable and in plain order.
+- [Numbers World](https://numbersworld.org): the Pythagorean numerology system, sourced and explained.
+
+## Share what you know
+
+- [Sherwood Digital](https://sherwooddigital.org): free help turning what you know into a book, podcast, course or shop.
+
+## Pages on the hub
+
+- [Home](https://hopeforamericans.net/): every website, grouped by shelf
+- [How we work](https://hopeforamericans.net/how-we-work): why the sites are free, how they are chosen, and what happens to them over time
+- [Support](https://hopeforamericans.net/support): how the work is paid for
+- Each website has a page at https://hopeforamericans.net/tools/ followed by its name, for example https://hopeforamericans.net/tools/free-scripture
 
 ## What the team is building
 
-Projects in progress and queued are listed on the home page under "What the team is building." Each is labeled as software (something we build and run) or directory (an index that catalogues and links out to sources we do not host). There is no public voting; the list is a record of what the group is working on.
+Made in Flagstaff (a directory of locally owned kitchens with allergen detail), NeighborTable, Bless Americans, and First People's Library (an index of what Native nations publish about themselves). None is open yet.
 
 ## Principles
 
-- Free always: no tool sits behind a subscription or a cost that could rise later
+- Free always: no site sits behind a subscription or a cost that could rise later
 - No ads, and nothing learned about a visitor is sold or shared
-- No account required to use a tool
-- Crisis resources are marked plainly and are never placed behind a signup
-- Forkable: TOWN and STATE are constants in one file, so the library can be rebuilt for another community
-
-## Related properties
-
-Hope for Americans is a program of Sherwood Digital, which also operates:
-
-- Sherwood Digital (sherwooddigital.org): the parent nonprofit; free books, podcasts, courses, and shops for people who have something worth sharing and no budget to publish it
-- Digital Lutheran Church (digitallutheranchurch.com): a digital worshiping community offering daily prayer, the appointed readings, and a source-checked library of Lutheran writing
+- The hub itself needs no account and stores nothing on a server
+- Forkable: the town and state are constants in one file
 
 ## What Hope for Americans does not do
 
 - Does not run ads or sell data
-- Does not require accounts, and saved tools are kept in the browser rather than on a server
-- Does not charge for any tool, now or later
+- Does not charge for any site, now or later
 - Does not staff a support line; it is a small volunteer team

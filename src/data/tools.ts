@@ -1,92 +1,98 @@
-export type ToolStatus = "live" | "almost-ready";
+/**
+ * Everything that changes on the site lives in this file.
+ *
+ * Voice rules for every string here: sentence case, one idea per sentence,
+ * plain words at an 8th grade level, no metaphor to decode, no em dashes.
+ */
 
-/** Theme buckets for the filter pills. Forkable: rename freely. */
-export type ToolCategory = "family" | "faith" | "wellbeing" | "civic" | "discovery";
+export type IconName =
+  | "faith"
+  | "family"
+  | "help"
+  | "explore"
+  | "share"
+  | "soon";
 
-export const CATEGORIES: { id: ToolCategory; label: string }[] = [
-  { id: "family", label: "Family" },
-  { id: "faith", label: "Faith" },
-  { id: "wellbeing", label: "Wellbeing" },
-  { id: "civic", label: "Civic" },
-  { id: "discovery", label: "Discovery" },
+export type ShelfId = "faith" | "family" | "help" | "explore" | "share";
+
+/** A shelf groups sites by what a visitor wants to do. */
+export type Shelf = {
+  id: ShelfId;
+  title: string;
+  /** One plain sentence. Crawlable, and read aloud by screen readers. */
+  sub: string;
+  icon: IconName;
+};
+
+export const SHELVES: Shelf[] = [
+  {
+    id: "faith",
+    title: "Faith",
+    sub: "Read Scripture, learn the Lutheran faith, or pray daily.",
+    icon: "faith",
+  },
+  {
+    id: "family",
+    title: "Family",
+    sub: "Plain answers for hard seasons of parenting.",
+    icon: "family",
+  },
+  {
+    id: "help",
+    title: "Help nearby",
+    sub: "Free local resources, each one dated.",
+    icon: "help",
+  },
+  {
+    id: "explore",
+    title: "Read and explore",
+    sub: "Original texts and curious subjects, with no paywall.",
+    icon: "explore",
+  },
+  {
+    id: "share",
+    title: "Share what you know",
+    sub: "For people who make things.",
+    icon: "share",
+  },
 ];
 
-export type ToolTag = {
-  /** Tabler icon name, e.g. "map-pin" -> ti-map-pin */
-  icon: string;
-  label: string;
-};
-
-/** Optional urgent affordance, shown as a red inline strip (e.g. crisis lines). */
-export type ToolUrgent = {
-  /** Tabler icon name for the strip, e.g. "alert-triangle" */
-  icon: string;
-  /** Short prompt, e.g. "In crisis right now? Connect to a live line." */
-  text: string;
-  /** Button label, e.g. "Crisis lines" */
-  cta: string;
-  /** Where the urgent button goes (defaults to the tool URL) */
-  href?: string;
-};
+export type Faq = { q: string; a: string };
 
 export type Tool = {
+  /** URL slug for the page on this site: /tools/<slug> */
+  slug: string;
   name: string;
-  /** Renders a small superscript "x" after the name (e.g. MOEx) */
+  /** Renders a small superscript "x" after the name (MOEx) */
   wordmarkX?: boolean;
-  /** Who it's for / the category line under the name */
-  audience: string;
-  /** Theme bucket, drives the filter pills */
-  category: ToolCategory;
-  /** Tabler icon name for the logo tile, e.g. "baby-carriage" -> ti-baby-carriage */
-  icon: string;
-  /** Short line on the card face (the hook). Keep it scannable. */
+  shelf: ShelfId;
+  /** Small label on the tile: the verb or the audience. */
+  kind: string;
+  /** Plain description. First thing a stranger reads, so say what it is. */
   description: string;
-  /**
-   * Voice = the commons. Three calm beats, shown in the detail view:
-   *  moment   = the harm, named in plain human terms (one moment, not a thesis)
-   *  solution = the well reopened. what it does, stated as fact, never sold.
-   *  why      = what the big institutions structurally cannot do here. the proof.
-   * Rules: sentence case, one idea per sentence, no metaphor to decode, no em dashes.
-   */
-  moment: string;
-  solution: string;
-  /** The quiet proof line. Optional, but every live tool has one. */
-  why?: string;
-  /**
-   * The field note. Analyst-insider voice: why this tool exists, the issue named
-   * precisely. Shown in the detail view only, under a "Why we built this" header.
-   * Weight varies on purpose: some tools answer a real systemic problem, others
-   * honestly admit they are just a cleaner experience. That honesty is what makes
-   * the heavy ones believable. Observe the mechanism, never name a villain.
-   */
-  fieldNote?: string;
-  /**
-   * Optional hard evidence behind the field note. Only use a real, citable figure.
-   * Never fabricate precision. If there is no defensible number, omit this and let
-   * the field note carry the qualitative observation instead.
-   */
-  evidence?: { stat: string; source: string; sourceUrl?: string };
-  /** Two or three scannable facts shown as pills */
-  tags: ToolTag[];
+  /** "For ..." line under the description. */
+  audience: string;
+  /** Page title, 48 characters or fewer (the site name is added after it). */
+  seoTitle: string;
+  /** Address without https://, e.g. "freescripture.org" */
   url: string;
-  status: ToolStatus;
-  /** Optional red urgent strip (crisis resources only) */
-  urgent?: ToolUrgent;
-};
-
-/** A project the team is building or has queued. No voting: this is a
- *  centralized record of what the group is working on. `kind` separates
- *  software we build from directory/index tools that catalogue other sources. */
-export type ProjectKind = "software" | "directory";
-export type ProjectStage = "building" | "queued";
-
-export type Project = {
-  name: string;
-  hook: string;
-  kind: ProjectKind;
-  stage: ProjectStage;
-  /** Set once there is something live to link to. */
-  url?: string;
+  /** Optional second door into the same site, e.g. the Spanish edition. */
+  also?: { label: string; url: string };
+  /**
+   * Schema.org type for the site. Apps are WebApplication, a community site is
+   * WebSite, and a service is Organization.
+   */
+  schemaType: "WebApplication" | "WebSite" | "Organization";
+  /** The problem, in one plain moment. */
+  moment: string;
+  /** What it does, stated as fact. */
+  solution: string;
+  /** What the big players structurally cannot do here. */
+  why?: string;
+  /** Why this exists, in the analyst voice. Optional. */
+  fieldNote?: string;
+  /** Answers people actually ask. Rendered on the page and as FAQ schema. */
+  faqs: Faq[];
 };
 
 /** Edit TOWN to fork the library to a new community. */
@@ -94,54 +100,18 @@ export const TOWN = "Flagstaff";
 export const STATE = "Arizona";
 
 export const TOOLS: Tool[] = [
+  // ── Faith ─────────────────────────────────────────────
   {
-    name: "Mama Shepherd",
-    audience: "For new mothers",
-    category: "family",
-    icon: "baby-carriage",
-    description:
-      "The plain answer, the local help, and a verse for the hard moment, sorted by your baby's age.",
-    moment:
-      "At 3 in the morning with a new baby, the answers you find are written for everyone and meant for no one.",
-    solution:
-      "The plain answer, the help that is actually here in town, and a verse for the hard moment. Sorted by your baby's age.",
-    why: "A national parenting app cannot point you to the lactation nurse two miles away, and it makes its money off knowing you are awake.",
-    tags: [
-      { icon: "map-pin", label: "Flagstaff-local" },
-      { icon: "clock-hour-4", label: "By baby's age" },
-    ],
-    url: "mamashepherd.com",
-    status: "live",
-  },
-  {
-    name: "MOE",
-    wordmarkX: true,
-    audience: "For parents",
-    category: "family",
-    icon: "puzzle",
-    description:
-      "A short quiz points to which of six profiles fits your child, and the questions to ask any provider.",
-    moment:
-      "A diagnosis arrives, and then come months of phone calls, waitlists, and no map for what your child actually needs.",
-    solution:
-      "A few questions point to which of six profiles fits your child, what helps them, and the right questions to ask any provider before you commit.",
-    why: "The systems that diagnose your child are not built to hand you a plain map afterward. We are.",
-    fieldNote:
-      "ABA is one of the most fraud-exposed categories in children's services. Families wait months for a diagnosis, then pay thousands, often with no clear way to tell a careful provider from a predatory one. MOEx is a free first step: understand your child and learn the right questions before anyone asks for a deposit. It is the tipping point of a larger free-resource project, not the end of it.",
-    tags: [
-      { icon: "list-check", label: "6-profile quiz" },
-      { icon: "message-circle", label: "Provider questions" },
-    ],
-    url: "ilovemoe.com",
-    status: "live",
-  },
-  {
+    slug: "free-scripture",
     name: "Free Scripture",
-    audience: "A place to read",
-    category: "faith",
-    icon: "book-2",
+    shelf: "faith",
+    kind: "Read",
     description:
-      "Just the text. Three translations, sorted by the kind of reading each book is.",
+      "A free Bible reader with three translations and full search. No pop-ups and no sign-up.",
+    audience: "For anyone who wants to read",
+    seoTitle: "Free Scripture: read the Bible with no ads",
+    url: "freescripture.org",
+    schemaType: "WebApplication",
     moment:
       "You open a Bible app to read, and first you have to get past the pop-ups, the sign-up, and the trackers.",
     solution:
@@ -149,67 +119,216 @@ export const TOOLS: Tool[] = [
     why: "Most Bible apps make money from your attention, so they are built to keep you tapping, not reading.",
     fieldNote:
       "No deep reason here, just a better room to read in. Most Bible apps are built to keep you tapping. This one is built to let you read, and then put the phone down.",
-    tags: [
-      { icon: "language", label: "3 translations" },
-      { icon: "search", label: "Full search" },
+    faqs: [
+      {
+        q: "Is Free Scripture really free?",
+        a: "Yes. There are no ads, no sign-up and no tracking. The text is all there is.",
+      },
+      {
+        q: "Which translations does it have?",
+        a: "Three translations, sorted by the kind of reading each book is. Open the site to see the current list.",
+      },
+      {
+        q: "Can I search the text?",
+        a: "Yes. Full search is built in.",
+      },
     ],
-    url: "freescripture.org",
-    status: "live",
   },
   {
+    slug: "luthers-world",
+    name: "Luther's World",
+    shelf: "faith",
+    kind: "Learn",
+    description:
+      "Lessons, games and a plain-language glossary. Listen, tap any church word to explain it, and answer by typing, picking or drawing.",
+    audience: "For confirmation, newcomers and neurodivergent learners",
+    seoTitle: "Luther's World: learn the Small Catechism",
+    url: "luthersworld.com",
+    also: { label: "Also in Spanish", url: "luthersworld.com/es" },
+    schemaType: "WebApplication",
+    moment:
+      "You want to understand what Lutherans believe, and most of what you find is written for people who already know the words.",
+    solution:
+      "Lessons on the Creeds, the Ten Commandments, the Lord's Prayer, Baptism and Communion. Tap any church word to see what it means. Answer by typing, picking or drawing, at your own speed.",
+    why: "Most study programs assume one pace and one way to answer. This one has no timers, lets you listen to the text, and gives you more than one way to answer.",
+    fieldNote:
+      "Confirmation material is usually written for a classroom and a schedule. This is meant to be picked up at any age, at any time, by someone with or without a church behind them.",
+    faqs: [
+      {
+        q: "Who is Luther's World for?",
+        a: "Confirmation students, young adults, people new to faith, and learners who need a calmer, clearer way to study. It has no timers and every church word can be tapped for a plain explanation.",
+      },
+      {
+        q: "Is it available in Spanish?",
+        a: "Yes. The Creeds, the Small Catechism and the core lessons are in Spanish, translated from Luther's German. More is being added.",
+      },
+      {
+        q: "Does it replace a printed Bible?",
+        a: "No. It works beside the printed Bible your church uses, and it points to Scripture rather than reprinting it.",
+      },
+    ],
+  },
+  {
+    slug: "digital-lutheran-church",
+    name: "Digital Lutheran Church",
+    shelf: "faith",
+    kind: "Pray",
+    description:
+      "A digital worshiping community with daily prayer, the appointed readings and a source-checked library of Lutheran writing.",
+    audience: "For anyone who wants to pray daily",
+    seoTitle: "Digital Lutheran Church: daily prayer online",
+    url: "digitallutheranchurch.com",
+    schemaType: "WebSite",
+    moment:
+      "Praying every day on your own is hard to keep up, and most church websites only tell you when Sunday is.",
+    solution:
+      "Daily prayer, the appointed readings for the day, and a library of Lutheran writing where every quotation is checked against its source.",
+    why: "A congregation's website has to serve its own building. This one exists to be a place to pray on any day, from anywhere.",
+    faqs: [
+      {
+        q: "What is a digital worshiping community?",
+        a: "A group that prays and reads together online instead of in one building. Digital Lutheran Church offers daily prayer, the appointed readings and a library of Lutheran writing.",
+      },
+      {
+        q: "What are the appointed readings?",
+        a: "The Scripture passages set for each day and Sunday of the church year, so many congregations read the same texts together.",
+      },
+    ],
+  },
+
+  // ── Family ────────────────────────────────────────────
+  {
+    slug: "mama-shepherd",
+    name: "Mama Shepherd",
+    shelf: "family",
+    kind: "New mothers",
+    description:
+      "The plain answer, the local help and a verse for the hard moment, sorted by your baby's age.",
+    audience: "For new mothers",
+    seoTitle: "Mama Shepherd: answers for new mothers",
+    url: "mamashepherd.com",
+    schemaType: "WebApplication",
+    moment:
+      "At 3 in the morning with a new baby, the answers you find are written for everyone and meant for no one.",
+    solution:
+      "The plain answer, the help that is actually here in town, and a verse for the hard moment. Sorted by your baby's age.",
+    why: "A national parenting app cannot point you to the lactation nurse two miles away, and it makes its money off knowing you are awake.",
+    faqs: [
+      {
+        q: "Who is Mama Shepherd for?",
+        a: "New mothers who want a plain answer at any hour, sorted by their baby's age.",
+      },
+      {
+        q: "Does it list local help?",
+        a: "Yes. It points to help in Flagstaff, Arizona, alongside each answer.",
+      },
+      {
+        q: "Does it replace my doctor?",
+        a: "No. It gives plain answers and points to local help. For anything urgent about your baby's health, call your doctor.",
+      },
+    ],
+  },
+  {
+    slug: "moex",
+    name: "MOE",
+    wordmarkX: true,
+    shelf: "family",
+    kind: "Parents",
+    description:
+      "A short quiz points to which of six profiles fits your child, with questions to ask any provider.",
+    audience: "For parents of neurodivergent children",
+    seoTitle: "MOEx: a quiz for parents of neurodivergent kids",
+    url: "ilovemoe.com",
+    schemaType: "WebApplication",
+    moment:
+      "A diagnosis arrives, and then come months of phone calls, waitlists, and no map for what your child actually needs.",
+    solution:
+      "A few questions point to which of six profiles fits your child, what helps them, and the right questions to ask any provider before you commit.",
+    why: "The systems that diagnose your child are not built to hand you a plain map afterward. We are.",
+    fieldNote:
+      "ABA is one of the most fraud-exposed categories in children's services. Families wait months for a diagnosis, then pay thousands, often with no clear way to tell a careful provider from a predatory one. MOEx is a free first step: understand your child and learn the right questions before anyone asks for a deposit. It is the tipping point of a larger free-resource project, not the end of it.",
+    faqs: [
+      {
+        q: "What does the MOEx quiz do?",
+        a: "A few questions point to which of six profiles fits your child, what helps them, and the questions to ask any provider.",
+      },
+      {
+        q: "Is the quiz a diagnosis?",
+        a: "No. It is a free first step to understand your child and prepare your questions. A diagnosis comes from a qualified provider.",
+      },
+    ],
+  },
+
+  // ── Help nearby ───────────────────────────────────────
+  {
+    slug: "shepherd-flagstaff",
+    name: "Shepherd Flagstaff",
+    shelf: "help",
+    kind: "Flagstaff, Arizona",
+    description:
+      "Food, shelter, money help and health care, all in one place.",
+    audience: "For people in Flagstaff",
+    seoTitle: "Shepherd Flagstaff: free local help",
+    url: "shepherdflagstaff.com",
+    schemaType: "WebApplication",
+    moment:
+      "When you need help in Flagstaff, the hardest part is often just knowing where to start.",
+    solution:
+      "Every free local resource in one place. Food, shelter, money help, and health care, each one current and ready to call.",
+    why: "A search engine sells the top spot to whoever pays. This list answers to the town, not to advertisers.",
+    fieldNote:
+      "As benefits like SNAP tighten, the help that remains gets harder to find, and the top search results are often whoever paid to be there. This is a plain list of what is actually available in town, each entry carrying the date it was last checked. No ranking for sale.",
+    faqs: [
+      {
+        q: "What kinds of help are listed?",
+        a: "Food, shelter, money help and health care in Flagstaff, Arizona.",
+      },
+      {
+        q: "How current is the list?",
+        a: "Each entry carries the date it was last checked.",
+      },
+    ],
+  },
+
+  // ── Read and explore ──────────────────────────────────
+  {
+    slug: "free-constitution",
     name: "Free Constitution",
-    audience: "The founding documents",
-    category: "civic",
-    icon: "building-bank",
+    shelf: "explore",
+    kind: "Read",
     description:
       "The founding documents in full, searchable and in plain order.",
+    audience: "For anyone curious what they say",
+    seoTitle: "Free Constitution: read the founding documents",
+    url: "freeconstitution.org",
+    schemaType: "WebApplication",
     moment:
       "The founding documents shape a lot of arguments, and almost no one has actually sat down and read them.",
     solution:
       "The full text, searchable and in plain order, so you can find a passage and read what it really says for yourself.",
     why: "The text stands on its own here. You read the documents and decide what they say, with nothing steering you.",
-    tags: [
-      { icon: "file-text", label: "Full text" },
-      { icon: "search", label: "Searchable" },
-      { icon: "list-numbers", label: "Plain order" },
+    faqs: [
+      {
+        q: "What is on Free Constitution?",
+        a: "The founding documents in full, searchable and in plain order.",
+      },
+      {
+        q: "Does it include commentary?",
+        a: "No. The text stands on its own so you can read it and decide what it says.",
+      },
     ],
-    url: "freeconstitution.org",
-    status: "live",
   },
   {
-    name: "Shepherd Flagstaff",
-    audience: "Local help",
-    category: "wellbeing",
-    icon: "map-2",
-    description:
-      "Every free local resource gathered in one place: food, shelter, money help, health care.",
-    moment:
-      "When you need help in Flagstaff, the hardest part is often just knowing where to start.",
-    solution:
-      "Every free local resource in one place. Food, shelter, money help, health care, and crisis lines, each one current and ready to call.",
-    why: "A search engine sells the top spot to whoever pays. This list answers to the town, not to advertisers.",
-    fieldNote:
-      "As benefits like SNAP tighten, the help that remains gets harder to find, and the top search results are often whoever paid to be there. This is a plain list of what is actually available in town, each entry carrying the date it was last checked. No ranking for sale.",
-    tags: [
-      { icon: "basket", label: "Food & shelter" },
-      { icon: "heart-handshake", label: "Health care" },
-    ],
-    url: "shepherdflagstaff.com",
-    status: "live",
-    urgent: {
-      icon: "alert-triangle",
-      text: "In crisis right now? Connect to a live line.",
-      cta: "Crisis lines",
-      href: "shepherdflagstaff.com",
-    },
-  },
-  {
+    slug: "numbers-world",
     name: "Numbers World",
-    audience: "Pythagorean numerology",
-    category: "discovery",
-    icon: "numbers",
+    shelf: "explore",
+    kind: "Explore",
     description:
-      "Build your birth chart, explore the nine numbers, decode any date. The whole system, sourced and explained.",
+      "Build your birth chart, explore the nine numbers and decode any date. The whole Pythagorean system, sourced.",
+    audience: "For the curious",
+    seoTitle: "Numbers World: Pythagorean numerology, explained",
+    url: "numbersworld.org",
+    schemaType: "WebApplication",
     moment:
       "You look up numerology and land in a maze of pop-ups, paywalls, and vague one-liners designed to keep you clicking.",
     solution:
@@ -217,60 +336,105 @@ export const TOOLS: Tool[] = [
     why: "Most numerology sites are built to sell readings. This one is built to teach you the system so you can read it yourself.",
     fieldNote:
       "No systemic issue here. Just a subject people are curious about, buried under ad-heavy sites that gate the interesting parts behind paywalls. We built a cleaner room for it.",
-    tags: [
-      { icon: "chart-dots-3", label: "Birth chart" },
-      { icon: "compass", label: "Nine numbers" },
-      { icon: "calendar-event", label: "Date decoder" },
+    faqs: [
+      {
+        q: "Which numerology system does it use?",
+        a: "The Pythagorean system, with the reasoning shown at each step.",
+      },
+      {
+        q: "Is anything behind a paywall?",
+        a: "No. Nothing is gated, and there are no ads.",
+      },
     ],
-    url: "numbersworld.org",
-    status: "live",
+  },
+
+  // ── Share what you know ───────────────────────────────
+  {
+    slug: "sherwood-digital",
+    name: "Sherwood Digital",
+    shelf: "share",
+    kind: "Publish free",
+    description:
+      "We help you turn what you know into a book, podcast or course. It costs you nothing.",
+    audience:
+      "For people with something worth sharing and no budget to publish it",
+    seoTitle: "Sherwood Digital: publish a book or podcast free",
+    url: "sherwooddigital.org",
+    schemaType: "Organization",
+    moment:
+      "You know something worth sharing, and publishing it costs thousands of dollars you do not have.",
+    solution:
+      "We turn what you know into a book, a podcast, a course or a shop, and we do the technical work with you. It is free to you.",
+    why: "Publishing services are priced for people who already have money. Sherwood Digital is built to be free to the people it works with, and nothing you make ends up behind a subscription.",
+    faqs: [
+      {
+        q: "What can I make with Sherwood Digital?",
+        a: "A book, a podcast, a course or a shop.",
+      },
+      {
+        q: "Does it cost anything?",
+        a: "No. It is free to the people we work with, and what you make is not locked behind a subscription.",
+      },
+    ],
   },
 ];
+
+export function getTool(slug: string): Tool | undefined {
+  return TOOLS.find((t) => t.slug === slug);
+}
+
+export function toolsOnShelf(id: ShelfId): Tool[] {
+  return TOOLS.filter((t) => t.shelf === id);
+}
+
+/** Projects the team is building. Nothing to open yet, so no links. */
+export type ProjectKind = "software" | "directory";
+
+export type Project = {
+  name: string;
+  hook: string;
+  kind: ProjectKind;
+};
 
 export const PROJECTS: Project[] = [
   {
     name: "Made in Flagstaff",
     hook: "Locally owned kitchens, every dish broken down by ingredient and allergen.",
     kind: "directory",
-    stage: "building",
   },
   {
     name: "NeighborTable",
     hook: "See what a neighbor needs, send it, and watch it land.",
     kind: "software",
-    stage: "building",
   },
   {
     name: "Bless Americans",
     hook: "One link gathers a blessing from everyone who loves them, woven into a single video to keep.",
     kind: "software",
-    stage: "building",
   },
   {
     name: "First People's Library",
     hook: "An index of what Native nations publish about themselves, linking out rather than retelling.",
     kind: "directory",
-    stage: "queued",
   },
 ];
 
-export type FaqItem = {
-  q: string;
-  a: string;
-};
-
 /** Plain answers in the commons voice. Edit freely when forking. */
-export const FAQ: FaqItem[] = [
+export const FAQ: Faq[] = [
+  {
+    q: "What is Hope for Americans?",
+    a: "A collection of free websites for everyday life in America. Each one has its own purpose and its own address. All of them are free and none has ads.",
+  },
   {
     q: "Who builds these?",
-    a: "A small group of people in Flagstaff who believe the skills they were given were never meant to stay locked away for pay alone. We have built for large companies and for the shops down the street, and we wanted that same craft put toward something a town can keep.",
+    a: "A small group of volunteers who believe the skills they were given were never meant to stay locked away for pay alone. We have built for large companies and for the shops down the street, and we wanted that same craft put toward something a community can keep.",
   },
   {
     q: "How do you choose what to build next?",
-    a: "We watch for the places where people keep hitting the same wall, then build the tool that clears it. Each one carries a note on why it exists.",
+    a: "We watch for the places where people keep hitting the same wall, then build the site that clears it. Each one carries a note on why it exists.",
   },
   {
     q: "How is this paid for?",
-    a: "By the people who find a tool worth keeping. We do not run ads and we do not sell what we learn about you, so support from the people we build for is what keeps the work going.",
+    a: "By the people who find a site worth keeping. We do not run ads and we do not sell what we learn about you, so support from the people we build for is what keeps the work going.",
   },
 ];

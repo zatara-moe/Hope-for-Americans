@@ -1,18 +1,12 @@
 import { ImageResponse } from "next/og";
 import { SITE_NAME, SITE_TAGLINE } from "@/data/site";
-import { TOWN } from "@/data/tools";
 
 export const runtime = "edge";
 export const alt = `${SITE_NAME}, ${SITE_TAGLINE}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const PROMISES = [
-  "Free always",
-  "Private by design",
-  "Yours to keep",
-  "Community-governed",
-];
+const PROMISES = ["Free always", "No ads", "Nothing sold"];
 
 export default function OgImage() {
   return new ImageResponse(
@@ -110,7 +104,7 @@ export default function OgImage() {
               color: "#5E7278",
             }}
           >
-            {TOWN}
+            hopeforamericans.net
           </div>
         </div>
       </div>

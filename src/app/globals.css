@@ -4,37 +4,42 @@
 
 :root {
   color-scheme: light;
-  /* Supplied directly now that fonts load from @fontsource rather than
-     next/font, which used to inject these variables itself. */
   --font-dm-sans: "DM Sans";
   --font-mono: "JetBrains Mono";
 }
 
+/* Text size. Every size on the site is in rem, so these three steps scale
+   the whole page. Standard is 17px, not the browser default of 16px. */
 html {
+  font-size: 106.25%;
   scroll-behavior: smooth;
+}
+html.t2 {
+  font-size: 118.75%;
+}
+html.t3 {
+  font-size: 137.5%;
 }
 
 body {
   background: #F6F8F8;
   color: #1A2B30;
+  line-height: 1.65;
+  /* A little extra space between letters helps dyslexic readers. */
+  letter-spacing: 0.01em;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-* {
-  letter-spacing: -0.016em;
+h1,
+h2 {
+  text-wrap: balance;
 }
 
 :focus-visible {
-  outline: 3px solid #9cc0e8;
-  outline-offset: 2px;
+  outline: 3px solid #2A6475;
+  outline-offset: 3px;
   border-radius: 6px;
-}
-
-@keyframes hfapop {
-  0% { transform: scale(0.8); }
-  55% { transform: scale(1.18); }
-  100% { transform: scale(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -45,24 +50,4 @@ body {
     transition: none !important;
     scroll-behavior: auto !important;
   }
-}
-
-.ti {
-  font-size: inherit;
-  line-height: 1;
-}
-
-@keyframes hfaslideup {
-  from { transform: translateY(100%); }
-  to { transform: translateY(0); }
-}
-
-@keyframes hfafade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes hfapopin {
-  from { opacity: 0; transform: scale(0.96); }
-  to { opacity: 1; transform: scale(1); }
 }

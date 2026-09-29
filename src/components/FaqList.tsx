@@ -1,39 +1,22 @@
-"use client";
+import type { Faq } from "@/data/tools";
 
-import { useState } from "react";
-import { FAQ } from "@/data/tools";
-
-export function FaqList() {
-  const [open, setOpen] = useState<number>(0);
-
+/**
+ * Every answer is in the page HTML, so search engines and AI tools can read
+ * all of them. The browser opens and closes them with no script.
+ */
+export function FaqList({ items, openFirst = true }: { items: Faq[]; openFirst?: boolean }) {
   return (
-    <div>
-      {FAQ.map((item, i) => {
-        const isOpen = open === i;
-        return (
-          <div key={item.q} className="border-b border-hairline">
-            <button
-              type="button"
-              onClick={() => setOpen(isOpen ? -1 : i)}
-              aria-expanded={isOpen}
-              className="flex w-full items-center justify-between gap-[14px] py-[18px] text-left text-[16px] font-medium text-ink transition-colors hover:text-navy"
-            >
-              <span>{item.q}</span>
-              <i
-                className={`ti ti-chevron-down shrink-0 text-[20px] text-ink-3 transition-transform duration-200 ${
-                  isOpen ? "rotate-180" : ""
-                }`}
-                aria-hidden="true"
-              />
-            </button>
-            {isOpen && (
-              <p className="pb-[18px] text-[15px] leading-[1.6] text-ink-2">
-                {item.a}
-              </p>
-            )}
-          </div>
-        );
-      })}
+    <div className="max-w-[70ch]">
+      {items.map((item, i) => (
+        <details key={item.q} open={openFirst && i === 0} className="group border-b border-hairline">
+          <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden">
+            <span>{item.q}</span>
+            <span aria-hidden="true" className="shrink-0 text-2xl leading-none text-ink-3 group-open:hidden">+</span>
+            <span aria-hidden="true" className="hidden shrink-0 text-2xl leading-none text-ink-3 group-open:inline">&minus;</span>
+          </summary>
+          <p className="pb-4 text-base leading-relaxed text-ink-2">{item.a}</p>
+        </details>
+      ))}
     </div>
   );
 }

@@ -16,7 +16,7 @@ export default {
         // ── ink (Sherwood teal-tinted ink) ──
         ink: "#1A2B30",
         "ink-2": "#3A4E54",
-        "ink-3": "#5E7278",
+        "ink-3": "#4F646A",
         // ── navy token retargeted to Sherwood teal (kept as `navy` so components need no edits) ──
         navy: "#2A6475",
         "navy-deep": "#1D4E5C",
@@ -25,12 +25,8 @@ export default {
         brand: "#2A6475",
         "brand-deep": "#1D4E5C",
         "brand-tint": "#EEF5F7",
-        // ── flag red: held in reserve (crisis only) ──
+        // ── flag red: reserved for the MOEx wordmark "x" only ──
         flag: "#b11226",
-        "flag-deep": "#9c1020",
-        "flag-soft": "#fbeef0",
-        "flag-line": "#f2d4d8",
-        "flag-ink": "#7a1420",
         // ── accents retained for any legacy surfaces ──
         gold: "#b8924a",
         "gold-soft": "#f3e9d2",
@@ -56,31 +52,6 @@ export default {
         "card-lift":
           "0 2px 4px rgba(26,43,48,0.04), 0 14px 32px rgba(42,100,117,0.10)",
         cta: "0 1px 2px rgba(42,100,117,0.25), inset 0 1px 0 rgba(255,255,255,0.12)",
-      },
-      letterSpacing: {
-        tightest: "-0.04em",
-      },
-      keyframes: {
-        livepulse: {
-          "0%": { boxShadow: "0 0 0 0 rgba(35,164,85,0.5)" },
-          "70%": { boxShadow: "0 0 0 6px rgba(35,164,85,0)" },
-          "100%": { boxShadow: "0 0 0 0 rgba(35,164,85,0)" },
-        },
-        hfafade: { from: { opacity: "0" }, to: { opacity: "1" } },
-        hfaslideup: {
-          from: { transform: "translateY(100%)" },
-          to: { transform: "translateY(0)" },
-        },
-        hfapop: {
-          from: { opacity: "0", transform: "scale(0.96)" },
-          to: { opacity: "1", transform: "scale(1)" },
-        },
-      },
-      animation: {
-        livepulse: "livepulse 2.2s infinite",
-        hfafade: "hfafade 0.25s ease",
-        hfaslideup: "hfaslideup 0.35s cubic-bezier(0.22,1,0.36,1)",
-        hfapop: "hfapop 0.25s ease",
       },
     },
   },

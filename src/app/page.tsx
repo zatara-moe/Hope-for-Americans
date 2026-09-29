@@ -1,90 +1,159 @@
 import Link from "next/link";
-import { ToolGrid } from "@/components/ToolGrid";
-import { ProjectCard } from "@/components/ProjectCard";
-import { SavedShell } from "@/components/SavedShell";
+import type { Metadata } from "next";
 import { SiteNav } from "@/components/SiteNav";
+import { Footer } from "@/components/Footer";
+import { ShelfSection } from "@/components/ShelfSection";
+import { ShelfIndex } from "@/components/ShelfIndex";
+import { ProjectCard } from "@/components/ProjectCard";
 import { FaqList } from "@/components/FaqList";
-import { TOOLS, PROJECTS, TOWN, STATE } from "@/data/tools";
-import { SITE_SUMMARY } from "@/data/site";
+import { JsonLd } from "@/components/JsonLd";
+import { SHELVES, PROJECTS, FAQ } from "@/data/tools";
+import {
+  SITE_NAME,
+  SITE_TAGLINE,
+  SITE_DESCRIPTION,
+  buildHomeData,
+} from "@/data/site";
 
-const liveCount = TOOLS.filter((t) => t.status === "live").length;
+const fullTitle = `${SITE_NAME}, free websites for everyday life`;
+
+export const metadata: Metadata = {
+  title: { absolute: fullTitle },
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title: fullTitle,
+    description: SITE_DESCRIPTION,
+    url: "/",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: fullTitle,
+    description: SITE_DESCRIPTION,
+  },
+};
+
+/** "Not sure where to start?" picks. Each one jumps to a shelf. */
+const PICKS: { label: string; shelf: string }[] = [
+  { label: "I want to read or pray", shelf: "faith" },
+  { label: "I'm raising a child", shelf: "family" },
+  { label: "I need help nearby", shelf: "help" },
+  { label: "I'm curious", shelf: "explore" },
+  { label: "I have something to share", shelf: "share" },
+];
 
 export default function Home() {
   return (
     <div id="top" className="min-h-screen bg-sand">
+      <JsonLd data={buildHomeData()} />
       <SiteNav />
 
-      <main className="mx-auto max-w-3xl px-[22px] pb-24 sm:pb-12">
-        <header className="pb-8 pt-10 sm:pb-12 sm:pt-14">
-          <h1 className="mb-[14px] max-w-[22ch] text-[32px] font-bold leading-[1.08] tracking-tightest text-ink sm:text-[40px] lg:text-[44px]">
-            The handy neighbors who build things for your town.
+      <main className="mx-auto max-w-5xl px-[22px] pb-16">
+        <section aria-labelledby="hero" className="grid gap-4 pb-8 pt-10 sm:pt-14">
+          <h1
+            id="hero"
+            className="max-w-[16ch] text-[2.4rem] font-bold leading-[1.08] tracking-[-0.02em] text-ink sm:text-5xl"
+          >
+            {SITE_TAGLINE}
           </h1>
-          <p className="max-w-[54ch] text-[16px] leading-[1.6] text-ink-2 sm:text-[18px]">
-            A small team building the tools a town actually needs, free for the people who need them.
+          <p className="max-w-[58ch] text-lg leading-relaxed text-ink-2">
+            Hope for Americans is a collection of free websites. Read the Bible,
+            learn your faith, pray, raise a family, find help nearby or share
+            what you know. None of them has ads.
           </p>
-          <p className="sr-only">{SITE_SUMMARY}</p>
-        </header>
+          <p className="font-semibold text-navy-deep">
+            Free always. No ads. We never sell your information.
+          </p>
+        </section>
 
-        <section id="open-now" aria-labelledby="open-now-label" className="scroll-mt-24">
-          <div className="flex items-center gap-2 pb-[14px]">
-            <span className="h-[7px] w-[7px] rounded-full bg-live-dot" aria-hidden="true" />
-            <h2 id="open-now-label" className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-ink-3">
-              Live now · {liveCount} tools · open or save any one
-            </h2>
+        <section
+          aria-label="Where to start"
+          className="grid gap-4 pb-10 md:grid-cols-2"
+        >
+          <div className="grid content-start gap-3 rounded-tile border border-hairline bg-white p-5">
+            <h2 className="text-xl font-bold text-ink">I know what I want</h2>
+            <p className="text-base text-ink-2">
+              Every site is on a shelf below, grouped by what you want to do.
+            </p>
+            <a
+              href="#shelves"
+              className="inline-flex min-h-[44px] w-max items-center rounded-full bg-navy px-5 text-base font-semibold text-white hover:bg-navy-deep"
+            >
+              Browse the shelves
+            </a>
           </div>
-          <div className="pb-[40px]">
-            <ToolGrid tools={TOOLS} />
+          <div className="grid content-start gap-3 rounded-tile border border-hairline bg-white p-5">
+            <h2 className="text-xl font-bold text-ink">Not sure where to start?</h2>
+            <p className="text-base text-ink-2">
+              Pick the one that sounds closest. It takes you to that shelf.
+            </p>
+            <ul className="flex flex-wrap gap-2">
+              {PICKS.map((p) => (
+                <li key={p.shelf}>
+                  <a
+                    href={`#shelf-${p.shelf}`}
+                    className="inline-flex min-h-[44px] items-center rounded-full border-[1.5px] border-navy bg-white px-4 text-base font-semibold text-navy-deep hover:bg-brand-tint"
+                  >
+                    {p.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
-        <section id="build-next" aria-labelledby="build-next-label" className="scroll-mt-24">
-          <div className="pb-[14px]">
-            <h2 id="build-next-label" className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-ink-3">
-              What the team is building
-            </h2>
+        <div id="shelves" className="grid scroll-mt-6 gap-9 lg:grid-cols-[200px_minmax(0,1fr)]">
+          <ShelfIndex shelves={SHELVES} />
+          <div className="grid min-w-0 gap-10">
+            {SHELVES.map((shelf) => (
+              <ShelfSection key={shelf.id} shelf={shelf} />
+            ))}
+
+            <details className="group">
+              <summary className="flex min-h-[44px] cursor-pointer list-none items-center gap-2 text-lg font-semibold text-ink-2 [&::-webkit-details-marker]:hidden">
+                <span aria-hidden="true" className="text-2xl leading-none group-open:hidden">+</span>
+                <span aria-hidden="true" className="hidden text-2xl leading-none group-open:inline">&minus;</span>
+                What we&apos;re building next ({PROJECTS.length})
+              </summary>
+              <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+                {PROJECTS.map((p) => (
+                  <ProjectCard key={p.name} project={p} />
+                ))}
+              </ul>
+            </details>
           </div>
-          <div className="grid grid-cols-1 items-stretch gap-[14px] pb-[40px] sm:grid-cols-2 sm:gap-5">
-            {PROJECTS.map((project) => (<ProjectCard key={project.name} project={project} />))}
-          </div>
+        </div>
+
+        <section id="questions" aria-labelledby="questions-h" className="scroll-mt-6 pt-14">
+          <h2 id="questions-h" className="mb-2 text-2xl font-bold text-ink">
+            Questions
+          </h2>
+          <FaqList items={FAQ} />
         </section>
 
-        <section id="questions" aria-labelledby="questions-label" className="scroll-mt-24">
-          <div className="pb-[8px]">
-            <h2 id="questions-label" className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-ink-3">
-              Questions, answered
-            </h2>
-          </div>
-          <div className="pb-[40px]">
-            <FaqList />
-          </div>
-        </section>
-
-        <section id="support" className="scroll-mt-24">
-          <div className="rounded-[16px] bg-navy p-[26px] shadow-[0_4px_16px_rgba(27,42,86,0.12)] sm:p-8">
-            <p className="text-[18px] font-bold leading-[1.3] tracking-tightest text-white">
+        <section id="support" className="scroll-mt-6 pt-12">
+          <div className="rounded-tile bg-navy p-6 sm:p-8">
+            <h2 className="text-xl font-bold leading-snug text-white">
               If one earns a place in your life, you can support it.
+            </h2>
+            <p className="mt-2 max-w-[52ch] text-base leading-relaxed text-[#DCEBEF]">
+              We don&apos;t run on ads or sell what we learn about you. Support
+              keeps every site free for the next person.
             </p>
-            <p className="mt-[8px] max-w-[52ch] text-[14px] leading-[1.55] text-[#C9DEE3] sm:text-[15px]">
-              We don&apos;t run on ads or sell what we learn about you. The tools are funded by the people who find them worth keeping.
-            </p>
-            <Link href="/how-we-work" className="mt-[18px] inline-flex h-[46px] items-center rounded-full border-[1.5px] border-white px-[24px] text-[15px] font-bold text-white transition-colors hover:bg-[rgba(255,255,255,0.1)]">
+            <Link
+              href="/how-we-work"
+              className="mt-5 inline-flex min-h-[46px] items-center rounded-full border-[1.5px] border-white px-6 text-base font-bold text-white hover:bg-white/10"
+            >
               How we work
             </Link>
           </div>
         </section>
       </main>
 
-      <footer className="bg-ink">
-        <div className="mx-auto max-w-3xl px-[22px] py-[30px] pb-[110px] sm:pb-[30px]">
-          <p className="mb-[6px] text-[14px] font-semibold text-white">Built for people, by people.</p>
-          <p className="mb-[16px] text-[13px] text-[#B9C6C9]">Made with <span className="text-moe-red">&#9829;</span> in {TOWN}</p>
-          <div className="mb-[16px] h-px bg-[#2A3E44]" />
-          <span className="font-mono text-[11px] tracking-[0.04em] text-[#B9C6C9]">Hope for Americans &middot; {TOWN}, {STATE}</span>
-          <p className="mt-[10px] font-mono text-[11px] tracking-[0.04em] text-[#7A8C91]">A Sherwood Digital program</p>
-        </div>
-      </footer>
-
-      <SavedShell />
+      <Footer />
     </div>
   );
 }

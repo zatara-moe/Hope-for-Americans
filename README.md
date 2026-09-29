@@ -1,14 +1,14 @@
 # Hope for Americans
 
-The umbrella library for the HfA tools. A mobile-first Next.js 15 app: a calm, warm shelf of free community-built resources from Flagstaff, with a section where the community votes on what gets built next.
+The umbrella library for the HfA tools. A mobile-first Next.js 15 app: a calm set of shelves of free websites, one page per website, no ads and no accounts.
 
 ## Stack
 
 - Next.js 15 (App Router), TypeScript strict
 - Tailwind CSS with a custom warm-tactile token system
 - DM Sans via `next/font`
-- Tabler Icons via CDN
-- Zero client JS beyond React hydration; the page is fully static
+- Inline SVG icons
+- Static pages; the only client code is the text size control and the shelf index
 
 ## Run it
 
@@ -23,70 +23,48 @@ Open http://localhost:3000
 
 Everything that changes lives in one file: `src/data/tools.ts`.
 
-- `TOOLS` is the live shelf. Each card is one object: name, pill (category), problem, solution, url, accent color, status. The card sells the tool in three beats: the problem the visitor recognizes, the name as the answer, and the solution. The accent color drives the kicker, dot, hover border, and save button.
-- `NEXT_PROJECTS` is the vote section.
-- `TOWN` and `STATE` drive the copy. Change `TOWN` to fork the library to a new community.
+- `SHELVES` are the five groups on the home page (Faith, Family, Help nearby, Read and explore, Share what you know). Each has a plain one-sentence description.
+- `TOOLS` are the websites. Each is one object: name, `shelf`, a short `kind` label, a plain `description`, an `audience` line, the address, and the copy for its own page (`moment`, `solution`, `why`, optional `fieldNote`, and `faqs`). `also` adds a second link, such as the Spanish edition.
+- `PROJECTS` are the "What we're building next" list. They have no links until there is something to open.
+- `FAQ` is the home page question list.
+- `TOWN` and `STATE` drive some copy. Change them to fork the library.
 
-To add a tool, add one object to `TOOLS`. To rebrand a card, change its `accent`. No component edits needed.
+To add a website, add one object to `TOOLS`. The tile, its page at `/tools/<slug>`, the sitemap, the structured data and the FAQ schema all update.
 
-## Saved tools
+## Layout
 
-The bookmark on each card saves it to the browser via `localStorage` (key `hfa-saved`), so saves persist across visits with no account.
+- The home page opens with two doors: "I know what I want" and "Not sure where to start?" (five plain choices that jump to a shelf).
+- Below are the shelves. Each shelf is a heading, one sentence and a group of tiles. Each tile has one main action: the whole tile opens the site in a new tab, and says so. Two small links sit above it: the page about the site on this hub, and an optional second door.
+- On wide screens a sticky shelf index sits beside the shelves and marks where you are. Phones do not get it, so there is one navigation system per screen size.
+- The menu is three plain links on a second row. Nothing hides behind a menu button and nothing sticks to the screen on a phone.
+- A banner under the menu holds the text size control (three steps, saved in the browser).
+- There is no Save feature.
 
-- On mobile, the Saved tab in the bottom bar shows a live count and opens a slide-up panel listing saved tools, each with an Open button and a remove (x) button, plus an empty state.
-- On desktop, a Saved item in the top nav (with count) opens the same panel.
-- `SaveButton`, `SavedShell`, and `SavedNavButton` are the only client components; everything else is static. They stay in sync through the `hfa-saved-changed` and `hfa-open-saved` window events, so no global state library is needed.
+## Accessibility and neurodivergent-friendly choices
 
-Components:
-
-- `src/components/ToolCard.tsx` — the live-shelf card (accent stripe, icon chip, hover lift, the MOE superscript-x mark)
-- `src/components/VoteCard.tsx` — the next-project card with the vote bar
-- `src/app/page.tsx` — assembles nav, hero, shelf, vote, trust, footer
-- `src/app/globals.css` — base layer, global tracking, focus rings, reduced-motion
-- `tailwind.config.ts` — the full token system (colors, radii, shadows)
-
-## Responsive layout
-
-The app is a real web app across all sizes, not a phone view stretched out:
-
-- Mobile (`< 640px`): single-column cards, full width, with a fixed bottom tab bar (Home, Saved, Vote, Support).
-- Tablet and desktop (`>= 640px`): two-column card grid in a centered `max-w-5xl` container, larger hero type, and the bottom bar is hidden.
-- Desktop (`>= 768px`): the top nav shows section links (Tools, What's next, About) plus the Support pill.
-
-Cards stretch to equal height within a grid row, so uneven hook lengths still line up. The bottom tab bar respects `env(safe-area-inset-bottom)` for notched phones, and mobile content has extra bottom padding so the bar never covers it.
-
-## Design
-
-Warm editorial system with per-tool accent color, grafted with the strongest experiential moves from the earlier v12.1 system:
-
-- A trust bar under the nav (`No ads · No tracking · No subscriptions · Community-governed`) states the promise up front.
-- Mono labels (DM Mono) for section headers, URLs, and the live count signal precision without adding color.
-- The Support CTA inverts the hierarchy: every other action is solid, but Support is pale with a gold trim that asks rather than demands. Gold (`#b8924a`) appears only on Support, nowhere else.
-- Cards stretch to equal height in the grid so rows stay aligned regardless of copy length.
+- All sizes are in `rem`, so the text size control scales the whole site. Standard is 17px.
+- Slight positive letter spacing, no negative tracking, no text under 12px.
+- One accent color. Shelves are told apart by icon and label, never by color alone.
+- Targets are at least 44px. Links that open a new tab say so in text.
+- No timers, no pulsing, no animation beyond a smooth scroll that reduced-motion turns off.
+- Icons are inline SVG, so nothing depends on an outside icon font.
+- FAQ answers use native `details`, so they work without script and every answer is in the page HTML.
 
 ## Search and AI engines (SEO and GEO)
 
-All discovery metadata lives in `src/data/site.ts`, the forkable single source. Update `SITE_URL` and the copy there when forking.
+All discovery metadata lives in `src/data/site.ts`.
 
-- Rich metadata in `layout.tsx`: title template, description, keywords, Open Graph, Twitter card, canonical, robots directives.
-- JSON-LD structured data renders in the page head: an `Organization` schema and an `ItemList` of every tool. This is what lets Google show rich results and lets AI engines (ChatGPT, Claude, Perplexity, Google AI Overviews) summarize the site accurately. The tool list is generated from `TOOLS`, so adding a tool updates the structured data automatically.
-- `sitemap.ts` and `robots.ts` are Next 15 native files; the build emits `/sitemap.xml` and `/robots.txt`. Crawlers, including AI crawlers, are allowed.
-- A plain-language `SITE_SUMMARY` is included as crawlable text so engines have readable prose, not only interactive cards.
-- All copy follows the voice: humanized, no em dashes, and stated as what each thing is rather than what it removes.
+- Every page sets its own canonical, Open Graph and Twitter tags through `pageMeta`. No page inherits another page's address.
+- Every website has a page at `/tools/<slug>` with its own title, description, plain answer, FAQ and breadcrumb.
+- JSON-LD: `Organization` (with Sherwood Digital as a sub-organization), `WebSite`, an `ItemList` of every site, `FAQPage` on the home page and each tool page, and `BreadcrumbList` on tool pages.
+- `sitemap.ts` lists the home page, every tool page and the two prose pages. `robots.ts` allows all crawlers, including AI crawlers.
+- `public/llms.txt` lists every website with a one-line description.
+- Hub and sites should link to each other. Each site can carry a footer line "A Hope for Americans website" that links here.
 
 ## Share image and Support
 
-- `opengraph-image.tsx` generates the 1200×630 link-preview card from code at build time, pulling the name, tagline, and promises from `site.ts`. It serves both Open Graph and Twitter previews, so forking a town updates the share card automatically. No image file to maintain.
-- `/support` is a real page explaining how the community-funded model works. The Support button (nav, mobile, and the dark block) points here. When a Stripe or Ko-fi link is ready, paste it into `SUPPORT_URL` in `site.ts` and the donation button activates everywhere; until then the page shows a calm "on the way" state rather than a dead link.
-
-## Accessibility floor
-
-- Visible keyboard focus on every interactive element (`:focus-visible` ring)
-- `prefers-reduced-motion` disables all lifts and transitions
-- Color never carries meaning alone: every accent pairs with a text label and an icon
-- Large tap targets (40px minimum on the nav action)
-- Semantic landmarks: `nav`, `header`, `section` with `aria-labelledby`, `footer`
-- Warm palette avoids harsh pure-black-on-white glare
+- `opengraph-image.tsx` generates the 1200x630 link-preview card from code at build time.
+- `/support` explains how the community-funded model works. Paste a Stripe or Ko-fi link into `SUPPORT_URL` in `site.ts` and the button activates.
 
 ## Deploy to Vercel
 
@@ -98,8 +76,6 @@ All discovery metadata lives in `src/data/site.ts`, the forkable single source. 
 
 ## Notes
 
-- The Bless Americans vote card shows "Coming soon" until its `hook` is filled in `src/data/tools.ts` (set `pending: false` and add the line).
-- The "Support" button currently anchors to the trust section. Wire it to a real support page or payment link when ready.
-- Vote bars are illustrative (`share` values in the data file). Wire to a real vote backend when ready.
+- The "Support" button on the home page leads to How we work. Wire it to a payment link when ready.
 
 Made with love in Flagstaff.

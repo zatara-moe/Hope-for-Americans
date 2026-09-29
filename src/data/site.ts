@@ -1,4 +1,5 @@
-import { TOWN, STATE, TOOLS } from "./tools";
+import type { Metadata } from "next";
+import { TOWN, STATE, TOOLS, FAQ, SHELVES, getTool, type Tool, type Faq } from "./tools";
 
 /** Change this when forking, and update the deploy domain. */
 export const SITE_URL = "https://hopeforamericans.net";
@@ -13,45 +14,102 @@ export const SUPPORT_URL = "";
 
 export const SITE_NAME = "Hope for Americans";
 
-export const SITE_TAGLINE = "We do the digging so you do not have to.";
+export const SITE_TAGLINE = "Free websites for everyday life.";
 
-export const SITE_DESCRIPTION = `Free, community funded tools for everyday life in northern Arizona. Free always, private by design, and yours to keep.`;
+export const SITE_DESCRIPTION =
+  "Free websites to read Scripture, learn the Lutheran faith, pray, raise a family, find local help and share what you know. No ads, and nothing sold.";
 
 /** A plain, crawlable summary AI engines and search can lift directly. */
-export const SITE_SUMMARY = `${SITE_NAME} builds free digital tools for everyday life in ${TOWN}, ${STATE}. The collection includes a reader for new mothers, a guide for parents of neurodivergent children, an ad free Bible reader, a plain reader for the founding documents, a group video blessing tool, and a directory of free local resources. Every tool is free always, funded by the community, and built to stay simple and private.`;
+export const SITE_SUMMARY = `${SITE_NAME} is a collection of free websites for everyday life in America. The collection includes a free Bible reader, a Small Catechism study site with a Spanish edition, a digital Lutheran worshiping community, a reader for new mothers, a guide for parents of neurodivergent children, a directory of free local resources in ${TOWN}, ${STATE}, a plain reader for the founding documents, a numerology site, and free publishing help. Every site is free and has no ads.`;
 
 export const SITE_KEYWORDS = [
-  "free community tools",
-  `${TOWN} ${STATE}`,
-  "free local resources",
-  "civic technology",
-  "ad free Bible reader",
+  "free websites",
+  "free Bible reader no ads",
+  "Small Catechism study",
+  "Lutheran daily prayer",
   "help for new mothers",
   "support for neurodivergent children",
+  "free local resources Flagstaff",
   "founding documents reader",
-  "group video blessing",
-  "community funded software",
+  "free publishing help",
+  "ad free websites",
 ];
 
-/** JSON-LD: Organization + the full list of tools, for rich results and GEO. */
-export function buildStructuredData() {
+/** Canonical, Open Graph and Twitter tags for one page. */
+export function pageMeta({
+  title,
+  description,
+  path,
+}: {
+  title: string;
+  description: string;
+  path: string;
+}): Metadata {
+  const full = `${title} · ${SITE_NAME}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "website",
+      siteName: SITE_NAME,
+      title: full,
+      description,
+      url: path,
+      locale: "en_US",
+    },
+    twitter: { card: "summary_large_image", title: full, description },
+  };
+}
+
+const ORG_ID = `${SITE_URL}/#organization`;
+
+function toolEntity(tool: Tool) {
+  const base = {
+    "@type": tool.schemaType,
+    name: tool.name + (tool.wordmarkX ? "x" : ""),
+    url: `https://${tool.url}`,
+    description: tool.description,
+  };
+  if (tool.schemaType === "WebApplication") {
+    return {
+      ...base,
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Web",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    };
+  }
+  return base;
+}
+
+/** FAQPage schema from a list of questions. */
+export function buildFaqSchema(faqs: Faq[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+}
+
+/** JSON-LD for the home page: organization, website, tool list, FAQ. */
+export function buildHomeData() {
   const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "@id": `${SITE_URL}/#organization`,
+    "@id": ORG_ID,
     name: SITE_NAME,
     url: SITE_URL,
     description: SITE_SUMMARY,
-    // Sherwood Digital is the 501(c)(3) parent. Declaring the relationship in
-    // both directions (subOrganization there, parentOrganization here) lets the
-    // sibling domains resolve to one organization rather than unrelated sites.
-    parentOrganization: {
+    // Sherwood Digital is one of the projects under Hope for Americans.
+    subOrganization: {
       "@type": "Organization",
-      "@id": "https://sherwooddigital.org/#organization",
       name: "Sherwood Digital",
       url: "https://sherwooddigital.org",
     },
-    sameAs: ["https://sherwooddigital.org"],
     foundingLocation: {
       "@type": "Place",
       address: {
@@ -61,33 +119,63 @@ export function buildStructuredData() {
         addressCountry: "US",
       },
     },
-    areaServed: { "@type": "City", name: TOWN },
-    nonprofitStatus: "Community funded",
+    areaServed: { "@type": "Country", name: "United States" },
+  };
+
+  const website = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: SITE_NAME,
+    url: SITE_URL,
+    description: SITE_DESCRIPTION,
+    publisher: { "@id": ORG_ID },
+    inLanguage: "en-US",
   };
 
   const itemList = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: `${SITE_NAME} tools`,
-    description: `Free tools built for ${TOWN}, ${STATE}.`,
+    name: `${SITE_NAME} websites`,
     itemListElement: TOOLS.map((tool, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      item: {
-        "@type": "WebApplication",
-        name: tool.name + (tool.wordmarkX ? "x" : ""),
-        applicationCategory: "UtilitiesApplication",
-        operatingSystem: "Web",
-        url: `https://${tool.url}`,
-        description: tool.solution,
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "USD",
-        },
-      },
+      url: `${SITE_URL}/tools/${tool.slug}`,
+      item: toolEntity(tool),
     })),
   };
 
-  return [organization, itemList];
+  return [organization, website, itemList, buildFaqSchema(FAQ)];
 }
+
+/** JSON-LD for one tool page: breadcrumb, the site itself, its FAQ. */
+export function buildToolData(tool: Tool) {
+  const shelf = SHELVES.find((s) => s.id === tool.shelf);
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: SITE_NAME, item: SITE_URL },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: shelf?.title ?? "Websites",
+        item: `${SITE_URL}/#shelf-${tool.shelf}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: tool.name + (tool.wordmarkX ? "x" : ""),
+        item: `${SITE_URL}/tools/${tool.slug}`,
+      },
+    ],
+  };
+  const entity = {
+    "@context": "https://schema.org",
+    ...toolEntity(tool),
+    isPartOf: { "@id": ORG_ID },
+  };
+  return [breadcrumb, entity, buildFaqSchema(tool.faqs)];
+}
+
+export { getTool };
