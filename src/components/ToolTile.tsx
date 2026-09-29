@@ -13,14 +13,18 @@ export function ToolTile({ tool }: { tool: Tool }) {
   return (
     <li className="grid gap-4 p-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-8">
       <div className="min-w-0">
-        <p className="mb-1 text-base font-semibold text-brand-deep">{tool.kind}</p>
         <h3 className="mb-1 text-xl font-bold leading-tight text-ink">
           <Wordmark tool={tool} />
         </h3>
         <p className="max-w-[60ch] text-base leading-relaxed text-ink-2">
           {tool.description}
         </p>
-        <p className="mt-1 text-base text-ink-3">{tool.audience}</p>
+        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="inline-flex items-center rounded-chip bg-stone px-2 py-[2px] text-xs font-semibold text-ink-3">
+            {tool.kind}
+          </span>
+          <p className="text-base text-ink-3">{tool.audience}</p>
+        </div>
       </div>
 
       <div className="grid gap-1">
@@ -38,7 +42,7 @@ export function ToolTile({ tool }: { tool: Tool }) {
           <Link
             href={`/tools/${tool.slug}`}
             aria-label={`About ${tool.name}${tool.wordmarkX ? "x" : ""}`}
-            className="inline-flex min-h-[44px] items-center text-base font-semibold text-navy-deep underline underline-offset-2"
+            className="inline-flex min-h-[44px] items-center rounded-full border border-hairline px-4 text-base font-semibold text-navy-deep md:border-0 md:px-0 md:underline md:underline-offset-2"
           >
             About this site
           </Link>

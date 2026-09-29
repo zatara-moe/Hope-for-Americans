@@ -4,10 +4,14 @@ import { SiteNav } from "@/components/SiteNav";
 import { Footer } from "@/components/Footer";
 import { ShelfSection } from "@/components/ShelfSection";
 import { ShelfIndex } from "@/components/ShelfIndex";
+import { MobileShelfBar } from "@/components/MobileShelfBar";
+import { BackToTop } from "@/components/BackToTop";
 import { ProjectCard } from "@/components/ProjectCard";
 import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
+import { Icon } from "@/components/Icon";
 import { SHELVES, PROJECTS, FAQ } from "@/data/tools";
+import type { IconName } from "@/data/tools";
 import {
   SITE_NAME,
   SITE_TAGLINE,
@@ -95,8 +99,9 @@ export default function Home() {
                 <li key={p.shelf}>
                   <a
                     href={`#shelf-${p.shelf}`}
-                    className="inline-flex min-h-[44px] items-center rounded-full border-[1.5px] border-navy bg-white px-4 text-base font-semibold text-navy-deep hover:bg-brand-tint"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border-[1.5px] border-navy bg-white px-4 text-base font-semibold text-navy-deep hover:bg-brand-tint"
                   >
+                    <Icon name={p.shelf as IconName} className="h-4 w-4 shrink-0" />
                     {p.label}
                   </a>
                 </li>
@@ -104,6 +109,8 @@ export default function Home() {
             </ul>
           </div>
         </section>
+
+        <MobileShelfBar shelves={SHELVES} />
 
         <div id="shelves" className="grid scroll-mt-6 gap-9 lg:grid-cols-[15rem_minmax(0,1fr)]">
           <ShelfIndex shelves={SHELVES} />
@@ -157,6 +164,7 @@ export default function Home() {
       </main>
 
       <Footer />
+      <BackToTop />
     </div>
   );
 }
