@@ -102,8 +102,9 @@ export function NeedFinder() {
                         <Wordmark tool={tool} />
                       </p>
                       <p className="mt-1 text-base leading-relaxed text-ink-2">{tool.description}</p>
-                      <p className="mt-2 text-base text-ink">
-                        <span className="font-semibold">First step:</span> {tool.firstStep}
+                      <p className="mt-3 rounded-lg bg-amber/20 px-3 py-2 text-sm leading-snug text-ink">
+                        <span className="font-bold">First step:</span>{" "}
+                        {tool.firstStep}
                       </p>
                     </div>
                     <div className="grid min-w-0 gap-1">

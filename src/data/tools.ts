@@ -492,10 +492,10 @@ export const NEEDS: Need[] = [
   },
   {
     id: "learn-faith",
-    label: "I want to learn what Lutherans believe",
+    label: "I want to understand the basics of Christian faith",
     icon: "faith",
     tools: ["luthers-world"],
-    note: "Works at any age, at any pace. A plain-language glossary is built in, so every church word explains itself.",
+    note: "Short lessons on the Ten Commandments, the Creeds, and the Lord's Prayer. Works at any age, at any pace. Every church word explains itself.",
   },
   {
     id: "baby",

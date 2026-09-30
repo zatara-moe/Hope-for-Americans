@@ -11,22 +11,17 @@ import { Wordmark } from "./Wordmark";
  */
 export function ToolTile({ tool }: { tool: Tool }) {
   return (
-    <li className="grid gap-4 p-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-8">
+    <li className="grid gap-4 p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-8">
       <div className="min-w-0">
         <h3 className="mb-1 text-xl font-bold leading-tight text-ink">
           <Wordmark tool={tool} />
         </h3>
-        <p className="max-w-[60ch] text-base leading-relaxed text-ink-2">
+        <p className="mt-1 max-w-[60ch] text-base leading-relaxed text-ink-2">
           {tool.description}
         </p>
-        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="inline-flex items-center rounded-chip bg-stone px-2 py-[2px] text-xs font-semibold text-ink-3">
-            {tool.kind}
-          </span>
-          <p className="text-base text-ink-3">{tool.audience}</p>
-        </div>
-        <p className="mt-2 text-sm text-ink-2">
-          <span className="font-semibold text-ink">First step:</span> {tool.firstStep}
+        <p className="mt-3 rounded-lg bg-brand-tint px-3 py-2 text-sm leading-snug text-ink">
+          <span className="font-bold">First step:</span>{" "}
+          {tool.firstStep}
         </p>
       </div>
 
