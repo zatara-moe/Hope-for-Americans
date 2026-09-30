@@ -42,13 +42,6 @@ export const metadata: Metadata = {
   },
 };
 
-/** Three things worth knowing before you click anything. */
-const PROMISES = [
-  { title: "Opens in seconds", body: "Open it and it works. Nothing in the way." },
-  { title: "Built for your phone", body: "Works anywhere, on any screen." },
-  { title: "For any kind of moment", body: "Five kinds of help. One of them fits where you are right now." },
-];
-
 /** Quick-jump chips — all five shelves so every section is one tap away. */
 const JUMP_CHIPS: { label: string; shelf: string; icon: IconName }[] = [
   { label: "Faith", shelf: "faith", icon: "faith" },
@@ -67,44 +60,19 @@ export default function Home() {
 
       <main className="mx-auto max-w-5xl px-[22px] pb-16">
         {/* ── Hero ── */}
-        <section aria-labelledby="hero" className="grid gap-6 pb-8 pt-10 sm:pt-14">
-          <div className="grid gap-3">
-            <h1
-              id="hero"
-              className="max-w-[18ch] text-[2.4rem] font-bold leading-[1.08] tracking-[-0.02em] text-ink sm:text-5xl"
-            >
-              {SITE_TAGLINE}
-            </h1>
-            <p className="max-w-[58ch] text-lg leading-relaxed text-ink-2">
-              Scripture and prayer. Answers for new parents in the hard hours.
-              Local help when you don&apos;t know where to start. A place to learn
-              something, and a place to share what you know. Each site does one
-              thing and does it well.
-            </p>
-          </div>
-
-          {/* Promises up front: the questions people have before they click */}
-          <ul className="grid gap-3 sm:grid-cols-3">
-            {PROMISES.map((p) => (
-              <li
-                key={p.title}
-                className="flex flex-col gap-3 rounded-tile border border-gold/30 bg-amber-soft px-5 py-4"
-              >
-                <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-amber-deep text-white">
-                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M5 12.5l4.5 4.5L19 7.5" />
-                  </svg>
-                </span>
-                <span>
-                  <span className="block text-base font-bold text-ink">{p.title}</span>
-                  <span className="mt-1 block text-base leading-relaxed text-ink-2">{p.body}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
+        <section aria-labelledby="hero" className="pb-6 pt-10 sm:pt-14">
+          <h1
+            id="hero"
+            className="max-w-[18ch] text-[2.4rem] font-bold leading-[1.08] tracking-[-0.02em] text-ink sm:text-5xl"
+          >
+            {SITE_TAGLINE}
+          </h1>
+          <p className="mt-3 max-w-[44ch] text-lg leading-relaxed text-ink-2">
+            Open what you need. Each site does one thing and does it well.
+          </p>
         </section>
 
-        {/* ── Start here: for the visitor who doesn't know what to look for ── */}
+        {/* ── Start here: immediately interactive ── */}
         <NeedFinder />
 
         {/* ── Or browse everything ── */}
