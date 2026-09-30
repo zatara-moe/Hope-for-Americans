@@ -84,20 +84,20 @@ export default function Home() {
           </div>
 
           {/* Promises up front: the questions people have before they click */}
-          <ul className="grid gap-2 sm:grid-cols-3">
+          <ul className="grid gap-3 sm:grid-cols-3">
             {PROMISES.map((p) => (
               <li
                 key={p.title}
-                className="flex items-start gap-3 rounded-tile border border-gold/30 bg-amber-soft px-4 py-3"
+                className="flex flex-col gap-3 rounded-tile border border-gold/30 bg-amber-soft px-5 py-4"
               >
-                <span aria-hidden="true" className="mt-[3px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-deep text-white">
-                  <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
+                <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-amber-deep text-white">
+                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
                     <path d="M5 12.5l4.5 4.5L19 7.5" />
                   </svg>
                 </span>
                 <span>
                   <span className="block text-base font-bold text-ink">{p.title}</span>
-                  <span className="block text-sm leading-snug text-ink-2">{p.body}</span>
+                  <span className="mt-1 block text-base leading-relaxed text-ink-2">{p.body}</span>
                 </span>
               </li>
             ))}
