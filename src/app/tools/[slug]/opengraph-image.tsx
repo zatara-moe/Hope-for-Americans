@@ -154,29 +154,8 @@ export default async function ToolOgImage({
           </div>
         </div>
 
-        {/* footer: audience + free/no-ads + address */}
+        {/* footer: audience + address */}
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <div
-            style={{
-              display: "flex",
-              fontSize: 20,
-              fontWeight: 700,
-              letterSpacing: "0.04em",
-              textTransform: "uppercase",
-              color: "#B8922F",
-            }}
-          >
-            Free · No ads
-          </div>
-          <div
-            style={{
-              display: "flex",
-              width: 6,
-              height: 6,
-              borderRadius: 3,
-              background: "#D9CBA3",
-            }}
-          />
           <div style={{ display: "flex", fontSize: 20, color: "#5C6B6F" }}>
             {tool ? tool.audience : SITE_NAME}
           </div>

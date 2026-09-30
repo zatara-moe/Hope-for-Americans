@@ -2,11 +2,11 @@ import { ImageResponse } from "next/og";
 import { SITE_NAME } from "@/data/site";
 
 export const runtime = "edge";
-export const alt = `${SITE_NAME}: Hi, neighbor. Free websites, no ads, nothing sold.`;
+export const alt = `${SITE_NAME}: for faith, family, and the neighbor next to you.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const PROMISES = ["Free always", "No ads", "Nothing sold"];
+const SHELVES_ROW = ["Faith", "Family", "Help nearby", "Learn", "Share"];
 
 /**
  * The homepage share card, and the fallback for any page that does not
@@ -83,20 +83,19 @@ export default function OgImage() {
               maxWidth: 880,
             }}
           >
-            Free websites for the moments that matter. No ads. Nothing
-            sold.
+            For faith, family, and the neighbor next to you.
           </div>
         </div>
 
-        {/* promises row */}
+        {/* shelf categories row */}
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          {PROMISES.map((p, i) => (
-            <div key={p} style={{ display: "flex", alignItems: "center", gap: 18 }}>
+          {SHELVES_ROW.map((s, i) => (
+            <div key={s} style={{ display: "flex", alignItems: "center", gap: 18 }}>
               {i > 0 && (
                 <div
                   style={{
-                    width: 6,
-                    height: 6,
+                    width: 5,
+                    height: 5,
                     borderRadius: 3,
                     background: "#D9CBA3",
                   }}
@@ -104,21 +103,20 @@ export default function OgImage() {
               )}
               <div
                 style={{
-                  fontSize: 20,
-                  fontWeight: 700,
-                  letterSpacing: "0.04em",
-                  textTransform: "uppercase",
+                  fontSize: 19,
+                  fontWeight: 600,
+                  letterSpacing: "0.03em",
                   color: "#B8922F",
                 }}
               >
-                {p}
+                {s}
               </div>
             </div>
           ))}
           <div
             style={{
               marginLeft: "auto",
-              fontSize: 20,
+              fontSize: 19,
               color: "#5C6B6F",
             }}
           >
