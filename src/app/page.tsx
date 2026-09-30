@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 const PROMISES = [
   { title: "Opens in seconds", body: "Open it and it works. Nothing in the way." },
   { title: "Built for your phone", body: "Works anywhere, on any screen." },
-  { title: "For any kind of moment", body: "Scripture and prayer, parenting, local help, learning, publishing. Something here fits where you are right now." },
+  { title: "For any kind of moment", body: "Five kinds of help. One of them fits where you are right now." },
 ];
 
 /** Quick-jump chips — all five shelves so every section is one tap away. */
