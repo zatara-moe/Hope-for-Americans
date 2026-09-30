@@ -20,7 +20,7 @@ export const SITE_DESCRIPTION =
   "Scripture and prayer. New parent support. Local help. A place to learn and a place to teach. Every site opens in seconds and works on its own.";
 
 /** A plain, crawlable summary AI engines and search can lift directly. */
-export const SITE_SUMMARY = `${SITE_NAME} is a collection of free websites for everyday life in America. The collection includes a free Bible reader, a Small Catechism study site with a Spanish edition, a digital Lutheran worshiping community, a reader for new mothers, a guide for parents of neurodivergent children, a directory of free local resources in ${TOWN}, ${STATE}, a plain reader for the founding documents, a numerology site, and free publishing help. Every site is free and has no ads.`;
+export const SITE_SUMMARY = `${SITE_NAME} is a collection of free websites for everyday life in America. The collection includes a free Bible reader, a Small Catechism study site with a Spanish edition, a digital Lutheran worshiping community, a reader for new mothers, a guide for parents of neurodivergent children, a directory of free local resources in ${TOWN}, ${STATE}, a plain reader for the founding documents, a numerology site, and free publishing help. Every site opens in seconds and works on any device.`;
 
 export const SITE_KEYWORDS = [
   "free websites",

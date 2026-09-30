@@ -109,10 +109,10 @@ export const TOOLS: Tool[] = [
     shelf: "faith",
     kind: "Read",
     description:
-      "A free Bible reader with three translations and full search. No ads and no sign-up.",
+      "A Bible reader with three translations and full search. The text is all there is.",
     audience: "For anyone who wants to read",
     firstStep: "Pick a book, or type any word into search.",
-    seoTitle: "Free Scripture: read the Bible with no ads",
+    seoTitle: "Free Scripture: read the Bible, simply",
     url: "freescripture.org",
     schemaType: "WebApplication",
     moment:
@@ -125,7 +125,7 @@ export const TOOLS: Tool[] = [
     faqs: [
       {
         q: "Is Free Scripture really free?",
-        a: "Yes. There are no ads, no sign-up and no tracking. The text is all there is.",
+        a: "Open it and read. The text is all there is.",
       },
       {
         q: "Which translations does it have?",
@@ -353,7 +353,7 @@ export const TOOLS: Tool[] = [
       },
       {
         q: "Is anything behind a paywall?",
-        a: "No. Nothing is gated, and there are no ads.",
+        a: "Everything is there from the first click.",
       },
     ],
   },
@@ -481,7 +481,7 @@ export const NEEDS: Need[] = [
     label: "I want to read the Bible",
     icon: "faith",
     tools: ["free-scripture"],
-    note: "No sign-up and nothing to buy. Just open it and read.",
+    note: "Open it and start reading. Everything is there from the first click.",
   },
   {
     id: "pray",

@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 
 /** Three things worth knowing before you click anything. */
 const PROMISES = [
-  { title: "Opens in seconds", body: "No account, no setup. Just the thing." },
+  { title: "Opens in seconds", body: "Open it and it works. Nothing in the way." },
   { title: "Built for your phone", body: "Works anywhere, on any screen." },
   { title: "Made for everyone", body: "No Lutheran background needed. No prior knowledge required." },
 ];
@@ -157,7 +157,7 @@ export default function Home() {
               The well stays full when the neighbors fill it.
             </h2>
             <p className="mt-2 max-w-[52ch] text-base leading-relaxed text-[#DCE4EE]">
-              No ads, no data sales. These sites exist because some people
+              These sites exist because some people
               decide they should. If one has earned a place in your life,
               you can help keep it there for the next person.
             </p>

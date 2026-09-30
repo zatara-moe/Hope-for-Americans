@@ -9,7 +9,7 @@ import { LutherSeal } from "@/components/LutherSeal";
 export const metadata: Metadata = pageMeta({
   title: "How we work",
   description:
-    "Some things should belong to the town, not be sold to it. How Hope for Americans builds free websites with no ads and no tracking.",
+    "Some things should belong to the town, not be sold to it. How Hope for Americans builds tools for faith, family, and the neighbor next to you.",
   path: "/how-we-work",
 });
 
@@ -74,10 +74,10 @@ export default function HowWeWork() {
 
         <H2>What that means in practice</H2>
         <P>
-          We build free websites for everyday life, and we mean free for good. No ads. No tracking. No sign-up walls. No selling what we learn about you, because there is nothing to sell. You are a neighbor, not a number.
+          We build these tools and give them away. Open any one of them and you are already in — nothing to sign up for, nothing owed, nothing being collected. You are a neighbor, not a number.
         </P>
         <P>
-          We do not make money off the people who use these websites. A town that values its well keeps the well in good repair, together. If one of these earns a place in your life, you can support it. That support keeps it free for the next person.
+          A town that values its well keeps the well in good repair, together. If one of these earns a place in your life, you can support it. That support keeps it here for the next person.
         </P>
 
         <H2>Why we start with the hardest things</H2>
@@ -98,7 +98,7 @@ export default function HowWeWork() {
 
         <H2>Take it with you</H2>
         <P>
-          Everything we make can be forked. If your town wants its own copy, you can have it. A town that runs its own websites is not a user. It is a co-owner. That is the point. The peace we are trying to give people is not only the quiet of no ads. It is the older feeling that this place is looking out for you.
+          Everything we make can be forked. If your town wants its own copy, you can have it. A town that runs its own websites is not a user. It is a co-owner. That is the point. The peace we are trying to give people is the older feeling — that this place is looking out for you, not at you.
         </P>
 
         <div className="mt-[36px] rounded-[16px] bg-navy p-[26px] sm:p-8">
@@ -106,7 +106,7 @@ export default function HowWeWork() {
             If one earns a place in your life, you can support it.
           </p>
           <p className="mt-[8px] max-w-[52ch] text-[0.824rem] leading-[1.55] text-[#C9DEE3] sm:text-[0.882rem]">
-            Free always, private by design, and funded by the people we build for. Your support keeps every website free, for good.
+            Built for the neighbor, funded by the neighbor. Your support keeps every site here for the next person who needs it.
           </p>
           <Link
             href="/support"

@@ -117,7 +117,7 @@ export default async function ToolPage({
           </p>
           <p className="mt-1 text-lg font-semibold text-ink">{tool.firstStep}</p>
           <p className="mt-1 text-base text-ink-2">
-            Free, no sign-up, no ads. You can close it any time and come back here.
+            Open it and come back here any time.
           </p>
         </div>
 
