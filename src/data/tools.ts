@@ -30,7 +30,7 @@ export const SHELVES: Shelf[] = [
   {
     id: "faith",
     title: "Faith",
-    sub: "Daily reading, a catechism study, and a place to pray. At your own pace.",
+    sub: "Wherever you are with faith, you are welcome here. Curious, returning, or deep in it, come as you are and go at your own pace.",
     icon: "faith",
   },
   {
@@ -80,6 +80,16 @@ export type Tool = {
   seoTitle: string;
   /** Address without https://, e.g. "freescripture.org" */
   url: string;
+  /**
+   * The site's own favicon, from /public/sites/<slug>/. Shown beside the name
+   * so people recognise the site when it opens. Leave empty until we have one;
+   * the tile then shows a plain first-letter badge.
+   */
+  icon?: string;
+  /** The site's own 1200x630 share image, shown at the top of its page here. */
+  shareImage?: string;
+  /** What the share image says, for screen readers. */
+  shareAlt?: string;
   /** Optional second door into the same site, e.g. the Spanish edition. */
   also?: { label: string; url: string };
   /**
@@ -107,12 +117,15 @@ export const TOOLS: Tool[] = [
   // ── Faith ─────────────────────────────────────────────
   {
     slug: "free-scripture",
+    icon: "/sites/free-scripture/icon.svg",
+    shareImage: "/sites/free-scripture/share.svg",
+    shareAlt: "Free Scripture: a free library of scripture, beautifully presented. Free forever, no ads, no account needed.",
     name: "Free Scripture",
     shelf: "faith",
     kind: "Read",
     description:
-      "A Bible reader with three translations and full search. The text is all there is.",
-    audience: "For anyone who wants to read",
+      "A calm Bible reader with three translations and full search. No ads, no sign-up. Just the words.",
+    audience: "For anyone who wants to read, whatever you believe",
     firstStep: "Pick a book, or type any word into search.",
     seoTitle: "Free Scripture: read the Bible, simply",
     url: "freescripture.org",
@@ -141,12 +154,15 @@ export const TOOLS: Tool[] = [
   },
   {
     slug: "luthers-world",
+    shareImage: "/sites/luthers-world/share.png",
+    shareAlt: "Luther's World: learn the faith at your own pace. Lessons, games, and a glossary that explains itself. Also in Spanish.",
+    icon: "/sites/luthers-world/icon.png",
     name: "Luther's World",
     shelf: "faith",
     kind: "Learn",
     description:
-      "The Small Catechism, the Creeds, the Lord's Prayer, Baptism and Communion. Each one is in plain language, with a glossary built in. Tap any church word and it explains itself.",
-    audience: "For anyone who wants to understand the faith",
+      "Gentle, plain-language lessons on the Lord's Prayer, the Creeds and the Small Catechism, from the Lutheran tradition. Tap any unfamiliar word and it explains itself. No question is too basic.",
+    audience: "For anyone with questions, at any age",
     firstStep: "Pick a lesson. Tap any word you don't know.",
     seoTitle: "Luther's World: learn the Small Catechism",
     url: "luthersworld.com",
@@ -170,18 +186,21 @@ export const TOOLS: Tool[] = [
       },
       {
         q: "Do I need to already be Lutheran to use this?",
-        a: "No. It works for anyone who wants to understand the tradition, whether you are coming to it fresh, returning to it, or studying alongside a church you already belong to.",
+        a: "No. You are welcome whatever you believe, or if you are still figuring that out. The lessons come from the Lutheran tradition and are written for anyone who wants to look: newcomers, people returning, and people studying with a church of their own.",
       },
     ],
   },
   {
     slug: "digital-lutheran-church",
+    icon: "/sites/digital-lutheran-church/icon.png",
+    shareImage: "/sites/digital-lutheran-church/share.png",
+    shareAlt: "Digital Lutheran Church: a church for the people the building doesn't reach. Daily prayer, the Word, and an open library.",
     name: "Digital Lutheran Church",
     shelf: "faith",
     kind: "Pray",
     description:
-      "Daily prayer, the appointed readings for the day, and a library of Lutheran writing.",
-    audience: "For anyone who wants to pray daily",
+      "A quiet place to pray each day, with the day's readings and a library of writing from the Lutheran tradition.",
+    audience: "For anyone who wants a daily moment of peace",
     firstStep: "Open today's prayer and the readings for the day.",
     seoTitle: "Digital Lutheran Church: daily prayer online",
     url: "digitallutheranchurch.com",
@@ -206,6 +225,9 @@ export const TOOLS: Tool[] = [
   // ── Family ────────────────────────────────────────────
   {
     slug: "mama-shepherd",
+    icon: "/sites/mama-shepherd/icon.svg",
+    shareImage: "/sites/mama-shepherd/share.png",
+    shareAlt: "Mama Shepherd, a ministry of Shepherd of the Hill in Flagstaff, Arizona.",
     name: "Mama Shepherd",
     shelf: "family",
     kind: "New mothers",
@@ -238,6 +260,9 @@ export const TOOLS: Tool[] = [
   },
   {
     slug: "moex",
+    icon: "/sites/moex/icon.svg",
+    shareImage: "/sites/moex/share.png",
+    shareAlt: "MOEx: a guide for parents of kids with extra features. Your kid came with a custom build.",
     name: "MOE",
     wordmarkX: true,
     shelf: "family",
@@ -271,6 +296,9 @@ export const TOOLS: Tool[] = [
   // ── Help nearby ───────────────────────────────────────
   {
     slug: "shepherd-flagstaff",
+    shareImage: "/sites/shepherd-flagstaff/share.png",
+    shareAlt: "Shepherd Flagstaff: free help in Flagstaff, all in one place. Food, shelter, money help and health care.",
+    icon: "/sites/shepherd-flagstaff/icon.png",
     name: "Shepherd Flagstaff",
     shelf: "help",
     kind: "Flagstaff, Arizona",
@@ -303,6 +331,9 @@ export const TOOLS: Tool[] = [
   // ── Read and explore ──────────────────────────────────
   {
     slug: "free-constitution",
+    shareImage: "/sites/free-constitution/share.png",
+    shareAlt: "Free Constitution: the founding documents, in full. Searchable, in plain order, no commentary.",
+    icon: "/sites/free-constitution/icon.svg",
     name: "Free Constitution",
     shelf: "explore",
     kind: "Read",
@@ -331,6 +362,9 @@ export const TOOLS: Tool[] = [
   },
   {
     slug: "numbers-world",
+    icon: "/sites/numbers-world/icon.png",
+    shareImage: "/sites/numbers-world/share.png",
+    shareAlt: "Numbers World: free numerology, with the math shown. A mirror, not an oracle. No sign-up, no ads, no prediction.",
     name: "Numbers World",
     shelf: "explore",
     kind: "Explore",
@@ -363,6 +397,9 @@ export const TOOLS: Tool[] = [
   // ── Share what you know ───────────────────────────────
   {
     slug: "sherwood-digital",
+    shareImage: "/sites/sherwood-digital/share.png",
+    shareAlt: "Sherwood Digital: turn what you know into a book, podcast or course. You bring the knowledge, we do the technical work.",
+    icon: "/sites/sherwood-digital/icon.png",
     name: "Sherwood Digital",
     shelf: "share",
     kind: "Publish free",
@@ -435,11 +472,11 @@ export const PROJECTS: Project[] = [
 export const FAQ: Faq[] = [
   {
     q: "I'm not sure which site I need. Where do I start?",
-    a: "Use \"Start here\" at the top of the page. Pick the sentence that sounds most like you, and we will point you to one site and tell you the first thing to do there.",
+    a: "If you recognize a site, tap its icon under \"Our websites\" at the top. If not, use \"Help me choose\" just below it. Pick the sentence that sounds most like you, and we will point you to one site and tell you the first thing to do there.",
   },
   {
-    q: "Do I have to be Lutheran, or go to church, to use these?",
-    a: "No. The faith sites come from the Lutheran tradition, and everyone is welcome to use them. The other sites have nothing to do with church. They are for anyone.",
+    q: "Do I have to be religious, or share a certain faith, to use these?",
+    a: "No. Everyone is welcome here, whatever you believe or don't. The faith sites grow out of the Christian tradition, and each one tells you its roots plainly. Nobody will ask you to join anything. The other sites have nothing to do with religion. They are for every neighbor.",
   },
   {
     q: "What is Hope for Americans?",
@@ -483,21 +520,21 @@ export const NEEDS: Need[] = [
     label: "I want to read the Bible",
     icon: "faith",
     tools: ["free-scripture"],
-    note: "Open it and start reading. Everything is there from the first click.",
+    note: "Open it and start anywhere. Many people begin with the Psalms or the Gospel of John.",
   },
   {
     id: "pray",
-    label: "I want to pray, or get back into it",
+    label: "I want a quiet moment to pray",
     icon: "pray",
     tools: ["digital-lutheran-church"],
-    note: "A short prayer for each day. Five minutes is enough to start.",
+    note: "A short prayer for each day. Five minutes is enough, and there is no wrong way to begin.",
   },
   {
     id: "learn-faith",
-    label: "I want to understand the basics of Christian faith",
+    label: "I have questions about faith",
     icon: "learn",
     tools: ["luthers-world"],
-    note: "Short lessons on the Ten Commandments, the Creeds, and the Lord's Prayer. Works at any age, at any pace. Every church word explains itself.",
+    note: "Short, gentle lessons from the Lutheran tradition. No question is too basic, and you don't need to belong anywhere to start.",
   },
   {
     id: "baby",

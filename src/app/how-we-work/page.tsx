@@ -32,8 +32,8 @@ export default function HowWeWork() {
     <div className="min-h-screen bg-sand">
       <SiteNav />
 
-      <main className="mx-auto max-w-3xl px-[22px] pb-24 pt-10 sm:pt-14">
-        <p className="mb-[10px] font-mono text-[0.824rem] font-medium uppercase tracking-[0.06em] text-ink-3">
+      <main id="main" tabIndex={-1} className="focus:outline-none mx-auto max-w-3xl px-[22px] pb-24 pt-10 sm:pt-14">
+        <p className="mb-[10px] text-sm font-semibold text-label">
           How we work
         </p>
         <h1 className="mb-[20px] max-w-[20ch] text-[1.882rem] font-bold leading-[1.1] tracking-[-0.02em] text-ink sm:text-[2.353rem]">
@@ -98,7 +98,7 @@ export default function HowWeWork() {
 
         <H2>Take it with you</H2>
         <P>
-          Everything we make can be forked. If your town wants its own copy, you can have it. A town that runs its own websites is not a user. It is a co-owner. That is the point. The peace we are trying to give people is the older feeling — that this place is looking out for you, not at you.
+          Everything we make can be copied and reused. If your town wants its own version, you can have it, free. A town that runs its own websites is not a user. It is a co-owner. That is the point. The peace we are trying to give people is the older feeling: that this place is looking out for you, not at you.
         </P>
 
         <div className="mt-[36px] rounded-[16px] bg-navy p-[26px] sm:p-8">
@@ -112,7 +112,6 @@ export default function HowWeWork() {
             href="/support"
             className="mt-[18px] inline-flex h-[46px] items-center gap-[7px] rounded-full border-[1.5px] border-white px-[24px] text-[0.882rem] font-bold text-white transition-colors hover:bg-[rgba(255,255,255,0.1)]"
           >
-            <i className="ti ti-focus-2 text-[0.941rem]" aria-hidden="true" />
             Support the work
           </Link>
         </div>

@@ -4,8 +4,8 @@ import { TextSizeBar } from "./TextSizeBar";
 import { LutherSeal } from "./LutherSeal";
 
 const LINKS = [
-  { href: "/#start", label: "Start here" },
-  { href: "/#shelves", label: "Browse" },
+  { href: "/#sites", label: "Websites" },
+  { href: "/#start", label: "Help me choose" },
   { href: "/#questions", label: "Questions" },
   { href: "/support", label: "Support" },
 ];
@@ -34,7 +34,7 @@ export function SiteNav() {
               </span>
             </Link>
           </div>
-          <ul className="-mx-2 flex flex-wrap pb-1 pt-1">
+          <ul className="-mx-2 grid grid-cols-2 pb-1 pt-1 sm:flex sm:flex-wrap">
             {LINKS.map((l) => (
               <li key={l.href}>
                 <Link

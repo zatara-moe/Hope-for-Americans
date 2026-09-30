@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Tool } from "@/data/tools";
 import { Icon } from "./Icon";
 import { Wordmark } from "./Wordmark";
+import { SiteIcon } from "./SiteIcon";
 
 /**
  * One site, one row. Text on the left, actions on the right (stacked under the
@@ -11,10 +12,13 @@ import { Wordmark } from "./Wordmark";
  */
 export function ToolTile({ tool }: { tool: Tool }) {
   return (
-    <li className="grid gap-4 p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_20rem] md:items-start md:gap-8">
+    <li id={`site-${tool.slug}`} className="grid gap-4 p-5 transition-colors target:bg-amber-soft sm:p-6 md:grid-cols-[minmax(0,1fr)_20rem] md:items-start md:gap-8">
       <div className="min-w-0">
-        <h3 className="mb-1 text-xl font-bold leading-tight text-ink">
-          <Wordmark tool={tool} />
+        <h3 className="mb-2 flex items-center gap-4 text-[1.4rem] font-bold leading-tight text-ink">
+          <SiteIcon tool={tool} size={48} />
+          <span className="min-w-0">
+            <Wordmark tool={tool} />
+          </span>
         </h3>
         <p className="mt-1 max-w-[60ch] text-base leading-relaxed text-ink-2">
           {tool.description}
@@ -30,9 +34,11 @@ export function ToolTile({ tool }: { tool: Tool }) {
           href={`https://${tool.url}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-navy px-5 py-2 text-center text-base font-semibold text-white hover:bg-navy-deep"
+          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-navy px-5 py-2 text-center text-base font-semibold text-white shadow-cta hover:bg-navy-deep"
         >
-          Open <Wordmark tool={tool} onDark />
+          <span>
+            Open <Wordmark tool={tool} onDark />
+          </span>
           <Icon name="arrow" className="h-4 w-4" />
           <span className="sr-only">(opens in a new tab)</span>
         </a>

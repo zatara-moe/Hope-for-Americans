@@ -18,8 +18,8 @@ export default function SupportPage() {
     <div className="min-h-screen bg-sand">
       <SiteNav />
 
-      <main className="mx-auto max-w-3xl px-[22px] py-12 sm:px-8 sm:py-16">
-        <p className="mb-3 font-mono text-[0.824rem] font-medium uppercase tracking-[0.06em] text-ink-3">
+      <main id="main" tabIndex={-1} className="focus:outline-none mx-auto max-w-3xl px-[22px] py-12 sm:px-8 sm:py-16">
+        <p className="mb-3 text-sm font-semibold text-label">
           Support the work
         </p>
         <h1 className="mb-5 max-w-[18ch] text-[2.000rem] font-bold leading-[1.08] tracking-[-0.02em] text-ink sm:text-[2.588rem]">
@@ -55,7 +55,6 @@ export default function SupportPage() {
                 className="inline-flex h-[50px] items-center gap-[8px] rounded-full border-[1.5px] border-gold bg-white px-[28px] text-[0.882rem] font-bold text-ink transition-colors hover:bg-gold-soft"
               >
                 Support the work
-                <i className="ti ti-arrow-right text-[0.941rem]" aria-hidden="true" />
               </a>
             </>
           ) : (
@@ -64,9 +63,10 @@ export default function SupportPage() {
                 A way to give is on the way
               </p>
               <p className="text-[0.824rem] leading-[1.55] text-ink-2">
-                We are setting up a simple, secure way to chip in. Check back
-                soon, and thank you for wanting to help keep these free.
-              </p>
+                We are setting up a simple, secure way to chip in. Until then, the best
+                help costs nothing: tell one person about the website that helped you.
+                A friend who just had a baby, a neighbor who needs food help, a parent
+                with questions. That is how these reach the people they are for.</p>
             </>
           )}
         </div>

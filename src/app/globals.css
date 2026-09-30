@@ -13,6 +13,8 @@
 html {
   font-size: 106.25%;
   scroll-behavior: smooth;
+  /* Anchor jumps and keyboard focus stop below the pinned shelf bar. */
+  scroll-padding-top: calc(var(--shelfbar-h, 0px) + 12px);
 }
 html.t2 {
   font-size: 118.75%;

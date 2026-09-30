@@ -3,17 +3,15 @@ import type { Metadata } from "next";
 import { SiteNav } from "@/components/SiteNav";
 import { Footer } from "@/components/Footer";
 import { ShelfSection } from "@/components/ShelfSection";
-import { ShelfIndex } from "@/components/ShelfIndex";
-import { MobileShelfBar } from "@/components/MobileShelfBar";
+import { ShelfBar } from "@/components/ShelfBar";
+import { SiteGrid } from "@/components/SiteGrid";
 import { BackToTop } from "@/components/BackToTop";
 import { ProjectCard } from "@/components/ProjectCard";
 import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
-import { Icon } from "@/components/Icon";
 import { NeedFinder } from "@/components/NeedFinder";
 import { DailyVerse } from "@/components/DailyVerse";
 import { SHELVES, PROJECTS, FAQ } from "@/data/tools";
-import type { IconName } from "@/data/tools";
 import {
   SITE_NAME,
   SITE_TAGLINE,
@@ -42,25 +40,15 @@ export const metadata: Metadata = {
   },
 };
 
-/** Quick-jump chips — all five shelves so every section is one tap away. */
-const JUMP_CHIPS: { label: string; shelf: string; icon: IconName }[] = [
-  { label: "Faith", shelf: "faith", icon: "faith" },
-  { label: "Family", shelf: "family", icon: "family" },
-  { label: "Help nearby", shelf: "help", icon: "help" },
-  { label: "Read and explore", shelf: "explore", icon: "explore" },
-  { label: "Share what you know", shelf: "share", icon: "share" },
-];
-
 export default function Home() {
   return (
     <div id="top" className="min-h-screen bg-sand">
       <JsonLd data={buildHomeData()} />
       <SiteNav />
-      <MobileShelfBar shelves={SHELVES} />
 
       <main id="main" tabIndex={-1} className="mx-auto max-w-5xl px-[22px] pb-16 focus:outline-none">
         {/* ── Hero ── */}
-        <section aria-labelledby="hero" className="pb-6 pt-10 sm:pt-14">
+        <section aria-labelledby="hero" className="pb-8 pt-10 sm:pt-14">
           <h1
             id="hero"
             className="max-w-[18ch] text-[2.4rem] font-bold leading-[1.08] tracking-[-0.02em] text-ink sm:text-5xl"
@@ -72,27 +60,16 @@ export default function Home() {
           </p>
         </section>
 
-        {/* ── Start here: immediately interactive ── */}
+        {/* ── Door 1: I know what I want ── */}
+        <SiteGrid />
+
+        {/* ── Door 2: not sure yet ── */}
         <NeedFinder />
 
-        {/* ── Or browse everything ── */}
-        <div className="flex flex-wrap items-center gap-2 pb-10 pt-6">
-          <span className="text-sm font-semibold text-ink-3">Or browse everything:</span>
-          {JUMP_CHIPS.map((c) => (
-            <a
-              key={c.shelf}
-              href={`#shelf-${c.shelf}`}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border-[1.5px] border-navy/40 bg-white px-4 text-sm font-semibold text-navy-deep hover:border-navy hover:bg-brand-tint"
-            >
-              <Icon name={c.icon} className="h-4 w-4 shrink-0" />
-              {c.label}
-            </a>
-          ))}
-        </div>
-
-        <div id="shelves" className="grid scroll-mt-6 grid-cols-[minmax(0,1fr)] gap-9 lg:grid-cols-[15rem_minmax(0,1fr)]">
-          <ShelfIndex shelves={SHELVES} />
-          <div className="grid min-w-0 gap-12">
+        {/* ── The shelves. The shelf bar pins to the top while you read them. ── */}
+        <div id="shelves" className="mt-8">
+          <ShelfBar shelves={SHELVES} />
+          <div className="grid min-w-0 gap-12 pt-4">
             <p className="text-base text-ink-3">
               Every site opens in a new tab, so you can close it and come back here.
             </p>
@@ -123,12 +100,11 @@ export default function Home() {
         <section id="support" className="scroll-mt-6 pt-10">
           <div className="rounded-tile bg-navy p-6 sm:p-8">
             <h2 className="text-xl font-bold leading-snug text-white">
-              The well stays full when the neighbors fill it.
+              Free for everyone, because neighbors chip in.
             </h2>
             <p className="mt-2 max-w-[52ch] text-base leading-relaxed text-[#DCE4EE]">
-              These sites exist because some people
-              decide they should. If one has earned a place in your life,
-              you can help keep it there for the next person.
+              No ads, no accounts, and nothing to sell you. If one of these
+              websites has helped you, you can help keep it free for the next person.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link
