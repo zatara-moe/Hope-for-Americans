@@ -74,7 +74,7 @@ export default function HowWeWork() {
 
         <H2>What that means in practice</H2>
         <P>
-          We build these tools and give them away. Open any one of them and you are already in — nothing to sign up for, nothing owed, nothing being collected. You are a neighbor, not a number.
+          We build these tools and give them away. Open any one of them and you are already in. You are a neighbor, not a number.
         </P>
         <P>
           A town that values its well keeps the well in good repair, together. If one of these earns a place in your life, you can support it. That support keeps it here for the next person.

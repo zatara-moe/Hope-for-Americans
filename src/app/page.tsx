@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 const PROMISES = [
   { title: "Opens in seconds", body: "Open it and it works. Nothing in the way." },
   { title: "Built for your phone", body: "Works anywhere, on any screen." },
-  { title: "Made for everyone", body: "No Lutheran background needed. No prior knowledge required." },
+  { title: "For any kind of moment", body: "Scripture and prayer, parenting, local help, learning, publishing. Something here fits where you are right now." },
 ];
 
 /** Quick-jump chips — all five shelves so every section is one tap away. */
@@ -76,9 +76,10 @@ export default function Home() {
               {SITE_TAGLINE}
             </h1>
             <p className="max-w-[58ch] text-lg leading-relaxed text-ink-2">
-              Scripture and prayer. New parent support. Local help. A place to
-              learn and a place to teach. Each one opens in seconds and works
-              on its own.
+              Scripture and prayer. Answers for new parents in the hard hours.
+              Local help when you don&apos;t know where to start. A place to learn
+              something, and a place to share what you know. Each site does one
+              thing and does it well.
             </p>
           </div>
 

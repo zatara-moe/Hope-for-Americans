@@ -28,7 +28,7 @@ export const SHELVES: Shelf[] = [
   {
     id: "faith",
     title: "Faith",
-    sub: "When you want to read the Bible, learn what Lutherans believe, or just pray.",
+    sub: "Daily reading, a catechism study, and a place to pray. At your own pace.",
     icon: "faith",
   },
   {
@@ -40,13 +40,13 @@ export const SHELVES: Shelf[] = [
   {
     id: "help",
     title: "Help nearby",
-    sub: "When you need food, shelter, or care in your town and don't know where to start.",
+    sub: "Food, shelter, care, and financial help in Flagstaff, Arizona.",
     icon: "help",
   },
   {
     id: "explore",
     title: "Read and explore",
-    sub: "Read the founding documents, explore numerology, or follow your curiosity — no fee to go further.",
+    sub: "Read the founding documents. Explore numerology. Follow your curiosity wherever it goes.",
     icon: "explore",
   },
   {
@@ -121,7 +121,7 @@ export const TOOLS: Tool[] = [
       "Just the text. Three translations, full search built in. Read it the way it was written, at your own pace.",
     why: "Most Bible apps make money from your attention, so they are built to keep you tapping, not reading.",
     fieldNote:
-      "No deep reason here, just a better room to read in. Most Bible apps are built to keep you tapping. This one is built to let you read, and then put the phone down.",
+      "There is nothing else in the room. Most Bible apps are built to keep you tapping. This one is built to let you read, and then put the phone down.",
     faqs: [
       {
         q: "Is Free Scripture really free?",
@@ -143,8 +143,8 @@ export const TOOLS: Tool[] = [
     shelf: "faith",
     kind: "Learn",
     description:
-      "Lessons, games and a plain-language glossary. Tap any church word to see what it means.",
-    audience: "For confirmation, newcomers and neurodivergent learners",
+      "The Small Catechism, the Creeds, the Lord's Prayer, Baptism and Communion — each one in plain language, with a glossary built in. Tap any church word and it explains itself.",
+    audience: "For anyone who wants to understand the faith",
     firstStep: "Pick a lesson. Tap any word you don't know.",
     seoTitle: "Luther's World: learn the Small Catechism",
     url: "luthersworld.com",
@@ -153,22 +153,22 @@ export const TOOLS: Tool[] = [
     moment:
       "You want to understand what Lutherans believe, and most of what you find is written for people who already know the words.",
     solution:
-      "Lessons on the Creeds, the Ten Commandments, the Lord's Prayer, Baptism and Communion. Tap any church word to see what it means. Answer by typing, picking or drawing, at your own speed.",
-    why: "Most study programs assume one pace and one way to answer. This one has no timers, lets you listen to the text, and gives you more than one way to answer.",
+      "The core texts of Lutheran faith — the Creeds, the Ten Commandments, the Lord's Prayer, Baptism and Communion. Tap any church word and it explains itself. Work through it in whatever way fits how you learn.",
+    why: "Confirmation classes are designed for a room full of teenagers with a pastor and a schedule. Luther's World has no room, no calendar, and no age requirement. The text is there when you are ready for it.",
     fieldNote:
-      "Confirmation material is usually written for a classroom and a schedule. This is meant to be picked up at any age, at any time, by someone with or without a church behind them.",
+      "Luther wrote the Small Catechism because ordinary people were being handed a faith they had never been taught to understand. He wrote it in plain German on purpose. Confirmation material today is usually designed for a classroom and a deadline. This is built to be picked up at any age, at any time, by someone with or without a church behind them.",
     faqs: [
       {
-        q: "Who is Luther's World for?",
-        a: "Confirmation students, young adults, people new to faith, and learners who need a calmer, clearer way to study. It has no timers and every church word can be tapped for a plain explanation.",
+        q: "Where do I start?",
+        a: "Pick any lesson. If you hit a word you don't know, tap it. The glossary is built into the page, so you never have to leave to look something up.",
       },
       {
         q: "Is it available in Spanish?",
         a: "Yes. The Creeds, the Small Catechism and the core lessons are in Spanish, translated from Luther's German. More is being added.",
       },
       {
-        q: "Does it replace a printed Bible?",
-        a: "No. It works beside the printed Bible your church uses, and it points to Scripture rather than reprinting it.",
+        q: "Do I need to already be Lutheran to use this?",
+        a: "No. It works for anyone who wants to understand the tradition — whether you are coming to it fresh, returning to it, or studying alongside a church you already belong to.",
       },
     ],
   },
@@ -178,7 +178,7 @@ export const TOOLS: Tool[] = [
     shelf: "faith",
     kind: "Pray",
     description:
-      "Daily prayer, the appointed readings and a library of Lutheran writing, all in one place.",
+      "Daily prayer, the appointed readings for the day, and a library of Lutheran writing.",
     audience: "For anyone who wants to pray daily",
     firstStep: "Open today's prayer and the readings for the day.",
     seoTitle: "Digital Lutheran Church: daily prayer online",
@@ -208,8 +208,8 @@ export const TOOLS: Tool[] = [
     shelf: "family",
     kind: "New mothers",
     description:
-      "The plain answer, the local help and a verse for the hard moment, sorted by your baby's age.",
-    audience: "For new mothers",
+      "Plain answers for the hard hours, local help in Flagstaff, and a verse for the moment you need one. Sorted by your baby's age.",
+    audience: "For new mothers in Flagstaff, Arizona",
     firstStep: "Choose your baby's age, then your question.",
     seoTitle: "Mama Shepherd: answers for new mothers",
     url: "mamashepherd.com",
@@ -241,9 +241,9 @@ export const TOOLS: Tool[] = [
     shelf: "family",
     kind: "Parents",
     description:
-      "Answer a few questions. We'll show you which of six profiles fits your child and the right questions to ask any provider.",
+      "MOE stands for Mentally, Operationally, Efficient. A short quiz finds which of six profiles fits your child and what to ask any provider before you commit.",
     audience: "For parents of neurodivergent children",
-    firstStep: "Start the short quiz. There are no wrong answers.",
+    firstStep: "Start the quiz. Every answer is a right one.",
     seoTitle: "MOEx: a quiz for parents of neurodivergent kids",
     url: "ilovemoe.com",
     schemaType: "WebApplication",
@@ -251,17 +251,17 @@ export const TOOLS: Tool[] = [
       "A diagnosis arrives, and then come months of phone calls, waitlists, and no map for what your child actually needs.",
     solution:
       "A few questions point to which of six profiles fits your child, what helps them, and the right questions to ask any provider before you commit.",
-    why: "The systems that diagnose your child are not built to hand you a plain map afterward. We are.",
+    why: "The systems that diagnose your child are built to name the condition, not to hand you a map of what to do next. MOEx gives you the map.",
     fieldNote:
-      "ABA is one of the most fraud-exposed categories in children's services. Families wait months for a diagnosis, then pay thousands, often with no clear way to tell a careful provider from a predatory one. MOEx is a free first step: understand your child and learn the right questions before anyone asks for a deposit. It is the tipping point of a larger free-resource project, not the end of it.",
+      "The name comes from three words: Mentally, Operationally, Efficient. Your child processes deeper, questions longer, notices what everyone else scrolled past. That is not a deficit. That is a frequency most people cannot pick up. When the environment fits the mind, the output is extraordinary — not despite how your child is built, but because of it. MOEx is a free first step toward finding the environment that fits. ABA is one of the most fraud-exposed categories in children's services. Families wait months for a diagnosis, then pay thousands, often with no clear way to tell a careful provider from a predatory one. Understand your child first, and learn the right questions before anyone asks for a deposit.",
     faqs: [
       {
-        q: "What does the MOEx quiz do?",
-        a: "A few questions point to which of six profiles fits your child, what helps them, and the questions to ask any provider.",
+        q: "What does MOE stand for?",
+        a: "Mentally, Operationally, Efficient. The belief behind it is that your child is wired to function — just not on the world's factory settings. The quiz finds which of six profiles fits them and what questions to ask any provider.",
       },
       {
         q: "Is the quiz a diagnosis?",
-        a: "No. It is a free first step to understand your child and prepare your questions. A diagnosis comes from a qualified provider.",
+        a: "No. It is a free first step to understand your child and prepare your questions before anyone asks for a deposit. A diagnosis comes from a qualified provider.",
       },
     ],
   },
@@ -273,14 +273,14 @@ export const TOOLS: Tool[] = [
     shelf: "help",
     kind: "Flagstaff, Arizona",
     description:
-      "Food, shelter, money help and health care, all in one place.",
+      "Food, shelter, money help and health care in Flagstaff — each entry current and ready to call.",
     audience: "For people in Flagstaff",
     firstStep: "Pick what you need: food, shelter, money or health care.",
     seoTitle: "Shepherd Flagstaff: free local help",
     url: "shepherdflagstaff.com",
     schemaType: "WebApplication",
     moment:
-      "When you need help in Flagstaff, the hardest part is often just knowing where to start.",
+      "In every town, the help exists. The problem is finding it before the need gets worse. In Flagstaff, this is where you start.",
     solution:
       "Every free local resource in one place. Food, shelter, money help, and health care, each one current and ready to call.",
     why: "A search engine sells the top spot to whoever pays. This list answers to the town, not to advertisers.",
@@ -345,7 +345,7 @@ export const TOOLS: Tool[] = [
       "The full Pythagorean system in one place. Enter your birth date and watch the chart build itself, step by step, with the reasoning visible.",
     why: "Most numerology sites are built to sell readings. This one is built to teach you the system so you can read it yourself.",
     fieldNote:
-      "No systemic issue here. Just a subject people are curious about, buried under ad-heavy sites that gate the interesting parts behind paywalls. We built a cleaner room for it.",
+      "Numerology has been around since ancient Greece. Most sites that teach it are built to keep you guessing, not to hand you the system. This one teaches you the whole thing, step by step, so you can read any chart yourself.",
     faqs: [
       {
         q: "Which numerology system does it use?",
@@ -365,25 +365,25 @@ export const TOOLS: Tool[] = [
     shelf: "share",
     kind: "Publish free",
     description:
-      "We help you turn what you know into a book, podcast or course. It costs you nothing.",
-    audience: "For people with something to share and no budget",
+      "We help you turn what you know into a book, podcast or course, and we do the work with you.",
+    audience: "For anyone with something worth sharing",
     firstStep: "Tell us what you want to make.",
     seoTitle: "Sherwood Digital: publish a book or podcast free",
     url: "sherwooddigital.org",
     schemaType: "Organization",
     moment:
-      "You know something worth sharing, and publishing it costs thousands of dollars you do not have.",
+      "You have spent years learning something, and the only people who know it are the ones you have managed to tell in person.",
     solution:
-      "We turn what you know into a book, a podcast, a course or a shop, and we do the technical work with you. It is free to you.",
-    why: "Publishing services are priced for people who already have money. Sherwood Digital is built to be free to the people it works with, and nothing you make ends up behind a subscription.",
+      "We turn what you know into a book, a podcast, a course or a shop, and we do the technical work with you.",
+    why: "Most publishing services are built for people who already have a platform and a budget. This one is for the person who has neither, but has something real to say.",
     faqs: [
       {
         q: "What can I make with Sherwood Digital?",
         a: "A book, a podcast, a course or a shop.",
       },
       {
-        q: "Does it cost anything?",
-        a: "No. It is free to the people we work with, and what you make is not locked behind a subscription.",
+        q: "How does Sherwood Digital work?",
+        a: "You bring what you know. We help you shape it, build it, and get it out. The technical work is ours.",
       },
     ],
   },
@@ -441,11 +441,11 @@ export const FAQ: Faq[] = [
   },
   {
     q: "What is Hope for Americans?",
-    a: "A collection of free websites for everyday life in America. Each one has its own purpose and its own address. All of them are free and none has ads.",
+    a: "A collection of websites for everyday American life. Each one has its own purpose and its own address, and each one opens in seconds.",
   },
   {
     q: "Why is everything on Hope for Americans free?",
-    a: "We build from an old idea: ordinary work, done well for a neighbor, is worth doing on its own. A gift that costs the giver something and asks nothing back is what makes it a gift. That is why nothing here has ads, a sign-up wall or a price tag.",
+    a: "We build from an old idea: ordinary work, done well for a neighbor, is worth doing on its own. A gift that costs the giver something and asks nothing back is what makes it a gift. What makes a gift a gift is that the giver asks nothing back.",
   },
   {
     q: "Who builds these?",
@@ -495,14 +495,14 @@ export const NEEDS: Need[] = [
     label: "I want to learn what Lutherans believe",
     icon: "faith",
     tools: ["luthers-world"],
-    note: "Good for confirmation, for newcomers, and for anyone who learns best at their own pace.",
+    note: "Works at any age, at any pace. A plain-language glossary is built in, so every church word explains itself.",
   },
   {
     id: "baby",
     label: "I have a new baby",
     icon: "family",
     tools: ["mama-shepherd"],
-    note: "Plain answers, any hour. For anything urgent about your baby's health, call your doctor.",
+    note: "Plain answers at any hour. Local help in Flagstaff. For anything urgent, call your doctor.",
   },
   {
     id: "child",
