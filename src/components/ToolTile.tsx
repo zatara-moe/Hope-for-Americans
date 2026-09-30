@@ -25,6 +25,9 @@ export function ToolTile({ tool }: { tool: Tool }) {
           </span>
           <p className="text-base text-ink-3">{tool.audience}</p>
         </div>
+        <p className="mt-2 text-sm text-ink-2">
+          <span className="font-semibold text-ink">First step:</span> {tool.firstStep}
+        </p>
       </div>
 
       <div className="grid gap-1">

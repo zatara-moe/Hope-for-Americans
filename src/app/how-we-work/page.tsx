@@ -4,6 +4,7 @@ import { SiteNav } from "@/components/SiteNav";
 import { Footer } from "@/components/Footer";
 import { TOWN } from "@/data/tools";
 import { pageMeta } from "@/data/site";
+import { LutherSeal } from "@/components/LutherSeal";
 
 export const metadata: Metadata = pageMeta({
   title: "How we work",
@@ -22,7 +23,7 @@ function H2({ children }: { children: React.ReactNode }) {
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p className="mb-[14px] text-[0.941rem] leading-[1.7] text-ink-2">{children}</p>
+    <p className="mb-[14px] text-base leading-[1.75] text-ink-2 sm:text-lg">{children}</p>
   );
 }
 
@@ -49,6 +50,26 @@ export default function HowWeWork() {
         <H2>Where the idea comes from</H2>
         <P>
           The people who started this group grew up with a simple teaching: ordinary work, done well for a neighbor, is worth doing on its own, and a gift that costs the giver something and asks nothing back is what makes it a gift, not a transaction. That is the whole model here. We are not selling you anything, and we are not collecting anything to sell later.
+        </P>
+
+        <H2>The seal on every page</H2>
+        <div className="mb-[14px] flex flex-col gap-5 rounded-tile border border-gold/30 bg-tint-faith p-5 sm:flex-row sm:items-start">
+          <LutherSeal size={88} title="The Luther Rose" />
+          <div>
+            <p className="mb-3 text-base leading-[1.75] text-ink-2 sm:text-lg">
+              It is called the Luther Rose. Martin Luther drew it himself and wrote down what each part means.
+            </p>
+            <ul className="grid gap-2 text-base leading-relaxed text-ink-2">
+              <li><span className="font-semibold text-ink">The black cross:</span> faith in Christ, who carried the cross for us.</li>
+              <li><span className="font-semibold text-ink">The red heart:</span> that faith lives in the heart and keeps it alive.</li>
+              <li><span className="font-semibold text-ink">The white rose:</span> faith gives joy, comfort and peace.</li>
+              <li><span className="font-semibold text-ink">The blue field:</span> that joy is the start of the joy still to come.</li>
+              <li><span className="font-semibold text-ink">The gold ring:</span> it never ends, and it is worth more than anything.</li>
+            </ul>
+          </div>
+        </div>
+        <P>
+          You do not have to share that faith to use anything here. The seal is simply where the work comes from.
         </P>
 
         <H2>What that means in practice</H2>

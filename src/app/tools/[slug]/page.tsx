@@ -111,6 +111,16 @@ export default async function ToolPage({
           <span className="font-mono">{tool.url}</span> opens in a new tab.
         </p>
 
+        <div className="mt-8 rounded-tile border border-gold/30 bg-amber-soft p-5">
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-amber-deep">
+            Your first minute
+          </p>
+          <p className="mt-1 text-lg font-semibold text-ink">{tool.firstStep}</p>
+          <p className="mt-1 text-base text-ink-2">
+            Free, no sign-up, no ads. You can close it any time and come back here.
+          </p>
+        </div>
+
         <H2>The problem</H2>
         <p className="max-w-[62ch] text-lg leading-relaxed text-ink-2">{tool.moment}</p>
 
@@ -155,11 +165,20 @@ export default async function ToolPage({
           </>
         )}
 
-        <p className="mt-10">
-          <Link href="/#shelves" className="inline-flex min-h-[44px] items-center text-base font-semibold text-navy-deep underline underline-offset-2">
-            Back to all websites
-          </Link>
-        </p>
+        <div className="mt-10 rounded-tile border border-hairline bg-white p-5">
+          <p className="text-lg font-bold text-ink">Not sure this is the right one?</p>
+          <p className="mt-1 text-base text-ink-2">
+            Tell us what brings you here, and we will point you to the site that fits.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-x-5">
+            <Link href="/#start" className="inline-flex min-h-[44px] items-center text-base font-semibold text-navy-deep underline underline-offset-2">
+              Start here
+            </Link>
+            <Link href="/#shelves" className="inline-flex min-h-[44px] items-center text-base font-semibold text-navy-deep underline underline-offset-2">
+              Browse everything
+            </Link>
+          </div>
+        </div>
         <p className="mt-2 text-sm text-ink-3">A Hope for Americans website.</p>
       </main>
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SITE_NAME } from "@/data/site";
 import { TOWN, STATE, SHELVES, toolsOnShelf } from "@/data/tools";
+import { LutherSeal } from "./LutherSeal";
 
 export function Footer() {
   return (
@@ -40,7 +41,10 @@ export function Footer() {
         <div className="mb-6 h-px bg-[#2A3E44]" />
 
         {/* Bottom bar */}
-        <p className="mb-1 text-base font-semibold text-white">Built for people, by people.</p>
+        <div className="mb-1 flex items-center gap-3">
+          <LutherSeal size={30} />
+          <p className="text-base font-semibold text-white">Neighbor love. That&apos;s the whole thing.</p>
+        </div>
         <p className="mb-4 text-sm text-[#B9C6C9]">
           Made with <span className="text-moe-red" aria-label="love">&#9829;</span> in {TOWN}, {STATE} · Built for Americans everywhere
         </p>
@@ -64,14 +68,14 @@ export function Footer() {
           <p className="text-sm text-[#DCE6E8]">
             Like what you see?{" "}
             <Link href="/support" className="font-semibold text-white underline-offset-2 hover:underline">
-              Support keeps it free
+              Help keep it here
             </Link>
           </p>
         </div>
 
         <div className="mb-4 h-px bg-[#2A3E44]" />
         <p className="text-sm text-[#B9C6C9]">
-          {SITE_NAME} · Free digital resources for Americans
+          {SITE_NAME} · For faith, family, and the neighbor next to you
         </p>
       </div>
     </footer>

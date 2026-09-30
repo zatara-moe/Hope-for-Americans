@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { SITE_NAME } from "@/data/site";
 
 export const runtime = "edge";
-export const alt = `${SITE_NAME}: Hi, neighbor. Nine free websites, no ads, nothing sold.`;
+export const alt = `${SITE_NAME}: Hi, neighbor. Free websites, no ads, nothing sold.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -83,7 +83,7 @@ export default function OgImage() {
               maxWidth: 880,
             }}
           >
-            Nine free websites for the moments that matter. No ads. Nothing
+            Free websites for the moments that matter. No ads. Nothing
             sold.
           </div>
         </div>

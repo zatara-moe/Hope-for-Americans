@@ -37,7 +37,7 @@ h2 {
 }
 
 :focus-visible {
-  outline: 3px solid #2A6475;
+  outline: 3px solid #1D3A5F;
   outline-offset: 3px;
   border-radius: 6px;
 }

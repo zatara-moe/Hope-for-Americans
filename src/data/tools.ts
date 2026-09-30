@@ -72,6 +72,8 @@ export type Tool = {
   description: string;
   /** "For ..." line under the description. */
   audience: string;
+  /** The first thing to do after the site opens. One short, calm instruction. */
+  firstStep: string;
   /** Page title, 48 characters or fewer (the site name is added after it). */
   seoTitle: string;
   /** Address without https://, e.g. "freescripture.org" */
@@ -109,6 +111,7 @@ export const TOOLS: Tool[] = [
     description:
       "A free Bible reader with three translations and full search. No ads and no sign-up.",
     audience: "For anyone who wants to read",
+    firstStep: "Pick a book, or type any word into search.",
     seoTitle: "Free Scripture: read the Bible with no ads",
     url: "freescripture.org",
     schemaType: "WebApplication",
@@ -126,7 +129,7 @@ export const TOOLS: Tool[] = [
       },
       {
         q: "Which translations does it have?",
-        a: "Three translations, sorted by the kind of reading each book is. Open the site to see the current list.",
+        a: "Three translations. Open the site to see the current list.",
       },
       {
         q: "Can I search the text?",
@@ -142,6 +145,7 @@ export const TOOLS: Tool[] = [
     description:
       "Lessons, games and a plain-language glossary. Tap any church word to see what it means.",
     audience: "For confirmation, newcomers and neurodivergent learners",
+    firstStep: "Pick a lesson. Tap any word you don't know.",
     seoTitle: "Luther's World: learn the Small Catechism",
     url: "luthersworld.com",
     also: { label: "Also in Spanish", url: "luthersworld.com/es" },
@@ -176,6 +180,7 @@ export const TOOLS: Tool[] = [
     description:
       "Daily prayer, the appointed readings and a library of Lutheran writing, all in one place.",
     audience: "For anyone who wants to pray daily",
+    firstStep: "Open today's prayer and the readings for the day.",
     seoTitle: "Digital Lutheran Church: daily prayer online",
     url: "digitallutheranchurch.com",
     schemaType: "WebSite",
@@ -205,6 +210,7 @@ export const TOOLS: Tool[] = [
     description:
       "The plain answer, the local help and a verse for the hard moment, sorted by your baby's age.",
     audience: "For new mothers",
+    firstStep: "Choose your baby's age, then your question.",
     seoTitle: "Mama Shepherd: answers for new mothers",
     url: "mamashepherd.com",
     schemaType: "WebApplication",
@@ -237,6 +243,7 @@ export const TOOLS: Tool[] = [
     description:
       "Answer a few questions. We'll show you which of six profiles fits your child and the right questions to ask any provider.",
     audience: "For parents of neurodivergent children",
+    firstStep: "Start the short quiz. There are no wrong answers.",
     seoTitle: "MOEx: a quiz for parents of neurodivergent kids",
     url: "ilovemoe.com",
     schemaType: "WebApplication",
@@ -268,6 +275,7 @@ export const TOOLS: Tool[] = [
     description:
       "Food, shelter, money help and health care, all in one place.",
     audience: "For people in Flagstaff",
+    firstStep: "Pick what you need: food, shelter, money or health care.",
     seoTitle: "Shepherd Flagstaff: free local help",
     url: "shepherdflagstaff.com",
     schemaType: "WebApplication",
@@ -299,6 +307,7 @@ export const TOOLS: Tool[] = [
     description:
       "The founding documents in full, searchable and in plain order.",
     audience: "For anyone curious what they say",
+    firstStep: "Search a word, or start at the beginning.",
     seoTitle: "Free Constitution: read the founding documents",
     url: "freeconstitution.org",
     schemaType: "WebApplication",
@@ -326,6 +335,7 @@ export const TOOLS: Tool[] = [
     description:
       "Build your birth chart, explore the nine numbers and decode any date. The whole Pythagorean system, with every step explained.",
     audience: "For the curious",
+    firstStep: "Enter your birth date and watch your chart build.",
     seoTitle: "Numbers World: Pythagorean numerology, explained",
     url: "numbersworld.org",
     schemaType: "WebApplication",
@@ -357,6 +367,7 @@ export const TOOLS: Tool[] = [
     description:
       "We help you turn what you know into a book, podcast or course. It costs you nothing.",
     audience: "For people with something to share and no budget",
+    firstStep: "Tell us what you want to make.",
     seoTitle: "Sherwood Digital: publish a book or podcast free",
     url: "sherwooddigital.org",
     schemaType: "Organization",
@@ -421,6 +432,14 @@ export const PROJECTS: Project[] = [
 /** Plain answers in the commons voice. Edit freely when forking. */
 export const FAQ: Faq[] = [
   {
+    q: "I'm not sure which site I need. Where do I start?",
+    a: "Use \"Start here\" at the top of the page. Pick the sentence that sounds most like you, and we will point you to one site and tell you the first thing to do there.",
+  },
+  {
+    q: "Do I have to be Lutheran, or go to church, to use these?",
+    a: "No. The faith sites come from the Lutheran tradition, and everyone is welcome to use them. The other sites have nothing to do with church. They are for anyone.",
+  },
+  {
     q: "What is Hope for Americans?",
     a: "A collection of free websites for everyday life in America. Each one has its own purpose and its own address. All of them are free and none has ads.",
   },
@@ -439,5 +458,78 @@ export const FAQ: Faq[] = [
   {
     q: "How is this paid for?",
     a: "By the people who find a site worth keeping. We do not run ads and we do not sell what we learn about you, so support from the people we build for is what keeps the work going.",
+  },
+];
+
+/**
+ * "Start here": plain sentences a visitor can recognize themselves in.
+ * Each one points to one site (two at most) so the choice stays small.
+ */
+export type Need = {
+  id: string;
+  /** Written the way a person would say it, in the first person. */
+  label: string;
+  icon: IconName;
+  tools: string[];
+  /** One calm sentence shown with the answer. */
+  note: string;
+};
+
+export const NEEDS: Need[] = [
+  {
+    id: "bible",
+    label: "I want to read the Bible",
+    icon: "faith",
+    tools: ["free-scripture"],
+    note: "No sign-up and nothing to buy. Just open it and read.",
+  },
+  {
+    id: "pray",
+    label: "I want to pray, or get back into it",
+    icon: "faith",
+    tools: ["digital-lutheran-church"],
+    note: "A short prayer for each day. Five minutes is enough to start.",
+  },
+  {
+    id: "learn-faith",
+    label: "I want to learn what Lutherans believe",
+    icon: "faith",
+    tools: ["luthers-world"],
+    note: "Good for confirmation, for newcomers, and for anyone who learns best at their own pace.",
+  },
+  {
+    id: "baby",
+    label: "I have a new baby",
+    icon: "family",
+    tools: ["mama-shepherd"],
+    note: "Plain answers, any hour. For anything urgent about your baby's health, call your doctor.",
+  },
+  {
+    id: "child",
+    label: "My child thinks or learns differently",
+    icon: "family",
+    tools: ["moex"],
+    note: "A free first step before you talk to any provider. It is not a diagnosis.",
+  },
+  {
+    id: "help",
+    label: "I need food, housing or bill help",
+    icon: "help",
+    tools: ["shepherd-flagstaff"],
+    note: "This list covers Flagstaff, Arizona. Anywhere else in the U.S., call or text 211 for free local help.",
+  },
+  {
+    id: "curious",
+    label: "I'm curious and want to learn something",
+    icon: "explore",
+    tools: ["free-constitution", "numbers-world"],
+    note: "Two very different rabbit holes. Pick the one that sounds more fun today.",
+  },
+  {
+    id: "share",
+    label: "I have something I want to share",
+    icon: "share",
+    tools: ["sherwood-digital"],
+    note: "A book, a podcast or a course. You bring what you know, and we do the technical work with you.",
   },
 ];
