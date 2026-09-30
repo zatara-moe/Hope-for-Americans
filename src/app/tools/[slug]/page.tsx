@@ -54,7 +54,7 @@ export default async function ToolPage({
       <JsonLd data={buildToolData(tool)} />
       <SiteNav />
 
-      <main className="mx-auto max-w-3xl px-[22px] pb-16 pt-8 sm:pt-12">
+      <main id="main" tabIndex={-1} className="focus:outline-none mx-auto max-w-3xl px-[22px] pb-16 pt-8 sm:pt-12">
         <nav aria-label="Breadcrumb" className="mb-4 text-base text-ink-3">
           <ol className="flex flex-wrap items-center gap-x-2">
             <li>
@@ -92,7 +92,7 @@ export default async function ToolPage({
             rel="noopener noreferrer"
             className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-navy px-6 text-base font-semibold text-white hover:bg-navy-deep"
           >
-            Open <Wordmark tool={tool} />
+            Open <Wordmark tool={tool} onDark />
             <Icon name="arrow" className="h-4 w-4" />
             <span className="sr-only">(opens in a new tab)</span>
           </a>
@@ -112,7 +112,7 @@ export default async function ToolPage({
         </p>
 
         <div className="mt-8 rounded-tile border border-gold/30 bg-amber-soft p-5">
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-amber-deep">
+          <p className="text-sm font-semibold text-label">
             Your first minute
           </p>
           <p className="mt-1 text-lg font-semibold text-ink">{tool.firstStep}</p>
@@ -139,7 +139,11 @@ export default async function ToolPage({
         {tool.fieldNote && (
           <>
             <H2>Why we built this</H2>
-            <p className="max-w-[62ch] text-base leading-[1.75] text-ink-2">{tool.fieldNote}</p>
+            <div className="grid max-w-[62ch] gap-4 text-base leading-[1.75] text-ink-2">
+              {tool.fieldNote.split("\n\n").map((para) => (
+                <p key={para.slice(0, 24)}>{para}</p>
+              ))}
+            </div>
           </>
         )}
 

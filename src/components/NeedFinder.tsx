@@ -38,14 +38,14 @@ export function NeedFinder() {
       aria-labelledby="start-h"
       className="scroll-mt-6 rounded-tile border border-hairline bg-white p-5 shadow-card sm:p-7"
     >
-      <p className="mb-1 font-mono text-xs font-medium uppercase tracking-[0.08em] text-amber-deep">
+      <p className="mb-1 text-sm font-semibold text-label">
         Start here
       </p>
       <h2 id="start-h" className="text-2xl font-bold leading-tight text-ink sm:text-[1.75rem]">
         Where do you want to start?
       </h2>
       <p className="mt-1 text-base text-ink-3">
-        Pick the one that&apos;s true right now.
+        Pick the one that&apos;s true right now. Your answer shows up right below.
       </p>
 
       <fieldset className="mt-5">
@@ -59,7 +59,7 @@ export function NeedFinder() {
                 className={`flex min-h-[52px] cursor-pointer items-center gap-3 rounded-chip border-[1.5px] px-4 py-2 text-base font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-navy ${
                   on
                     ? "border-navy bg-navy text-white"
-                    : "border-hairline bg-canvas text-ink hover:border-navy/50 hover:bg-brand-tint"
+                    : "border-edge bg-canvas text-ink hover:border-navy hover:bg-brand-tint"
                 }`}
               >
                 <input
@@ -112,9 +112,9 @@ export function NeedFinder() {
                         href={`https://${tool.url}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-navy px-5 py-2 text-center md:whitespace-nowrap text-base font-semibold text-white shadow-cta hover:bg-navy-deep"
+                        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-navy px-5 py-2 text-center text-base font-semibold text-white shadow-cta hover:bg-navy-deep"
                       >
-                        Open <Wordmark tool={tool} />
+                        Open <Wordmark tool={tool} onDark />
                         <Icon name="arrow" className="h-4 w-4" />
                         <span className="sr-only">(opens in a new tab)</span>
                       </a>

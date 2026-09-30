@@ -11,7 +11,9 @@ export type IconName =
   | "help"
   | "explore"
   | "share"
-  | "soon";
+  | "soon"
+  | "pray"
+  | "learn";
 
 export type ShelfId = "faith" | "family" | "help" | "explore" | "share";
 
@@ -143,7 +145,7 @@ export const TOOLS: Tool[] = [
     shelf: "faith",
     kind: "Learn",
     description:
-      "The Small Catechism, the Creeds, the Lord's Prayer, Baptism and Communion — each one in plain language, with a glossary built in. Tap any church word and it explains itself.",
+      "The Small Catechism, the Creeds, the Lord's Prayer, Baptism and Communion. Each one is in plain language, with a glossary built in. Tap any church word and it explains itself.",
     audience: "For anyone who wants to understand the faith",
     firstStep: "Pick a lesson. Tap any word you don't know.",
     seoTitle: "Luther's World: learn the Small Catechism",
@@ -153,7 +155,7 @@ export const TOOLS: Tool[] = [
     moment:
       "You want to understand what Lutherans believe, and most of what you find is written for people who already know the words.",
     solution:
-      "The core texts of Lutheran faith — the Creeds, the Ten Commandments, the Lord's Prayer, Baptism and Communion. Tap any church word and it explains itself. Work through it in whatever way fits how you learn.",
+      "The core texts of Lutheran faith: the Creeds, the Ten Commandments, the Lord's Prayer, Baptism and Communion. Tap any church word and it explains itself. Work through it in whatever way fits how you learn.",
     why: "Confirmation classes are designed for a room full of teenagers with a pastor and a schedule. Luther's World has no room, no calendar, and no age requirement. The text is there when you are ready for it.",
     fieldNote:
       "Luther wrote the Small Catechism because ordinary people were being handed a faith they had never been taught to understand. He wrote it in plain German on purpose. Confirmation material today is usually designed for a classroom and a deadline. This is built to be picked up at any age, at any time, by someone with or without a church behind them.",
@@ -168,7 +170,7 @@ export const TOOLS: Tool[] = [
       },
       {
         q: "Do I need to already be Lutheran to use this?",
-        a: "No. It works for anyone who wants to understand the tradition — whether you are coming to it fresh, returning to it, or studying alongside a church you already belong to.",
+        a: "No. It works for anyone who wants to understand the tradition, whether you are coming to it fresh, returning to it, or studying alongside a church you already belong to.",
       },
     ],
   },
@@ -253,11 +255,11 @@ export const TOOLS: Tool[] = [
       "A few questions point to which of six profiles fits your child, what helps them, and the right questions to ask any provider before you commit.",
     why: "The systems that diagnose your child are built to name the condition, not to hand you a map of what to do next. MOEx gives you the map.",
     fieldNote:
-      "The name comes from three words: Mentally, Operationally, Efficient. Your child processes deeper, questions longer, notices what everyone else scrolled past. That is not a deficit. That is a frequency most people cannot pick up. When the environment fits the mind, the output is extraordinary — not despite how your child is built, but because of it. MOEx is a free first step toward finding the environment that fits. ABA is one of the most fraud-exposed categories in children's services. Families wait months for a diagnosis, then pay thousands, often with no clear way to tell a careful provider from a predatory one. Understand your child first, and learn the right questions before anyone asks for a deposit.",
+      "The name comes from three words: Mentally, Operationally, Efficient. Your child processes deeper, questions longer, notices what everyone else scrolled past. That is not a deficit. That is a frequency most people cannot pick up. When the environment fits the mind, the output is extraordinary. That is not despite how your child is built. It is because of it. MOEx is a free first step toward finding the environment that fits.\n\nABA is one of the most fraud-exposed categories in children's services. Families wait months for a diagnosis, then pay thousands, often with no clear way to tell a careful provider from a predatory one. Understand your child first, and learn the right questions before anyone asks for a deposit.",
     faqs: [
       {
         q: "What does MOE stand for?",
-        a: "Mentally, Operationally, Efficient. The belief behind it is that your child is wired to function — just not on the world's factory settings. The quiz finds which of six profiles fits them and what questions to ask any provider.",
+        a: "Mentally, Operationally, Efficient. The belief behind it is that your child is wired to function, just not on the world's factory settings. The quiz finds which of six profiles fits them and what questions to ask any provider.",
       },
       {
         q: "Is the quiz a diagnosis?",
@@ -273,7 +275,7 @@ export const TOOLS: Tool[] = [
     shelf: "help",
     kind: "Flagstaff, Arizona",
     description:
-      "Food, shelter, money help and health care in Flagstaff — each entry current and ready to call.",
+      "Food, shelter, money help and health care in Flagstaff. Each entry is current and ready to call.",
     audience: "For people in Flagstaff",
     firstStep: "Pick what you need: food, shelter, money or health care.",
     seoTitle: "Shepherd Flagstaff: free local help",
@@ -445,7 +447,7 @@ export const FAQ: Faq[] = [
   },
   {
     q: "Why is everything on Hope for Americans free?",
-    a: "We build from an old idea: ordinary work, done well for a neighbor, is worth doing on its own. A gift that costs the giver something and asks nothing back is what makes it a gift. What makes a gift a gift is that the giver asks nothing back.",
+    a: "We build from an old idea: ordinary work, done well for a neighbor, is worth doing on its own. What makes a gift a gift is that the giver asks nothing back.",
   },
   {
     q: "Who builds these?",
@@ -486,14 +488,14 @@ export const NEEDS: Need[] = [
   {
     id: "pray",
     label: "I want to pray, or get back into it",
-    icon: "faith",
+    icon: "pray",
     tools: ["digital-lutheran-church"],
     note: "A short prayer for each day. Five minutes is enough to start.",
   },
   {
     id: "learn-faith",
     label: "I want to understand the basics of Christian faith",
-    icon: "faith",
+    icon: "learn",
     tools: ["luthers-world"],
     note: "Short lessons on the Ten Commandments, the Creeds, and the Lord's Prayer. Works at any age, at any pace. Every church word explains itself.",
   },

@@ -11,7 +11,7 @@ import { Wordmark } from "./Wordmark";
  */
 export function ToolTile({ tool }: { tool: Tool }) {
   return (
-    <li className="grid gap-4 p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-8">
+    <li className="grid gap-4 p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_20rem] md:items-start md:gap-8">
       <div className="min-w-0">
         <h3 className="mb-1 text-xl font-bold leading-tight text-ink">
           <Wordmark tool={tool} />
@@ -30,17 +30,17 @@ export function ToolTile({ tool }: { tool: Tool }) {
           href={`https://${tool.url}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-navy px-5 text-base font-semibold text-white hover:bg-navy-deep"
+          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-navy px-5 py-2 text-center text-base font-semibold text-white hover:bg-navy-deep"
         >
-          Open <Wordmark tool={tool} />
+          Open <Wordmark tool={tool} onDark />
           <Icon name="arrow" className="h-4 w-4" />
           <span className="sr-only">(opens in a new tab)</span>
         </a>
-        <div className="flex flex-wrap gap-x-4 md:flex-col md:gap-x-0">
+        <div className="flex flex-wrap gap-x-5 md:flex-col md:gap-x-0">
           <Link
             href={`/tools/${tool.slug}`}
             aria-label={`About ${tool.name}${tool.wordmarkX ? "x" : ""}`}
-            className="inline-flex min-h-[44px] items-center rounded-full border border-hairline px-4 text-base font-semibold text-navy-deep md:border-0 md:px-0 md:underline md:underline-offset-2"
+            className="inline-flex min-h-[44px] items-center text-base font-semibold text-navy-deep underline underline-offset-2"
           >
             About this site
           </Link>

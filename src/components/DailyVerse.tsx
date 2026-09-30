@@ -21,7 +21,7 @@ export function DailyVerse() {
     >
       <div className="flex items-center gap-3">
         <LutherSeal size={28} />
-        <h2 id="verse-h" className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-amber-deep">
+        <h2 id="verse-h" className="text-sm font-semibold text-label">
           A word for today
         </h2>
       </div>

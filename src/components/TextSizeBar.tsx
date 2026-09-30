@@ -47,7 +47,7 @@ export function TextSizeBar() {
         aria-label="Text size"
         className="mx-auto flex max-w-5xl flex-wrap items-center gap-3 px-[22px] py-2"
       >
-        <span className="text-sm font-medium text-ink-2">Text size</span>
+        <span className="text-base font-semibold text-ink-2">Text size</span>
         <div className="flex gap-2">
           {OPTIONS.map((o) => (
             <button

@@ -20,8 +20,8 @@ export function ShelfSection({ shelf }: { shelf: Shelf }) {
       aria-labelledby={`h-${shelf.id}`}
       className="scroll-mt-[60px] lg:scroll-mt-6"
     >
-      <div className={`mb-4 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 rounded-tile p-4 ${TINT[shelf.id]}`}>
-        <span className="row-span-2 flex h-11 w-11 items-center justify-center rounded-[10px] bg-white/70 text-navy">
+      <div className={`mb-4 grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 rounded-tile p-4 ${TINT[shelf.id]}`}>
+        <span className="row-span-2 mt-[2px] flex h-11 w-11 items-center justify-center rounded-[10px] bg-white/70 text-navy">
           <Icon name={shelf.icon} className="h-[22px] w-[22px]" />
         </span>
         <h2 id={`h-${shelf.id}`} className="text-[1.75rem] font-bold leading-tight text-ink">

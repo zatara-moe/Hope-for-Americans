@@ -58,7 +58,7 @@ export default function Home() {
       <SiteNav />
       <MobileShelfBar shelves={SHELVES} />
 
-      <main className="mx-auto max-w-5xl px-[22px] pb-16">
+      <main id="main" tabIndex={-1} className="mx-auto max-w-5xl px-[22px] pb-16 focus:outline-none">
         {/* ── Hero ── */}
         <section aria-labelledby="hero" className="pb-6 pt-10 sm:pt-14">
           <h1
@@ -90,7 +90,7 @@ export default function Home() {
           ))}
         </div>
 
-        <div id="shelves" className="grid scroll-mt-6 gap-9 lg:grid-cols-[15rem_minmax(0,1fr)]">
+        <div id="shelves" className="grid scroll-mt-6 grid-cols-[minmax(0,1fr)] gap-9 lg:grid-cols-[15rem_minmax(0,1fr)]">
           <ShelfIndex shelves={SHELVES} />
           <div className="grid min-w-0 gap-12">
             <p className="text-base text-ink-3">

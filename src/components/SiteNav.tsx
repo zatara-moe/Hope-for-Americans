@@ -18,6 +18,12 @@ const LINKS = [
 export function SiteNav() {
   return (
     <header>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-chip focus:bg-navy focus:px-4 focus:py-3 focus:text-base focus:font-semibold focus:text-white"
+      >
+        Skip to the websites
+      </a>
       <nav aria-label="Main" className="border-b border-hairline bg-canvas">
         <div className="mx-auto max-w-5xl px-[22px]">
           <div className="pt-4">
@@ -28,12 +34,12 @@ export function SiteNav() {
               </span>
             </Link>
           </div>
-          <ul className="flex flex-wrap gap-x-1 pb-1 pt-1">
+          <ul className="-mx-2 flex flex-wrap pb-1 pt-1">
             {LINKS.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
-                  className="inline-flex min-h-[44px] items-center rounded-chip px-3 text-base font-medium text-ink-2 hover:bg-stone hover:text-ink"
+                  className="inline-flex min-h-[44px] items-center rounded-chip px-2 text-base font-medium text-ink-2 hover:bg-stone hover:text-ink"
                 >
                   {l.label}
                 </Link>

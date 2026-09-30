@@ -51,6 +51,18 @@ export function Icon({
           <path d="M12 3v12M7 8l5-5 5 5M5 15v4h14v-4" />
         </svg>
       );
+    case "pray":
+      return (
+        <svg {...common}>
+          <path d="M12 3c-1.5 2-2 3.2-2 4.5a2 2 0 004 0C14 6.2 13.5 5 12 3zM8 21h8M9 21v-6.5a3 3 0 016 0V21" />
+        </svg>
+      );
+    case "learn":
+      return (
+        <svg {...common}>
+          <path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0012 3z" />
+        </svg>
+      );
     case "soon":
       return (
         <svg {...common}>

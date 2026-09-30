@@ -18,6 +18,8 @@ const SHELF_ICON_PATHS: Record<IconName, string[]> = {
   explore: ["M15.5 8.5l-2 5-5 2 2-5z"],
   share: ["M12 3v12M7 8l5-5 5 5M5 15v4h14v-4"],
   soon: ["M12 7.5V12l3 2"],
+  pray: ["M8 21h8M9 21v-6.5a3 3 0 016 0V21"],
+  learn: ["M9 18h6M10 21h4"],
 };
 
 function ShelfIcon({ name }: { name: IconName }) {
