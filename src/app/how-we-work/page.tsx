@@ -43,7 +43,12 @@ export default function HowWeWork() {
           That is the whole idea. For most of history, the things a place needed most, the well, the library, the town square, the fire brigade, were not owned by anyone and were not for sale. They were held in trust for whoever lived there. Tending them was a duty, not a business.
         </P>
         <P>
-          Somewhere along the way, the web stopped working like that. The websites you use every day are free to open, but they are paid for by watching you, selling your attention, and keeping you tapping. That is the newer arrangement. We are putting the older one back.
+          The web changed that. The websites you use every day are free to open, but they make their money by watching you and selling your attention. That is how most of the internet works now. We are trying to go back to the older way.
+        </P>
+
+        <H2>Where the idea comes from</H2>
+        <P>
+          The people who started this group grew up with a simple teaching: ordinary work, done well for a neighbor, is worth doing on its own, and a gift that costs the giver something and asks nothing back is what makes it a gift, not a transaction. That is the whole model here. We are not selling you anything, and we are not collecting anything to sell later.
         </P>
 
         <H2>What that means in practice</H2>

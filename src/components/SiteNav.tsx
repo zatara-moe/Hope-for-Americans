@@ -3,7 +3,7 @@ import { SITE_NAME } from "@/data/site";
 import { TextSizeBar } from "./TextSizeBar";
 
 const LINKS = [
-  { href: "/#shelves", label: "All websites" },
+  { href: "/#shelves", label: "Browse" },
   { href: "/#questions", label: "Questions" },
   { href: "/support", label: "Support" },
 ];

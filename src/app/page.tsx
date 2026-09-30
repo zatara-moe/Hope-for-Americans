@@ -47,10 +47,11 @@ const HERO_PICKS: { slug: string; verb: string; icon: IconName }[] = [
   { slug: "shepherd-flagstaff", verb: "Find help nearby", icon: "help" },
 ];
 
-/** Quick-jump chips for the remaining shelves. */
+/** Quick-jump chips — all five shelves so every section is one tap away. */
 const JUMP_CHIPS: { label: string; shelf: string; icon: IconName }[] = [
-  { label: "Learn your faith", shelf: "faith", icon: "faith" },
-  { label: "Raising a child", shelf: "family", icon: "family" },
+  { label: "Faith", shelf: "faith", icon: "faith" },
+  { label: "Family", shelf: "family", icon: "family" },
+  { label: "Help nearby", shelf: "help", icon: "help" },
   { label: "Read and explore", shelf: "explore", icon: "explore" },
   { label: "Share what you know", shelf: "share", icon: "share" },
 ];
@@ -77,7 +78,7 @@ export default function Home() {
               find free help in your town, or publish what you know. Pick one
               and open it. Every site works on its own.
             </p>
-            <p className="inline-flex items-center gap-2 rounded-chip bg-amber-soft px-3 py-1 text-sm font-semibold text-amber-deep w-max">
+            <p className="inline-flex items-center gap-2 rounded-chip bg-amber-soft px-3 py-1 text-sm font-semibold text-ink-2 justify-self-start max-w-full">
               <span aria-hidden="true" className="text-amber">&#9679;</span>
               Free always · No ads · We never sell your information
             </p>
@@ -116,7 +117,7 @@ export default function Home() {
 
           {/* Quick-jump chips for the other shelves */}
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-sm font-semibold text-ink-3">More:</span>
+            <span className="text-sm font-semibold text-ink-3">Jump to a section:</span>
             {JUMP_CHIPS.map((c) => (
               <a
                 key={c.shelf}
@@ -158,7 +159,7 @@ export default function Home() {
         <section id="support" className="scroll-mt-6 pt-12">
           <div className="rounded-tile bg-navy p-6 sm:p-8">
             <h2 className="text-xl font-bold leading-snug text-white">
-              If one of these earns a place in your life, you can keep it going.
+              If one of these earns a place in your life, you can support it.
             </h2>
             <p className="mt-2 max-w-[52ch] text-base leading-relaxed text-[#DCEBEF]">
               No ads, no data sales. Your support is what keeps every site free

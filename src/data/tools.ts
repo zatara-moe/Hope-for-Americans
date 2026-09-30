@@ -28,13 +28,13 @@ export const SHELVES: Shelf[] = [
   {
     id: "faith",
     title: "Faith",
-    sub: "When you want to sit down with Scripture, learn what Lutherans believe, or just pray.",
+    sub: "When you want to read the Bible, learn what Lutherans believe, or just pray.",
     icon: "faith",
   },
   {
     id: "family",
     title: "Family",
-    sub: "For the 3 a.m. questions, the new diagnosis, and the seasons nobody warned you about.",
+    sub: "For the 3 a.m. questions, the new diagnosis, and the moments when you don't know where to turn.",
     icon: "family",
   },
   {
@@ -46,7 +46,7 @@ export const SHELVES: Shelf[] = [
   {
     id: "explore",
     title: "Read and explore",
-    sub: "Read the founding documents, explore numerology, or follow your curiosity without a paywall.",
+    sub: "Read the founding documents, explore numerology, or follow your curiosity — no fee to go further.",
     icon: "explore",
   },
   {
@@ -115,7 +115,7 @@ export const TOOLS: Tool[] = [
     moment:
       "You open a Bible app to read, and first you have to get past the pop-ups, the sign-up, and the trackers.",
     solution:
-      "Just the text. Three translations, sorted by the kind of reading each book is, so you read it the way it was written.",
+      "Just the text. Three translations, full search built in. Read it the way it was written, at your own pace.",
     why: "Most Bible apps make money from your attention, so they are built to keep you tapping, not reading.",
     fieldNote:
       "No deep reason here, just a better room to read in. Most Bible apps are built to keep you tapping. This one is built to let you read, and then put the phone down.",
@@ -235,7 +235,7 @@ export const TOOLS: Tool[] = [
     shelf: "family",
     kind: "Parents",
     description:
-      "A short quiz points to which of six profiles fits your child, with questions to ask any provider.",
+      "Answer a few questions. We'll show you which of six profiles fits your child and the right questions to ask any provider.",
     audience: "For parents of neurodivergent children",
     seoTitle: "MOEx: a quiz for parents of neurodivergent kids",
     url: "ilovemoe.com",
@@ -324,7 +324,7 @@ export const TOOLS: Tool[] = [
     shelf: "explore",
     kind: "Explore",
     description:
-      "Build your birth chart, explore the nine numbers and decode any date. The whole Pythagorean system, sourced.",
+      "Build your birth chart, explore the nine numbers and decode any date. The whole Pythagorean system, with every step explained.",
     audience: "For the curious",
     seoTitle: "Numbers World: Pythagorean numerology, explained",
     url: "numbersworld.org",
@@ -425,8 +425,12 @@ export const FAQ: Faq[] = [
     a: "A collection of free websites for everyday life in America. Each one has its own purpose and its own address. All of them are free and none has ads.",
   },
   {
+    q: "Why is everything on Hope for Americans free?",
+    a: "We build from an old idea: ordinary work, done well for a neighbor, is worth doing on its own. A gift that costs the giver something and asks nothing back is what makes it a gift. That is why nothing here has ads, a sign-up wall or a price tag.",
+  },
+  {
     q: "Who builds these?",
-    a: "A small group of volunteers who believe the skills they were given were never meant to stay locked away for pay alone. We have built for large companies and for the shops down the street, and we wanted that same craft put toward something a community can keep.",
+    a: "A small group of volunteers who believe the work they know how to do should serve more than clients who can pay for it. We have built for large companies and for the shops down the street, and we wanted that same care put toward something a community can keep.",
   },
   {
     q: "How do you choose what to build next?",

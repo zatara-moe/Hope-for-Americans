@@ -24,15 +24,21 @@ export const SITE_SUMMARY = `${SITE_NAME} is a collection of free websites for e
 
 export const SITE_KEYWORDS = [
   "free websites",
+  "ad free websites",
   "free Bible reader no ads",
   "Small Catechism study",
+  "confirmation class study guide",
   "Lutheran daily prayer",
+  "digital Lutheran church online",
   "help for new mothers",
+  "answers for new moms at 3am",
   "support for neurodivergent children",
-  "free local resources Flagstaff",
+  "quiz for parents of autism ADHD",
+  "free local resources Flagstaff Arizona",
   "founding documents reader",
-  "free publishing help",
-  "ad free websites",
+  "read the Constitution online free",
+  "Pythagorean numerology birth chart",
+  "free publishing help for authors",
 ];
 
 /** Canonical, Open Graph and Twitter tags for one page. */

@@ -32,7 +32,7 @@ export function ShelfIndex({ shelves }: { shelves: Shelf[] }) {
   return (
     <nav aria-label="Shelves" className="sticky top-4 hidden flex-col gap-[2px] lg:flex">
       <p className="px-3 pb-2 text-base font-semibold text-ink-3">
-        Shelves
+        Browse
       </p>
       {shelves.map((s) => {
         const on = current === s.id;

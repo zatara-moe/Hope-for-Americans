@@ -1,11 +1,45 @@
 import Link from "next/link";
 import { SITE_NAME } from "@/data/site";
-import { TOWN, STATE } from "@/data/tools";
+import { TOWN, STATE, SHELVES, toolsOnShelf } from "@/data/tools";
 
 export function Footer() {
   return (
     <footer className="bg-ink">
-      <div className="mx-auto max-w-5xl px-[22px] py-8">
+      <div className="mx-auto max-w-5xl px-[22px] py-10">
+
+        {/* Site map — every tool grouped by shelf so a lost visitor has a second pass */}
+        <nav aria-label="All websites">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.08em] text-[#9FB0B4]">
+            All websites
+          </p>
+          <div className="mb-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {SHELVES.map((shelf) => (
+              <div key={shelf.id}>
+                <p className="mb-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#9FB0B4]">
+                  {shelf.title}
+                </p>
+                <ul className="grid gap-[6px]">
+                  {toolsOnShelf(shelf.id).map((tool) => (
+                    <li key={tool.slug}>
+                      <a
+                        href={`https://${tool.url}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm text-[#DCE6E8] underline-offset-2 hover:text-white hover:underline"
+                      >
+                        {tool.name}{tool.wordmarkX ? "x" : ""}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </nav>
+
+        <div className="mb-6 h-px bg-[#2A3E44]" />
+
+        {/* Bottom bar */}
         <p className="mb-1 text-base font-semibold text-white">Built for people, by people.</p>
         <p className="mb-4 text-sm text-[#B9C6C9]">
           Made with <span className="text-moe-red" aria-label="love">&#9829;</span> in {TOWN}, {STATE} · Built for Americans everywhere
@@ -18,6 +52,14 @@ export function Footer() {
             <Link href="/support" className="inline-flex min-h-[44px] items-center text-sm text-[#DCE6E8] underline-offset-2 hover:underline">
               Support
             </Link>
+            <a
+              href="https://sherwooddigital.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center text-sm text-[#DCE6E8] underline-offset-2 hover:underline"
+            >
+              Sherwood Digital
+            </a>
           </div>
           <p className="text-sm text-[#DCE6E8]">
             Like what you see?{" "}
@@ -26,11 +68,11 @@ export function Footer() {
             </Link>
           </p>
         </div>
+
         <div className="mb-4 h-px bg-[#2A3E44]" />
         <p className="text-sm text-[#B9C6C9]">
           {SITE_NAME} · Free digital resources for Americans
         </p>
-        <p className="mt-2 text-sm text-[#9FB0B4]">Sherwood Digital is one of our projects.</p>
       </div>
     </footer>
   );
