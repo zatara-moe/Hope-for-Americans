@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteNav } from "@/components/SiteNav";
 import { Footer } from "@/components/Footer";
@@ -96,32 +95,6 @@ export default function Home() {
         <div className="pt-14">
           <DailyVerse />
         </div>
-
-        <section id="support" className="scroll-mt-6 pt-10">
-          <div className="rounded-tile bg-navy p-6 sm:p-8">
-            <h2 className="text-xl font-bold leading-snug text-white">
-              Free for everyone, because neighbors chip in.
-            </h2>
-            <p className="mt-2 max-w-[52ch] text-base leading-relaxed text-[#DCE4EE]">
-              No ads, no accounts, and nothing to sell you. If one of these
-              websites has helped you, you can help keep it free for the next person.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Link
-                href="/support"
-                className="inline-flex min-h-[46px] items-center rounded-full bg-amber px-6 text-base font-bold text-ink hover:bg-[#E0B866]"
-              >
-                Support the work
-              </Link>
-              <Link
-                href="/how-we-work"
-                className="inline-flex min-h-[46px] items-center rounded-full border-[1.5px] border-white px-6 text-base font-bold text-white hover:bg-white/10"
-              >
-                How we work
-              </Link>
-            </div>
-          </div>
-        </section>
 
         <section id="questions" aria-labelledby="questions-h" className="scroll-mt-6 pt-14">
           <h2 id="questions-h" className="mb-2 text-2xl font-bold text-ink">

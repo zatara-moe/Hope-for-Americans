@@ -333,7 +333,7 @@ export const TOOLS: Tool[] = [
     slug: "free-constitution",
     shareImage: "/sites/free-constitution/share.png",
     shareAlt: "Free Constitution: the founding documents, in full. Searchable, in plain order, no commentary.",
-    icon: "/sites/free-constitution/icon.svg",
+    icon: "/sites/free-constitution/icon.png",
     name: "Free Constitution",
     shelf: "explore",
     kind: "Read",
