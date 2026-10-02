@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { SITE_NAME } from "@/data/site";
 
 export const runtime = "edge";
-export const alt = `${SITE_NAME}: free websites for faith, family, and the neighbor next to you.`;
+export const alt = `${SITE_NAME}: free tools for every American neighbor — faith, family, civic, and community.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -177,7 +177,7 @@ export default function OgImage() {
               display: "flex",
             }}
           >
-            Civic & faith tools — 100% free
+            Free for every American — no account, no ads
           </div>
 
           {/* Middle: greeting + tagline */}
@@ -204,7 +204,7 @@ export default function OgImage() {
                 maxWidth: 580,
               }}
             >
-              For faith, family, and the neighbor next to you.
+              For every neighbor. Faith, family, and the life in between.
             </div>
           </div>
 

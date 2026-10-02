@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SITE_NAME } from "@/data/site";
+import { SITE_NAME, SITE_TAGLINE } from "@/data/site";
 import { TOWN, STATE, SHELVES, toolsOnShelf } from "@/data/tools";
 import { LutherSeal } from "./LutherSeal";
 import { SiteIcon } from "./SiteIcon";
@@ -77,7 +77,7 @@ export function Footer() {
 
         <div className="mb-4 h-px bg-[#2A3E44]" />
         <p className="text-sm text-[#B9C6C9]">
-          {SITE_NAME} · For faith, family, and the neighbor next to you
+          {SITE_NAME} · {SITE_TAGLINE}
         </p>
       </div>
     </footer>

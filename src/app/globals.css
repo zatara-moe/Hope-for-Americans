@@ -53,6 +53,27 @@ h2 {
   display: none;
 }
 
+/* Easy reading mode. Toggled by the Aa+ button in TextSizeBar and saved in
+   localStorage as "hfa-easy". Applied to <html> before first paint.
+   Extra spacing between letters, words, and lines helps dyslexic readers.
+   Italics are removed because they slow down visual tracking.             */
+html.easy body {
+  letter-spacing: 0.06em;
+  word-spacing: 0.14em;
+  line-height: 2.15;
+}
+
+html.easy p,
+html.easy li,
+html.easy label {
+  max-width: 60ch;
+}
+
+html.easy em,
+html.easy i {
+  font-style: normal;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

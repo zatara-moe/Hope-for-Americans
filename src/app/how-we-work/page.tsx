@@ -9,7 +9,7 @@ import { LutherSeal } from "@/components/LutherSeal";
 export const metadata: Metadata = pageMeta({
   title: "How we work",
   description:
-    "Some things should belong to the town, not be sold to it. How Hope for Americans builds tools for faith, family, and the neighbor next to you.",
+    "Some things should belong to the town, not be sold to it. How Hope for Americans builds free tools for every American — whatever you need, whoever you are.",
   path: "/how-we-work",
 });
 

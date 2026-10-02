@@ -7,6 +7,9 @@ import { Icon } from "./Icon";
 import { Wordmark } from "./Wordmark";
 import { SiteIcon } from "./SiteIcon";
 
+/** Show this many choices before the "Show more" button appears. */
+const INITIAL_SHOW = 5;
+
 /**
  * "Start here". For the visitor who does not know what they are looking for.
  * They pick the sentence that sounds like them; the answer appears right
@@ -17,8 +20,11 @@ import { SiteIcon } from "./SiteIcon";
  */
 export function NeedFinder() {
   const [picked, setPicked] = useState<string | null>(null);
+  const [showAll, setShowAll] = useState(false);
   const answerRef = useRef<HTMLDivElement>(null);
   const need = NEEDS.find((n) => n.id === picked);
+  const visibleNeeds = showAll ? NEEDS : NEEDS.slice(0, INITIAL_SHOW);
+  const hiddenCount = NEEDS.length - INITIAL_SHOW;
 
   function choose(id: string) {
     setPicked(id);
@@ -52,7 +58,7 @@ export function NeedFinder() {
       <fieldset className="mt-5">
         <legend className="sr-only">What brings you here today?</legend>
         <div className="grid gap-2 sm:grid-cols-2">
-          {NEEDS.map((n) => {
+          {visibleNeeds.map((n) => {
             const on = n.id === picked;
             return (
               <label
@@ -95,6 +101,16 @@ export function NeedFinder() {
           })}
         </div>
       </fieldset>
+
+      {!showAll && hiddenCount > 0 && (
+        <button
+          type="button"
+          onClick={() => setShowAll(true)}
+          className="mt-3 inline-flex min-h-[44px] items-center gap-1 text-base font-semibold text-navy-deep underline underline-offset-2"
+        >
+          Show {hiddenCount} more options
+        </button>
+      )}
 
       <div ref={answerRef} aria-live="polite" className="scroll-mb-6">
         {need && (

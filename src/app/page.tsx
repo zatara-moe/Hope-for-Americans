@@ -19,7 +19,7 @@ import {
   buildHomeData,
 } from "@/data/site";
 
-const fullTitle = `${SITE_NAME}: for faith, family, and the neighbor next to you`;
+const fullTitle = `${SITE_NAME}: free tools for every American neighbor`;
 
 export const metadata: Metadata = {
   title: { absolute: fullTitle },
@@ -56,7 +56,7 @@ export default function Home() {
             {SITE_TAGLINE}
           </h1>
           <p className="mt-3 max-w-[44ch] text-lg leading-relaxed text-ink-2">
-            Open what you need. Each site does one thing and does it well.
+            Open what you need. Each site does one thing and does it well. No account, no timer, and no pressure.
           </p>
         </section>
 

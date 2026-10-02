@@ -14,16 +14,16 @@ export const SUPPORT_URL = "";
 
 export const SITE_NAME = "Hope for Americans";
 
-export const SITE_TAGLINE = "For faith, family, and the neighbor next to you.";
+export const SITE_TAGLINE = "For every neighbor. Faith, family, and the life in between.";
 
 export const SITE_DESCRIPTION =
-  "Scripture and prayer. New parent support. Local help. A place to learn and a place to teach. Every site opens in seconds and works on its own.";
+  "Free tools for every American — whatever you need, whoever you are. A new parent guide, the founding documents, local help, a Bible reader, and more. No account, no ads, and nothing to prove.";
 
 /** A plain, crawlable summary AI engines and search can lift directly. */
-export const SITE_SUMMARY = `${SITE_NAME} is a collection of free websites for everyday life in America. The collection includes a free Bible reader, a Small Catechism study site with a Spanish edition, a digital Lutheran worshiping community, a reader for new mothers, a guide for parents of neurodivergent children, a directory of free local resources in ${TOWN}, ${STATE}, a plain reader for the founding documents, a numerology site, and free publishing help. Every site opens in seconds and works on any device.`;
+export const SITE_SUMMARY = `${SITE_NAME} is a collection of free websites for everyday American life. It is built for every neighbor — indigenous, immigrant, longtime resident, or new citizen — and is supported by a Lutheran philosophy: what we receive as a gift, we give as one. The collection includes a directory of free local resources in ${TOWN}, ${STATE}, a guide for new mothers, a guide for parents of neurodivergent children, the founding documents in full, a numerology site, a free Bible reader, a Small Catechism study site with a Spanish edition, a daily prayer community, and free publishing help. Every site opens in seconds, requires no account, and works on any device.`;
 
 export const SITE_KEYWORDS = [
-  "free websites",
+  "free websites for every American",
   "ad free websites",
   "free Bible reader no ads",
   "Small Catechism study",
@@ -37,6 +37,9 @@ export const SITE_KEYWORDS = [
   "free local resources Flagstaff Arizona",
   "founding documents reader",
   "read the Constitution online free",
+  "civics study for new citizens",
+  "free resources for immigrants",
+  "naturalization study guide",
   "Pythagorean numerology birth chart",
   "free publishing help for authors",
 ];

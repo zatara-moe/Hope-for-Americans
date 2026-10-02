@@ -42,7 +42,7 @@ export const SHELVES: Shelf[] = [
   {
     id: "help",
     title: "Help nearby",
-    sub: "Food, shelter, care, and financial help in Flagstaff, Arizona.",
+    sub: "Free local help, starting in Flagstaff, Arizona. Anywhere else in the U.S., call or text 211.",
     icon: "help",
   },
   {
@@ -155,14 +155,14 @@ export const TOOLS: Tool[] = [
   {
     slug: "luthers-world",
     shareImage: "/sites/luthers-world/share.png",
-    shareAlt: "Luther's World: learn the faith at your own pace. Lessons, games, and a glossary that explains itself. Also in Spanish.",
+    shareAlt: "Luther's World: learn the Lutheran faith at your own pace. Plain-language lessons, a built-in glossary that explains itself, and a Spanish edition.",
     icon: "/sites/luthers-world/icon.png",
     name: "Luther's World",
     shelf: "faith",
     kind: "Learn",
     description:
       "Gentle, plain-language lessons on the Lord's Prayer, the Creeds and the Small Catechism, from the Lutheran tradition. Tap any unfamiliar word and it explains itself. No question is too basic.",
-    audience: "For anyone with questions, at any age",
+    audience: "For anyone with questions — confirmation prep, adult study, or family reading",
     firstStep: "Pick a lesson. Tap any word you don't know.",
     seoTitle: "Luther's World: learn the Small Catechism",
     url: "luthersworld.com",
@@ -227,7 +227,7 @@ export const TOOLS: Tool[] = [
     slug: "mama-shepherd",
     icon: "/sites/mama-shepherd/icon.svg",
     shareImage: "/sites/mama-shepherd/share.png",
-    shareAlt: "Mama Shepherd, a ministry of Shepherd of the Hill in Flagstaff, Arizona.",
+    shareAlt: "Mama Shepherd: plain answers for new mothers at any hour. Local help in Flagstaff, Arizona, sorted by your baby's age. No account, no ads.",
     name: "Mama Shepherd",
     shelf: "family",
     kind: "New mothers",
@@ -339,7 +339,7 @@ export const TOOLS: Tool[] = [
     kind: "Read",
     description:
       "The founding documents in full, searchable and in plain order.",
-    audience: "For anyone curious what they say",
+    audience: "For anyone curious — and for civics class",
     firstStep: "Search a word, or start at the beginning.",
     seoTitle: "Free Constitution: read the founding documents",
     url: "freeconstitution.org",
@@ -471,6 +471,10 @@ export const PROJECTS: Project[] = [
 /** Plain answers in the commons voice. Edit freely when forking. */
 export const FAQ: Faq[] = [
   {
+    q: "Is this site friendly for people who are dyslexic, have ADHD, or learn differently?",
+    a: "Yes. Use the \"A\" buttons at the top of any page to make text bigger, and the \"Aa+\" button to turn on extra spacing between letters and lines. Everything works at your own pace with no account, no timer, and no progress to lose. Luther's World has a \"How I learn best\" setting inside the app with a focus mode and easy reading that goes further.",
+  },
+  {
     q: "I'm not sure which site I need. Where do I start?",
     a: "If you recognize a site, tap its icon under \"Our websites\" at the top. If not, use \"Help me choose\" just below it. Pick the sentence that sounds most like you, and we will point you to one site and tell you the first thing to do there.",
   },
@@ -515,6 +519,7 @@ export type Need = {
 };
 
 export const NEEDS: Need[] = [
+  // ── Visible by default (first 5) ─────────────────────
   {
     id: "bible",
     label: "I want to read the Bible",
@@ -522,6 +527,35 @@ export const NEEDS: Need[] = [
     tools: ["free-scripture"],
     note: "Open it and start anywhere. Many people begin with the Psalms or the Gospel of John.",
   },
+  {
+    id: "baby",
+    label: "I have a new baby",
+    icon: "family",
+    tools: ["mama-shepherd"],
+    note: "Plain answers at any hour. Local help in Flagstaff. For anything urgent, call your doctor.",
+  },
+  {
+    id: "new-citizen",
+    label: "I'm new to this country or studying for citizenship",
+    icon: "explore",
+    tools: ["free-constitution"],
+    note: "The founding documents in full — plain text, no commentary, no account. Many new citizens are asked to know these. Now you can read them yourself.",
+  },
+  {
+    id: "curious",
+    label: "I'm curious and want to learn something",
+    icon: "explore",
+    tools: ["free-constitution", "numbers-world"],
+    note: "Two very different rabbit holes. Pick the one that sounds more fun today.",
+  },
+  {
+    id: "confirmation",
+    label: "I'm in confirmation or studying on my own",
+    icon: "learn",
+    tools: ["luthers-world"],
+    note: "Start anywhere. Tap any word you don't know and it explains itself. You don't need a pastor or a schedule to work through it.",
+  },
+  // ── Show more ─────────────────────────────────────────
   {
     id: "pray",
     label: "I want a quiet moment to pray",
@@ -537,11 +571,18 @@ export const NEEDS: Need[] = [
     note: "Short, gentle lessons from the Lutheran tradition. No question is too basic, and you don't need to belong anywhere to start.",
   },
   {
-    id: "baby",
-    label: "I have a new baby",
+    id: "help",
+    label: "I need food, housing or bill help",
+    icon: "help",
+    tools: ["shepherd-flagstaff"],
+    note: "This list covers Flagstaff, Arizona. Anywhere else in the U.S., call or text 211 for free local help.",
+  },
+  {
+    id: "family-together",
+    label: "I want something my family can read or do together",
     icon: "family",
-    tools: ["mama-shepherd"],
-    note: "Plain answers at any hour. Local help in Flagstaff. For anything urgent, call your doctor.",
+    tools: ["luthers-world", "free-scripture"],
+    note: "Luther's World works at any age and has no wrong place to start. Free Scripture is a clean reader with no ads — good for reading aloud together.",
   },
   {
     id: "child",
@@ -551,18 +592,11 @@ export const NEEDS: Need[] = [
     note: "A free first step before you talk to any provider. It is not a diagnosis.",
   },
   {
-    id: "help",
-    label: "I need food, housing or bill help",
-    icon: "help",
-    tools: ["shepherd-flagstaff"],
-    note: "This list covers Flagstaff, Arizona. Anywhere else in the U.S., call or text 211 for free local help.",
-  },
-  {
-    id: "curious",
-    label: "I'm curious and want to learn something",
-    icon: "explore",
-    tools: ["free-constitution", "numbers-world"],
-    note: "Two very different rabbit holes. Pick the one that sounds more fun today.",
+    id: "nd-myself",
+    label: "I think or learn differently",
+    icon: "learn",
+    tools: ["luthers-world", "free-scripture"],
+    note: "Luther's World lets you choose how you learn: one step at a time, extra spacing, or with someone beside you. Free Scripture is a quiet reader with no ads or timers.",
   },
   {
     id: "share",
