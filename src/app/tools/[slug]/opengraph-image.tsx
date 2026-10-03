@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { sealDataUri } from "@/components/sealArt";
 import { SHELVES, getTool, type IconName } from "@/data/tools";
 import { SITE_NAME } from "@/data/site";
 
@@ -18,8 +19,6 @@ const SHELF_ICON_PATHS: Record<IconName, string[]> = {
   explore: ["M15.5 8.5l-2 5-5 2 2-5z"],
   share: ["M12 3v12M7 8l5-5 5 5M5 15v4h14v-4"],
   soon: ["M12 7.5V12l3 2"],
-  pray: ["M8 21h8M9 21v-6.5a3 3 0 016 0V21"],
-  learn: ["M9 18h6M10 21h4"],
 };
 
 function ShelfIcon({ name }: { name: IconName }) {
@@ -93,20 +92,8 @@ export default async function ToolOgImage({
       >
         {/* seal + site name, small: this belongs to the family, not the star */}
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <svg width="40" height="40" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="48" fill="#1D3A5F" stroke="#B8922F" strokeWidth="4" />
-            <ellipse cx="50" cy="28" rx="14" ry="22" fill="#ffffff" />
-            <ellipse cx="50" cy="28" rx="14" ry="22" fill="#ffffff" transform="rotate(72 50 50)" />
-            <ellipse cx="50" cy="28" rx="14" ry="22" fill="#ffffff" transform="rotate(144 50 50)" />
-            <ellipse cx="50" cy="28" rx="14" ry="22" fill="#ffffff" transform="rotate(216 50 50)" />
-            <ellipse cx="50" cy="28" rx="14" ry="22" fill="#ffffff" transform="rotate(288 50 50)" />
-            <path
-              d="M50 42c-4-6-14-6-14 2c0 7 14 16 14 16s14-9 14-16c0-8-10-8-14-2z"
-              fill="#9C3540"
-            />
-            <rect x="47" y="38" width="6" height="26" fill="#14110F" />
-            <rect x="38" y="47" width="24" height="6" fill="#14110F" />
-          </svg>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={sealDataUri()} width={40} height={40} alt="" />
           <div style={{ display: "flex", fontSize: 20, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: "#5C6B6F" }}>
             {`A ${SITE_NAME} website`}
           </div>

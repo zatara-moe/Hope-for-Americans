@@ -49,9 +49,8 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-// Applies saved text size and easy-reading mode before first paint so the
-// page never flashes at the wrong size or spacing on load.
-const SIZE_SCRIPT = `try{var s=localStorage.getItem("hfa-size");if(s==="t2"||s==="t3")document.documentElement.classList.add(s);var r=localStorage.getItem("hfa-easy");if(r==="1")document.documentElement.classList.add("easy")}catch(_){}`;
+// Applies the saved text size before first paint so the page never jumps.
+const SIZE_SCRIPT = `try{var t=localStorage.getItem("hfa-size");if(t==="t2"||t==="t3")document.documentElement.classList.add(t)}catch(e){}`;
 
 export default function RootLayout({
   children,

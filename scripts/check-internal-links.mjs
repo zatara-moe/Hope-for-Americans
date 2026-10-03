@@ -64,7 +64,7 @@ for (const file of pages) {
  * Routes Next serves that are not prerendered .html files: route handlers and
  * dynamic image routes. Listed explicitly so a typo in one still fails.
  */
-const KNOWN_ROUTES = new Set(["/robots.txt", "/sitemap.xml", "/opengraph-image", "/icon.svg", "/apple-icon.png"]);
+const KNOWN_ROUTES = new Set(["/robots.txt", "/sitemap.xml", "/opengraph-image"]);
 
 function resolves(href) {
   const clean = href.split("#")[0].split("?")[0];

@@ -9,7 +9,7 @@ import { LutherSeal } from "@/components/LutherSeal";
 export const metadata: Metadata = pageMeta({
   title: "How we work",
   description:
-    "Some things should belong to the town, not be sold to it. How Hope for Americans builds free tools for every American — whatever you need, whoever you are.",
+    "Some things should belong to the town, not be sold to it. How Hope for Americans builds tools for faith, family, and the neighbor next to you.",
   path: "/how-we-work",
 });
 
@@ -32,8 +32,8 @@ export default function HowWeWork() {
     <div className="min-h-screen bg-sand">
       <SiteNav />
 
-      <main id="main" tabIndex={-1} className="focus:outline-none mx-auto max-w-3xl px-[22px] pb-24 pt-10 sm:pt-14">
-        <p className="mb-[10px] text-sm font-semibold text-label">
+      <main className="mx-auto max-w-3xl px-[22px] pb-24 pt-10 sm:pt-14">
+        <p className="mb-[10px] font-mono text-[0.824rem] font-medium uppercase tracking-[0.06em] text-ink-3">
           How we work
         </p>
         <h1 className="mb-[20px] max-w-[20ch] text-[1.882rem] font-bold leading-[1.1] tracking-[-0.02em] text-ink sm:text-[2.353rem]">
@@ -54,7 +54,7 @@ export default function HowWeWork() {
 
         <H2>The seal on every page</H2>
         <div className="mb-[14px] flex flex-col gap-5 rounded-tile border border-gold/30 bg-tint-faith p-5 sm:flex-row sm:items-start">
-          <LutherSeal size={88} title="The Luther Rose" />
+          <LutherSeal size={104} stars title="The Luther Rose, American edition" />
           <div>
             <p className="mb-3 text-base leading-[1.75] text-ink-2 sm:text-lg">
               It is called the Luther Rose. Martin Luther drew it himself and wrote down what each part means.
@@ -65,6 +65,7 @@ export default function HowWeWork() {
               <li><span className="font-semibold text-ink">The white rose:</span> faith gives joy, comfort and peace.</li>
               <li><span className="font-semibold text-ink">The blue field:</span> that joy is the start of the joy still to come.</li>
               <li><span className="font-semibold text-ink">The gold ring:</span> it never ends, and it is worth more than anything.</li>
+              <li><span className="font-semibold text-ink">The thirteen stars:</span> our addition. One for each of the first states, because this work is for the neighbors here.</li>
             </ul>
           </div>
         </div>
@@ -98,7 +99,7 @@ export default function HowWeWork() {
 
         <H2>Take it with you</H2>
         <P>
-          Everything we make can be copied and reused. If your town wants its own version, you can have it, free. A town that runs its own websites is not a user. It is a co-owner. That is the point. The peace we are trying to give people is the older feeling: that this place is looking out for you, not at you.
+          Everything we make can be forked. If your town wants its own copy, you can have it. A town that runs its own websites is not a user. It is a co-owner. That is the point. The peace we are trying to give people is the older feeling — that this place is looking out for you, not at you.
         </P>
 
         <div className="mt-[36px] rounded-[16px] bg-navy p-[26px] sm:p-8">
@@ -112,6 +113,7 @@ export default function HowWeWork() {
             href="/support"
             className="mt-[18px] inline-flex h-[46px] items-center gap-[7px] rounded-full border-[1.5px] border-white px-[24px] text-[0.882rem] font-bold text-white transition-colors hover:bg-[rgba(255,255,255,0.1)]"
           >
+            <i className="ti ti-focus-2 text-[0.941rem]" aria-hidden="true" />
             Support the work
           </Link>
         </div>

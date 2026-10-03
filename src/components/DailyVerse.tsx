@@ -17,11 +17,11 @@ export function DailyVerse() {
   return (
     <section
       aria-labelledby="verse-h"
-      className="rounded-tile border border-gold/40 bg-tint-faith p-6 shadow-card sm:p-8"
+      className="rounded-tile border border-gold/40 bg-tint-faith p-6 sm:p-8"
     >
       <div className="flex items-center gap-3">
         <LutherSeal size={28} />
-        <h2 id="verse-h" className="text-sm font-semibold text-label">
+        <h2 id="verse-h" className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-amber-deep">
           A word for today
         </h2>
       </div>

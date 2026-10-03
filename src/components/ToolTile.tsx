@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { Tool } from "@/data/tools";
 import { Icon } from "./Icon";
 import { Wordmark } from "./Wordmark";
-import { SiteIcon } from "./SiteIcon";
 
 /**
  * One site, one row. Text on the left, actions on the right (stacked under the
@@ -12,13 +11,12 @@ import { SiteIcon } from "./SiteIcon";
  */
 export function ToolTile({ tool }: { tool: Tool }) {
   return (
-    <li id={`site-${tool.slug}`} className="grid gap-4 p-5 transition-colors target:bg-amber-soft sm:p-6 md:grid-cols-[minmax(0,1fr)_20rem] md:items-start md:gap-8">
+    <li className="grid gap-4 p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-8">
       <div className="min-w-0">
-        <h3 className="mb-2 flex items-center gap-4 text-[1.4rem] font-bold leading-tight text-ink">
-          <SiteIcon tool={tool} size={48} />
-          <span className="min-w-0">
-            <Wordmark tool={tool} />
-          </span>
+        {/* Who it's for comes first, the way Luther's World cards do it. */}
+        <p className="mb-1 text-sm font-semibold text-gold-ink">{tool.audience}</p>
+        <h3 className="mb-1 text-xl font-bold leading-tight text-ink">
+          <Wordmark tool={tool} />
         </h3>
         <p className="mt-1 max-w-[60ch] text-base leading-relaxed text-ink-2">
           {tool.description}
@@ -34,19 +32,17 @@ export function ToolTile({ tool }: { tool: Tool }) {
           href={`https://${tool.url}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-navy px-5 py-2 text-center text-base font-semibold text-white shadow-cta hover:bg-navy-deep"
+          className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-navy px-5 text-base font-semibold text-white hover:bg-navy-deep"
         >
-          <span>
-            Open <Wordmark tool={tool} onDark />
-          </span>
+          Open <Wordmark tool={tool} />
           <Icon name="arrow" className="h-4 w-4" />
           <span className="sr-only">(opens in a new tab)</span>
         </a>
-        <div className="flex flex-wrap gap-x-5 md:flex-col md:gap-x-0">
+        <div className="flex flex-wrap gap-x-4 md:flex-col md:gap-x-0">
           <Link
             href={`/tools/${tool.slug}`}
             aria-label={`About ${tool.name}${tool.wordmarkX ? "x" : ""}`}
-            className="inline-flex min-h-[44px] items-center text-base font-semibold text-navy-deep underline underline-offset-2"
+            className="inline-flex min-h-[44px] items-center rounded-full border border-hairline px-4 text-base font-semibold text-navy-deep md:border-0 md:px-0 md:underline md:underline-offset-2"
           >
             About this site
           </Link>

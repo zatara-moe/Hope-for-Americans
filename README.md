@@ -35,9 +35,8 @@ To add a website, add one object to `TOOLS`. The tile, its page at `/tools/<slug
 
 - The home page opens with two doors: "I know what I want" and "Not sure where to start?" (five plain choices that jump to a shelf).
 - Below are the shelves. Each shelf is a heading, one sentence and a group of tiles. Each tile has one main action: the whole tile opens the site in a new tab, and says so. Two small links sit above it: the page about the site on this hub, and an optional second door.
-- One shelf bar for every screen size ("Jump to:" plus the five shelves). It sits under "Start here", pins to the top of the screen while you read the shelves, fills in the shelf you are on, and lets go after the last shelf. Phones scroll the row sideways with a fade on the edge. There is no sidebar, so the websites get the full width and phones and computers work the same way.
-- Anchor jumps and keyboard focus stop below the pinned bar (`scroll-padding-top` in `globals.css`, fed by the bar's measured height).
-- The menu is four plain links on a second row. Nothing hides behind a menu button.
+- On wide screens a sticky shelf index sits beside the shelves and marks where you are. Phones do not get it, so there is one navigation system per screen size.
+- The menu is three plain links on a second row. Nothing hides behind a menu button and nothing sticks to the screen on a phone.
 - A banner under the menu holds the text size control (three steps, saved in the browser).
 - There is no Save feature.
 
@@ -50,12 +49,6 @@ To add a website, add one object to `TOOLS`. The tile, its page at `/tools/<slug
 - No timers, no pulsing, no animation beyond a smooth scroll that reduced-motion turns off.
 - Icons are inline SVG, so nothing depends on an outside icon font.
 - FAQ answers use native `details`, so they work without script and every answer is in the page HTML.
-
-## Faith voice
-
-- The hub speaks to everyone: "wherever you are with faith, you are welcome here." No one is assumed to believe anything.
-- Each faith site names its roots plainly on its own tile (for example, "from the Lutheran tradition"). Welcoming never means hiding where something comes from.
-- Gentle over instructive: "no question is too basic", "there is no wrong way to begin".
 
 ## Search and AI engines (SEO and GEO)
 

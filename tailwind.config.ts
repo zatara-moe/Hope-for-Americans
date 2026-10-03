@@ -29,12 +29,10 @@ export default {
         amber: "#D4A853",
         "amber-soft": "#FBF5E8",
         "amber-deep": "#B8922F",
-        // text-safe gold for small labels (5:1+ on white and the warm tints)
-        label: "#86651C",
-        // 3:1 edge for clickable choices, so boxes are visible to low-vision readers
-        edge: "#948C87",
+        // readable gold for small text on white (5:1); amber-deep is for marks, not words
+        "gold-ink": "#85661C",
         // ── the seal's rose red, used only inside the mark itself ──
-        rose: "#9C3540",
+        rose: "#B31942",
         // ── shelf tints: subtle background washes per shelf ──
         "tint-faith": "#FDF8EE",
         "tint-family": "#FDF1F0",

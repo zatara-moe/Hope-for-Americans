@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { SITE_NAME, SITE_TAGLINE } from "@/data/site";
+import { SITE_NAME } from "@/data/site";
 import { TOWN, STATE, SHELVES, toolsOnShelf } from "@/data/tools";
 import { LutherSeal } from "./LutherSeal";
-import { SiteIcon } from "./SiteIcon";
 
 export function Footer() {
   return (
@@ -27,9 +26,8 @@ export function Footer() {
                         href={`https://${tool.url}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[36px] items-center gap-2 text-sm text-[#DCE6E8] underline-offset-2 hover:text-white hover:underline"
+                        className="text-sm text-[#DCE6E8] underline-offset-2 hover:text-white hover:underline"
                       >
-                        <SiteIcon tool={tool} size={22} />
                         {tool.name}{tool.wordmarkX ? "x" : ""}
                       </a>
                     </li>
@@ -77,7 +75,7 @@ export function Footer() {
 
         <div className="mb-4 h-px bg-[#2A3E44]" />
         <p className="text-sm text-[#B9C6C9]">
-          {SITE_NAME} · {SITE_TAGLINE}
+          {SITE_NAME} · For faith, family, and the neighbor next to you
         </p>
       </div>
     </footer>
