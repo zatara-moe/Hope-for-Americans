@@ -19,7 +19,7 @@ export default function SupportPage() {
       <SiteNav />
 
       <main className="mx-auto max-w-3xl px-[22px] py-12 sm:px-8 sm:py-16">
-        <p className="mb-3 font-mono text-[0.824rem] font-medium uppercase tracking-[0.06em] text-ink-3">
+        <p className="mb-3 font-mono text-[0.824rem] font-medium tracking-normal text-ink-3">
           Support the work
         </p>
         <h1 className="mb-5 max-w-[18ch] text-[2.000rem] font-bold leading-[1.08] tracking-[-0.02em] text-ink sm:text-[2.588rem]">

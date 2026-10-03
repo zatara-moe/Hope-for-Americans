@@ -33,7 +33,7 @@ export default function HowWeWork() {
       <SiteNav />
 
       <main className="mx-auto max-w-3xl px-[22px] pb-24 pt-10 sm:pt-14">
-        <p className="mb-[10px] font-mono text-[0.824rem] font-medium uppercase tracking-[0.06em] text-ink-3">
+        <p className="mb-[10px] font-mono text-[0.824rem] font-medium tracking-normal text-ink-3">
           How we work
         </p>
         <h1 className="mb-[20px] max-w-[20ch] text-[1.882rem] font-bold leading-[1.1] tracking-[-0.02em] text-ink sm:text-[2.353rem]">

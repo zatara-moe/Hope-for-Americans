@@ -74,7 +74,7 @@ export default async function ToolPage({
           </ol>
         </nav>
 
-        <span className="mb-3 inline-block rounded-chip bg-brand-tint px-2 py-[3px] font-mono text-xs font-medium uppercase tracking-[0.05em] text-brand-deep">
+        <span className="mb-3 inline-block rounded-chip bg-brand-tint px-2 py-[3px] font-mono text-sm font-medium tracking-normal text-brand-deep">
           {tool.kind}
         </span>
         <h1 className="mb-3 text-[2.2rem] font-bold leading-[1.1] tracking-[-0.02em] text-ink sm:text-5xl">
@@ -112,7 +112,7 @@ export default async function ToolPage({
         </p>
 
         <div className="mt-8 rounded-tile border border-gold/30 bg-amber-soft p-5">
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-amber-deep">
+          <p className="font-mono text-sm font-medium tracking-normal text-amber-deep">
             Your first minute
           </p>
           <p className="mt-1 text-lg font-semibold text-ink">{tool.firstStep}</p>
