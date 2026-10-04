@@ -7,7 +7,7 @@ const KIND_LABEL: Record<Project["kind"], string> = {
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <li className="flex flex-col gap-[6px] rounded-tile border border-dashed border-hairline bg-white p-4">
+    <li className="flex flex-col gap-[6px] rounded-tile border border-dashed border-hairline bg-white p-4 shadow-card">
       <span className="w-max rounded-chip bg-stone px-2 py-[3px] font-mono text-xs font-medium uppercase tracking-[0.05em] text-ink-3">
         In progress · {KIND_LABEL[project.kind]}
       </span>

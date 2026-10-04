@@ -11,7 +11,9 @@ export type IconName =
   | "help"
   | "explore"
   | "share"
-  | "soon";
+  | "soon"
+  | "pray"
+  | "learn";
 
 export type ShelfId = "faith" | "family" | "help" | "explore" | "share";
 
@@ -28,7 +30,7 @@ export const SHELVES: Shelf[] = [
   {
     id: "faith",
     title: "Faith",
-    sub: "Bible stories for kids, lessons for teens, and daily prayer for grown-ups. At your own pace.",
+    sub: "Wherever you are with faith, you are welcome here. Curious, returning, or deep in it, come as you are and go at your own pace.",
     icon: "faith",
   },
   {
@@ -40,7 +42,7 @@ export const SHELVES: Shelf[] = [
   {
     id: "help",
     title: "Help nearby",
-    sub: "Food, shelter, care, and financial help in Flagstaff, Arizona.",
+    sub: "Free local help, starting in Flagstaff, Arizona. Anywhere else in the U.S., call or text 211.",
     icon: "help",
   },
   {
@@ -78,6 +80,16 @@ export type Tool = {
   seoTitle: string;
   /** Address without https://, e.g. "freescripture.org" */
   url: string;
+  /**
+   * The site's own favicon, from /public/sites/<slug>/. Shown beside the name
+   * so people recognise the site when it opens. Leave empty until we have one;
+   * the tile then shows a plain first-letter badge.
+   */
+  icon?: string;
+  /** The site's own 1200x630 share image, shown at the top of its page here. */
+  shareImage?: string;
+  /** What the share image says, for screen readers. */
+  shareAlt?: string;
   /** Optional second door into the same site, e.g. the Spanish edition. */
   also?: { label: string; url: string };
   /**
@@ -105,12 +117,15 @@ export const TOOLS: Tool[] = [
   // ── Faith ─────────────────────────────────────────────
   {
     slug: "free-scripture",
+    icon: "/sites/free-scripture/icon.svg",
+    shareImage: "/sites/free-scripture/share.svg",
+    shareAlt: "Free Scripture: a free library of scripture, beautifully presented. Free forever, no ads, no account needed.",
     name: "Free Scripture",
     shelf: "faith",
     kind: "Read",
     description:
-      "A Bible reader with three translations and full search. The text is all there is.",
-    audience: "For anyone who wants to read",
+      "A calm Bible reader with three translations and full search. No ads, no sign-up. Just the words.",
+    audience: "For anyone who wants to read, whatever you believe",
     firstStep: "Pick a book, or type any word into search.",
     seoTitle: "Free Scripture: read the Bible, simply",
     url: "freescripture.org",
@@ -138,47 +153,16 @@ export const TOOLS: Tool[] = [
     ],
   },
   {
-    slug: "fable-pixels",
-    name: "FablePixels",
-    shelf: "faith",
-    kind: "Kids",
-    description:
-      "Bible stories kids step inside. Your child chooses what the character does, then sees what really happened. Every word is read aloud.",
-    audience: "For kids 4 to 12, and the grown-up beside them",
-    firstStep: "Tap a story. The Lost Sheep is a gentle first one.",
-    seoTitle: "FablePixels: Bible stories kids play through",
-    url: "fablepixels.com",
-    schemaType: "WebApplication",
-    moment:
-      "Your child asks why Jonah ran away, and every Bible video you find is loud, fast, and over before the question gets answered.",
-    solution:
-      "Short Bible stories your child steps inside. They decide what Jonah, Ruth or David should do, then see what really happened. Every word is read aloud. No timers, no scores, no wrong answers.",
-    why: "Most kids' apps are built to keep a child watching. This one is built so a child stops, thinks, and tells you at dinner what they would have done.",
-    fieldNote:
-      "Children remember what they decide far better than what they are told. FablePixels was built for dyslexic, ADHD and autistic kids from the first sketch: wide letters, a calm mode, and a pace the child sets. When a child outgrows it, Luther's World is the next step.",
-    faqs: [
-      {
-        q: "What ages is FablePixels for?",
-        a: "Ages 4 to 12. Each story shows its age range and about how long it takes, from 4 minutes to 11.",
-      },
-      {
-        q: "Is FablePixels good for kids who learn differently?",
-        a: "Yes. It was built for dyslexic, ADHD and autistic kids from the start. Every word is read aloud, there are no timers and no wrong answers, and a grown-up can turn on calm mode and wide letters.",
-      },
-      {
-        q: "What comes after FablePixels?",
-        a: "Luther's World. It picks up around age 12 with short lessons, puzzles and stamps to collect, and it works for adults starting fresh too.",
-      },
-    ],
-  },
-  {
     slug: "luthers-world",
+    shareImage: "/sites/luthers-world/share.png",
+    shareAlt: "Luther's World: learn the Lutheran faith at your own pace. Plain-language lessons, a built-in glossary that explains itself, and a Spanish edition.",
+    icon: "/sites/luthers-world/icon.png",
     name: "Luther's World",
     shelf: "faith",
     kind: "Learn",
     description:
-      "Short lessons on the Creeds, the Lord's Prayer, Baptism and Communion, plus puzzles and stamps to collect. Tap any church word and it explains itself.",
-    audience: "For ages 12 and up, and anyone starting fresh",
+      "Gentle, plain-language lessons on the Lord's Prayer, the Creeds and the Small Catechism, from the Lutheran tradition. Tap any unfamiliar word and it explains itself. No question is too basic.",
+    audience: "For anyone with questions — confirmation prep, adult study, or family reading",
     firstStep: "Pick a lesson. Tap any word you don't know.",
     seoTitle: "Luther's World: learn the Small Catechism",
     url: "luthersworld.com",
@@ -202,18 +186,21 @@ export const TOOLS: Tool[] = [
       },
       {
         q: "Do I need to already be Lutheran to use this?",
-        a: "No. It works for anyone who wants to understand the tradition, whether you are coming to it fresh, returning to it, or studying alongside a church you already belong to.",
+        a: "No. You are welcome whatever you believe, or if you are still figuring that out. The lessons come from the Lutheran tradition and are written for anyone who wants to look: newcomers, people returning, and people studying with a church of their own.",
       },
     ],
   },
   {
     slug: "digital-lutheran-church",
+    icon: "/sites/digital-lutheran-church/icon.png",
+    shareImage: "/sites/digital-lutheran-church/share.png",
+    shareAlt: "Digital Lutheran Church: a church for the people the building doesn't reach. Daily prayer, the Word, and an open library.",
     name: "Digital Lutheran Church",
     shelf: "faith",
     kind: "Pray",
     description:
-      "Daily prayer, the appointed readings for the day, and a library of Lutheran writing.",
-    audience: "For anyone who wants to pray daily",
+      "A quiet place to pray each day, with the day's readings and a library of writing from the Lutheran tradition.",
+    audience: "For anyone who wants a daily moment of peace",
     firstStep: "Open today's prayer and the readings for the day.",
     seoTitle: "Digital Lutheran Church: daily prayer online",
     url: "digitallutheranchurch.com",
@@ -238,6 +225,9 @@ export const TOOLS: Tool[] = [
   // ── Family ────────────────────────────────────────────
   {
     slug: "mama-shepherd",
+    icon: "/sites/mama-shepherd/icon.svg",
+    shareImage: "/sites/mama-shepherd/share.png",
+    shareAlt: "Mama Shepherd: plain answers for new mothers at any hour. Local help in Flagstaff, Arizona, sorted by your baby's age. No account, no ads.",
     name: "Mama Shepherd",
     shelf: "family",
     kind: "New mothers",
@@ -270,32 +260,39 @@ export const TOOLS: Tool[] = [
   },
   {
     slug: "moex",
+    icon: "/sites/moex/icon.svg",
+    shareImage: "/sites/moex/share.png",
+    shareAlt: "MOEx: free guides for parents of neurodivergent kids and for autistic adults. Two paths, no account, no cost.",
     name: "MOE",
     wordmarkX: true,
     shelf: "family",
-    kind: "Parents",
+    kind: "Parents & adults",
     description:
-      "MOE stands for Mentally, Operationally, Efficient. A short quiz finds which of six profiles fits your child and what to ask any provider before you commit.",
-    audience: "For parents of neurodivergent children",
-    firstStep: "Start the quiz. Every answer is a right one.",
-    seoTitle: "MOEx: a quiz for parents of neurodivergent kids",
+      "Two free guides in one place. For parents: a path through early signs, diagnosis, and what your child actually needs. For adults: plain answers about late diagnosis, burnout, and what to do next.",
+    audience: "For parents of neurodivergent kids and for autistic adults",
+    firstStep: "Choose your door: for your child, or for yourself.",
+    seoTitle: "MOEx: free guides for neurodivergent kids and autistic adults",
     url: "ilovemoe.com",
     schemaType: "WebApplication",
     moment:
-      "A diagnosis arrives, and then come months of phone calls, waitlists, and no map for what your child actually needs.",
+      "A parent handed a diagnosis and no map for what to do next. An adult who just found out — or finally suspects — that they are autistic.",
     solution:
-      "A few questions point to which of six profiles fits your child, what helps them, and the right questions to ask any provider before you commit.",
-    why: "The systems that diagnose your child are built to name the condition, not to hand you a map of what to do next. MOEx gives you the map.",
+      "Two paths on one site. Parents get a quiz, provider questions, and a guide to their child's strengths. Adults get plain answers: what late diagnosis looks and feels like, what burnout is, and what to do in the first 30 days.",
+    why: "The systems that diagnose your child are built to name the condition, not hand you a map. And most resources for autistic adults assume you already knew. MOEx starts where people actually are.",
     fieldNote:
-      "The name comes from three words: Mentally, Operationally, Efficient. Your child processes deeper, questions longer, notices what everyone else scrolled past. That is not a deficit. That is a frequency most people cannot pick up. When the environment fits the mind, the output is extraordinary. Not despite how your child is built, but because of it. MOEx is a free first step toward finding the environment that fits. ABA is one of the most fraud-exposed categories in children's services. Families wait months for a diagnosis, then pay thousands, often with no clear way to tell a careful provider from a predatory one. Understand your child first, and learn the right questions before anyone asks for a deposit.",
+      "The name comes from three words: Mentally, Operationally, Efficient. Your child processes deeper, questions longer, notices what everyone else scrolled past. That is not a deficit. That is a frequency most people cannot pick up. When the environment fits the mind, the output is extraordinary. That is not despite how your child is built. It is because of it.\n\nThe adults section exists because most late-diagnosed adults describe the same moment: a long list of things that suddenly make sense. MOEx does not diagnose anyone. It gives plain language for what the experience is, what to do next, and how to find a path forward.\n\nABA is one of the most fraud-exposed categories in children's services. Families wait months for a diagnosis, then pay thousands, often with no clear way to tell a careful provider from a predatory one. Understand your child first, and learn the right questions before anyone asks for a deposit.",
     faqs: [
       {
         q: "What does MOE stand for?",
-        a: "Mentally, Operationally, Efficient. The belief behind it is that your child is wired to function, just not on the world's factory settings. The quiz finds which of six profiles fits them and what questions to ask any provider.",
+        a: "Mentally, Operationally, Efficient. The belief behind it is that your child — or you — is wired to function, just not on the world's factory settings.",
       },
       {
-        q: "Is the quiz a diagnosis?",
-        a: "No. It is a free first step to understand your child and prepare your questions before anyone asks for a deposit. A diagnosis comes from a qualified provider.",
+        q: "Is there something here for adults, not just kids?",
+        a: "Yes. The adults section covers late diagnosis, burnout, getting assessed, and what the first 30 days after a diagnosis can look like. Open ilovemoe.com and choose the adults door.",
+      },
+      {
+        q: "Is any of this a diagnosis?",
+        a: "No. It is a free first step to understand your child or yourself, and to prepare the right questions before anyone asks for a deposit. A diagnosis comes from a qualified provider.",
       },
     ],
   },
@@ -303,11 +300,14 @@ export const TOOLS: Tool[] = [
   // ── Help nearby ───────────────────────────────────────
   {
     slug: "shepherd-flagstaff",
+    shareImage: "/sites/shepherd-flagstaff/share.png",
+    shareAlt: "Shepherd Flagstaff: free help in Flagstaff, all in one place. Food, shelter, money help and health care.",
+    icon: "/sites/shepherd-flagstaff/icon.png",
     name: "Shepherd Flagstaff",
     shelf: "help",
     kind: "Flagstaff, Arizona",
     description:
-      "Food, shelter, money help and health care in Flagstaff, each entry current and ready to call.",
+      "Food, shelter, money help and health care in Flagstaff. Each entry is current and ready to call.",
     audience: "For people in Flagstaff",
     firstStep: "Pick what you need: food, shelter, money or health care.",
     seoTitle: "Shepherd Flagstaff: free local help",
@@ -335,12 +335,15 @@ export const TOOLS: Tool[] = [
   // ── Read and explore ──────────────────────────────────
   {
     slug: "free-constitution",
+    shareImage: "/sites/free-constitution/share.png",
+    shareAlt: "Free Constitution: the founding documents, in full. Searchable, in plain order, no commentary.",
+    icon: "/sites/free-constitution/icon.png",
     name: "Free Constitution",
     shelf: "explore",
     kind: "Read",
     description:
       "The founding documents in full, searchable and in plain order.",
-    audience: "For anyone curious what they say",
+    audience: "For anyone curious — and for civics class",
     firstStep: "Search a word, or start at the beginning.",
     seoTitle: "Free Constitution: read the founding documents",
     url: "freeconstitution.org",
@@ -363,6 +366,9 @@ export const TOOLS: Tool[] = [
   },
   {
     slug: "numbers-world",
+    icon: "/sites/numbers-world/icon.png",
+    shareImage: "/sites/numbers-world/share.png",
+    shareAlt: "Numbers World: free numerology, with the math shown. A mirror, not an oracle. No sign-up, no ads, no prediction.",
     name: "Numbers World",
     shelf: "explore",
     kind: "Explore",
@@ -395,6 +401,9 @@ export const TOOLS: Tool[] = [
   // ── Share what you know ───────────────────────────────
   {
     slug: "sherwood-digital",
+    shareImage: "/sites/sherwood-digital/share.png",
+    shareAlt: "Sherwood Digital: turn what you know into a book, podcast or course. You bring the knowledge, we do the technical work.",
+    icon: "/sites/sherwood-digital/icon.png",
     name: "Sherwood Digital",
     shelf: "share",
     kind: "Publish free",
@@ -466,12 +475,16 @@ export const PROJECTS: Project[] = [
 /** Plain answers in the commons voice. Edit freely when forking. */
 export const FAQ: Faq[] = [
   {
-    q: "I'm not sure which site I need. Where do I start?",
-    a: "Use \"Start here\" at the top of the page. Pick the sentence that sounds most like you, and we will point you to one site and tell you the first thing to do there.",
+    q: "Is this site friendly for people who are dyslexic, have ADHD, or learn differently?",
+    a: "Yes. Use the \"A\" buttons at the top of any page to make text bigger, and the \"Aa+\" button to turn on extra spacing between letters and lines. Everything works at your own pace with no account, no timer, and no progress to lose. Luther's World has a \"How I learn best\" setting inside the app with a focus mode and easy reading that goes further.",
   },
   {
-    q: "Do I have to be Lutheran, or go to church, to use these?",
-    a: "No. The faith sites come from the Lutheran tradition, and everyone is welcome to use them. The other sites have nothing to do with church. They are for anyone.",
+    q: "I'm not sure which site I need. Where do I start?",
+    a: "If you recognize a site, tap its icon under \"Our websites\" at the top. If not, use \"Help me choose\" just below it. Pick the sentence that sounds most like you, and we will point you to one site and tell you the first thing to do there.",
+  },
+  {
+    q: "Do I have to be religious, or share a certain faith, to use these?",
+    a: "No. Everyone is welcome here, whatever you believe or don't. The faith sites grow out of the Christian tradition, and each one tells you its roots plainly. Nobody will ask you to join anything. The other sites have nothing to do with religion. They are for every neighbor.",
   },
   {
     q: "What is Hope for Americans?",
@@ -479,7 +492,7 @@ export const FAQ: Faq[] = [
   },
   {
     q: "Why is everything on Hope for Americans free?",
-    a: "We build from an old idea: ordinary work, done well for a neighbor, is worth doing on its own. A gift that costs the giver something and asks nothing back is what makes it a gift.",
+    a: "We build from an old idea: ordinary work, done well for a neighbor, is worth doing on its own. What makes a gift a gift is that the giver asks nothing back.",
   },
   {
     q: "Who builds these?",
@@ -510,33 +523,13 @@ export type Need = {
 };
 
 export const NEEDS: Need[] = [
+  // ── Visible by default (first 5) ─────────────────────
   {
     id: "bible",
     label: "I want to read the Bible",
     icon: "faith",
     tools: ["free-scripture"],
-    note: "Open it and start reading. Everything is there from the first click.",
-  },
-  {
-    id: "pray",
-    label: "I want to pray, or get back into it",
-    icon: "faith",
-    tools: ["digital-lutheran-church"],
-    note: "A short prayer for each day. Five minutes is enough to start.",
-  },
-  {
-    id: "learn-faith",
-    label: "I want to understand the basics of Christian faith",
-    icon: "faith",
-    tools: ["luthers-world"],
-    note: "Short lessons on the Ten Commandments, the Creeds, and the Lord's Prayer. Works at any age, at any pace. Every church word explains itself.",
-  },
-  {
-    id: "kids",
-    label: "I want Bible stories for my kids",
-    icon: "family",
-    tools: ["fable-pixels"],
-    note: "For ages 4 to 12. Kids choose what to do, then see what really happened. Every word is read aloud.",
+    note: "Open it and start anywhere. Many people begin with the Psalms or the Gospel of John.",
   },
   {
     id: "baby",
@@ -546,11 +539,40 @@ export const NEEDS: Need[] = [
     note: "Plain answers at any hour. Local help in Flagstaff. For anything urgent, call your doctor.",
   },
   {
-    id: "child",
-    label: "My child thinks or learns differently",
-    icon: "family",
-    tools: ["moex"],
-    note: "A free first step before you talk to any provider. It is not a diagnosis.",
+    id: "new-citizen",
+    label: "I'm new to this country or studying for citizenship",
+    icon: "explore",
+    tools: ["free-constitution"],
+    note: "The founding documents in full — plain text, no commentary, no account. Many new citizens are asked to know these. Now you can read them yourself.",
+  },
+  {
+    id: "curious",
+    label: "I'm curious and want to learn something",
+    icon: "explore",
+    tools: ["free-constitution", "numbers-world"],
+    note: "Two very different rabbit holes. Pick the one that sounds more fun today.",
+  },
+  {
+    id: "confirmation",
+    label: "I'm in confirmation or studying on my own",
+    icon: "learn",
+    tools: ["luthers-world"],
+    note: "Start anywhere. Tap any word you don't know and it explains itself. You don't need a pastor or a schedule to work through it.",
+  },
+  // ── Show more ─────────────────────────────────────────
+  {
+    id: "pray",
+    label: "I want a quiet moment to pray",
+    icon: "pray",
+    tools: ["digital-lutheran-church"],
+    note: "A short prayer for each day. Five minutes is enough, and there is no wrong way to begin.",
+  },
+  {
+    id: "learn-faith",
+    label: "I have questions about faith",
+    icon: "learn",
+    tools: ["luthers-world"],
+    note: "Short, gentle lessons from the Lutheran tradition. No question is too basic, and you don't need to belong anywhere to start.",
   },
   {
     id: "help",
@@ -560,11 +582,32 @@ export const NEEDS: Need[] = [
     note: "This list covers Flagstaff, Arizona. Anywhere else in the U.S., call or text 211 for free local help.",
   },
   {
-    id: "curious",
-    label: "I'm curious and want to learn something",
+    id: "family-together",
+    label: "I want something my family can read or do together",
+    icon: "family",
+    tools: ["luthers-world", "free-scripture"],
+    note: "Luther's World works at any age and has no wrong place to start. Free Scripture is a clean reader with no ads — good for reading aloud together.",
+  },
+  {
+    id: "child",
+    label: "My child thinks or learns differently",
+    icon: "family",
+    tools: ["moex"],
+    note: "Guides, a quiz, and a toolkit for parents — all before you talk to any provider. Helps you understand your child's strengths and prepares the right questions before anyone asks for a deposit.",
+  },
+  {
+    id: "nd-myself",
+    label: "I think or learn differently",
+    icon: "learn",
+    tools: ["luthers-world", "free-scripture"],
+    note: "Luther's World lets you choose how you learn: one step at a time, extra spacing, or with someone beside you. Free Scripture is a quiet reader with no ads or timers.",
+  },
+  {
+    id: "nd-adult",
+    label: "I'm an adult wondering if I might be autistic",
     icon: "explore",
-    tools: ["free-constitution", "numbers-world"],
-    note: "Two very different rabbit holes. Pick the one that sounds more fun today.",
+    tools: ["moex"],
+    note: "MOEx's adults section was built for this moment. \"Am I autistic?\" walks through what it actually looks and feels like. No quiz, no score — just plain answers you can sit with.",
   },
   {
     id: "share",

@@ -7,6 +7,7 @@ import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { Icon } from "@/components/Icon";
 import { Wordmark } from "@/components/Wordmark";
+import { SiteIcon } from "@/components/SiteIcon";
 import { SHELVES, TOOLS, getTool, toolsOnShelf } from "@/data/tools";
 import { buildToolData, pageMeta } from "@/data/site";
 
@@ -54,7 +55,7 @@ export default async function ToolPage({
       <JsonLd data={buildToolData(tool)} />
       <SiteNav />
 
-      <main className="mx-auto max-w-3xl px-[22px] pb-16 pt-8 sm:pt-12">
+      <main id="main" tabIndex={-1} className="focus:outline-none mx-auto max-w-3xl px-[22px] pb-16 pt-8 sm:pt-12">
         <nav aria-label="Breadcrumb" className="mb-4 text-base text-ink-3">
           <ol className="flex flex-wrap items-center gap-x-2">
             <li>
@@ -74,11 +75,14 @@ export default async function ToolPage({
           </ol>
         </nav>
 
-        <span className="mb-3 inline-block rounded-chip bg-brand-tint px-2 py-[3px] font-mono text-sm font-medium tracking-normal text-brand-deep">
+        <span className="mb-3 inline-block rounded-chip bg-brand-tint px-2 py-[3px] text-sm font-semibold text-brand-deep">
           {tool.kind}
         </span>
-        <h1 className="mb-3 text-[2.2rem] font-bold leading-[1.1] tracking-[-0.02em] text-ink sm:text-5xl">
-          <Wordmark tool={tool} />
+        <h1 className="mb-3 flex items-center gap-4 text-[2.2rem] font-bold leading-[1.1] tracking-[-0.02em] text-ink sm:text-5xl">
+          <SiteIcon tool={tool} size={48} />
+          <span className="min-w-0">
+            <Wordmark tool={tool} />
+          </span>
         </h1>
         <p className="mb-2 max-w-[58ch] text-lg leading-relaxed text-ink-2">
           {tool.description}
@@ -90,9 +94,11 @@ export default async function ToolPage({
             href={`https://${tool.url}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-navy px-6 text-base font-semibold text-white hover:bg-navy-deep"
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-navy px-6 text-base font-semibold text-white shadow-cta hover:bg-navy-deep"
           >
-            Open <Wordmark tool={tool} />
+            <span>
+            Open <Wordmark tool={tool} onDark />
+          </span>
             <Icon name="arrow" className="h-4 w-4" />
             <span className="sr-only">(opens in a new tab)</span>
           </a>
@@ -111,8 +117,21 @@ export default async function ToolPage({
           <span className="font-mono">{tool.url}</span> opens in a new tab.
         </p>
 
-        <div className="mt-8 rounded-tile border border-gold/30 bg-amber-soft p-5">
-          <p className="font-mono text-sm font-medium tracking-normal text-amber-deep">
+        {tool.shareImage && (
+          <figure className="mt-8">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={tool.shareImage}
+              alt={tool.shareAlt ?? `${tool.name} home page preview`}
+              width={1200}
+              height={630}
+              className="h-auto w-full rounded-tile border border-hairline bg-white shadow-card"
+            />
+          </figure>
+        )}
+
+        <div className="mt-8 rounded-tile border border-gold/30 bg-amber-soft p-5 shadow-card">
+          <p className="text-sm font-semibold text-label">
             Your first minute
           </p>
           <p className="mt-1 text-lg font-semibold text-ink">{tool.firstStep}</p>
@@ -129,7 +148,7 @@ export default async function ToolPage({
 
         {tool.why && (
           <>
-            <H2>Why no one else does this</H2>
+            <H2>What makes it different</H2>
             <p className="max-w-[62ch] border-l-[3px] border-navy pl-4 text-lg leading-relaxed text-ink-2">
               {tool.why}
             </p>
@@ -139,23 +158,47 @@ export default async function ToolPage({
         {tool.fieldNote && (
           <>
             <H2>Why we built this</H2>
-            <p className="max-w-[62ch] text-base leading-[1.75] text-ink-2">{tool.fieldNote}</p>
+            <div className="grid max-w-[62ch] gap-4 text-base leading-[1.75] text-ink-2">
+              {tool.fieldNote.split("\n\n").map((para) => (
+                <p key={para.slice(0, 24)}>{para}</p>
+              ))}
+            </div>
           </>
         )}
 
         <H2>Questions about {tool.name}{tool.wordmarkX ? "x" : ""}</H2>
         <FaqList items={tool.faqs} />
 
+        <div className="mt-10 flex flex-col items-start gap-2 rounded-tile border border-hairline bg-white p-5 shadow-card sm:flex-row sm:items-center sm:justify-between">
+          <p className="flex items-center gap-3 text-lg font-bold text-ink">
+            <SiteIcon tool={tool} size={36} />
+            <span>Ready to try it?</span>
+          </p>
+          <a
+            href={`https://${tool.url}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-navy px-6 text-base font-semibold text-white shadow-cta hover:bg-navy-deep"
+          >
+            <span>
+              Open <Wordmark tool={tool} onDark />
+            </span>
+            <Icon name="arrow" className="h-4 w-4" />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+        </div>
+
         {siblings.length > 0 && (
           <>
-            <H2>More on this shelf</H2>
+            <H2>More in {shelf?.title}</H2>
             <ul className="grid gap-2">
               {siblings.map((t) => (
                 <li key={t.slug}>
                   <Link
                     href={`/tools/${t.slug}`}
-                    className="inline-flex min-h-[44px] items-center text-lg font-semibold text-navy-deep underline underline-offset-2"
+                    className="inline-flex min-h-[44px] items-center gap-3 text-lg font-semibold text-navy-deep underline underline-offset-2"
                   >
+                    <SiteIcon tool={t} size={28} />
                     <Wordmark tool={t} />
                   </Link>
                   <span className="text-base text-ink-3"> · {t.kind}</span>
@@ -165,17 +208,17 @@ export default async function ToolPage({
           </>
         )}
 
-        <div className="mt-10 rounded-tile border border-hairline bg-white p-5">
+        <div className="mt-10 rounded-tile border border-hairline bg-white p-5 shadow-card">
           <p className="text-lg font-bold text-ink">Not sure this is the right one?</p>
           <p className="mt-1 text-base text-ink-2">
             Tell us what brings you here, and we will point you to the site that fits.
           </p>
           <div className="mt-3 flex flex-wrap gap-x-5">
             <Link href="/#start" className="inline-flex min-h-[44px] items-center text-base font-semibold text-navy-deep underline underline-offset-2">
-              Start here
+              Help me choose
             </Link>
-            <Link href="/#shelves" className="inline-flex min-h-[44px] items-center text-base font-semibold text-navy-deep underline underline-offset-2">
-              Browse everything
+            <Link href="/#sites" className="inline-flex min-h-[44px] items-center text-base font-semibold text-navy-deep underline underline-offset-2">
+              See all websites
             </Link>
           </div>
         </div>
