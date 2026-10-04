@@ -1,25 +1,28 @@
 import { ImageResponse } from "next/og";
 import { SITE_NAME } from "@/data/site";
+import { sealDataUri } from "@/components/sealArt";
 
 export const runtime = "edge";
-export const alt = `${SITE_NAME}: free tools for every American neighbor — faith, family, civic, and community.`;
+export const alt = `${SITE_NAME}: free websites for every American neighbor — faith, family, civic, and community.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const SHELVES_ROW = ["Faith", "Family", "Help nearby", "Learn", "Share"];
+const SHELVES_ROW = ["Faith", "Family", "Help nearby", "Read & explore", "Share"];
 
 /**
  * Homepage share card — and the fallback for any page without its own OG image.
  *
  * Layout: two-panel.
- *   Left 360 px  — navy brand panel: amber star, site name, amber accent bar
- *   Right 840 px — sand content panel: greeting headline, tagline, shelf row
+ *   Left 340 px  — navy brand panel: Luther Rose (American edition), site name
+ *   Right 860 px — sand content panel: greeting headline, tagline, shelf row
  *
- * The left panel echoes the American flag's canton (navy + stars) while the
- * amber gold keeps the brand warm and welcoming. The greeting is the same one
- * the site opens with: "Hi, neighbor." — before any feature list.
+ * The left panel uses the same Luther Rose shown in the hero — 13 stars for
+ * the 13 colonies, navy field, flag red heart, gold ring. The right panel
+ * opens with the same greeting the site opens with: "Hi, neighbor."
  */
 export default function OgImage() {
+  const sealSrc = sealDataUri(true);
+
   return new ImageResponse(
     (
       <div
@@ -34,7 +37,7 @@ export default function OgImage() {
         {/* ── LEFT: navy brand panel ── */}
         <div
           style={{
-            width: 360,
+            width: 340,
             height: 630,
             flexShrink: 0,
             background: "#1D3A5F",
@@ -46,8 +49,7 @@ export default function OgImage() {
             position: "relative",
           }}
         >
-          {/* Subtle horizontal stripe texture — echoes the flag's red+white stripes
-              but rendered as alternating light/dark navy bars at low opacity       */}
+          {/* Subtle horizontal stripe texture — echoes the flag's red+white stripes */}
           {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
             <div
               key={i}
@@ -55,7 +57,7 @@ export default function OgImage() {
                 position: "absolute",
                 left: 0,
                 top: 70 * i,
-                width: 360,
+                width: 340,
                 height: 35,
                 background:
                   i % 2 === 0
@@ -66,40 +68,29 @@ export default function OgImage() {
             />
           ))}
 
-          {/* Star mark — amber 5-pointed star, the favicon motif at OG scale */}
-          <svg
-            width="96"
-            height="96"
-            viewBox="0 0 100 100"
+          {/* Luther Rose — the real seal, same as the hero */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={sealSrc}
+            width="148"
+            height="148"
+            alt=""
             style={{ display: "flex" }}
-          >
-            {/* Amber star */}
-            <polygon
-              points="50,20 57.05,40.29 78.53,40.73 61.41,53.71 67.63,74.27 50,62 32.37,74.27 38.59,53.71 21.47,40.73 42.95,40.29"
-              fill="#D4A853"
-            />
-            {/* Subtle white outline for depth */}
-            <polygon
-              points="50,20 57.05,40.29 78.53,40.73 61.41,53.71 67.63,74.27 50,62 32.37,74.27 38.59,53.71 21.47,40.73 42.95,40.29"
-              fill="none"
-              stroke="rgba(255,255,255,0.22)"
-              strokeWidth="2.5"
-            />
-          </svg>
+          />
 
-          {/* Site name — small-caps treatment */}
+          {/* Site name */}
           <div
             style={{
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
-              marginTop: 20,
+              marginTop: 22,
               gap: 2,
             }}
           >
             <div
               style={{
-                fontSize: 16,
+                fontSize: 15,
                 fontWeight: 700,
                 letterSpacing: "0.18em",
                 textTransform: "uppercase",
@@ -111,7 +102,7 @@ export default function OgImage() {
             </div>
             <div
               style={{
-                fontSize: 22,
+                fontSize: 21,
                 fontWeight: 800,
                 letterSpacing: "0.14em",
                 textTransform: "uppercase",
@@ -126,11 +117,11 @@ export default function OgImage() {
           {/* Amber accent bar */}
           <div
             style={{
-              width: 56,
+              width: 52,
               height: 3,
               background: "#D4A853",
               borderRadius: 2,
-              marginTop: 22,
+              marginTop: 20,
               display: "flex",
             }}
           />
@@ -138,19 +129,18 @@ export default function OgImage() {
           {/* Tagline below bar */}
           <div
             style={{
-              marginTop: 18,
+              marginTop: 16,
               fontSize: 13,
               fontWeight: 500,
               letterSpacing: "0.04em",
               color: "rgba(255,255,255,0.55)",
               textAlign: "center",
-              maxWidth: 220,
+              maxWidth: 200,
               lineHeight: 1.55,
               display: "flex",
-              textWrap: "balance",
             }}
           >
-            Free websites for every neighbor
+            Free for every neighbor
           </div>
         </div>
 
@@ -169,7 +159,7 @@ export default function OgImage() {
           {/* Top label */}
           <div
             style={{
-              fontSize: 18,
+              fontSize: 17,
               fontWeight: 600,
               letterSpacing: "0.08em",
               textTransform: "uppercase",
@@ -177,14 +167,14 @@ export default function OgImage() {
               display: "flex",
             }}
           >
-            Free for every American — no account, no ads
+            Free · No account · No ads
           </div>
 
           {/* Middle: greeting + tagline */}
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             <div
               style={{
-                fontSize: 86,
+                fontSize: 84,
                 fontWeight: 800,
                 letterSpacing: "-0.03em",
                 lineHeight: 1.0,
@@ -196,12 +186,12 @@ export default function OgImage() {
             </div>
             <div
               style={{
-                fontSize: 28,
+                fontSize: 27,
                 fontWeight: 500,
                 lineHeight: 1.4,
                 color: "#3A4E54",
                 display: "flex",
-                maxWidth: 580,
+                maxWidth: 560,
               }}
             >
               For every neighbor. Faith, family, and the life in between.
@@ -217,11 +207,11 @@ export default function OgImage() {
             }}
           >
             {/* Shelf row */}
-            <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
               {SHELVES_ROW.map((s, i) => (
                 <div
                   key={s}
-                  style={{ display: "flex", alignItems: "center", gap: 14 }}
+                  style={{ display: "flex", alignItems: "center", gap: 12 }}
                 >
                   {i > 0 && (
                     <div
@@ -236,7 +226,7 @@ export default function OgImage() {
                   )}
                   <div
                     style={{
-                      fontSize: 17,
+                      fontSize: 16,
                       fontWeight: 600,
                       letterSpacing: "0.02em",
                       color: "#86651C",
@@ -252,7 +242,7 @@ export default function OgImage() {
             {/* URL */}
             <div
               style={{
-                fontSize: 16,
+                fontSize: 15,
                 fontWeight: 500,
                 color: "#5C6B6F",
                 display: "flex",

@@ -31,6 +31,7 @@ export default {
         "amber-deep": "#B8922F",
         // text-safe gold for small labels (5:1+ on white and the warm tints)
         label: "#86651C",
+        "gold-ink": "#86651C",
         // 3:1 edge for clickable choices, so boxes are visible to low-vision readers
         edge: "#948C87",
         // ── the seal's rose red, used only inside the mark itself ──
