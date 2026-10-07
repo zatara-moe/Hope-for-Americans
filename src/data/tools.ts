@@ -30,19 +30,19 @@ export const SHELVES: Shelf[] = [
   {
     id: "faith",
     title: "Faith",
-    sub: "Wherever you are with faith, you are welcome here. Curious, returning, or deep in it, come as you are and go at your own pace.",
+    sub: "Wherever you are with faith, you are welcome here. Curious, coming back, or deep in it, come as you are and take your time. There is a door here for every age.",
     icon: "faith",
   },
   {
     id: "family",
     title: "Family",
-    sub: "For the 3 a.m. questions, the new diagnosis, and the moments when you don't know where to turn.",
+    sub: "For the 3 a.m. questions, the new diagnosis, and the days when you are not sure where to turn. Written for mothers and parents anywhere in the U.S.",
     icon: "family",
   },
   {
     id: "help",
     title: "Help nearby",
-    sub: "Free local help, starting in Flagstaff, Arizona. Anywhere else in the U.S., call or text 211.",
+    sub: "Free local help, starting in Flagstaff, Arizona, plus the national lines that work from anywhere.",
     icon: "help",
   },
   {
@@ -161,12 +161,12 @@ export const TOOLS: Tool[] = [
     shelf: "faith",
     kind: "Learn",
     description:
-      "Gentle, plain-language lessons on the Lord's Prayer, the Creeds and the Small Catechism, from the Lutheran tradition. Tap any unfamiliar word and it explains itself. No question is too basic.",
-    audience: "For anyone with questions — confirmation prep, adult study, or family reading",
+      "Gentle, plain lessons on the Lord's Prayer, the Creeds and the Small Catechism, from the Lutheran tradition. Tap any church word and it explains itself.",
+    audience: "For anyone with questions: confirmation prep, adult study, or reading together as a family",
     firstStep: "Pick a lesson. Tap any word you don't know.",
     seoTitle: "Luther's World: learn the Small Catechism",
     url: "luthersworld.com",
-    also: { label: "Also in Spanish", url: "luthersworld.com/es" },
+    also: { label: "También en español", url: "luthersworld.com/es" },
     schemaType: "WebApplication",
     moment:
       "You want to understand what Lutherans believe, and most of what you find is written for people who already know the words.",
@@ -222,35 +222,76 @@ export const TOOLS: Tool[] = [
     ],
   },
 
+  {
+    slug: "fable-pixels",
+    name: "Fable Pixels",
+    shelf: "faith",
+    kind: "Kids 4 to 12",
+    description:
+      "Bible stories kids can step inside. Your child chooses what they would do, then hears what really happened. Read aloud, with puzzles after each story.",
+    audience: "For kids about 4 to 12, and the grown-ups reading with them",
+    firstStep: "Pick a story and let your child make the first choice.",
+    seoTitle: "Fable Pixels: Bible stories kids step inside",
+    url: "fablepixels.com",
+    also: { label: "También en español", url: "fablepixels.com/es" },
+    schemaType: "WebApplication",
+    moment:
+      "You want your child to know the big stories, and most of what is out there is either a cartoon with a shop attached or a wall of text they will not sit through.",
+    solution:
+      "Interactive Bible stories for kids. At each turn the child decides what they would do, then sees what really happened. Every line can be read aloud, there are puzzles after each story, and there is nothing to buy and no account to make.",
+    why: "Kids' apps are built to keep a child tapping and a parent paying. Fable Pixels is built so a child can finish a story, feel good, and put the tablet down.",
+    fieldNote:
+      "Fable Pixels is the first step on the faith ladder here. When a child outgrows it, the stories hand them on to Luther's World, where the same Bible stories and the catechism are written for older readers. Nothing is sold along the way.",
+    faqs: [
+      {
+        q: "What ages is Fable Pixels for?",
+        a: "About 4 to 12. Younger kids can have every line read aloud. Older kids get a mode written for them, and a hand-off to Luther's World when they are ready for more.",
+      },
+      {
+        q: "Does it cost anything?",
+        a: "No. There are no ads, no purchases inside the stories, and no account to make.",
+      },
+      {
+        q: "Is it only for church families?",
+        a: "No. Any family can use it. The stories come from the Bible and are told plainly, and your child is never asked to join anything.",
+      },
+    ],
+  },
+
   // ── Family ────────────────────────────────────────────
   {
     slug: "mama-shepherd",
     icon: "/sites/mama-shepherd/icon.svg",
     shareImage: "/sites/mama-shepherd/share.png",
-    shareAlt: "Mama Shepherd: plain answers for new mothers at any hour. Local help in Flagstaff, Arizona, sorted by your baby's age. No account, no ads.",
+    shareAlt: "Mama Shepherd: plain answers for mothers at any hour, sorted by your child's age, with help near you anywhere in the U.S. No account, no ads.",
     name: "Mama Shepherd",
     shelf: "family",
-    kind: "New mothers",
+    kind: "Mothers",
     description:
-      "Plain answers for the hard hours, local help in Flagstaff, and a verse for the moment you need one. Sorted by your baby's age.",
-    audience: "For new mothers in Flagstaff, Arizona",
-    firstStep: "Choose your baby's age, then your question.",
-    seoTitle: "Mama Shepherd: answers for new mothers",
+      "Plain answers for the hard hours, from pregnancy through the school years, with a verse when you need one and help near you. Sorted by your child's age.",
+    audience: "For mothers anywhere in the U.S., including mothers who think differently and mothers of kids who do",
+    firstStep: "Choose your child's age, then your question.",
+    seoTitle: "Mama Shepherd: plain answers for mothers",
     url: "mamashepherd.com",
+    also: { label: "También en español", url: "mamashepherd.com/es" },
     schemaType: "WebApplication",
     moment:
-      "At 3 in the morning with a new baby, the answers you find are written for everyone and meant for no one.",
+      "At 3 in the morning with a new baby, or at the kitchen table with a school letter you did not expect, the answers you find are written for everyone and meant for no one.",
     solution:
-      "The plain answer, the help that is actually here in town, and a verse for the hard moment. Sorted by your baby's age.",
-    why: "A national parenting app cannot point you to the lactation nurse two miles away, and it makes its money off knowing you are awake.",
+      "The plain answer, the help that is actually near you, and a verse for the hard moment. Sorted by your child's age, from pregnancy to the school years, with pages for the mother herself, not only the child.",
+    why: "A parenting app makes its money off knowing you are awake. Mama Shepherd has no ads and nothing to sell, so it can simply answer the question and point you to real help.",
     faqs: [
       {
         q: "Who is Mama Shepherd for?",
-        a: "New mothers who want a plain answer at any hour, sorted by their baby's age.",
+        a: "Mothers who want a plain answer at any hour, sorted by their child's age. That includes mothers who are neurodivergent themselves and mothers of kids with ADHD, dyslexia, or autism.",
       },
       {
-        q: "Does it list local help?",
-        a: "Yes. It points to help in Flagstaff, Arizona, alongside each answer.",
+        q: "Is it only for Flagstaff?",
+        a: "No. It started in Flagstaff, Arizona, and now covers mothers anywhere in the U.S., with help lines and programs by state. Flagstaff still has its own local edition.",
+      },
+      {
+        q: "Is it available in Spanish?",
+        a: "Yes. Open mamashepherd.com/es to read it in Spanish.",
       },
       {
         q: "Does it replace my doctor?",
@@ -268,14 +309,15 @@ export const TOOLS: Tool[] = [
     shelf: "family",
     kind: "Parents & adults",
     description:
-      "Two free guides in one place. For parents: a path through early signs, diagnosis, and what your child actually needs. For adults: plain answers about late diagnosis, burnout, and what to do next.",
+      "Two free guides in one place. For parents: early signs, diagnosis, and what your child needs. For adults: late diagnosis, burnout, and what to do next.",
     audience: "For parents of neurodivergent kids and for autistic adults",
     firstStep: "Choose your door: for your child, or for yourself.",
-    seoTitle: "MOEx: free guides for neurodivergent kids and autistic adults",
+    seoTitle: "MOEx: guides for neurodivergent kids and adults",
     url: "ilovemoe.com",
+    also: { label: "También en español", url: "ilovemoe.com/es" },
     schemaType: "WebApplication",
     moment:
-      "A parent handed a diagnosis and no map for what to do next. An adult who just found out — or finally suspects — that they are autistic.",
+      "A parent handed a diagnosis and no map for what to do next. An adult who just found out, or finally suspects, that they are autistic.",
     solution:
       "Two paths on one site. Parents get a quiz, provider questions, and a guide to their child's strengths. Adults get plain answers: what late diagnosis looks and feels like, what burnout is, and what to do in the first 30 days.",
     why: "The systems that diagnose your child are built to name the condition, not hand you a map. And most resources for autistic adults assume you already knew. MOEx starts where people actually are.",
@@ -284,7 +326,7 @@ export const TOOLS: Tool[] = [
     faqs: [
       {
         q: "What does MOE stand for?",
-        a: "Mentally, Operationally, Efficient. The belief behind it is that your child — or you — is wired to function, just not on the world's factory settings.",
+        a: "Mentally, Operationally, Efficient. The belief behind it is that your child, or you, is wired to work well, just not on the world's factory settings. The small x is what sets one MOE apart from another, the way e to the x does in math.",
       },
       {
         q: "Is there something here for adults, not just kids?",
@@ -293,6 +335,10 @@ export const TOOLS: Tool[] = [
       {
         q: "Is any of this a diagnosis?",
         a: "No. It is a free first step to understand your child or yourself, and to prepare the right questions before anyone asks for a deposit. A diagnosis comes from a qualified provider.",
+      },
+      {
+        q: "Is MOEx available in Spanish?",
+        a: "Yes. Open ilovemoe.com/es for the Spanish edition, written with Mexican-American families in mind.",
       },
     ],
   },
@@ -343,7 +389,7 @@ export const TOOLS: Tool[] = [
     kind: "Read",
     description:
       "The founding documents in full, searchable and in plain order.",
-    audience: "For anyone curious — and for civics class",
+    audience: "For anyone curious, for civics class, and for anyone studying for citizenship",
     firstStep: "Search a word, or start at the beginning.",
     seoTitle: "Free Constitution: read the founding documents",
     url: "freeconstitution.org",
@@ -373,8 +419,8 @@ export const TOOLS: Tool[] = [
     shelf: "explore",
     kind: "Explore",
     description:
-      "Build your birth chart, explore the nine numbers and decode any date. The whole Pythagorean system, with every step explained.",
-    audience: "For the curious",
+      "Build your birth chart, explore the nine numbers and decode any date. The whole Pythagorean system, every step explained. A way to learn it, not a fortune.",
+    audience: "For the curious. Not a prediction, and separate from the faith sites",
     firstStep: "Enter your birth date and watch your chart build.",
     seoTitle: "Numbers World: Pythagorean numerology, explained",
     url: "numbersworld.org",
@@ -484,15 +530,15 @@ export const FAQ: Faq[] = [
   },
   {
     q: "Do I have to be religious, or share a certain faith, to use these?",
-    a: "No. Everyone is welcome here, whatever you believe or don't. The faith sites grow out of the Christian tradition, and each one tells you its roots plainly. Nobody will ask you to join anything. The other sites have nothing to do with religion. They are for every neighbor.",
+    a: "No. Everyone is welcome here, whatever you believe or don't. The faith sites grow out of the Lutheran branch of the Christian tradition, and each one says so plainly. Nobody will ask you to join anything, and nobody keeps score. The other sites have nothing to do with religion. They are for every neighbor.",
   },
   {
     q: "What is Hope for Americans?",
-    a: "A collection of websites for everyday American life. Each one has its own purpose and its own address, and each one opens in seconds.",
+    a: "A family of free websites for everyday American life, built by volunteers. Bible stories for kids, help for new mothers, a map for parents of neurodivergent children, the founding documents, a plain Bible reader, and more. Each one has its own purpose and its own address, and each one opens in seconds.",
   },
   {
     q: "Why is everything on Hope for Americans free?",
-    a: "We build from an old idea: ordinary work, done well for a neighbor, is worth doing on its own. What makes a gift a gift is that the giver asks nothing back.",
+    a: "We build from an old idea: ordinary work, done well for a neighbor, is worth doing on its own. What makes a gift a gift is that the giver asks nothing back. So there are no ads, no subscriptions, and no plan to add them later.",
   },
   {
     q: "Who builds these?",
@@ -536,14 +582,14 @@ export const NEEDS: Need[] = [
     label: "I have a new baby",
     icon: "family",
     tools: ["mama-shepherd"],
-    note: "Plain answers at any hour. Local help in Flagstaff. For anything urgent, call your doctor.",
+    note: "Plain answers at any hour, sorted by your baby's age, with help near you wherever you live. For anything urgent, call your doctor.",
   },
   {
     id: "new-citizen",
     label: "I'm new to this country or studying for citizenship",
     icon: "explore",
     tools: ["free-constitution"],
-    note: "The founding documents in full — plain text, no commentary, no account. Many new citizens are asked to know these. Now you can read them yourself.",
+    note: "The founding documents in full. Plain text, no commentary, no account. Many new citizens are asked to know these, and here you can read them for yourself.",
   },
   {
     id: "curious",
@@ -585,15 +631,22 @@ export const NEEDS: Need[] = [
     id: "family-together",
     label: "I want something my family can read or do together",
     icon: "family",
-    tools: ["luthers-world", "free-scripture"],
-    note: "Luther's World works at any age and has no wrong place to start. Free Scripture is a clean reader with no ads — good for reading aloud together.",
+    tools: ["luthers-world", "fable-pixels"],
+    note: "Luther's World works at any age and has no wrong place to start. Free Scripture is a clean reader with no ads, which makes it good for reading aloud together. For little ones, try Fable Pixels.",
+  },
+  {
+    id: "little-kids",
+    label: "I have a young child who loves a story",
+    icon: "family",
+    tools: ["fable-pixels"],
+    note: "Bible stories your child can step inside, read aloud, for ages about 4 to 12. When they outgrow it, it hands them on to Luther's World.",
   },
   {
     id: "child",
     label: "My child thinks or learns differently",
     icon: "family",
     tools: ["moex"],
-    note: "Guides, a quiz, and a toolkit for parents — all before you talk to any provider. Helps you understand your child's strengths and prepares the right questions before anyone asks for a deposit.",
+    note: "Guides, a quiz, and a toolkit for parents, all before you talk to any provider. It helps you see your child's strengths and prepares the right questions before anyone asks for a deposit.",
   },
   {
     id: "nd-myself",
@@ -607,7 +660,7 @@ export const NEEDS: Need[] = [
     label: "I'm an adult wondering if I might be autistic",
     icon: "explore",
     tools: ["moex"],
-    note: "MOEx's adults section was built for this moment. \"Am I autistic?\" walks through what it actually looks and feels like. No quiz, no score — just plain answers you can sit with.",
+    note: "MOEx's adults section was built for this moment. \"Am I autistic?\" walks through what it actually looks and feels like. No quiz and no score, just plain answers you can sit with.",
   },
   {
     id: "share",

@@ -2,22 +2,24 @@
 
 > Hope for Americans is a collection of free websites for everyday life in America. Every site is free and has no ads. Funded by the people who find a site worth keeping, never by advertisers and never by selling data. Built to be forked: the whole library is driven by one data file, so another community can take the code and change the details.
 
-The hub is at https://hopeforamericans.net. It groups the websites into shelves by what a visitor wants to do, and gives each website its own page with a plain description and answers to common questions. Each website is a separate site with its own address and its own purpose. The team is a small group of volunteers.
+The hub is at https://hopeforamericans.net. It groups the websites into shelves by what a visitor wants to do, and gives each website its own page with a plain description and answers to common questions. Each website is a separate site with its own address and its own purpose. The team is a small group of volunteers from the Lutheran tradition, and everyone is welcome whatever they believe.
 
 ## Faith
 
+- [Fable Pixels](https://fablepixels.com): interactive Bible stories for kids about 4 to 12. The child chooses what they would do, then hears what really happened. Read aloud, with puzzles. No ads, no account. Also in Spanish at https://fablepixels.com/es
 - [Free Scripture](https://freescripture.org): a free Bible reader with three translations and full search. No ads.
 - [Luther's World](https://luthersworld.com): lessons, games and a plain-language glossary for learning the Small Catechism. Built for confirmation students, newcomers and neurodivergent learners. Also in Spanish at https://luthersworld.com/es
 - [Digital Lutheran Church](https://digitallutheranchurch.com): a digital worshiping community with daily prayer, the appointed readings and a source-checked library of Lutheran writing.
 
 ## Family
 
-- [Mama Shepherd](https://mamashepherd.com): plain answers, local help and a verse for new mothers, sorted by baby's age.
-- [MOEx](https://ilovemoe.com): a short quiz that points parents of neurodivergent children to one of six profiles, with questions to ask any provider.
+- [Mama Shepherd](https://mamashepherd.com): plain answers for mothers anywhere in the U.S., from pregnancy through the school years, sorted by the child's age, with a verse for the hard moment and help near you. Also in Spanish at https://mamashepherd.com/es
+- [MOEx](https://ilovemoe.com): two free guides. For parents of neurodivergent children: a quiz, provider questions and a map of what comes next. For autistic adults: plain answers on late diagnosis and burnout. Also in Spanish at https://ilovemoe.com/es
 
 ## Help nearby
 
 - [Shepherd Flagstaff](https://shepherdflagstaff.com): free local resources in Flagstaff, Arizona: food, shelter, money help and health care, each entry dated.
+- Anywhere in the U.S.: 211 (local help), 988 (crisis), the Maternal Mental Health Hotline 1-833-852-6262, and Poison Control 1-800-222-1222 are listed on the hub under Help nearby.
 
 ## Read and explore
 
@@ -33,6 +35,9 @@ The hub is at https://hopeforamericans.net. It groups the websites into shelves 
 - [Home](https://hopeforamericans.net/): every website, grouped by shelf
 - [How we work](https://hopeforamericans.net/how-we-work): why the sites are free, how they are chosen, and what happens to them over time
 - [Support](https://hopeforamericans.net/support): how the work is paid for
+- [En español](https://hopeforamericans.net/es): the four websites with a full Spanish edition (Fable Pixels, Luther's World, Mama Shepherd, MOEx)
+- [Share](https://hopeforamericans.net/share): a one-page printable handout of every website
+- [Privacy](https://hopeforamericans.net/privacy): the hub stores nothing about visitors; no account, ads, trackers, analytics or cookies
 - Each website has a page at https://hopeforamericans.net/tools/ followed by its name, for example https://hopeforamericans.net/tools/free-scripture
 
 ## What the team is building

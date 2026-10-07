@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SiteNav } from "@/components/SiteNav";
 import { Footer } from "@/components/Footer";
 import { ShelfSection } from "@/components/ShelfSection";
@@ -9,6 +10,7 @@ import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { Icon } from "@/components/Icon";
 import { NeedFinder } from "@/components/NeedFinder";
+import { SiteGrid } from "@/components/SiteGrid";
 import { DailyVerse } from "@/components/DailyVerse";
 import { LutherSeal } from "@/components/LutherSeal";
 import { FaithLadder } from "@/components/FaithLadder";
@@ -26,7 +28,7 @@ const fullTitle = `${SITE_NAME}: for faith, family, and the neighbor next to you
 export const metadata: Metadata = {
   title: { absolute: fullTitle },
   description: SITE_DESCRIPTION,
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", languages: { "en-US": "/", es: "/es" } },
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
@@ -42,7 +44,7 @@ export const metadata: Metadata = {
   },
 };
 
-/** Quick-jump chips — all five shelves, one tap to the section. */
+/** Quick-jump chips: all five shelves, one tap to the section. */
 const JUMP_CHIPS: { label: string; shelf: string; icon: IconName }[] = [
   { label: "Faith", shelf: "faith", icon: "faith" },
   { label: "Family", shelf: "family", icon: "family" },
@@ -67,8 +69,8 @@ export default function Home() {
           {/*
             The Luther Rose, American edition.
             Large at desktop; compact but present on mobile.
-            The 13 stars stand for the original colonies — and the thirteen
-            websites that carry the same neighborly spirit outward.
+            The 13 stars stand for the original colonies. The rose is the same
+            Luther Rose used across the faith sites, here in American colors.
           */}
           <LutherSeal
             stars
@@ -86,12 +88,21 @@ export default function Home() {
               {SITE_TAGLINE}
             </h1>
             <p className="mt-3 max-w-[44ch] text-lg leading-relaxed text-ink-2">
-              Free websites for every American neighbor. Open what you need — no account, no timer, no pressure.
+              Free websites for every American neighbor, built by volunteers. Open what you need. No account, no timer, no pressure.
+            </p>
+            <p className="mt-3 text-base text-ink-2" lang="es">
+              ¿Prefieres español?{" "}
+              <Link href="/es" className="font-semibold text-navy-deep underline underline-offset-2">
+                Ver los sitios en español
+              </Link>
             </p>
           </div>
         </section>
 
-        {/* ── Start here: choose your need ── */}
+        {/* ── Door one: I know which site I want ── */}
+        <SiteGrid />
+
+        {/* ── Door two: help me choose ── */}
         <NeedFinder />
 
         {/* ── Or jump straight to a category ── */}
@@ -117,7 +128,7 @@ export default function Home() {
           <ShelfBar shelves={SHELVES} />
           <div className="grid min-w-0 gap-12 pt-4">
             <p className="text-base text-ink-3">
-              Every site opens in a new tab, so you can close it and come back here.
+              Every site opens in a new tab, so you can close it and come back here whenever you like.
             </p>
             {SHELVES.map((shelf) => (
               <ShelfSection key={shelf.id} shelf={shelf} />

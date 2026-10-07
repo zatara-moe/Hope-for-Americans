@@ -9,7 +9,7 @@ export function Footer() {
     <footer className="bg-ink">
       <div className="mx-auto max-w-5xl px-[22px] py-10">
 
-        {/* Site map — every tool grouped by shelf so a lost visitor has a second pass */}
+        {/* Site map: every tool grouped by shelf so a lost visitor has a second pass */}
         <nav aria-label="All websites">
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.08em] text-[#9FB0B4]">
             All websites
@@ -58,21 +58,16 @@ export function Footer() {
             <Link href="/support" className="inline-flex min-h-[44px] items-center text-sm text-[#DCE6E8] underline-offset-2 hover:underline">
               Support
             </Link>
-            <a
-              href="https://sherwooddigital.org"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center text-sm text-[#DCE6E8] underline-offset-2 hover:underline"
-            >
-              Sherwood Digital
-            </a>
-          </div>
-          <p className="text-sm text-[#DCE6E8]">
-            Like what you see?{" "}
-            <Link href="/support" className="font-semibold text-white underline-offset-2 hover:underline">
-              Help keep it here
+            <Link href="/share" className="inline-flex min-h-[44px] items-center text-sm text-[#DCE6E8] underline-offset-2 hover:underline">
+              Print a handout
             </Link>
-          </p>
+            <Link href="/privacy" className="inline-flex min-h-[44px] items-center text-sm text-[#DCE6E8] underline-offset-2 hover:underline">
+              Privacy
+            </Link>
+            <Link href="/es" lang="es" className="inline-flex min-h-[44px] items-center text-sm text-[#DCE6E8] underline-offset-2 hover:underline">
+              En español
+            </Link>
+          </div>
         </div>
 
         <div className="mb-4 h-px bg-[#2A3E44]" />

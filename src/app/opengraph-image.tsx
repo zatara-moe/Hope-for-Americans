@@ -3,20 +3,20 @@ import { SITE_NAME } from "@/data/site";
 import { sealDataUri } from "@/components/sealArt";
 
 export const runtime = "edge";
-export const alt = `${SITE_NAME}: free websites for every American neighbor — faith, family, civic, and community.`;
+export const alt = `${SITE_NAME}: free websites for every American neighbor. Faith, family, civic, and community.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 const SHELVES_ROW = ["Faith", "Family", "Help nearby", "Read & explore", "Share"];
 
 /**
- * Homepage share card — and the fallback for any page without its own OG image.
+ * Homepage share card: and the fallback for any page without its own OG image.
  *
  * Layout: two-panel.
- *   Left 340 px  — navy brand panel: Luther Rose (American edition), site name
- *   Right 860 px — sand content panel: greeting headline, tagline, shelf row
+ *   Left 340 px : navy brand panel: Luther Rose (American edition), site name
+ *   Right 860 px: sand content panel: greeting headline, tagline, shelf row
  *
- * The left panel uses the same Luther Rose shown in the hero — 13 stars for
+ * The left panel uses the same Luther Rose shown in the hero: 13 stars for
  * the 13 colonies, navy field, flag red heart, gold ring. The right panel
  * opens with the same greeting the site opens with: "Hi, neighbor."
  */
@@ -49,7 +49,7 @@ export default function OgImage() {
             position: "relative",
           }}
         >
-          {/* Subtle horizontal stripe texture — echoes the flag's red+white stripes */}
+          {/* Subtle horizontal stripe texture: echoes the flag's red+white stripes */}
           {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
             <div
               key={i}
@@ -68,7 +68,7 @@ export default function OgImage() {
             />
           ))}
 
-          {/* Luther Rose — the real seal, same as the hero */}
+          {/* Luther Rose: the real seal, same as the hero */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={sealSrc}

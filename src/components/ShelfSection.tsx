@@ -2,6 +2,7 @@ import type { Shelf, ShelfId } from "@/data/tools";
 import { toolsOnShelf } from "@/data/tools";
 import { Icon } from "./Icon";
 import { ToolTile } from "./ToolTile";
+import { NationalHelp } from "./NationalHelp";
 
 /** Map each shelf to its warm tint background. */
 const TINT: Record<ShelfId, string> = {
@@ -34,6 +35,7 @@ export function ShelfSection({ shelf }: { shelf: Shelf }) {
           <ToolTile key={tool.slug} tool={tool} />
         ))}
       </ul>
+      {shelf.id === "help" && <NationalHelp />}
     </section>
   );
 }

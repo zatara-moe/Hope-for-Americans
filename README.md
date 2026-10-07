@@ -33,7 +33,7 @@ To add a website, add one object to `TOOLS`. The tile, its page at `/tools/<slug
 
 ## Layout
 
-- The home page opens with two doors: "I know what I want" and "Not sure where to start?" (five plain choices that jump to a shelf).
+- The home page opens with two doors: "Our websites" (every site as an icon, one tap to its row) and "Help me choose" (plain sentences a visitor can recognize themselves in). Then "Faith that grows with you", a three-step ladder: Fable Pixels (ages 4 to 12), Luther's World (12 and up), Digital Lutheran Church (grown-ups).
 - Below are the shelves. Each shelf is a heading, one sentence and a group of tiles. Each tile has one main action: the whole tile opens the site in a new tab, and says so. Two small links sit above it: the page about the site on this hub, and an optional second door.
 - One shelf bar for every screen size ("Jump to:" plus the five shelves). It sits under "Start here", pins to the top of the screen while you read the shelves, fills in the shelf you are on, and lets go after the last shelf. Phones scroll the row sideways with a fade on the edge. There is no sidebar, so the websites get the full width and phones and computers work the same way.
 - Anchor jumps and keyboard focus stop below the pinned bar (`scroll-padding-top` in `globals.css`, fed by the bar's measured height).
@@ -64,9 +64,16 @@ All discovery metadata lives in `src/data/site.ts`.
 - Every page sets its own canonical, Open Graph and Twitter tags through `pageMeta`. No page inherits another page's address.
 - Every website has a page at `/tools/<slug>` with its own title, description, plain answer, FAQ and breadcrumb.
 - JSON-LD: `Organization` (with Sherwood Digital as a sub-organization), `WebSite`, an `ItemList` of every site, `FAQPage` on the home page and each tool page, and `BreadcrumbList` on tool pages.
-- `sitemap.ts` lists the home page, every tool page and the two prose pages. `robots.ts` allows all crawlers, including AI crawlers.
+- `sitemap.ts` lists the home page, every tool page, the prose pages, `/es`, `/share` and `/privacy`. `robots.ts` allows all crawlers, including AI crawlers.
 - `public/llms.txt` lists every website with a one-line description.
 - Hub and sites should link to each other. Each site can carry a footer line "A Hope for Americans website" that links here.
+
+## Other pages
+
+- `/es` is the Spanish front door: the four websites with a full Spanish edition, in Spanish. Add a site there when its Spanish edition is complete, not before. The home page and `/es` carry hreflang tags for each other.
+- `/share` is a one-page printable handout of every website (print rules in `globals.css` under `@media print`). It reads from `TOOLS`, so it never goes stale.
+- `/privacy` says what the hub stores (two settings in the browser) and what it does not (everything else).
+- "Anywhere in the U.S." under the Help nearby shelf lists 211, 988, the Maternal Mental Health Hotline and Poison Control. Check the numbers once a year; the date is in `NationalHelp.tsx`.
 
 ## Share image and Support
 
@@ -84,5 +91,7 @@ All discovery metadata lives in `src/data/site.ts`.
 ## Notes
 
 - The "Support" button on the home page leads to How we work. Wire it to a payment link when ready.
+
+Fable Pixels has no icon yet in `public/sites/`, so its tile shows a plain F badge. Drop its favicon in at `public/sites/fable-pixels/icon.png` and set `icon` on its entry in `tools.ts`.
 
 Made with love in Flagstaff.

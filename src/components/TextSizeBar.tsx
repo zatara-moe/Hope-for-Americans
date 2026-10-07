@@ -16,7 +16,7 @@ const OPTIONS: { id: Size; label: string; sample: string }[] = [
  * A banner under the menu with two controls on one row:
  *   - Three "A" buttons for text size (small / large / largest).
  *   - An "Aa+" toggle for easy reading: extra letter spacing, wider lines,
- *     and no italics — helpful for dyslexic readers and ADHD focus.
+ *     and no italics: helpful for dyslexic readers and ADHD focus.
  *
  * Both choices are saved in localStorage and applied to <html> before first
  * paint so the page never jumps (see the inline script in layout.tsx).
@@ -101,7 +101,7 @@ export function TextSizeBar() {
           type="button"
           onClick={toggleEasy}
           aria-pressed={easy}
-          aria-label={easy ? "Easy reading on — tap to turn off" : "Easy reading off — tap to turn on"}
+          aria-label={easy ? "Easy reading is on. Tap to turn it off" : "Easy reading is off. Tap to turn it on"}
           className={`inline-flex h-11 items-center gap-[6px] rounded-chip border-[1.5px] px-3 text-sm font-bold transition-colors ${
             easy
               ? "border-navy bg-brand-tint text-navy-deep"

@@ -33,7 +33,7 @@ export default function SupportPage() {
             websites useful chip in so the next person finds it free too.
           </p>
           <p>
-            We are a small team in northern Arizona, stewarded by a community in{" "}
+            We are a small team of volunteers in northern Arizona, and the work began in{" "}
             {TOWN}. Your support goes to keeping the websites running and building
             the next one the team takes on. That is the whole model.
           </p>

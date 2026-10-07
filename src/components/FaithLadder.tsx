@@ -15,7 +15,7 @@ const STEPS = [
   {
     slug: "fable-pixels",
     age: "Ages 4 to 12",
-    line: "Bible stories kids step inside. They choose, then see what really happened. Read aloud.",
+    line: "Bible stories kids step inside. They choose what they would do, then see what really happened. Read aloud.",
     dot: "bg-[#FFBA4A] text-ink",
   },
   {
@@ -40,7 +40,7 @@ export function FaithLadder() {
         Faith that grows with you
       </h2>
       <p className="mt-1 max-w-[56ch] text-base leading-relaxed text-ink-2">
-        A four-year-old and a forty-year-old need different doors into the same story. Start at the one that fits.
+        A four-year-old and a forty-year-old need different doors into the same story. Start at the one that fits today, and move up whenever you are ready.
       </p>
 
       <div className="relative mt-5">

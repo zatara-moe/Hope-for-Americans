@@ -17,13 +17,17 @@ export const SITE_NAME = "Hope for Americans";
 export const SITE_TAGLINE = "For every neighbor. Faith, family, and the life in between.";
 
 export const SITE_DESCRIPTION =
-  "Free tools for every American — whatever you need, whoever you are. A new parent guide, the founding documents, local help, a Bible reader, and more. No account, no ads, and nothing to prove.";
+  "Free websites for every American: Bible stories for kids, help for mothers, neurodivergent guides, the founding documents, a plain Bible reader. No ads.";
 
 /** A plain, crawlable summary AI engines and search can lift directly. */
-export const SITE_SUMMARY = `${SITE_NAME} is a collection of free websites for everyday American life. It is built for every neighbor — indigenous, immigrant, longtime resident, or new citizen — and is supported by a Lutheran philosophy: what we receive as a gift, we give as one. The collection includes a directory of free local resources in ${TOWN}, ${STATE}, a guide for new mothers, a guide for parents of neurodivergent children, the founding documents in full, a numerology site, a free Bible reader, a Small Catechism study site with a Spanish edition, a daily prayer community, and free publishing help. Every site opens in seconds, requires no account, and works on any device.`;
+export const SITE_SUMMARY = `${SITE_NAME} is a family of free websites for everyday American life, built by a small team of volunteers. It is made for every neighbor, whether indigenous, immigrant, longtime resident, or new citizen. The people behind it come from the Lutheran tradition and build on one simple idea: what we receive as a gift, we give as one. Everyone is welcome, whatever they believe. The collection includes interactive Bible stories for kids ages 4 to 12 (Fable Pixels), a plain Bible reader (Free Scripture), a Small Catechism study site with a Spanish edition (Luther's World), daily prayer online (Digital Lutheran Church), plain answers for mothers across the U.S. with a Spanish edition (Mama Shepherd), guides for parents of neurodivergent children and for autistic adults with a Spanish edition (MOEx), a directory of free local help in ${TOWN}, ${STATE} (Shepherd Flagstaff), the founding documents in full (Free Constitution), a numerology site (Numbers World), and free publishing help (Sherwood Digital). Every site is free, has no ads, needs no account, and works on any device.`;
 
 export const SITE_KEYWORDS = [
   "free websites for every American",
+  "interactive Bible stories for kids",
+  "free Bible app for kids no ads",
+  "resources for autistic adults late diagnosis",
+  "help for mothers in Spanish",
   "ad free websites",
   "free Bible reader no ads",
   "Small Catechism study",
@@ -113,6 +117,7 @@ export function buildHomeData() {
     name: SITE_NAME,
     url: SITE_URL,
     description: SITE_SUMMARY,
+    logo: `${SITE_URL}/icon.svg`,
     // Sherwood Digital is one of the projects under Hope for Americans.
     subOrganization: {
       "@type": "Organization",

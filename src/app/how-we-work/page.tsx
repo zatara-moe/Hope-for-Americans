@@ -9,7 +9,7 @@ import { LutherSeal } from "@/components/LutherSeal";
 export const metadata: Metadata = pageMeta({
   title: "How we work",
   description:
-    "Some things should belong to the town, not be sold to it. How Hope for Americans builds free tools for every American — whatever you need, whoever you are.",
+    "Some things should belong to the town, not be sold to it. How Hope for Americans builds free websites for every American, whatever you need and whoever you are.",
   path: "/how-we-work",
 });
 
@@ -69,7 +69,7 @@ export default function HowWeWork() {
           </div>
         </div>
         <P>
-          You do not have to share that faith to use anything here. The seal is simply where the work comes from.
+          You do not have to share that faith to use anything here. The seal is simply where the work comes from, and it is our way of saying we mean it.
         </P>
 
         <H2>What that means in practice</H2>
