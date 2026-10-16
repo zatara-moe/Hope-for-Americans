@@ -48,7 +48,7 @@ export const SHELVES: Shelf[] = [
   {
     id: "explore",
     title: "Read and explore",
-    sub: "Read the founding documents. Explore numerology. Follow your curiosity wherever it goes.",
+    sub: "Hear the stories of the people next door. Read the founding documents. Explore numerology. Follow your curiosity wherever it goes.",
     icon: "explore",
   },
   {
@@ -224,6 +224,7 @@ export const TOOLS: Tool[] = [
 
   {
     slug: "fable-pixels",
+    icon: "/sites/fable-pixels/icon.png",
     name: "Fable Pixels",
     shelf: "faith",
     kind: "Kids 4 to 12",
@@ -379,6 +380,47 @@ export const TOOLS: Tool[] = [
   },
 
   // ── Read and explore ──────────────────────────────────
+  {
+    slug: "neighbor-radio",
+    icon: "/sites/neighbor-radio/icon.png",
+    shareImage: "/sites/neighbor-radio/share.png",
+    shareAlt: "Neighbor Radio 102.9: plain answers about the people on your street. The ones you wave to. The ones you wonder about.",
+    name: "Neighbor Radio",
+    shelf: "explore",
+    kind: "Listen and read",
+    description:
+      "Plain answers to the questions Americans ask about the people next door: their faith, families, holidays, and roots. Real neighbors, in their own voices.",
+    audience: "For anyone who has ever wondered about a neighbor and did not know how to ask",
+    firstStep: "Press play on a program, or pick a question you have always wondered about.",
+    seoTitle: "Neighbor Radio: get to know the people next door",
+    url: "neighborradio.com",
+    schemaType: "WebSite",
+    moment:
+      "You live next to people who pray, celebrate, and grieve in ways you have never seen up close. You are curious, but you do not want to ask the wrong thing.",
+    solution:
+      "Short, plain answers about the faiths, cultures, and holidays of the people on your street, with a radio that plays real neighbors telling their own stories. Each answer ends with how to be a good neighbor.",
+    why: "Most of what you hear about other people comes from someone with a reason to make you afraid or angry. Neighbor Radio lets the neighbors speak for themselves, and it has nothing to sell.",
+    fieldNote:
+      "Every neighbor has a story. Most of us just never hear it. Once you know someone's story, they stop being a stranger. Neighbor Radio starts from the oldest command in the book: love your neighbor. It asks a Sikh, a Hindu, a Muslim, a Jew, a Buddhist, a pastor, and a doctor who does not believe in God what that means to them.\n\nNothing plays until you press play. Every voice plays in its own show's player, with credit to the people who made it.",
+    faqs: [
+      {
+        q: "What is Neighbor Radio?",
+        a: "A free site with plain answers about the faiths, cultures, and holidays of the people next door. It also has a radio that plays short clips of real neighbors telling their own stories.",
+      },
+      {
+        q: "Can I listen right here?",
+        a: "Yes. The Neighbor Radio player is on this page and on the Hope for Americans home page. Tap \"Turn on the radio\" to load it, then press play.",
+      },
+      {
+        q: "Do I have to share a certain faith to use it?",
+        a: "No. It is for every neighbor, whatever you believe. It covers many faiths and none, and it never asks you to join anything.",
+      },
+      {
+        q: "Does it cost anything?",
+        a: "No. There are no ads, no account, and nothing to buy.",
+      },
+    ],
+  },
   {
     slug: "free-constitution",
     shareImage: "/sites/free-constitution/share.png",
@@ -626,6 +668,13 @@ export const NEEDS: Need[] = [
     icon: "help",
     tools: ["shepherd-flagstaff"],
     note: "This list covers Flagstaff, Arizona. Anywhere else in the U.S., call or text 211 for free local help.",
+  },
+  {
+    id: "neighbors",
+    label: "I want to understand my neighbors",
+    icon: "explore",
+    tools: ["neighbor-radio"],
+    note: "Plain answers about the faiths, cultures and holidays of the people next door, and a radio of neighbors telling their own stories. Nothing plays until you press play.",
   },
   {
     id: "family-together",

@@ -14,7 +14,7 @@ export function SiteGrid({ base = "" }: { base?: string }) {
     <section id="sites" aria-labelledby="sites-h" className="scroll-mt-6 pb-8">
       <h2 id="sites-h" className="text-xl font-bold text-ink">Our websites</h2>
       <p className="mb-3 mt-1 text-base text-ink-3">Know the one you want? Tap it and we will take you to its row below, where you can open it.</p>
-      <ul className="grid grid-cols-3 gap-x-2 gap-y-4 sm:grid-cols-5 lg:grid-cols-10">
+      <ul className="grid grid-cols-3 gap-x-2 gap-y-4 sm:grid-cols-4 lg:grid-cols-6">
         {TOOLS.map((tool) => (
           <li key={tool.slug}>
             <a

@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Icon } from "@/components/Icon";
 import { Wordmark } from "@/components/Wordmark";
 import { SiteIcon } from "@/components/SiteIcon";
+import { NeighborRadioPlayer } from "@/components/NeighborRadioPlayer";
 import { SHELVES, TOOLS, getTool, toolsOnShelf } from "@/data/tools";
 import { buildToolData, pageMeta } from "@/data/site";
 
@@ -139,6 +140,12 @@ export default async function ToolPage({
             Open it and come back here any time.
           </p>
         </div>
+
+        {tool.slug === "neighbor-radio" && (
+          <div className="mt-8">
+            <NeighborRadioPlayer stacked />
+          </div>
+        )}
 
         <H2>The problem</H2>
         <p className="max-w-[62ch] text-lg leading-relaxed text-ink-2">{tool.moment}</p>

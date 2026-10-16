@@ -20,7 +20,7 @@ export const SITE_DESCRIPTION =
   "Free websites for every American: Bible stories for kids, help for mothers, neurodivergent guides, the founding documents, a plain Bible reader. No ads.";
 
 /** A plain, crawlable summary AI engines and search can lift directly. */
-export const SITE_SUMMARY = `${SITE_NAME} is a family of free websites for everyday American life, built by a small team of volunteers. It is made for every neighbor, whether indigenous, immigrant, longtime resident, or new citizen. The people behind it come from the Lutheran tradition and build on one simple idea: what we receive as a gift, we give as one. Everyone is welcome, whatever they believe. The collection includes interactive Bible stories for kids ages 4 to 12 (Fable Pixels), a plain Bible reader (Free Scripture), a Small Catechism study site with a Spanish edition (Luther's World), daily prayer online (Digital Lutheran Church), plain answers for mothers across the U.S. with a Spanish edition (Mama Shepherd), guides for parents of neurodivergent children and for autistic adults with a Spanish edition (MOEx), a directory of free local help in ${TOWN}, ${STATE} (Shepherd Flagstaff), the founding documents in full (Free Constitution), a numerology site (Numbers World), and free publishing help (Sherwood Digital). Every site is free, has no ads, needs no account, and works on any device.`;
+export const SITE_SUMMARY = `${SITE_NAME} is a family of free websites for everyday American life, built by a small team of volunteers. It is made for every neighbor, whether indigenous, immigrant, longtime resident, or new citizen. The people behind it come from the Lutheran tradition and build on one simple idea: what we receive as a gift, we give as one. Everyone is welcome, whatever they believe. The collection includes interactive Bible stories for kids ages 4 to 12 (Fable Pixels), a plain Bible reader (Free Scripture), a Small Catechism study site with a Spanish edition (Luther's World), daily prayer online (Digital Lutheran Church), plain answers for mothers across the U.S. with a Spanish edition (Mama Shepherd), guides for parents of neurodivergent children and for autistic adults with a Spanish edition (MOEx), a directory of free local help in ${TOWN}, ${STATE} (Shepherd Flagstaff), plain answers and real voices about the faiths, cultures and holidays of the people next door (Neighbor Radio), the founding documents in full (Free Constitution), a numerology site (Numbers World), and free publishing help (Sherwood Digital). Every site is free, has no ads, needs no account, and works on any device.`;
 
 export const SITE_KEYWORDS = [
   "free websites for every American",
@@ -40,6 +40,8 @@ export const SITE_KEYWORDS = [
   "quiz for parents of autism ADHD",
   "free local resources Flagstaff Arizona",
   "founding documents reader",
+  "understanding your neighbors faiths and cultures",
+  "religious holidays explained plainly",
   "read the Constitution online free",
   "civics study for new citizens",
   "free resources for immigrants",
