@@ -48,7 +48,7 @@ export const SHELVES: Shelf[] = [
   {
     id: "explore",
     title: "Read and explore",
-    sub: "Hear the stories of the people next door. Read the founding documents. Explore numerology. Follow your curiosity wherever it goes.",
+    sub: "Read the founding documents. Explore numerology. Follow your curiosity wherever it goes.",
     icon: "explore",
   },
   {
@@ -90,6 +90,8 @@ export type Tool = {
   shareImage?: string;
   /** What the share image says, for screen readers. */
   shareAlt?: string;
+  /** Real screenshots of the site, from /public/sites/<slug>/. The first is the home page. */
+  screens?: { src: string; alt: string }[];
   /** Optional second door into the same site, e.g. the Spanish edition. */
   also?: { label: string; url: string };
   /**
@@ -117,6 +119,8 @@ export const TOOLS: Tool[] = [
   // ── Faith ─────────────────────────────────────────────
   {
     slug: "free-scripture",
+    screens: [{"src": "/sites/free-scripture/screen-home.jpg", "alt": "Free Scripture home page: Bible stories, one scene at a time"}, {"src": "/sites/free-scripture/screen-read.jpg", "alt": "John 3 in the World English Bible, with the story told scene by scene beside it"}],
+
     icon: "/sites/free-scripture/icon.svg",
     shareImage: "/sites/free-scripture/share.svg",
     shareAlt: "Free Scripture: a free library of scripture, beautifully presented. Free forever, no ads, no account needed.",
@@ -154,6 +158,8 @@ export const TOOLS: Tool[] = [
   },
   {
     slug: "luthers-world",
+    screens: [{"src": "/sites/luthers-world/screen-home.jpg", "alt": "Luther's World home page: learn the faith, one short step at a time"}, {"src": "/sites/luthers-world/screen-lessons.jpg", "alt": "Lessons for confirmation and beyond"}],
+
     shareImage: "/sites/luthers-world/share.png",
     shareAlt: "Luther's World: learn the Lutheran faith at your own pace. Plain-language lessons, a built-in glossary that explains itself, and a Spanish edition.",
     icon: "/sites/luthers-world/icon.png",
@@ -192,6 +198,8 @@ export const TOOLS: Tool[] = [
   },
   {
     slug: "digital-lutheran-church",
+    screens: [{"src": "/sites/digital-lutheran-church/screen-home.jpg", "alt": "Digital Lutheran Church home page: this hour's prayer and this Sunday's Gospel"}, {"src": "/sites/digital-lutheran-church/screen-pray.jpg", "alt": "Daily prayer: Matins, Vespers, Compline and Four Minutes"}, {"src": "/sites/digital-lutheran-church/screen-learn.jpg", "alt": "Learn: plain answers about the faith"}],
+
     icon: "/sites/digital-lutheran-church/icon.png",
     shareImage: "/sites/digital-lutheran-church/share.png",
     shareAlt: "Digital Lutheran Church: a church for the people the building doesn't reach. Daily prayer, the Word, and an open library.",
@@ -224,7 +232,8 @@ export const TOOLS: Tool[] = [
 
   {
     slug: "fable-pixels",
-    icon: "/sites/fable-pixels/icon.png",
+    screens: [{"src": "/sites/fable-pixels/screen-home.jpg", "alt": "Fable Pixels home page: pick a story and step inside"}, {"src": "/sites/fable-pixels/screen-story.jpg", "alt": "Daniel and the Lions: four choices, read aloud, calm mode"}, {"src": "/sites/fable-pixels/screen-stories.jpg", "alt": "Every story, in English and Spanish"}],
+
     name: "Fable Pixels",
     shelf: "faith",
     kind: "Kids 4 to 12",
@@ -262,6 +271,8 @@ export const TOOLS: Tool[] = [
   // ── Family ────────────────────────────────────────────
   {
     slug: "mama-shepherd",
+    screens: [{"src": "/sites/mama-shepherd/screen-home.jpg", "alt": "Mama Shepherd home page: Good morning, mama. Free, plain help for mothers, sorted by your baby's age"}, {"src": "/sites/mama-shepherd/screen-school.jpg", "alt": "The school years"}],
+
     icon: "/sites/mama-shepherd/icon.svg",
     shareImage: "/sites/mama-shepherd/share.png",
     shareAlt: "Mama Shepherd: plain answers for mothers at any hour, sorted by your child's age, with help near you anywhere in the U.S. No account, no ads.",
@@ -302,6 +313,8 @@ export const TOOLS: Tool[] = [
   },
   {
     slug: "moex",
+    screens: [{"src": "/sites/moex/screen-home.jpg", "alt": "MOEx home page: pick the sentence that fits, for my child or for me"}, {"src": "/sites/moex/screen-kids.jpg", "alt": "The parents' guide"}, {"src": "/sites/moex/screen-diagnosis.jpg", "alt": "We just got a diagnosis: the next steps"}],
+
     icon: "/sites/moex/icon.svg",
     shareImage: "/sites/moex/share.png",
     shareAlt: "MOEx: free guides for parents of neurodivergent kids and for autistic adults. Two paths, no account, no cost.",
@@ -347,6 +360,8 @@ export const TOOLS: Tool[] = [
   // ── Help nearby ───────────────────────────────────────
   {
     slug: "shepherd-flagstaff",
+    screens: [{"src": "/sites/shepherd-flagstaff/screen-home.jpg", "alt": "Shepherd Flagstaff home page: pick one need and get a real place, its hours and a number to call"}, {"src": "/sites/shepherd-flagstaff/screen-food.jpg", "alt": "Food: pantries and meals in Flagstaff, with hours"}],
+
     shareImage: "/sites/shepherd-flagstaff/share.png",
     shareAlt: "Shepherd Flagstaff: free help in Flagstaff, all in one place. Food, shelter, money help and health care.",
     icon: "/sites/shepherd-flagstaff/icon.png",
@@ -381,48 +396,9 @@ export const TOOLS: Tool[] = [
 
   // ── Read and explore ──────────────────────────────────
   {
-    slug: "neighbor-radio",
-    icon: "/sites/neighbor-radio/icon.png",
-    shareImage: "/sites/neighbor-radio/share.png",
-    shareAlt: "Neighbor Radio 102.9: plain answers about the people on your street. The ones you wave to. The ones you wonder about.",
-    name: "Neighbor Radio",
-    shelf: "explore",
-    kind: "Listen and read",
-    description:
-      "Plain answers to the questions Americans ask about the people next door: their faith, families, holidays, and roots. Real neighbors, in their own voices.",
-    audience: "For anyone who has ever wondered about a neighbor and did not know how to ask",
-    firstStep: "Press play on a program, or pick a question you have always wondered about.",
-    seoTitle: "Neighbor Radio: get to know the people next door",
-    url: "neighborradio.com",
-    schemaType: "WebSite",
-    moment:
-      "You live next to people who pray, celebrate, and grieve in ways you have never seen up close. You are curious, but you do not want to ask the wrong thing.",
-    solution:
-      "Short, plain answers about the faiths, cultures, and holidays of the people on your street, with a radio that plays real neighbors telling their own stories. Each answer ends with how to be a good neighbor.",
-    why: "Most of what you hear about other people comes from someone with a reason to make you afraid or angry. Neighbor Radio lets the neighbors speak for themselves, and it has nothing to sell.",
-    fieldNote:
-      "Every neighbor has a story. Most of us just never hear it. Once you know someone's story, they stop being a stranger. Neighbor Radio starts from the oldest command in the book: love your neighbor. It asks a Sikh, a Hindu, a Muslim, a Jew, a Buddhist, a pastor, and a doctor who does not believe in God what that means to them.\n\nNothing plays until you press play. Every voice plays in its own show's player, with credit to the people who made it.",
-    faqs: [
-      {
-        q: "What is Neighbor Radio?",
-        a: "A free site with plain answers about the faiths, cultures, and holidays of the people next door. It also has a radio that plays short clips of real neighbors telling their own stories.",
-      },
-      {
-        q: "Can I listen right here?",
-        a: "Yes. The Neighbor Radio player is on this page and on the Hope for Americans home page. Tap \"Turn on the radio\" to load it, then press play.",
-      },
-      {
-        q: "Do I have to share a certain faith to use it?",
-        a: "No. It is for every neighbor, whatever you believe. It covers many faiths and none, and it never asks you to join anything.",
-      },
-      {
-        q: "Does it cost anything?",
-        a: "No. There are no ads, no account, and nothing to buy.",
-      },
-    ],
-  },
-  {
     slug: "free-constitution",
+    screens: [{"src": "/sites/free-constitution/screen-home.jpg", "alt": "Free Constitution home page: read your Constitution, know your rights"}, {"src": "/sites/free-constitution/screen-amendments.jpg", "alt": "The First Amendment, with a plain-English version beside it"}],
+
     shareImage: "/sites/free-constitution/share.png",
     shareAlt: "Free Constitution: the founding documents, in full. Searchable, in plain order, no commentary.",
     icon: "/sites/free-constitution/icon.png",
@@ -454,6 +430,8 @@ export const TOOLS: Tool[] = [
   },
   {
     slug: "numbers-world",
+    screens: [{"src": "/sites/numbers-world/screen-home.jpg", "alt": "Numbers World home page: what does that number mean?"}, {"src": "/sites/numbers-world/screen-calculator.jpg", "alt": "The calculator, with every step of the reduction shown"}, {"src": "/sites/numbers-world/screen-blueprint.jpg", "alt": "Your blueprint: where your Life Path meets the year you are in"}],
+
     icon: "/sites/numbers-world/icon.png",
     shareImage: "/sites/numbers-world/share.png",
     shareAlt: "Numbers World: free numerology, with the math shown. A mirror, not an oracle. No sign-up, no ads, no prediction.",
@@ -489,6 +467,8 @@ export const TOOLS: Tool[] = [
   // ── Share what you know ───────────────────────────────
   {
     slug: "sherwood-digital",
+    screens: [{"src": "/sites/sherwood-digital/screen-home.jpg", "alt": "Sherwood Digital home page: Most people have something worth sharing."}, {"src": "/sites/sherwood-digital/screen-start.jpg", "alt": "Tell us what you have: how a project starts"}],
+
     shareImage: "/sites/sherwood-digital/share.png",
     shareAlt: "Sherwood Digital: turn what you know into a book, podcast or course. You bring the knowledge, we do the technical work.",
     icon: "/sites/sherwood-digital/icon.png",
@@ -668,13 +648,6 @@ export const NEEDS: Need[] = [
     icon: "help",
     tools: ["shepherd-flagstaff"],
     note: "This list covers Flagstaff, Arizona. Anywhere else in the U.S., call or text 211 for free local help.",
-  },
-  {
-    id: "neighbors",
-    label: "I want to understand my neighbors",
-    icon: "explore",
-    tools: ["neighbor-radio"],
-    note: "Plain answers about the faiths, cultures and holidays of the people next door, and a radio of neighbors telling their own stories. Nothing plays until you press play.",
   },
   {
     id: "family-together",

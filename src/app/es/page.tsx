@@ -138,7 +138,7 @@ export default function SpanishHome() {
 
         <h2 className="mb-2 mt-10 text-2xl font-bold text-ink">Los demás sitios</h2>
         <p className="max-w-[58ch] text-base leading-[1.75] text-ink-2 sm:text-lg">
-          Free Scripture, Digital Lutheran Church, Shepherd Flagstaff, Neighbor Radio, Free Constitution, Numbers World y Sherwood Digital están solo en inglés por ahora. Puedes verlos todos en la{" "}
+          Free Scripture, Digital Lutheran Church, Shepherd Flagstaff, Free Constitution, Numbers World y Sherwood Digital están solo en inglés por ahora. Puedes verlos todos en la{" "}
           <Link href="/" className="font-semibold text-navy-deep underline underline-offset-2">
             página principal
           </Link>

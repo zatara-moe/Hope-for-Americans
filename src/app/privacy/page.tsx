@@ -65,11 +65,6 @@ export default function PrivacyPage() {
           Every website here is built by the same small team and keeps the same promise: free, no ads, no account. Each one has its own privacy page that says what, if anything, it stores on your device. Shepherd Flagstaff, Mama Shepherd, and MOEx link out to outside organizations for help. Once you follow one of those links, you are on their site under their rules.
         </P>
 
-        <H2>The Neighbor Radio player</H2>
-        <P>
-          The home page has a player from Neighbor Radio, another of our websites. It stays switched off until you tap &ldquo;Turn on the radio.&rdquo; Until then, nothing loads from anywhere else. Once you tap, the player loads from neighborradio.com, and each neighbor&apos;s voice plays in its own show&apos;s player, such as YouTube. Those players follow their own rules, so if you would rather not load them, leave the radio off.
-        </P>
-
         <H2>Fonts and hosting</H2>
         <P>
           The fonts are bundled with the site, so your browser never calls an outside font service. The site is hosted on Vercel, which, like any web host, sees the basic connection details your browser sends to every website. We do not add anything to that.

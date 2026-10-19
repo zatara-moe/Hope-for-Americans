@@ -14,7 +14,6 @@ import { SiteGrid } from "@/components/SiteGrid";
 import { DailyVerse } from "@/components/DailyVerse";
 import { LutherSeal } from "@/components/LutherSeal";
 import { FaithLadder } from "@/components/FaithLadder";
-import { NeighborRadioPlayer } from "@/components/NeighborRadioPlayer";
 import { SHELVES, PROJECTS, FAQ } from "@/data/tools";
 import type { IconName } from "@/data/tools";
 import {
@@ -148,11 +147,6 @@ export default function Home() {
               </ul>
             </details>
           </div>
-        </div>
-
-        {/* ── Neighbor Radio: hear the people next door ── */}
-        <div className="pt-14">
-          <NeighborRadioPlayer />
         </div>
 
         {/* ── A quiet pause ── */}

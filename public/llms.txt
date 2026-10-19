@@ -23,7 +23,6 @@ The hub is at https://hopeforamericans.net. It groups the websites into shelves 
 
 ## Read and explore
 
-- [Neighbor Radio](https://neighborradio.com): plain answers to the questions Americans ask about the people next door: their faith, families, holidays and where they come from. Includes a radio of short clips from real neighbors in their own voices. The player is also embedded on the hub home page. No ads, no account.
 - [Free Constitution](https://freeconstitution.org): the founding documents in full, searchable and in plain order.
 - [Numbers World](https://numbersworld.org): the Pythagorean numerology system, sourced and explained.
 

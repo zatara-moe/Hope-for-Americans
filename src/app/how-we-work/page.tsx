@@ -96,6 +96,11 @@ export default function HowWeWork() {
           So as we grow, we are rebuilding that square. A place where a neighbor can serve a neighbor, and the value stays in town.
         </P>
 
+        <H2>Who does the building</H2>
+        <P>
+          Volunteers with a trade, mostly one engineer who has done most of it so far. The habits behind the work, and the websites where each one shows, are on <Link href="/who-builds-these" className="font-semibold text-navy-deep underline underline-offset-2">Who builds these</Link>.
+        </P>
+
         <H2>Take it with you</H2>
         <P>
           Everything we make can be copied and reused. If your town wants its own version, you can have it, free. A town that runs its own websites is not a user. It is a co-owner. That is the point. The peace we are trying to give people is the older feeling: that this place is looking out for you, not at you.

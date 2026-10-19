@@ -55,6 +55,9 @@ export function Footer() {
             <Link href="/how-we-work" className="inline-flex min-h-[44px] items-center text-sm text-[#DCE6E8] underline-offset-2 hover:underline">
               How we work
             </Link>
+            <Link href="/who-builds-these" className="inline-flex min-h-[44px] items-center text-sm text-[#DCE6E8] underline-offset-2 hover:underline">
+              Who builds these
+            </Link>
             <Link href="/support" className="inline-flex min-h-[44px] items-center text-sm text-[#DCE6E8] underline-offset-2 hover:underline">
               Support
             </Link>

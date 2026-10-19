@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Icon } from "@/components/Icon";
 import { Wordmark } from "@/components/Wordmark";
 import { SiteIcon } from "@/components/SiteIcon";
-import { NeighborRadioPlayer } from "@/components/NeighborRadioPlayer";
+import { Gallery } from "@/components/Gallery";
 import { SHELVES, TOOLS, getTool, toolsOnShelf } from "@/data/tools";
 import { buildToolData, pageMeta } from "@/data/site";
 
@@ -118,7 +118,9 @@ export default async function ToolPage({
           <span className="font-mono">{tool.url}</span> opens in a new tab.
         </p>
 
-        {tool.shareImage && (
+        {tool.screens?.length ? (
+          <Gallery screens={tool.screens} name={tool.name} />
+        ) : tool.shareImage ? (
           <figure className="mt-8">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -129,7 +131,7 @@ export default async function ToolPage({
               className="h-auto w-full rounded-tile border border-hairline bg-white shadow-card"
             />
           </figure>
-        )}
+        ) : null}
 
         <div className="mt-8 rounded-tile border border-gold/30 bg-amber-soft p-5 shadow-card">
           <p className="text-sm font-semibold text-label">
@@ -140,12 +142,6 @@ export default async function ToolPage({
             Open it and come back here any time.
           </p>
         </div>
-
-        {tool.slug === "neighbor-radio" && (
-          <div className="mt-8">
-            <NeighborRadioPlayer stacked />
-          </div>
-        )}
 
         <H2>The problem</H2>
         <p className="max-w-[62ch] text-lg leading-relaxed text-ink-2">{tool.moment}</p>
