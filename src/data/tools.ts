@@ -356,6 +356,46 @@ export const TOOLS: Tool[] = [
       },
     ],
   },
+  {
+    slug: "road-trip-games",
+    // Add icon, shareImage and screens from /public/sites/road-trip-games/ once the page is live.
+    name: "Road Trip Games",
+    shelf: "family",
+    kind: "Backseat",
+    description:
+      "Classic car games on one tablet: road trip bingo, the license plate game, would you rather, and more. No ads, no account, and they work with no signal.",
+    audience: "For families on a long drive, ages 4 to grown-up",
+    firstStep: "Open it once while you still have Wi-Fi. Then hand the tablet back.",
+    seoTitle: "Road Trip Games: free car games, no ads, offline",
+    url: "ilovemoe.com/roadtrip",
+    also: { label: "También en español", url: "ilovemoe.com/es/viaje" },
+    schemaType: "WebApplication",
+    moment:
+      "Hour three. The kids are done with the movie, there is no signal, and every free game on the tablet is an ad with a game attached.",
+    solution:
+      "The games families already play in the car, built for one shared tablet. Bingo gets eyes out the window. The license plate game saves between stops. Would you rather and 20 questions pass around the back seat. Open it once with Wi-Fi and it keeps working for the whole drive.",
+    why: "Free kids' games make money from ads and tracking, so they are built to interrupt, not to pass the time. There is no business reason to make a calm, honest car game. We made it anyway.",
+    fieldNote:
+      "Built on the same engine as the calm games at MOEx: nothing loads from another site, nothing leaves the device, and no game has a timer or a streak. Big buttons for a bumpy road, and the games that matter most ask your child to look out the window, not at the screen.",
+    faqs: [
+      {
+        q: "Does it work without a signal?",
+        a: "Yes. Open the page once with Wi-Fi or data, and every game keeps working after that, even where there is no service at all.",
+      },
+      {
+        q: "Are there really no ads?",
+        a: "None. No ads, no in-app purchases, no account, no tracking. Nothing on the page comes from another company.",
+      },
+      {
+        q: "Which games are there?",
+        a: "Road trip bingo, the license plate game, I spy, 20 questions, would you rather, a silly story maker, hangman, tic-tac-toe, dots and boxes, memory match and family trivia. More are added over time.",
+      },
+      {
+        q: "Can more than one child play on the same tablet?",
+        a: "Yes. The games are made to pass around. Bingo gives each child their own card, and the two-player games take turns on one screen.",
+      },
+    ],
+  },
 
   // ── Help nearby ───────────────────────────────────────
   {
@@ -662,6 +702,13 @@ export const NEEDS: Need[] = [
     icon: "family",
     tools: ["fable-pixels"],
     note: "Bible stories your child can step inside, read aloud, for ages about 4 to 12. When they outgrow it, it hands them on to Luther's World.",
+  },
+  {
+    id: "road-trip",
+    label: "We have a long drive ahead",
+    icon: "family",
+    tools: ["road-trip-games", "fable-pixels"],
+    note: "Road Trip Games has the car classics on one tablet, with no ads and no signal needed. Fable Pixels is good for a quiet stretch with a story.",
   },
   {
     id: "child",

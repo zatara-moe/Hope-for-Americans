@@ -65,6 +65,13 @@ const ES = [
     line: "Guías gratis para padres de niños neurodivergentes y para adultos autistas. Escrito pensando en familias mexicoamericanas.",
     first: "Elige tu puerta: para tu hijo o para ti.",
   },
+  {
+    slug: "road-trip-games",
+    url: "ilovemoe.com/es/viaje",
+    kind: "Para el viaje",
+    line: "Juegos clásicos de carretera en una sola tableta: lotería de viaje, el juego de las placas, ¿qué prefieres? y más. Sin anuncios, sin cuenta, y funcionan sin señal.",
+    first: "Ábrelo una vez con Wi-Fi y luego pasa la tableta al asiento de atrás.",
+  },
 ] as const;
 
 export default function SpanishHome() {
