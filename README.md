@@ -85,7 +85,7 @@ All discovery metadata lives in `src/data/site.ts`.
 Hosted on Cloudflare Workers since November 2026, using OpenNext (`@opennextjs/cloudflare`) to run Next.js there.
 
 1. Cloudflare is connected to this GitHub repo. Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
-2. Pushing to `main` builds and deploys automatically. No env vars needed.
+2. Pushing to `main` builds and deploys automatically. No env vars needed. `npm run build` ends with `opennextjs-cloudflare build --skipNextBuild`, which packages the site into `.open-next/` for the deploy step; keep it there.
 3. Keep `wrangler.jsonc` and `open-next.config.ts` in the repo. Without `wrangler.jsonc`, Wrangler runs its own auto-config and the deploy fails.
 4. The share images (`opengraph-image.tsx`) must not set `runtime = "edge"`; OpenNext cannot bundle edge routes.
 
