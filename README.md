@@ -80,13 +80,14 @@ All discovery metadata lives in `src/data/site.ts`.
 - `opengraph-image.tsx` generates the 1200x630 link-preview card from code at build time.
 - `/support` explains how the community-funded model works. Paste a Stripe or Ko-fi link into `SUPPORT_URL` in `site.ts` and the button activates.
 
-## Deploy to Vercel
+## Deploy to Cloudflare
 
-1. Push this folder to a GitHub repo.
-2. Import the repo in Vercel. Framework preset: Next.js. No env vars needed.
-3. Vercel builds and deploys automatically.
+Hosted on Cloudflare Workers since November 2026, using OpenNext (`@opennextjs/cloudflare`) to run Next.js there.
 
-`next/font` fetches DM Sans at build time on Vercel, which has network access, so no extra config is required.
+1. Cloudflare is connected to this GitHub repo. Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
+2. Pushing to `main` builds and deploys automatically. No env vars needed.
+3. Keep `wrangler.jsonc` and `open-next.config.ts` in the repo. Without `wrangler.jsonc`, Wrangler runs its own auto-config and the deploy fails.
+4. The share images (`opengraph-image.tsx`) must not set `runtime = "edge"`; OpenNext cannot bundle edge routes.
 
 ## Notes
 

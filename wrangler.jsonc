@@ -1,0 +1,29 @@
+// Cloudflare Workers config for hopeforamericans.net (Next.js via OpenNext).
+// Having this file in the repo stops `wrangler deploy` from running its
+// auto-config (which failed the deploy in Nov 2026).
+//
+// How a deploy runs: Cloudflare's build step runs `npm run build` (next build
+// plus the link and meta checks). Then `npx wrangler deploy` runs the
+// "build.command" below, which turns the Next.js output into a Worker in
+// .open-next/, and uploads it.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hope-for-americans",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "build": {
+    "command": "npx opennextjs-cloudflare build"
+  },
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "hope-for-americans"
+    }
+  ],
+  "observability": { "enabled": true }
+}

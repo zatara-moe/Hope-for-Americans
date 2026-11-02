@@ -2,8 +2,6 @@ import { ImageResponse } from "next/og";
 import { SHELVES, getTool, type IconName } from "@/data/tools";
 import { SITE_NAME } from "@/data/site";
 
-export const runtime = "edge";
-
 const size = { width: 1200, height: 630 };
 
 /**
@@ -34,8 +32,9 @@ function ShelfIcon({ name }: { name: IconName }) {
   );
 }
 
-// No generateStaticParams here: edge runtime renders this on request, and
-// Next does not support prerendering an edge image route ahead of time.
+// Rendered on request by the site's Cloudflare Worker (Node runtime via
+// OpenNext). The edge runtime was removed in Nov 2026: OpenNext cannot bundle
+// edge routes, and the image renders the same without it.
 export async function generateImageMetadata({
   params,
 }: {

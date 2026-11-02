@@ -2,7 +2,6 @@ import { ImageResponse } from "next/og";
 import { SITE_NAME } from "@/data/site";
 import { sealDataUri } from "@/components/sealArt";
 
-export const runtime = "edge";
 export const alt = `${SITE_NAME}: free websites for every American neighbor. Faith, family, civic, and community.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
