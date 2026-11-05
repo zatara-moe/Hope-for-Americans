@@ -2,7 +2,7 @@
 
 > Hope for Americans is a collection of free websites for everyday life in America. Every site is free and has no ads. Funded by the people who find a site worth keeping, never by advertisers and never by selling data. Built to be forked: the whole library is driven by one data file, so another community can take the code and change the details.
 
-The hub is at https://hopeforamericans.net. It groups the websites into shelves by what a visitor wants to do, and gives each website its own page with a plain description and answers to common questions. Each website is a separate site with its own address and its own purpose. The team is a small group of volunteers from the Lutheran tradition, and everyone is welcome whatever they believe.
+The hub is at https://hopeforamericans.net. It groups the websites into shelves by what a visitor wants to do, and gives each website its own page with a plain description and answers to common questions. Each website is a separate site with its own address and its own purpose. The team is a small group of volunteers from the Lutheran tradition, and everyone is welcome whatever they believe. The hub is developed by Sherwood Digital (https://sherwooddigital.org).
 
 ## Faith
 
@@ -25,10 +25,6 @@ The hub is at https://hopeforamericans.net. It groups the websites into shelves 
 
 - [Free Constitution](https://freeconstitution.org): the founding documents in full, searchable and in plain order.
 - [Numbers World](https://numbersworld.org): the Pythagorean numerology system, sourced and explained.
-
-## Share what you know
-
-- [Sherwood Digital](https://sherwooddigital.org): free help turning what you know into a book, podcast, course or shop.
 
 ## Pages on the hub
 

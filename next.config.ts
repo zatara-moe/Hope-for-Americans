@@ -6,6 +6,17 @@ const nextConfig: NextConfig = {
   // checks can run in between) and then `opennextjs-cloudflare build
   // --skipNextBuild`, so standalone has to be switched on here.
   output: "standalone",
+  // Sherwood Digital moved from the website list to the footer credit
+  // (Nov 2026). Its old tool page sends visitors straight to its own site.
+  async redirects() {
+    return [
+      {
+        source: "/tools/sherwood-digital",
+        destination: "https://sherwooddigital.org",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

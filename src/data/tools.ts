@@ -15,7 +15,7 @@ export type IconName =
   | "pray"
   | "learn";
 
-export type ShelfId = "faith" | "family" | "help" | "explore" | "share";
+export type ShelfId = "faith" | "family" | "help" | "explore";
 
 /** A shelf groups sites by what a visitor wants to do. */
 export type Shelf = {
@@ -50,12 +50,6 @@ export const SHELVES: Shelf[] = [
     title: "Read and explore",
     sub: "Read the founding documents. Explore numerology. Follow your curiosity wherever it goes.",
     icon: "explore",
-  },
-  {
-    id: "share",
-    title: "Share what you know",
-    sub: "You know something worth sharing. We help you turn it into a book, a podcast, or a course.",
-    icon: "share",
   },
 ];
 
@@ -503,41 +497,6 @@ export const TOOLS: Tool[] = [
       },
     ],
   },
-
-  // ── Share what you know ───────────────────────────────
-  {
-    slug: "sherwood-digital",
-    screens: [{"src": "/sites/sherwood-digital/screen-home.jpg", "alt": "Sherwood Digital home page: Most people have something worth sharing."}, {"src": "/sites/sherwood-digital/screen-start.jpg", "alt": "Tell us what you have: how a project starts"}],
-
-    shareImage: "/sites/sherwood-digital/share.png",
-    shareAlt: "Sherwood Digital: turn what you know into a book, podcast or course. You bring the knowledge, we do the technical work.",
-    icon: "/sites/sherwood-digital/icon.png",
-    name: "Sherwood Digital",
-    shelf: "share",
-    kind: "Publish free",
-    description:
-      "We help you turn what you know into a book, podcast or course, and we do the work with you.",
-    audience: "For anyone with something worth sharing",
-    firstStep: "Tell us what you want to make.",
-    seoTitle: "Sherwood Digital: publish a book or podcast free",
-    url: "sherwooddigital.org",
-    schemaType: "Organization",
-    moment:
-      "You have spent years learning something, and the only people who know it are the ones you have managed to tell in person.",
-    solution:
-      "We turn what you know into a book, a podcast, a course or a shop, and we do the technical work with you.",
-    why: "Most publishing services are built for people who already have a platform and a budget. This one is for the person who has neither, but has something real to say.",
-    faqs: [
-      {
-        q: "What can I make with Sherwood Digital?",
-        a: "A book, a podcast, a course or a shop.",
-      },
-      {
-        q: "How does Sherwood Digital work?",
-        a: "You bring what you know. We help you shape it, build it, and get it out. The technical work is ours.",
-      },
-    ],
-  },
 ];
 
 export function getTool(slug: string): Tool | undefined {
@@ -730,12 +689,5 @@ export const NEEDS: Need[] = [
     icon: "explore",
     tools: ["moex"],
     note: "MOEx's adults section was built for this moment. \"Am I autistic?\" walks through what it actually looks and feels like. No quiz and no score, just plain answers you can sit with.",
-  },
-  {
-    id: "share",
-    label: "I have something I want to share",
-    icon: "share",
-    tools: ["sherwood-digital"],
-    note: "A book, a podcast or a course. You bring what you know, and we do the technical work with you.",
   },
 ];

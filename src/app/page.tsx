@@ -44,13 +44,12 @@ export const metadata: Metadata = {
   },
 };
 
-/** Quick-jump chips: all five shelves, one tap to the section. */
+/** Quick-jump chips: all four shelves, one tap to the section. */
 const JUMP_CHIPS: { label: string; shelf: string; icon: IconName }[] = [
   { label: "Faith", shelf: "faith", icon: "faith" },
   { label: "Family", shelf: "family", icon: "family" },
   { label: "Help nearby", shelf: "help", icon: "help" },
   { label: "Read and explore", shelf: "explore", icon: "explore" },
-  { label: "Share what you know", shelf: "share", icon: "share" },
 ];
 
 export default function Home() {

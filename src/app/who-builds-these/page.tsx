@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 import { SiteIcon } from "@/components/SiteIcon";
 import { Icon } from "@/components/Icon";
 import { TOOLS, TOWN, STATE } from "@/data/tools";
-import { pageMeta } from "@/data/site";
+import { pageMeta, DEVELOPER } from "@/data/site";
 
 export const metadata: Metadata = pageMeta({
   title: "Who builds these",
@@ -28,7 +28,8 @@ function P({ children }: { children: React.ReactNode }) {
   );
 }
 
-const HABITS: { title: string; from: string; text: string; shows: { slug: string; line: string }[] }[] = [
+/** `slug` links a hub website; `external` links the team itself (Sherwood Digital is credited, not listed). */
+const HABITS: { title: string; from: string; text: string; shows: { slug?: string; external?: boolean; line: string }[] }[] = [
   {
     title: "Read what's underneath",
     from: "Learned on drill sites",
@@ -39,7 +40,7 @@ const HABITS: { title: string; from: string; text: string; shows: { slug: string
     title: "Do the job before you teach it",
     from: "Learned running an agency",
     text: "Never hand off a job you haven't done yourself. Do it, write the steps down, then let go.",
-    shows: [{ slug: "sherwood-digital", line: "The same publishing steps, now offered free to congregations." }],
+    shows: [{ external: true, line: "The same publishing steps, now offered free to congregations, and the team that develops these sites." }],
   },
   {
     title: "Watch the handoff, not the people",
@@ -95,7 +96,7 @@ export default function WhoBuildsThese() {
             <p className="text-[1.294rem] font-bold tracking-[-0.02em] text-ink">David Zatara</p>
             <p className="mb-3 text-sm font-semibold text-label">Engineer · Data scientist · Product owner</p>
             <p className="mb-3 text-base leading-[1.7] text-ink-2">
-              David began on drill sites as a geotechnical engineer, ran a marketing agency for eleven years, worked on UNICEF&rsquo;s global marketing campaigns for World Water Week, climate change and clean water, and fixed how work moved between teams at a telecom company. Since 2024 he has created the websites in this library with the volunteers here, each one started by a question a neighbor asked.
+              David began on drill sites in Southern California as a geotechnical engineer, ran a marketing agency for eleven years, worked on UNICEF&rsquo;s global marketing campaigns for World Water Week, climate change and clean water, and fixed how work moved between teams at a telecom company. Since 2024 he has created the websites in this library with the volunteers here, each one started by a question a neighbor asked.
             </p>
             <a
               href="https://davidzatara.com/"
@@ -118,7 +119,26 @@ export default function WhoBuildsThese() {
               <p className="mt-2 text-base leading-[1.7] text-ink-2">{h.text}</p>
               <ul className="mt-3 grid gap-2">
                 {h.shows.map((s) => {
-                  const t = bySlug(s.slug);
+                  if (s.external) {
+                    return (
+                      <li key={DEVELOPER.url}>
+                        <a
+                          href={DEVELOPER.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-start gap-3 rounded-[10px] bg-stone px-3 py-[10px] text-ink hover:bg-brand-tint"
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={DEVELOPER.icon} alt="" width={36} height={36} className="shrink-0 rounded-[8px]" />
+                          <span className="min-w-0">
+                            <span className="block font-semibold">{DEVELOPER.name}<span className="sr-only"> (opens in a new tab)</span></span>
+                            <span className="block text-sm leading-snug text-ink-2">{s.line}</span>
+                          </span>
+                        </a>
+                      </li>
+                    );
+                  }
+                  const t = bySlug(s.slug!);
                   return (
                     <li key={s.slug}>
                       <Link

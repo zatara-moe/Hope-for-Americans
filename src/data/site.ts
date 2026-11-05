@@ -14,13 +14,20 @@ export const SUPPORT_URL = "";
 
 export const SITE_NAME = "Hope for Americans";
 
+/** The team that develops and maintains the hub. Credited in the footer. */
+export const DEVELOPER = {
+  name: "Sherwood Digital",
+  url: "https://sherwooddigital.org",
+  icon: "/sites/sherwood-digital/icon.png",
+};
+
 export const SITE_TAGLINE = "For every neighbor. Faith, family, and the life in between.";
 
 export const SITE_DESCRIPTION =
   "Free websites for every American: Bible stories for kids, help for mothers, neurodivergent guides, road trip games, the founding documents, a Bible reader.";
 
 /** A plain, crawlable summary AI engines and search can lift directly. */
-export const SITE_SUMMARY = `${SITE_NAME} is a family of free websites for everyday American life, built by a small team of volunteers. It is made for every neighbor, whether indigenous, immigrant, longtime resident, or new citizen. The people behind it come from the Lutheran tradition and build on one simple idea: what we receive as a gift, we give as one. Everyone is welcome, whatever they believe. The collection includes interactive Bible stories for kids ages 4 to 12 (Fable Pixels), a plain Bible reader (Free Scripture), a Small Catechism study site with a Spanish edition (Luther's World), daily prayer online (Digital Lutheran Church), plain answers for mothers across the U.S. with a Spanish edition (Mama Shepherd), guides for parents of neurodivergent children and for autistic adults with a Spanish edition (MOEx), free car games for one shared tablet that work offline (Road Trip Games), a directory of free local help in ${TOWN}, ${STATE} (Shepherd Flagstaff), the founding documents in full (Free Constitution), a numerology site (Numbers World), and free publishing help (Sherwood Digital). Every site is free, has no ads, needs no account, and works on any device.`;
+export const SITE_SUMMARY = `${SITE_NAME} is a family of free websites for everyday American life, built by a small team of volunteers. It is made for every neighbor, whether indigenous, immigrant, longtime resident, or new citizen. The people behind it come from the Lutheran tradition and build on one simple idea: what we receive as a gift, we give as one. Everyone is welcome, whatever they believe. The collection includes interactive Bible stories for kids ages 4 to 12 (Fable Pixels), a plain Bible reader (Free Scripture), a Small Catechism study site with a Spanish edition (Luther's World), daily prayer online (Digital Lutheran Church), plain answers for mothers across the U.S. with a Spanish edition (Mama Shepherd), guides for parents of neurodivergent children and for autistic adults with a Spanish edition (MOEx), free car games for one shared tablet that work offline (Road Trip Games), a directory of free local help in ${TOWN}, ${STATE} (Shepherd Flagstaff), the founding documents in full (Free Constitution), and a numerology site (Numbers World). Every site is free, has no ads, needs no account, and works on any device. Hope for Americans is developed by Sherwood Digital (sherwooddigital.org).`;
 
 export const SITE_KEYWORDS = [
   "free websites for every American",
@@ -48,7 +55,6 @@ export const SITE_KEYWORDS = [
   "free resources for immigrants",
   "naturalization study guide",
   "Pythagorean numerology birth chart",
-  "free publishing help for authors",
 ];
 
 /** Canonical, Open Graph and Twitter tags for one page. */
@@ -121,12 +127,6 @@ export function buildHomeData() {
     url: SITE_URL,
     description: SITE_SUMMARY,
     logo: `${SITE_URL}/icon.svg`,
-    // Sherwood Digital is one of the projects under Hope for Americans.
-    subOrganization: {
-      "@type": "Organization",
-      name: "Sherwood Digital",
-      url: "https://sherwooddigital.org",
-    },
     foundingLocation: {
       "@type": "Place",
       address: {
@@ -147,6 +147,8 @@ export function buildHomeData() {
     url: SITE_URL,
     description: SITE_DESCRIPTION,
     publisher: { "@id": ORG_ID },
+    // Sherwood Digital develops the hub; it is not one of the listed websites.
+    creator: { "@type": "Organization", name: DEVELOPER.name, url: DEVELOPER.url },
     inLanguage: "en-US",
   };
 

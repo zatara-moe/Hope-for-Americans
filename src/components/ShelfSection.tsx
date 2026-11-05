@@ -10,7 +10,6 @@ const TINT: Record<ShelfId, string> = {
   family: "bg-tint-family",
   help: "bg-tint-help",
   explore: "bg-tint-explore",
-  share: "bg-tint-share",
 };
 
 export function ShelfSection({ shelf }: { shelf: Shelf }) {
