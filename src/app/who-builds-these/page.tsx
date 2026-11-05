@@ -94,7 +94,7 @@ export default function WhoBuildsThese() {
           />
           <div>
             <p className="text-[1.294rem] font-bold tracking-[-0.02em] text-ink">David Zatara</p>
-            <p className="mb-3 text-sm font-semibold text-label">Engineer · Data scientist · Product owner</p>
+            <p className="mb-3 text-sm font-semibold text-label">Engineer · Data scientist · Product designer</p>
             <p className="mb-3 text-base leading-[1.7] text-ink-2">
               David began on drill sites in Southern California as a geotechnical engineer, ran a marketing agency for eleven years, worked on UNICEF&rsquo;s global marketing campaigns for World Water Week, climate change and clean water, and fixed how work moved between teams at a telecom company. Since 2024 he has created the websites in this library with the volunteers here, each one started by a question a neighbor asked.
             </p>
