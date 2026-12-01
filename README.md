@@ -1,5 +1,17 @@
 # Hope for Americans
 
+**What it is:** A calm, mobile-first library of free websites for faith, family and local help.
+
+**Who it's for:** Anyone looking for trustworthy help online without ads, accounts, subscriptions or tracking.
+
+**Live:** [hopeforamericans.net](https://hopeforamericans.net)
+
+Built by [David Zatara](https://davidzatara.com).
+
+---
+
+*The notes below are for maintaining the project.*
+
 The umbrella library for the HfA tools. A mobile-first Next.js 15 app: a calm set of shelves of free websites, one page per website, no ads and no accounts.
 
 ## Stack
