@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { SITE_NAME } from "@/data/site";
-import { sealDataUri } from "@/components/sealArt";
+import { LANTERN_SRC } from "@/components/lanternArt";
 
 export const alt = `${SITE_NAME}: free websites for every American neighbor. Faith, family, civic, and community.`;
 export const size = { width: 1200, height: 630 };
@@ -20,7 +20,6 @@ const SHELVES_ROW = ["Faith", "Family", "Help nearby", "Read & explore", "Share"
  * opens with the same greeting the site opens with: "Hi, neighbor."
  */
 export default function OgImage() {
-  const sealSrc = sealDataUri(true);
 
   return new ImageResponse(
     (
@@ -67,15 +66,11 @@ export default function OgImage() {
             />
           ))}
 
-          {/* Luther Rose: the real seal, same as the hero */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={sealSrc}
-            width="148"
-            height="148"
-            alt=""
-            style={{ display: "flex" }}
-          />
+          {/* Dec 2026 logo: the lantern on a cream disc */}
+          <div style={{ display: "flex", width: 148, height: 148, borderRadius: 74, background: "#F8F6F2", alignItems: "center", justifyContent: "center" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={LANTERN_SRC} width="104" height="104" alt="" />
+          </div>
 
           {/* Site name */}
           <div
