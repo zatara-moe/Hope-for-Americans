@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { SITE_NAME, SITE_TAGLINE, DEVELOPER } from "@/data/site";
 import { TOWN, STATE, SHELVES, toolsOnShelf } from "@/data/tools";
-import { LutherSeal } from "./LutherSeal";
 import { SiteIcon } from "./SiteIcon";
 
 export function Footer() {
@@ -44,7 +43,8 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="mb-1 flex items-center gap-3">
-          <LutherSeal size={30} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo-white.svg" alt="" width={30} height={30} />
           <p className="text-base font-semibold text-white">Neighbor love. That&apos;s the whole thing.</p>
         </div>
         <p className="mb-4 text-sm text-[#B9C6C9]">

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteNav } from "@/components/SiteNav";
 import { Footer } from "@/components/Footer";
-import { LutherSeal } from "@/components/LutherSeal";
 import { SiteIcon } from "@/components/SiteIcon";
 import { Wordmark } from "@/components/Wordmark";
 import { PrintButton } from "@/components/PrintButton";
@@ -51,7 +50,8 @@ export default function SharePage() {
           className="mt-8 rounded-tile border border-hairline bg-white p-6 shadow-card print:mt-0 print:rounded-none print:border-0 print:p-0 print:shadow-none"
         >
           <header className="mb-5 flex items-center gap-4 border-b border-hairline pb-4">
-            <LutherSeal size={56} title="Hope for Americans" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.svg" alt="Hope for Americans" width={56} height={56} />
             <div>
               <p className="text-xl font-bold leading-tight text-ink">{SITE_NAME}</p>
               <p className="text-base text-ink-2">

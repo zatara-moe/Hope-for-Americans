@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { SITE_NAME } from "@/data/site";
 import { TextSizeBar } from "./TextSizeBar";
-import { LutherSeal } from "./LutherSeal";
 
 const LINKS = [
   { href: "/#sites", label: "Websites" },
@@ -28,7 +27,8 @@ export function SiteNav() {
         <div className="mx-auto max-w-5xl px-[22px]">
           <div className="pt-4">
             <Link href="/" className="inline-flex items-center gap-[10px]">
-              <LutherSeal size={34} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo.svg" alt="" width={34} height={34} />
               <span className="text-sm font-bold uppercase tracking-[0.08em] text-ink">
                 {SITE_NAME}
               </span>
