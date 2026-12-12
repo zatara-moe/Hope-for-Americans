@@ -7,7 +7,7 @@ The hub is at https://hopeforamericans.net. It groups the websites into shelves 
 ## Faith
 
 - [Fable Pixels](https://fablepixels.com): interactive Bible stories for kids about 4 to 12. The child chooses what they would do, then hears what really happened. Read aloud, with puzzles. No ads, no account. Also in Spanish at https://fablepixels.com/es
-- [Free Scripture](https://freescripture.org): a free Bible reader with three translations and full search. No ads.
+- [Free Scripture](https://freescripture.org): Bible stories in plain words, one scene at a time, plus the whole Bible in four translations. Free.
 - [Luther's World](https://luthersworld.com): lessons, games and a plain-language glossary for learning the Small Catechism. Built for confirmation students, newcomers and neurodivergent learners. Also in Spanish at https://luthersworld.com/es
 - [Digital Lutheran Church](https://digitallutheranchurch.com): a digital worshiping community with daily prayer, the appointed readings and a source-checked library of Lutheran writing.
 

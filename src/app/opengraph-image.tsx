@@ -161,7 +161,7 @@ export default function OgImage() {
               display: "flex",
             }}
           >
-            Free · No account · No ads
+            Free · Open what you need
           </div>
 
           {/* Middle: greeting + tagline */}

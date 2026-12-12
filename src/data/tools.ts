@@ -117,12 +117,12 @@ export const TOOLS: Tool[] = [
 
     icon: "/sites/free-scripture/icon.svg",
     shareImage: "/sites/free-scripture/share.svg",
-    shareAlt: "Free Scripture: a free library of scripture, beautifully presented. Free forever, no ads, no account needed.",
+    shareAlt: "Free Scripture: Bible stories in plain words, one scene at a time, with the verse beside every part.",
     name: "Free Scripture",
     shelf: "faith",
     kind: "Read",
     description:
-      "A calm Bible reader with three translations and full search. No ads, no sign-up. Just the words.",
+      "Bible stories in plain words, with the verse beside every part, and the whole Bible in four translations.",
     audience: "For anyone who wants to read, whatever you believe",
     firstStep: "Pick a book, or type any word into search.",
     seoTitle: "Free Scripture: read the Bible, simply",
@@ -131,7 +131,7 @@ export const TOOLS: Tool[] = [
     moment:
       "You open a Bible app to read, and first you have to get past the pop-ups, the sign-up, and the trackers.",
     solution:
-      "Just the text. Three translations, full search built in. Read it the way it was written, at your own pace.",
+      "Bible stories in plain words, one scene at a time, with the verse beside every part. Plus the whole Bible in four translations, at your own pace.",
     why: "Most Bible apps make money from your attention, so they are built to keep you tapping, not reading.",
     fieldNote:
       "There is nothing else in the room. Most Bible apps are built to keep you tapping. This one is built to let you read, and then put the phone down.",
@@ -142,7 +142,7 @@ export const TOOLS: Tool[] = [
       },
       {
         q: "Which translations does it have?",
-        a: "Three translations. Open the site to see the current list.",
+        a: "Four: the Berean Standard Bible, the World English Bible, the King James Version and the Bible in Basic English.",
       },
       {
         q: "Can I search the text?",
@@ -243,7 +243,7 @@ export const TOOLS: Tool[] = [
     moment:
       "You want your child to know the big stories, and most of what is out there is either a cartoon with a shop attached or a wall of text they will not sit through.",
     solution:
-      "Interactive Bible stories for kids. At each turn the child decides what they would do, then sees what really happened. Every line can be read aloud, there are puzzles after each story, and there is nothing to buy and no account to make.",
+      "Interactive Bible stories for kids. At each turn the child decides what they would do, then sees what really happened. Every line can be read aloud, there are puzzles after each story, and every story is free.",
     why: "Kids' apps are built to keep a child tapping and a parent paying. Fable Pixels is built so a child can finish a story, feel good, and put the tablet down.",
     fieldNote:
       "Fable Pixels is the first step on the faith ladder here. When a child outgrows it, the stories hand them on to Luther's World, where the same Bible stories and the catechism are written for older readers. Nothing is sold along the way.",
@@ -254,7 +254,7 @@ export const TOOLS: Tool[] = [
       },
       {
         q: "Does it cost anything?",
-        a: "No. There are no ads, no purchases inside the stories, and no account to make.",
+        a: "No. Every story and puzzle is free, and there is nothing to buy inside them.",
       },
       {
         q: "Is it only for church families?",
@@ -270,7 +270,7 @@ export const TOOLS: Tool[] = [
 
     icon: "/sites/mama-shepherd/icon.svg",
     shareImage: "/sites/mama-shepherd/share.png",
-    shareAlt: "Mama Shepherd: plain answers for mothers at any hour, sorted by your child's age, with help near you anywhere in the U.S. No account, no ads.",
+    shareAlt: "Mama Shepherd: plain answers for mothers at any hour, sorted by your child's age, with help near you anywhere in the U.S.",
     name: "Mama Shepherd",
     shelf: "family",
     kind: "Mothers",
@@ -286,7 +286,7 @@ export const TOOLS: Tool[] = [
       "At 3 in the morning with a new baby, or at the kitchen table with a school letter you did not expect, the answers you find are written for everyone and meant for no one.",
     solution:
       "The plain answer, the help that is actually near you, and a verse for the hard moment. Sorted by your child's age, from pregnancy to the school years, with pages for the mother herself, not only the child.",
-    why: "A parenting app makes its money off knowing you are awake. Mama Shepherd has no ads and nothing to sell, so it can simply answer the question and point you to real help.",
+    why: "A parenting app makes its money off knowing you are awake. Mama Shepherd has nothing to sell, so it can simply answer the question and point you to real help.",
     faqs: [
       {
         q: "Who is Mama Shepherd for?",
@@ -312,7 +312,7 @@ export const TOOLS: Tool[] = [
 
     icon: "/sites/moex/icon.svg",
     shareImage: "/sites/moex/share.png",
-    shareAlt: "MOEx: free guides for parents of neurodivergent kids and for autistic adults. Two paths, no account, no cost.",
+    shareAlt: "MOEx: free guides for parents of neurodivergent kids and for autistic adults. Two paths, both free.",
     name: "MOE",
     wordmarkX: true,
     shelf: "family",
@@ -358,10 +358,10 @@ export const TOOLS: Tool[] = [
     shelf: "family",
     kind: "Backseat",
     description:
-      "Classic car games on one tablet: road trip bingo, the license plate game, would you rather, and more. No ads, no account, and they work with no signal.",
+      "Classic car games on one tablet: road trip bingo, the license plate game, would you rather, and more. Free, and they work with no signal.",
     audience: "For families on a long drive, ages 4 to grown-up",
     firstStep: "Open it once while you still have Wi-Fi. Then hand the tablet back.",
-    seoTitle: "Road Trip Games: free car games, no ads, offline",
+    seoTitle: "Road Trip Games: free car games that work offline",
     url: "ilovemoe.com/roadtrip",
     also: { label: "También en español", url: "ilovemoe.com/es/viaje" },
     schemaType: "WebApplication",
@@ -378,8 +378,8 @@ export const TOOLS: Tool[] = [
         a: "Yes. Open the page once with Wi-Fi or data, and every game keeps working after that, even where there is no service at all.",
       },
       {
-        q: "Are there really no ads?",
-        a: "None. No ads, no in-app purchases, no account, no tracking. Nothing on the page comes from another company.",
+        q: "Is anything for sale?",
+        a: "No. There is nothing to buy, and nothing on the page comes from another company.",
       },
       {
         q: "Which games are there?",
@@ -435,7 +435,7 @@ export const TOOLS: Tool[] = [
     screens: [{"src": "/sites/free-constitution/screen-home.jpg", "alt": "Free Constitution home page: read your Constitution, know your rights"}, {"src": "/sites/free-constitution/screen-amendments.jpg", "alt": "The First Amendment, with a plain-English version beside it"}],
 
     shareImage: "/sites/free-constitution/share.png",
-    shareAlt: "Free Constitution: the founding documents, in full. Searchable, in plain order, no commentary.",
+    shareAlt: "Free Constitution: know your rights in everyday words. Every part of the Constitution, explained one short page at a time.",
     icon: "/sites/free-constitution/icon.png",
     name: "Free Constitution",
     shelf: "explore",
@@ -469,7 +469,7 @@ export const TOOLS: Tool[] = [
 
     icon: "/sites/numbers-world/icon.png",
     shareImage: "/sites/numbers-world/share.png",
-    shareAlt: "Numbers World: free numerology, with the math shown. A mirror, not an oracle. No sign-up, no ads, no prediction.",
+    shareAlt: "Numbers World: free numerology, with the math shown. A mirror, not an oracle. It describes, it never predicts.",
     name: "Numbers World",
     shelf: "explore",
     kind: "Explore",
@@ -544,7 +544,7 @@ export const PROJECTS: Project[] = [
 export const FAQ: Faq[] = [
   {
     q: "Is this site friendly for people who are dyslexic, have ADHD, or learn differently?",
-    a: "Yes. Use the \"A\" buttons at the top of any page to make text bigger, and the \"Aa+\" button to turn on extra spacing between letters and lines. Everything works at your own pace with no account, no timer, and no progress to lose. Luther's World has a \"How I learn best\" setting inside the app with a focus mode and easy reading that goes further.",
+    a: "Yes. Use the \"A\" buttons at the top of any page to make text bigger, and the \"Aa+\" button to turn on extra spacing between letters and lines. Everything works at your own pace, with no timer. Luther's World has a \"How I learn best\" setting inside the app with a focus mode and easy reading that goes further.",
   },
   {
     q: "I'm not sure which site I need. Where do I start?",
@@ -560,7 +560,7 @@ export const FAQ: Faq[] = [
   },
   {
     q: "Why is everything on Hope for Americans free?",
-    a: "We build from an old idea: ordinary work, done well for a neighbor, is worth doing on its own. What makes a gift a gift is that the giver asks nothing back. So there are no ads, no subscriptions, and no plan to add them later.",
+    a: "We build from an old idea: ordinary work, done well for a neighbor, is worth doing on its own. What makes a gift a gift is that the giver asks nothing back. So everything here is free, and it is meant to stay that way.",
   },
   {
     q: "Who builds these?",
@@ -611,7 +611,7 @@ export const NEEDS: Need[] = [
     label: "I'm new to this country or studying for citizenship",
     icon: "explore",
     tools: ["free-constitution"],
-    note: "The founding documents in full. Plain text, no commentary, no account. Many new citizens are asked to know these, and here you can read them for yourself.",
+    note: "The founding documents, each part explained in plain English, one short page at a time. Many new citizens are asked to know these, and here you can read them for yourself.",
   },
   {
     id: "curious",
@@ -654,7 +654,7 @@ export const NEEDS: Need[] = [
     label: "I want something my family can read or do together",
     icon: "family",
     tools: ["luthers-world", "fable-pixels"],
-    note: "Luther's World works at any age and has no wrong place to start. Free Scripture is a clean reader with no ads, which makes it good for reading aloud together. For little ones, try Fable Pixels.",
+    note: "Luther's World works at any age and has no wrong place to start. Free Scripture tells Bible stories in plain words, which makes it good for reading aloud together. For little ones, try Fable Pixels.",
   },
   {
     id: "little-kids",
@@ -668,7 +668,7 @@ export const NEEDS: Need[] = [
     label: "We have a long drive ahead",
     icon: "family",
     tools: ["road-trip-games", "fable-pixels"],
-    note: "Road Trip Games has the car classics on one tablet, with no ads and no signal needed. Fable Pixels is good for a quiet stretch with a story.",
+    note: "Road Trip Games has the car classics on one tablet, and they work with no signal. Fable Pixels is good for a quiet stretch with a story.",
   },
   {
     id: "child",
@@ -682,7 +682,7 @@ export const NEEDS: Need[] = [
     label: "I think or learn differently",
     icon: "learn",
     tools: ["luthers-world", "free-scripture"],
-    note: "Luther's World lets you choose how you learn: one step at a time, extra spacing, or with someone beside you. Free Scripture is a quiet reader with no ads or timers.",
+    note: "Luther's World lets you choose how you learn: one step at a time, extra spacing, or with someone beside you. Free Scripture is a quiet place to read, at your own pace.",
   },
   {
     id: "nd-adult",

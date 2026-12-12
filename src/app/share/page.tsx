@@ -55,7 +55,7 @@ export default function SharePage() {
             <div>
               <p className="text-xl font-bold leading-tight text-ink">{SITE_NAME}</p>
               <p className="text-base text-ink-2">
-                Free websites for everyday life. No ads, no account, no cost. Ever.
+                Free websites for everyday life. Open what you need.
               </p>
               <p className="text-base font-semibold text-ink">{host}</p>
             </div>

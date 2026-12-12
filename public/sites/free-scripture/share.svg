@@ -49,11 +49,7 @@
 
   <!-- Trust signals -->
   <g font-family="DM Mono, monospace" font-size="16" letter-spacing="3" fill="#7a6648">
-    <text x="380" y="525" text-anchor="middle">FREE FOREVER</text>
-    <text x="540" y="525" text-anchor="middle">&#183;</text>
-    <text x="600" y="525" text-anchor="middle">NO ADS</text>
-    <text x="660" y="525" text-anchor="middle">&#183;</text>
-    <text x="820" y="525" text-anchor="middle">NO ACCOUNT NEEDED</text>
+    <text x="600" y="525" text-anchor="middle">FREE TO READ &#183; OPEN IT AND START</text>
   </g>
 
   <!-- Made-with line -->

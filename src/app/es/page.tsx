@@ -20,7 +20,7 @@ import { SITE_NAME, SITE_URL } from "@/data/site";
 export const metadata: Metadata = {
   title: { absolute: `${SITE_NAME}: sitios gratuitos en español` },
   description:
-    "Sitios gratuitos en español: historias bíblicas para niños, el Catecismo Menor, respuestas para mamás y guías para familias neurodivergentes. Sin anuncios.",
+    "Sitios gratuitos en español: historias bíblicas para niños, el Catecismo Menor, respuestas para mamás y guías para familias neurodivergentes.",
   alternates: {
     canonical: "/es",
     languages: { "en-US": "/", es: "/es" },
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: `${SITE_NAME}: sitios gratuitos en español`,
     description:
-      "Sitios gratuitos en español: historias bíblicas para niños, el Catecismo Menor, respuestas para mamás y guías para familias neurodivergentes. Sin anuncios.",
+      "Sitios gratuitos en español: historias bíblicas para niños, el Catecismo Menor, respuestas para mamás y guías para familias neurodivergentes.",
     url: "/es",
     locale: "es_US",
   },
@@ -69,7 +69,7 @@ const ES = [
     slug: "road-trip-games",
     url: "ilovemoe.com/es/viaje",
     kind: "Para el viaje",
-    line: "Juegos clásicos de carretera en una sola tableta: lotería de viaje, el juego de las placas, ¿qué prefieres? y más. Sin anuncios, sin cuenta, y funcionan sin señal.",
+    line: "Juegos clásicos de carretera en una sola tableta: lotería de viaje, el juego de las placas, ¿qué prefieres? y más. Gratis, y funcionan sin señal.",
     first: "Ábrelo una vez con Wi-Fi y luego pasa la tableta al asiento de atrás.",
   },
 ] as const;
@@ -102,7 +102,7 @@ export default function SpanishHome() {
           Sitios gratuitos, en español.
         </h1>
         <p className="mb-8 max-w-[58ch] text-base leading-[1.75] text-ink-2 sm:text-lg">
-          Cuatro de nuestros sitios están completos en español. Son gratis, sin anuncios y sin cuenta. Cada uno se abre en una pestaña nueva, así que puedes volver aquí cuando quieras.
+          Cuatro de nuestros sitios están completos en español. Son gratis. Cada uno se abre en una pestaña nueva, así que puedes volver aquí cuando quieras.
         </p>
 
         <ul className="divide-y divide-hairline overflow-hidden rounded-tile border border-hairline bg-white shadow-card">

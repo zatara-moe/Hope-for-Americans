@@ -78,7 +78,7 @@ export default function Home() {
               {SITE_TAGLINE}
             </h1>
             <p className="mt-3 max-w-[44ch] text-lg leading-relaxed text-ink-2">
-              Free websites for every American neighbor, built by volunteers. Open what you need. No account, no timer, no pressure.
+              Free websites for every American neighbor, built by volunteers. Open what you need, and take your time.
             </p>
             <p className="mt-3 text-base text-ink-2" lang="es">
               ¿Prefieres español?{" "}
