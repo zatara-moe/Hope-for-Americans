@@ -226,6 +226,7 @@ export const TOOLS: Tool[] = [
 
   {
     slug: "fable-pixels",
+    icon: "/sites/fable-pixels/icon.png",
     screens: [{"src": "/sites/fable-pixels/screen-home.jpg", "alt": "Fable Pixels home page: pick a story and step inside"}, {"src": "/sites/fable-pixels/screen-story.jpg", "alt": "Daniel and the Lions: four choices, read aloud, calm mode"}, {"src": "/sites/fable-pixels/screen-stories.jpg", "alt": "Every story, in English and Spanish"}],
 
     name: "Fable Pixels",

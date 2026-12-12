@@ -12,7 +12,6 @@ import { Icon } from "@/components/Icon";
 import { NeedFinder } from "@/components/NeedFinder";
 import { SiteGrid } from "@/components/SiteGrid";
 import { DailyVerse } from "@/components/DailyVerse";
-import { LutherSeal } from "@/components/LutherSeal";
 import { FaithLadder } from "@/components/FaithLadder";
 import { SHELVES, PROJECTS, FAQ } from "@/data/tools";
 import type { IconName } from "@/data/tools";
@@ -65,17 +64,9 @@ export default function Home() {
           aria-labelledby="hero"
           className="flex flex-col gap-6 pb-8 pt-10 sm:flex-row-reverse sm:items-center sm:justify-between sm:gap-12 sm:pt-14"
         >
-          {/*
-            The Luther Rose, American edition.
-            Large at desktop; compact but present on mobile.
-            The 13 stars stand for the original colonies. The rose is the same
-            Luther Rose used across the faith sites, here in American colors.
-          */}
-          <LutherSeal
-            stars
-            title="The Luther Rose, American edition"
-            className="h-20 w-20 shrink-0 drop-shadow-[0_8px_22px_rgba(21,44,73,0.18)] sm:h-48 sm:w-48 lg:h-60 lg:w-60"
-          />
+          {/* Dec 2026 logo: the hurricane lantern. Large at desktop; compact but present on mobile. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.svg" alt="Hope for Americans lantern" width={240} height={240} className="h-20 w-20 shrink-0 drop-shadow-[0_8px_22px_rgba(21,44,73,0.18)] sm:h-48 sm:w-48 lg:h-60 lg:w-60" />
           <div className="min-w-0">
             <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-gold-ink">
               Hope for Americans

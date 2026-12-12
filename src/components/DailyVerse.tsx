@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { VERSES, VERSE_TRANSLATION, verseForDate, type Verse } from "@/data/verses";
-import { LutherSeal } from "./LutherSeal";
 
 /**
  * "A word for today". A quiet pause between the websites and the rest of
@@ -20,7 +19,8 @@ export function DailyVerse() {
       className="rounded-tile border border-gold/40 bg-tint-faith p-6 shadow-card sm:p-8"
     >
       <div className="flex items-center gap-3">
-        <LutherSeal size={28} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/logo.svg" alt="" width={28} height={28} />
         <h2 id="verse-h" className="text-sm font-semibold text-label">
           A word for today
         </h2>

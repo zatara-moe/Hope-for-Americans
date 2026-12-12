@@ -52,7 +52,7 @@ export default function HowWeWork() {
           The people who started this group grew up with a simple teaching: ordinary work, done well for a neighbor, is worth doing on its own, and a gift that costs the giver something and asks nothing back is what makes it a gift, not a transaction. That is the whole model here. We are not selling you anything, and we are not collecting anything to sell later.
         </P>
 
-        <H2>The seal on every page</H2>
+        <H2>The seal behind the work</H2>
         <div className="mb-[14px] flex flex-col gap-5 rounded-tile border border-gold/30 bg-tint-faith p-5 sm:flex-row sm:items-start">
           <LutherSeal size={88} title="The Luther Rose" />
           <div>
