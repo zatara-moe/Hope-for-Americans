@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SITE_NAME, SITE_TAGLINE, DEVELOPER } from "@/data/site";
+import { SITE_NAME, SITE_TAGLINE, MAKER } from "@/data/site";
 import { TOWN, STATE, SHELVES, toolsOnShelf } from "@/data/tools";
 import { SiteIcon } from "./SiteIcon";
 
@@ -51,17 +51,27 @@ export function Footer() {
           Made with <span className="text-moe-red" aria-label="love">&#9829;</span> in {TOWN}, {STATE} · Built for Americans everywhere
         </p>
         <p className="mb-4 flex flex-wrap items-center gap-x-2 text-sm text-[#B9C6C9]">
-          Developed by
+          Built by
           <a
-            href={DEVELOPER.url}
+            href={MAKER.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-[#DCE6E8] underline underline-offset-2 hover:text-white"
+            aria-label={`Built by ${MAKER.name} (opens in a new tab)`}
+            title={MAKER.name}
+            className="inline-flex min-h-[44px] items-center text-[#DCE6E8] hover:text-white"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={DEVELOPER.icon} alt="" width={22} height={22} className="rounded-[5px]" />
-            {DEVELOPER.name}
-            <span className="sr-only"> (opens in a new tab)</span>
+            <span
+              aria-hidden="true"
+              style={{
+                display: "inline-block",
+                width: "8.1em",
+                height: "1.4em",
+                background: "currentColor",
+                forcedColorAdjust: "none",
+                WebkitMask: `url(${MAKER.signature}) center/contain no-repeat`,
+                mask: `url(${MAKER.signature}) center/contain no-repeat`,
+              }}
+            />
           </a>
         </p>
         <div className="mb-4 grid gap-y-1">
