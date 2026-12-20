@@ -13,7 +13,7 @@ html.immersive[data-theme='night'] {
 html.immersive body { background: linear-gradient(rgba(247,241,230,0) 72%, #F5EEE6 100%) center top / max(100%, 2700px) calc(max(100vw, 2700px) * .3335) no-repeat, url('/art/bg-dawn.webp') center top / max(100%, 2700px) auto no-repeat, linear-gradient(rgba(247,241,230,0) 0, rgba(247,236,230,.2) 25%, rgba(240,226,236,.75) 55%, rgba(226,219,240,.95) 80%, #DCD5EE 100%), url('/art/paper.webp') 0 0 / 600px repeat, var(--paper); }
 html.immersive .urgent { background: transparent; color: var(--ink); position: relative; z-index: 3; }
 html.immersive .urgent a { color: var(--link); }
-html.immersive[data-theme='night'] .urgent a { color: #F2D9A0; }
+html.immersive[data-theme='night'] .urgent a { color: #D9D7FF; }
 html.immersive .top { background: transparent; border: 0; position: relative; z-index: 3; }
 
 /* Hero sky */
@@ -28,8 +28,8 @@ html.immersive[data-theme='night'] .cloud { background: radial-gradient(closest-
 .sky-text { max-width: 46rem; margin: 0 auto; position: relative; z-index: 3; }
 .sky .eyebrow { color: var(--gold-ink); letter-spacing: .02em; }
 .sky h1 { font-weight: 700; font-size: clamp(2.6rem, 1.6rem + 4.6vw, 5rem); line-height: 1.02; margin: .2em 0 .35em; }
-.sky h1 em { font-style: italic; color: var(--gold-ink); }
-html.immersive[data-theme='night'] .sky h1 em { color: #F2D9A0; }
+.sky h1 em { font-style: normal; color: var(--gold-ink); }
+html.immersive[data-theme='night'] .sky h1 em { color: #D9D7FF; }
 .sky .lede { margin: 0 auto 1.6rem; font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem); }
 .sky .row { justify-content: center; }
 .btn.soft { background: rgba(255,253,248,.72); color: var(--ink); border-color: rgba(32,48,82,.25); backdrop-filter: blur(6px); }
@@ -89,7 +89,7 @@ html[data-theme='night'] .place-v img { border-radius: 50%; }
 .book .left img { width: min(100%, 17rem); height: auto; }
 .book .right { padding: clamp(1.5rem, 4vw, 3rem); align-self: center; }
 .book h2 { font-weight: 700; }
-.book .drop::first-letter { font-family: var(--d); font-style: italic; float: left; font-size: 3.4em; line-height: .85; padding: .05em .12em 0 0; color: var(--gold-ink); }
+.book .drop::first-letter { font-family: var(--d); font-style: normal; float: left; font-size: 3.4em; line-height: .85; padding: .05em .12em 0 0; color: var(--gold-ink); }
 
 /* Night: the stars come out */
 .dusk { display: block; margin-top: -2rem; }
@@ -178,8 +178,8 @@ html.dove-quiet .hung { display: none; }
 .ritual input { flex: 1 1 14rem; min-height: 48px; padding: .5rem .9rem; border-radius: 999px; border: 1.5px solid rgba(238,232,218,.55); background: rgba(14,18,48,.55); color: #FFF8E8; font: inherit; }
 .ritual input:focus-visible { outline: 3px solid #FFD27A; outline-offset: 2px; }
 .ritual-note { font-size: .92rem; color: #D3CCBC !important; margin: 0; }
-.linkish { background: none; border: 0; padding: 0; font: inherit; color: #F2D9A0; text-decoration: none; background: linear-gradient(transparent 62%, rgba(242,217,160,.28) 62%); cursor: pointer; min-height: 24px; }
-.night-more a { color: #F2D9A0; font-weight: 700; }
+.linkish { background: none; border: 0; padding: 0; font: inherit; color: #D9D7FF; text-decoration: none; background: linear-gradient(transparent 62%, rgba(201,204,255,.24) 62%); cursor: pointer; min-height: 24px; }
+.night-more a { color: #D9D7FF; font-weight: 700; }
 .sky-lanterns { position: absolute; inset: 0 0 30% 0; z-index: 2; pointer-events: none; }
 .sky-lantern { position: absolute; display: grid; justify-items: center; gap: .2rem; translate: -50% 0; }
 .sky-lantern img { width: 30px; height: auto; filter: drop-shadow(0 0 12px rgba(255,200,110,.75)); }
@@ -193,7 +193,7 @@ html.dove-quiet .hung { display: none; }
 @media (max-width: 759px) { .sky-lantern b { display: none; } .sky-lanterns { inset: 0 0 55% 0; } }
 
 /* Hand-drawn gold underline under the words that matter */
-u.brush { text-decoration: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 40 3, 90 10, 130 6 S 185 4, 198 7' fill='none' stroke='%23E2B451' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") left 100% / 100% .32em no-repeat; padding-bottom: .12em; }
+u.brush { text-decoration: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 40 3, 90 10, 130 6 S 185 4, 198 7' fill='none' stroke='%238E8CC8' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") left 100% / 100% .32em no-repeat; padding-bottom: .12em; }
 .night u.brush { color: inherit; }
 
 /* How the dove keeps you company: three moments on a string of lanterns */
@@ -216,7 +216,7 @@ u.brush { text-decoration: none; background: url("data:image/svg+xml,%3Csvg xmln
 .stamp ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
 .stamp li { position: relative; padding-left: 2rem; }
 .stamp li::before { content: ''; position: absolute; left: 0; top: .2rem; width: 1.2rem; height: 1.5rem; background: url('/art/lantern-on.webp') center / contain no-repeat; }
-.stamp-sign { margin: 1rem 0 0; text-align: right; font: italic 400 1rem var(--d); }
+.stamp-sign { margin: 1rem 0 0; text-align: right; font: normal 400 1rem var(--d); }
 @media (prefers-reduced-motion: reduce) { .stamp { rotate: 0deg; } }
 html.simple .steps img { display: none; }
 
@@ -224,13 +224,13 @@ html.simple .steps img { display: none; }
 .lamp b::after { content: ' →' / ''; color: var(--gold-ink); }
 .lamp small { color: var(--ink-2); }
 .lamp b { font-size: 1.25rem; }
-.place-v .pname { font-family: var(--d); font-style: italic; font-size: 1rem; color: var(--gold-ink); margin-top: -.6rem; }
+.place-v .pname { font-family: var(--d); font-style: normal; font-size: 1rem; color: var(--gold-ink); margin-top: -.6rem; }
 .place-v b { font-size: 1.3rem; }
 .place-v span { color: var(--ink-2); }
 .place-v .go { font-style: normal; font-size: .95rem; font-weight: 700; color: var(--ink); text-decoration: none; background: linear-gradient(transparent 62%, rgba(213,163,75,.38) 62%); }
 .place-v .go::after { content: ' →' / ''; color: var(--gold-ink); }
 .place-v .go.soon { font-weight: 600; color: var(--ink-2); }
-.place-v .go i { font-style: italic; color: var(--ink-3); display: block; text-decoration: none; }
+.place-v .go i { font-style: normal; color: var(--ink-3); display: block; text-decoration: none; }
 .place-v img { max-width: 16rem; }
 html.immersive .mark { box-shadow: 0 0 0 2px rgba(213,163,75,.5), 0 0 18px rgba(255,205,110,.35); }
 @media (max-width: 759px) { .dove-fly { width: 120px; } .place-v b { font-size: 1.1rem; } .place-v span { font-size: .9rem; } .steps img { height: 5.5rem; } }
@@ -252,7 +252,7 @@ html[data-theme='night'] .dv .glow { mix-blend-mode: normal; }
 /* The lamplighter lane, with Stevenson's line in the sky */
 .lane { position: relative; margin: -2rem 0 0; }
 .lane figcaption { position: absolute; left: 50%; top: 9%; translate: -50% 0; width: min(92%, 40rem); text-align: center; color: #2A2350; }
-.lane q { display: block; font: italic 600 clamp(1rem, .7rem + 1.3vw, 1.6rem)/1.35 var(--d); quotes: '“' '”'; }
+.lane q { display: block; font: normal 600 clamp(1rem, .7rem + 1.3vw, 1.6rem)/1.35 var(--d); quotes: '“' '”'; }
 .lane cite { display: block; margin-top: .4rem; font-size: .9rem; font-style: normal; color: #3E3566; }
 @media (max-width: 700px) { .lane img { height: 330px; object-position: 30% bottom; } .lane figcaption { top: 6%; } }
 html.simple .lane img { display: none; }

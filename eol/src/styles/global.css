@@ -6,7 +6,7 @@
 
 :root {
   --paper: #F7F1E6; --paper-2: #F1E7E2; --card: #FFFDF8; --ink: #262A57; --ink-2: #3E4270; --ink-3: #4D5178;
-  --line: #DCCFC4; --gold: #D9A845; --gold-ink: #7A5A1E; --sky: #E6E2F2; --indigo: #2E357D; --rose: #E9C9CF; --peri: #8E8CC8; --on-indigo: #FFFDF8;
+  --line: #DCCFC4; --gold: #D9A845; --gold-ink: #4F4C9C; --sky: #E6E2F2; --indigo: #2E357D; --rose: #E9C9CF; --peri: #8E8CC8; --on-indigo: #FFFDF8;
   --sage: #5E7559; --link: #383E8E; --focus: #B5481F;
   --f: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif; --d: 'Fraunces', Georgia, serif;
   --r: 14px; --shadow: 0 1px 2px rgba(32,48,82,.06), 0 10px 26px rgba(32,48,82,.08);
@@ -19,7 +19,7 @@ html[data-size='xl'] { font-size: 137.5%; }
 html[data-theme='white'] { --paper: #FFFFFF; --paper-2: #F4F2EE; --card: #FFFFFF; --line: #DDD8CF; }
 html[data-theme='night'] {
   --paper: #191C42; --paper-2: #1F2350; --card: #252A5E; --ink: #EEE8DA; --ink-2: #D3CCBC; --ink-3: #BDB6A6;
-  --line: #3C4180; --gold: #E5BE6E; --gold-ink: #E5BE6E; --sky: #22265A; --indigo: #12143A; --on-indigo: #EEE8DA;
+  --line: #3C4180; --gold: #E5BE6E; --gold-ink: #C9CCFF; --sky: #22265A; --indigo: #12143A; --on-indigo: #EEE8DA;
   --link: #C9CCFF; --focus: #FFB38A; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 26px rgba(0,0,0,.35); color-scheme: dark;
 }
 
@@ -49,7 +49,7 @@ section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 .band { background: var(--paper-2); }
 .band-night { background: var(--indigo); color: var(--on-indigo); }
 .band-night h2, .band-night h3 { color: var(--on-indigo); }
-.band-night a { color: #F2D9A0; }
+.band-night a { color: #D9D7FF; }
 .eyebrow { font-size: .95rem; font-weight: 700; color: var(--gold-ink); margin-bottom: .4rem; }
 
 /* Buttons and chips: every target at least 44px */
@@ -87,7 +87,7 @@ section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 /* Urgent bar: always one tap from someone who has just lost a person */
 .urgent { background: var(--indigo); color: var(--on-indigo); font-size: .98rem; }
 .urgent .wrap { display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding-block: .5rem; align-items: center; }
-.urgent a { color: #F2D9A0; font-weight: 700; }
+.urgent a { color: #D9D7FF; font-weight: 700; }
 
 /* Hero */
 .hero { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2rem, 5vw, 3.5rem); }
@@ -161,7 +161,7 @@ html[data-theme='night'] .tag.open { background: #263A2B; color: #D8EBCF; border
 .choice::before { content: ''; flex: none; width: 1.1rem; height: 1.1rem; border-radius: 50%; border: 2px solid var(--ink-3); }
 .choice[aria-pressed='true']::before { background: var(--ink); border-color: var(--ink); box-shadow: inset 0 0 0 3px var(--card); }
 .answer { background: var(--paper-2); border-radius: var(--r); padding: 1.1rem 1.25rem; }
-.disclaim { font-size: .92rem; color: var(--ink-3); font-style: italic; }
+.disclaim { font-size: .92rem; color: var(--ink-3); font-style: normal; }
 
 /* Caregiver path */
 .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; counter-reset: s; }
@@ -211,7 +211,7 @@ textarea { width: 100%; min-height: 9rem; font: inherit; font-size: 1rem; paddin
 
 /* Footer */
 .foot { background: var(--indigo); color: var(--on-indigo); padding-block: 2.5rem 1.5rem; margin-top: 0; }
-.foot a { color: #F2D9A0; }
+.foot a { color: #D9D7FF; }
 .fgrid { display: grid; gap: 1.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
 .foot nav { display: grid; gap: .2rem; align-content: start; }
 .foot nav a { min-height: 36px; display: inline-flex; align-items: center; }
@@ -322,7 +322,7 @@ html[data-theme='night'] span.tag.open { background: none; color: #D8EBCF; }
 .place { display: grid; grid-template-rows: auto 1fr; padding: 0; text-align: center; }
 .place .thumb { max-width: 17rem; margin: 0 auto -.5rem; }
 .place .body { padding: 0 .5rem; justify-items: center; }
-.pname { display: block; font-family: var(--d); font-style: italic; font-size: 1rem; color: var(--gold-ink); }
+.pname { display: block; font-family: var(--d); font-style: normal; font-size: 1rem; color: var(--gold-ink); }
 .place .name { font-size: 1.35rem; }
 .place .state { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem .8rem; font-size: .9rem; margin: 0; }
 a.go { font-weight: 700; }
@@ -337,7 +337,7 @@ a.go::after, .lesson-list b::after, a.door b::after, .big-door b::after { conten
 .lesson-list li { background: var(--rule) left bottom / 100% 8px no-repeat; }
 .lesson-list li.card { padding: 0; }
 .lesson-list a { padding: 1rem .25rem; }
-.lesson-list a::before { background: none; color: var(--gold-ink); font-style: italic; font-size: 1.6rem; width: 2.4rem; height: auto; }
+.lesson-list a::before { background: none; color: var(--gold-ink); font-style: normal; font-size: 1.6rem; width: 2.4rem; height: auto; }
 .lesson-list a:hover b { color: var(--gold-ink); }
 
 /* Lesson depth, myths and reflection sit on the page */
@@ -389,13 +389,13 @@ html:not([data-theme='night']) .foot, html.immersive .foot, .foot { background: 
 a:not([class]) { background: linear-gradient(transparent 60%, rgba(142,140,200,.38) 60%); font-weight: 600; border-radius: 2px; transition: background-size .2s; }
 a:not([class]):hover { background: rgba(142,140,200,.38); }
 .menu a:not([class]), .foot nav a, .mmenu a { background: none; font-weight: 600; }
-.foot a:not([class]), .band-night a:not([class]), .urgent a:not([class]) { background: linear-gradient(transparent 60%, rgba(242,217,160,.3) 60%); }
+.foot a:not([class]), .band-night a:not([class]), .urgent a:not([class]) { background: linear-gradient(transparent 60%, rgba(201,204,255,.24) 60%); }
 .foot nav a:hover { color: #FFF3D6; }
 html.simple a { text-decoration: underline; background: none; }
 /* Sections no longer sit on flat rectangles: the page is one sky */
 .band { background: none; }
 .menu .links a[aria-current='page'], .mmenu a[aria-current='page'] { background: rgba(213,163,75,.3); border-radius: 999px; }
-.foot nav a:not([class]) { background: none; color: #F2D9A0; }
+.foot nav a:not([class]) { background: none; color: #D9D7FF; }
 .foot nav a:not([class]):hover { color: #FFF3D6; background: none; }
 /* Spaced gold capitals for small labels, like gold foil on a card */
 .eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: .78rem; font-weight: 700; }
@@ -451,7 +451,7 @@ html[data-theme='night'] a:not([class]) { background: linear-gradient(transparen
 .chip[aria-pressed='true'], .seg button[aria-pressed='true'], .star-btn[aria-pressed='true'], .choice[aria-pressed='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); box-shadow: none; }
 .choice::before { border-color: currentColor; }
 .choice[aria-pressed='true']::before { background: var(--paper); border-color: var(--paper); box-shadow: inset 0 0 0 3px var(--ink); }
-.star-btn[aria-pressed='true']::before { color: #F2D9A0; }
+.star-btn[aria-pressed='true']::before { color: #D9D7FF; }
 .search { border-radius: 999px; min-height: var(--pill-h); border: 1.5px solid var(--outline); padding-inline: 1.25rem; }
 
 /* Help now: a primary pill with a small lit lantern, never a ribbon */
@@ -460,7 +460,7 @@ html[data-theme='night'] a:not([class]) { background: linear-gradient(transparen
 .menu a.now::before { content: ''; width: 16px; height: 18px; flex: none; background: url('/art/lantern-3.webp') center / contain no-repeat; filter: drop-shadow(0 0 4px rgba(255,205,110,.8)); }
 .menu a.now:hover { background: var(--ink-2); border-color: var(--ink-2); }
 .menu a.now[aria-current='page'] { box-shadow: 0 0 0 3px rgba(142,140,200,.45); }
-html[data-theme='night'] .menu a.now { background: #F2D9A0; color: #1F2240; border-color: #F2D9A0; }
+html[data-theme='night'] .menu a.now { background: #D9D7FF; color: #1F2240; border-color: #D9D7FF; }
 .cf-btn { display: inline-flex; align-items: center; gap: .45rem; }
 
 /* One frame for everything boxed: Help now steps, resources, comfort, the menu */
@@ -480,3 +480,6 @@ html[data-theme='night'] .card.res, html[data-theme='night'] .comfort, html[data
 }
 .menu a.now, .menu a.now[aria-current='page'] { border-radius: 999px; white-space: nowrap; }
 .menu .links a[aria-current='page'], .mmenu a[aria-current='page'] { background: rgba(142,140,200,.28); }
+
+/* No italics anywhere: emphasis comes from colour and weight */
+em, i, cite, q, address, dfn, var { font-style: normal; }
