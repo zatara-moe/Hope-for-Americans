@@ -37,10 +37,10 @@ html.immersive[data-theme='night'] .sky h1 em { color: #F2D9A0; }
 .btn.soft:hover { background: rgba(255,253,248,.95); }
 html.immersive[data-theme='night'] .btn.soft { background: rgba(28,39,66,.6); color: var(--ink); border-color: rgba(238,232,218,.3); }
 .promise-line { margin-top: 1.1rem; font-size: .98rem; color: var(--ink-2); }
-.heron-fly { position: relative; width: min(46vw, 440px); margin: 1.5rem auto -1rem; display: block; }
-@media (min-width: 1000px) { .heron-fly { position: absolute; right: 3vw; top: 1rem; margin: 0; width: 25vw; max-width: 420px; } .sky-text { padding-bottom: 1rem; } }
-.heron-fly img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 18px rgba(32,48,82,.12)); }
-.heron-fly .lg { position: absolute; right: 5%; top: 62%; width: 34%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,220,140,.7), rgba(255,220,140,0)); transform: translate(10%, -20%); }
+.dove-fly { position: relative; width: min(42vw, 300px); margin: 1.5rem auto -1rem; display: block; }
+@media (min-width: 1000px) { .dove-fly { position: absolute; right: 3vw; top: 1rem; margin: 0; width: 22vw; max-width: 340px; } .sky-text { padding-bottom: 1rem; } }
+.dove-fly img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 18px rgba(32,48,82,.12)); }
+.dove-fly .lg { position: absolute; right: -6%; top: 70%; width: 40%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,220,140,.7), rgba(255,220,140,0)); transform: translate(10%, -20%); }
 .horizon { display: block; width: calc(100% + 2rem); max-width: none; height: clamp(90px, 14vw, 220px); margin: clamp(1.5rem, 5vw, 3rem) -1rem -1px; }
 
 /* Doors as lanterns, no boxes */
@@ -83,13 +83,17 @@ html.immersive[data-theme='night'] .pin span { background: rgba(18,26,46,.75); }
 .book { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 64rem; margin: 0 auto; background: var(--card); border-radius: 6px 6px 18px 18px; box-shadow: 0 2px 0 var(--line), 0 30px 50px -30px rgba(32,48,82,.4); }
 @media (min-width: 820px) { .book { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); background: linear-gradient(90deg, var(--card) 0 44.5%, rgba(32,48,82,.08) 45.4%, var(--card) 46.5%); } }
 .book .left { display: grid; place-items: end center; padding: 1.5rem 1rem 0; min-height: 15rem; background: radial-gradient(ellipse at 50% 85%, rgba(255,214,130,.35), transparent 60%); }
-.book .left img { width: min(100%, 15rem); height: auto; }
+.book .left img { width: min(100%, 22rem); height: auto; }
 .book .right { padding: clamp(1.5rem, 4vw, 3rem); align-self: center; }
 .book h2 { font-weight: 400; }
 .book .drop::first-letter { font-family: var(--d); font-style: italic; float: left; font-size: 3.4em; line-height: .85; padding: .05em .12em 0 0; color: var(--gold-ink); }
 
 /* Night: the stars come out */
-.night { position: relative; overflow: hidden; text-align: center; color: #EEE8DA; background: radial-gradient(ellipse at 50% 0%, #34477A 0%, #1B2547 55%, #10172E 100%); }
+.night { position: relative; overflow: hidden; text-align: center; color: #EEE8DA; background: radial-gradient(ellipse at 80% 0%, #4A55A8 0%, #2B3482 38%, #1C2160 72%, #141845 100%); padding-top: clamp(3rem, 8vw, 6rem); }
+.night .moon { position: absolute; z-index: 0; top: 1.5rem; right: 1rem; width: 5.5rem; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(ellipse 30% 22% at 36% 40%, rgba(196,208,236,.45), transparent), radial-gradient(ellipse 34% 26% at 62% 62%, rgba(200,212,238,.4), transparent), radial-gradient(ellipse 22% 18% at 64% 30%, rgba(206,216,240,.35), transparent), radial-gradient(ellipse 20% 30% at 28% 70%, rgba(214,222,242,.3), transparent), radial-gradient(circle at 45% 45%, #FFFFFF, #F3F6FC 60%, #E2E9F6);
+  box-shadow: 0 0 40px 12px rgba(235,240,255,.35), 0 0 140px 50px rgba(160,175,240,.28); }
+@media (min-width: 760px) { .night .moon { top: 2.5rem; right: 9%; width: clamp(8rem, 14vw, 12rem); } }
 .night h2 { color: #EEE8DA; font-weight: 400; font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); }
 .night p { color: #D3CCBC; max-width: 38rem; margin-inline: auto; }
 .night .stars { position: absolute; inset: 0; z-index: 0; background-image:
@@ -98,7 +102,7 @@ html.immersive[data-theme='night'] .pin span { background: rgba(18,26,46,.75); }
   radial-gradient(1.2px 1.2px at 6% 64%, #FFF6DC, transparent), radial-gradient(1px 1px at 35% 76%, #FFF6DC, transparent), radial-gradient(1.5px 1.5px at 70% 70%, #FFF6DC, transparent),
   radial-gradient(1px 1px at 93% 82%, #FFF6DC, transparent), radial-gradient(1.2px 1.2px at 52% 58%, #FFF6DC, transparent); }
 .night .wrap { position: relative; z-index: 1; display: grid; gap: 1rem; justify-items: center; }
-.night img { width: 9rem; height: auto; position: relative; }
+.night img { width: 14rem; height: auto; position: relative; }
 .night .perch { position: relative; display: grid; place-items: center; }
 .night .perch::before { content: ''; position: absolute; width: 18rem; height: 9rem; bottom: -2rem; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,214,130,.35), transparent); }
 
@@ -107,11 +111,11 @@ html.immersive[data-theme='night'] .pin span { background: rgba(18,26,46,.75); }
   html:not(.calm) .cloud { animation: drift 60s ease-in-out infinite alternate; }
   html:not(.calm) .c2, html:not(.calm) .c4 { animation-duration: 80s; animation-direction: alternate-reverse; }
   html:not(.calm) .mote { animation: rise 14s linear infinite; }
-  html:not(.calm) .heron-fly { animation: glide 9s ease-in-out infinite; }
+  html:not(.calm) .dove-fly { animation: glide 9s ease-in-out infinite; }
   html:not(.calm) .night .stars { animation: tw 7s ease-in-out infinite; }
   html:not(.calm) .pin i { animation: gl 5s ease-in-out infinite; }
 }
 @keyframes drift { to { transform: translateX(6vw); } }
 @keyframes rise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-60vh); opacity: 0; } }
 @keyframes glide { 50% { transform: translateY(-10px); } }
-html.simple .cloud, html.simple .mote, html.simple .heron-fly, html.simple .hill { display: none; }
+html.simple .cloud, html.simple .mote, html.simple .dove-fly, html.simple .hill { display: none; }
