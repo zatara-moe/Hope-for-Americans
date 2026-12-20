@@ -1,4 +1,5 @@
 ---
+import Room from '../../components/Room.astro';
 import Base from '../../layouts/Base.astro';
 import ResourceCard from '../../components/ResourceCard.astro';
 import CopyScript from '../../components/CopyScript.astro';
@@ -7,10 +8,10 @@ import { SITE } from '../../data/site';
 const list = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Library of Hope', itemListElement: RESOURCES.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.name, url: r.url })) };
 ---
 <Base title="Library of Hope: free end-of-life resources" description="A checked directory of free national services for caregivers, serious illness and hospice, advance directives, grief support and the practical steps after a death." schema={[list]}>
-  <section class="hero">
+  <section class="hero has-room">
+    <Room scene="library" />
     <div class="wrap">
       <p class="crumbs"><a href="/">Home</a> › Find help</p>
-      <figure class="spot"><img src="/art/spot-library.webp" width="760" height="760" alt="" /></figure>
       <h1>The Library of Hope</h1>
       <p class="lede">Free national services, each one checked by hand. Search, or tap what you need.</p>
       <div class="filters" data-filters hidden>

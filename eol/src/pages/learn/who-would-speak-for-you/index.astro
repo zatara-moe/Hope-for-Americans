@@ -1,4 +1,5 @@
 ---
+import Room from '../../../components/Room.astro';
 import Base from '../../../layouts/Base.astro';
 import Painting from '../../../components/Painting.astro';
 import Guide from '../../../components/Guide.astro';
@@ -22,7 +23,8 @@ const CHOICES = [
 ];
 ---
 <Base title="Who would speak for you?" description="A short interactive activity about choosing a health care agent: the person who would make medical decisions for you if you could not. Educational only; nothing is saved.">
-  <section class="hero">
+  <section class="hero has-room">
+    <Room scene="workshop" />
     <div class="wrap">
       <p class="crumbs"><a href="/">Home</a> › <a href="/learn/">House of Life</a> › Activity</p>
       <div class="hero-grid">
@@ -35,7 +37,6 @@ const CHOICES = [
           </div>
           <p class="disclaim">Educational illustration only. This is not a legal appointment or a medical directive, and nothing you choose is saved or sent.</p>
         </div>
-        <Painting scene="workshop" seed={6} alt="A watercolor workshop cottage with a wooden bench outside, in soft morning light." />
       </div>
     </div>
   </section>

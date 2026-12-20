@@ -511,3 +511,30 @@ html[data-theme='night'] .offer .linkish { color: #D9D7FF; }
 .facts li::before, .facts li + li::before { content: ''; display: inline-block; width: .38rem; height: .38rem; border-radius: 50%; background: var(--peri); margin: 0 .45rem 0 0; vertical-align: .12em; }
 /* Same rhythm on every page: the words start right under the breadcrumbs, the painting sits beside them. */
 @media (min-width: 900px) { .hero-grid { align-items: start; } }
+
+/* ---- Painted rooms (art round 3): each page opens inside its own scene, fading into the paper on every edge. ---- */
+.hero.has-room { position: relative; overflow: hidden; }
+.room { margin: 0; pointer-events: none; }
+.room img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.has-room .hero-grid { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) {
+  .hero.has-room { min-height: 40rem; }
+  .room { position: absolute; z-index: 0; top: 0; right: 0; bottom: 0; width: min(50vw, 52rem); }
+  .room img { object-position: center 45%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 34%), linear-gradient(transparent 0, #000 12%, #000 72%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 34%), linear-gradient(transparent 0, #000 12%, #000 72%, transparent 100%); mask-composite: intersect; }
+  .has-room > .wrap { position: relative; z-index: 1; }
+  .has-room > .wrap > *, .has-room .hero-grid > div { max-width: min(100%, 34rem); }
+  .has-room > .wrap.prose { margin-left: max(1.25rem, (100vw - 72rem) / 2); }
+}
+@media (max-width: 899px) {
+  .room { height: min(78vw, 26rem); margin: -1.6rem 0 -3.2rem; }
+  .room img { object-position: center 55%; -webkit-mask-image: linear-gradient(transparent 0, #000 14%, #000 58%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 14%, #000 58%, transparent 100%); }
+  .room-quiet .room { height: min(52vw, 17rem); }
+  .room-quiet .room img { object-position: center 62%; }
+  .has-room > .wrap { position: relative; z-index: 1; }
+}
+html.simple .room { display: none; }
+html[data-theme='night'] .room img { opacity: .82; }
+/* A page with its own room doesn't also need the dawn hills behind the heading. */
+html:not(.immersive):not([data-theme='night']) body:has(.hero.has-room) { background: linear-gradient(rgba(247,241,230,0) 0, rgba(244,234,234,.55) 45%, rgba(232,224,242,.85) 100%), url('/art/paper.webp') 0 0 / 600px repeat, var(--paper); }
+@media (max-width: 899px) { .has-room .crumbs, .has-room .crumbs a { color: var(--ink-2); text-shadow: 0 0 8px var(--paper), 0 0 3px var(--paper), 0 0 1px var(--paper); } }
+@media (max-width: 899px) { html[data-theme='night'] .room img { opacity: .6; } }

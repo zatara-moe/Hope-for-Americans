@@ -354,3 +354,22 @@ html.simple .trailmap a { width: 100%; } html.simple .trailmap .tagp { width: 10
 .trailmap a.tm-a { background: none; }
 html.immersive[data-theme='night'] .tm-path path { stroke: rgba(201,204,255,.32); filter: none; }
 .hill .pin { width: max-content; }
+
+/* Phone: four painted path panels stacked into one hillside, dawn to stars; two places sit in each panel's clearings. */
+@media (max-width: 760px) {
+  .trailmap { max-width: none; padding: 0; margin-top: .5rem; }
+  .trailmap > ol { display: block; }
+  .trailmap .panel { position: relative; aspect-ratio: 2 / 3; margin-top: -9%; }
+  .trailmap .panel:first-child { margin-top: 0; }
+  .trailmap .pbg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); mask-composite: intersect; }
+  .trailmap .panel:first-child .pbg { -webkit-mask-image: linear-gradient(transparent 0, #000 14%, #000 91%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 14%, #000 91%, transparent 100%); }
+  .trailmap .panel > ol { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+  .trailmap .panel > ol > li { position: absolute; left: var(--x); top: var(--y); width: 50%; transform: translate(-50%, -50%); display: block; }
+  .trailmap a.tm-a { width: 100%; }
+  .trailmap img:not(.pbg) { margin-bottom: -1.8rem; }
+  .tm-path { display: none; }
+}
+html.simple .trailmap .pbg { display: none; }
+html.simple .trailmap .panel { aspect-ratio: auto; margin: 0; }
+html.simple .trailmap .panel > ol { position: static; display: grid; gap: .6rem; padding: .3rem 1rem; }
+html.simple .trailmap .panel > ol > li { position: static; transform: none; width: 100%; }

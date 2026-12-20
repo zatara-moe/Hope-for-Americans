@@ -10,6 +10,11 @@ const POS: Record<string, [number, number]> = {
   'welcome-garden': [48, 85], 'house-of-life': [16, 64], workshop: [14, 40], village: [88, 64],
   crossing: [48.5, 51], sanctuary: [85, 37], 'memory-garden': [20, 26], observatory: [86.5, 7],
 };
+// Where each place sits on its phone path panel (centre of the empty clearing in each painting).
+const SPOT: Record<string, [number, number]> = {
+  'welcome-garden': [27, 44], 'house-of-life': [72, 70], workshop: [26, 22], village: [72, 70],
+  sanctuary: [26, 20], crossing: [72, 72], 'memory-garden': [26, 20], observatory: [72, 76],
+};
 const PIC: Record<string, string> = { 'welcome-garden': 'welcome-garden', 'house-of-life': 'house-of-life', workshop: 'workshop', village: 'village', sanctuary: 'sanctuary', crossing: 'crossing', 'memory-garden': 'memory-garden', observatory: 'observatory' };
 ---
 <Base title="Home (concept)" description={SITE.description} noindex immersive>
@@ -57,9 +62,10 @@ const PIC: Record<string, string> = { 'welcome-garden': 'welcome-garden', 'house
       {PLACES.map((p) => <a class="pin" href={p.href} style={`left:${POS[p.id][0]}%;top:${POS[p.id][1]}%`}><i aria-hidden="true"></i><span class="tagp"><b>{p.name}</b><small>{p.plain}</small></span></a>)}
     </nav>
     <nav class="trailmap" aria-label="Places in the world">
-      <svg class="tm-path" viewBox="0 0 100 800" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M50 0 C 90 40, 85 70, 70 100 S 20 160, 30 200 S 85 260, 70 300 S 15 360, 30 400 S 85 460, 70 500 S 15 560, 30 600 S 85 660, 70 700 S 40 770, 50 800" /></svg>
       <ol>
-        {PLACES.map((p, i) => <li class={i % 2 ? "r" : "l"}><a class="tm-a" href={p.href}><img src={`/art/place-${PIC[p.id]}.webp`} width="760" height="760" alt="" loading="lazy" /><span class="tagp"><b>{p.name}</b><small>{p.plain}</small></span></a></li>)}
+        {[0, 2, 4, 6].map((k, i) => <li class="panel"><img class="pbg" src={`/art/path-${['1-dawn', '2-hills', '3-stream', '4-dusk'][i]}.webp`} width="800" height="1200" alt="" loading="lazy" />
+          <ol>{[PLACES[k], PLACES[k + 1]].map((p, j) => <li class={j ? 'r' : 'l'} style={`--x:${SPOT[p.id][0]}%;--y:${SPOT[p.id][1]}%`}><a class="tm-a" href={p.href}><img src={`/art/place-${PIC[p.id]}.webp`} width="760" height="760" alt="" loading="lazy" /><span class="tagp"><b>{p.name}</b><small>{p.plain}</small></span></a></li>)}</ol>
+        </li>)}
       </ol>
     </nav>
   </section>

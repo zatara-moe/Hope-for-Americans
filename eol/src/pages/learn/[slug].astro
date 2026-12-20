@@ -1,4 +1,5 @@
 ---
+import Room from '../../components/Room.astro';
 import Base from '../../layouts/Base.astro';
 import Guide from '../../components/Guide.astro';
 import ResourceCard from '../../components/ResourceCard.astro';
@@ -12,7 +13,8 @@ const D = [['simply', 'Simply', l.simply], ['explore', 'Explore', l.explore], ['
 const article = { '@context': 'https://schema.org', '@type': 'LearningResource', name: l.title, description: l.summary, educationalLevel: 'All ages', inLanguage: 'en-US', isAccessibleForFree: true, timeRequired: `PT${l.minutes}M` };
 ---
 <Base title={l.title} description={l.summary} schema={[article]}>
-  <section class="hero">
+  <section class="hero has-room">
+    <Room scene="learn" />
     <div class="wrap prose">
       <p class="crumbs"><a href="/">Home</a> › <a href="/learn/">House of Life</a> › Lesson {idx} of {LESSONS.length}</p>
       <p class="eyebrow">House of Life · About {l.minutes} minutes</p>
