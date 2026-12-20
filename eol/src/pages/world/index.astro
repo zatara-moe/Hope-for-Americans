@@ -25,18 +25,17 @@ const rest = PLACES.slice(1);
   <section class="band" aria-labelledby="map">
     <div class="wrap">
       <h2 id="map">The places</h2>
-      <p class="lede">Each card says plainly what you will find there. Three places are open in this first version; the rest point to something useful today.</p>
+      <p class="lede">Each place says plainly what you will find there. Three are open now; the others point to something useful today.</p>
       <ul class="grid" style="list-style:none;padding:0;margin:0">
         {rest.map((p) => (
-          <li class="card place">
+          <li class="place">
             <div class="thumb"><Painting scene={p.scene} h={420} seed={p.id.length} /></div>
             <div class="body">
-              <span><span class={p.open ? 'tag open' : 'tag'}>{p.open ? 'Open now' : 'Opening later'}</span></span>
-              <h3 class="name">{p.name}</h3>
-              <span class="plain">{p.plain}</span>
+              <small class="pname">{p.name}</small>
+              <h3 class="name">{p.plain}</h3>
               <p>{p.about}</p>
-              <p class="small muted">Guide: {p.guide}</p>
-              {p.open ? <a class="btn" href={p.href}>Visit the {p.name}</a> : <a href={p.fallback!.href}>{p.fallback!.label}</a>}
+              <p class="state">{p.open ? <span class="tag open">Open now</span> : <span class="tag">Opening soon</span>} <span class="muted">Guide: {p.guide}</span></p>
+              {p.open ? <a class="btn" href={p.href}>Visit the {p.name}</a> : <a class="go" href={p.fallback!.href}>For now: {p.fallback!.label}</a>}
             </div>
           </li>
         ))}

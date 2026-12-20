@@ -72,7 +72,7 @@ const L = LESSONS[0];
         <li class="anchor a-w2" data-way aria-hidden="true"></li>
         {PLACES.map((p) => <li><a class={p.open ? 'place-v' : 'place-v later'} href={p.open ? p.href : p.fallback!.href}>
           <img src={`/art/place-${PIC[p.id]}.webp`} width="760" height="760" alt="" loading="lazy" decoding="async" />
-          <b>{p.name}</b><span>{p.plain}. {p.about}</span>{!p.open && <em>Opening later. For now: {p.fallback!.label}</em>}
+          <small class="pname">{p.name}</small><b>{p.plain}</b><span>{p.about}</span>{p.open ? <em class="go">Go in</em> : <em class="go soon"><i>Opening soon.</i> For now: {p.fallback!.label}</em>}
         </a></li>)}
       </ul>
     </div>
