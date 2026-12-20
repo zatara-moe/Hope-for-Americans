@@ -37,7 +37,7 @@ const L = LESSONS[0];
   <section class="doors" id="doors" aria-labelledby="dTitle" data-stop="Wherever you start, I'll light the way a little.">
     <span class="anchor a-doors" data-anchor></span><span class="anchor a-doors2" data-way></span>
     <div class="wrap">
-      <h2 id="dTitle">What brings you here today?</h2>
+      <h2 id="dTitle">What brings you <u class="brush">here today?</u></h2>
       <p class="lede" style="margin-inline:auto">Choose a lantern. You can always come back and choose another.</p>
       <ul class="lamps">
         {PATHS.map((p) => <li><a class="lamp" href={p.href}><span class="lt"><img src="/art/lantern-on.webp" width="240" height="292" alt="" /></span><b>{p.label}</b><small>{p.sub}</small></a></li>)}
@@ -45,10 +45,21 @@ const L = LESSONS[0];
     </div>
   </section>
 
+  <section class="company" aria-labelledby="cTitle">
+    <div class="wrap">
+      <h2 id="cTitle">How the dove <u class="brush">keeps you company</u></h2>
+      <ol class="steps">
+        <li><img src="/art/dove-welcome.webp" width="380" height="331" alt="" loading="lazy" /><b>Come as you are</b><span>Curious, caring for someone, or grieving. There is no wrong reason to be here, and no right order.</span></li>
+        <li><img src="/art/dove-listen.webp" width="360" height="386" alt="" loading="lazy" /><b>Go at your own pace</b><span>Every lesson can be read simply, explored, or read in depth. Stop whenever you need to.</span></li>
+        <li><img src="/art/dove-hang.webp" width="380" height="244" alt="" loading="lazy" /><b>Leave a light</b><span>Keep a star for what you learned, write in a private journal, or light a lantern for someone.</span></li>
+      </ol>
+    </div>
+  </section>
+
   <section class="world" aria-labelledby="wTitle" data-stop="Every place here holds someone's story. Go anywhere.">
     <span class="anchor a-w1" data-way></span>
     <div class="wrap">
-      <h2 id="wTitle">A world between earth and sky</h2>
+      <h2 id="wTitle">A world between <u class="brush">earth and sky</u></h2>
       <p class="lede" style="margin-inline:auto">Everyday life in the valley, the river in the middle, quiet places on the slopes, and the big questions at the top under the first stars. Every place is open. Go wherever you need, in any order.</p>
     </div>
     <div class="hill">
@@ -78,6 +89,21 @@ const L = LESSONS[0];
           <a class="btn" href={`/learn/${L.slug}/`} data-today-link>Read the lesson<span class="sr">: {L.title}</span></a>
           <p class="small muted" style="margin-top:1rem">About four minutes. Read it simply, explore it, or go in depth.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gentle" aria-labelledby="gTitle">
+    <div class="wrap">
+      <h2 id="gTitle"><u class="brush">Gentle</u> by design</h2>
+      <div class="stamp">
+        <ul>
+          <li>Every fact is checked against a named source, and the date it was checked is on the page.</li>
+          <li>Written for every belief, and for none. We never tell you what happens after death.</li>
+          <li>Your journal, stars and lanterns stay on your own device.</li>
+          <li>Help is one tap away at the top of every page, any hour.</li>
+        </ul>
+        <p class="stamp-sign"><a href="/our-sources/">How we check our facts</a></p>
       </div>
     </div>
   </section>
