@@ -1,9 +1,10 @@
-/* The dove's lantern trail on the home page (pattern from davidzatara.com's walk): a soft trail through the page,
-   the dove gliding along it as you scroll, and one short line at each stop. Wide screens only, and never under
+/* The dove who carries a light: as you scroll, the dove glides down the page and, at each stop, says one line of
+   its story and leaves a small lit lantern hanging there. No visible trail: only the lights it leaves behind. Wide screens only, and never under
    reduced motion, Reduce animation, Simplified reading or Quiet dove. Without this script the painted poses stay. */
 (function () {
   var r = document.documentElement, j = document.querySelector('[data-journey]'); if (!j) return;
-  var svg = j.querySelector('.trail'), paths = [].slice.call(svg.querySelectorAll('path')), lit = svg.querySelector('.tr-lit');
+  var svg = j.querySelector('.trail'), paths = [].slice.call(svg.querySelectorAll('path')), lit = svg.querySelector('.tr-lit'), hung = {};
+  var LAMP = '<svg viewBox="0 0 40 50"><path d="M20 0v8" stroke="#C9A25C" stroke-width="1.6"/><rect x="8" y="9" width="24" height="31" rx="11" fill="#FBE6B0" stroke="#C99A4E" stroke-width="1.4"/><path d="M14 10c-3 9-3 19 0 28M26 10c3 9 3 19 0 28" stroke="#D9AE62" fill="none" opacity=".7"/><ellipse cx="20" cy="26" rx="4" ry="6" fill="#FFC765"/></svg>';
   var tv = j.querySelector('[data-traveller]'), tag = tv.querySelector('[data-tag]');
   var stops = [].slice.call(j.querySelectorAll('[data-stop]'));
   var mq = matchMedia('(min-width: 1200px) and (prefers-reduced-motion: no-preference)');
@@ -21,7 +22,11 @@
     paths.forEach(function (e) { e.setAttribute('d', d); });
     total = lit.getTotalLength(); Y = []; X = []; Ls = [];
     for (var k = 0; k <= 800; k++) { var l = total * k / 800, pt = lit.getPointAtLength(l); Ls.push(l); Y.push(pt.y); X.push(pt.x); }
-    lit.style.strokeDasharray = total + ' ' + total;
+    pts.forEach(function (p, n) {
+      if (!p.s || p.s.hasAttribute('data-land')) return;
+      var h = hung[n]; if (!h) { h = hung[n] = document.createElement('span'); h.className = 'hung'; h.setAttribute('aria-hidden', 'true'); h.innerHTML = LAMP; j.appendChild(h); }
+      h.style.left = (p.x + (p.x > jb.width / 2 ? -70 : 70)) + 'px'; h.style.top = (p.y + 26) + 'px';
+    });
     tick();
   }
   function tick() {
@@ -29,9 +34,9 @@
     var ty = scrollY + innerHeight * .55 - (j.getBoundingClientRect().top + scrollY), i = 0;
     while (i < Y.length - 1 && Y[i] < ty) i++;
     var x = X[i], y = Y[i], dir = X[Math.min(i + 6, X.length - 1)] - X[Math.max(i - 6, 0)], near = null;
-    lit.style.strokeDashoffset = total - Ls[i];
     pts.forEach(function (p) { if (p.s && Math.abs(p.y - y) < 160) near = p; });
     stops.forEach(function (s) { s.classList.toggle('is-here', !!near && near.s === s); });
+    pts.forEach(function (p, n) { if (hung[n] && y >= p.y - 40) hung[n].classList.add('on'); });
     tv.classList.toggle('is-landed', !!near && near.s.hasAttribute('data-land') && Math.abs(near.y - y) < 110);
     tv.classList.toggle('flip', dir < -3);
     tv.classList.toggle('tag-left', x > j.clientWidth / 2);

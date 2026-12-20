@@ -17,9 +17,9 @@ const Lantern = `<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2v6" s
 ---
 <Base title="Home (concept)" description={SITE.description} noindex immersive>
 <div class="journey" data-journey>
-  <svg class="trail" aria-hidden="true" focusable="false"><defs><filter id="tr-b"><feGaussianBlur stdDeviation="5" /></filter></defs><path class="tr-glow" d="" /><path class="tr-dots" d="" /><path class="tr-lit" d="" /></svg>
+  <svg class="trail" aria-hidden="true" focusable="false"><path class="tr-lit" d="" /></svg>
   <div class="traveller" aria-hidden="true" data-traveller><p class="tag" data-tag></p><img src="/art/dove-glide.webp" width="632" height="356" alt="" /></div>
-  <section class="sky" aria-labelledby="hTitle" data-stop="I'll come along, wherever you go.">
+  <section class="sky" aria-labelledby="hTitle" data-stop="I carry a small light for anyone who needs one.">
     <span class="anchor a-hero" data-anchor></span><span class="anchor a-hero2" data-way></span>
     <span class="cloud c1" aria-hidden="true"></span><span class="cloud c2" aria-hidden="true"></span><span class="cloud c3" aria-hidden="true"></span><span class="cloud c4" aria-hidden="true"></span>
     {[8, 17, 29, 38, 55, 63, 71, 84, 92].map((x, i) => <span class="mote" aria-hidden="true" style={`left:${x}%;bottom:${10 + (i % 3) * 8}%;animation-delay:${i * 1.6}s`}></span>)}
@@ -41,7 +41,7 @@ const Lantern = `<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2v6" s
     </svg>
   </section>
 
-  <section class="doors" id="doors" aria-labelledby="dTitle" data-stop="Any lantern is a good place to start.">
+  <section class="doors" id="doors" aria-labelledby="dTitle" data-stop="Wherever you start, I'll light the way a little.">
     <span class="anchor a-doors" data-anchor></span><span class="anchor a-doors2" data-way></span>
     <div class="wrap">
       <h2 id="dTitle">What brings you here today?</h2>
@@ -54,7 +54,7 @@ const Lantern = `<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2v6" s
 
   <Scenery kind="meadow" />
 
-  <section class="world" aria-labelledby="wTitle" data-stop="Every place is open. No order needed.">
+  <section class="world" aria-labelledby="wTitle" data-stop="Every place here holds someone's story. Go anywhere.">
     <span class="anchor a-w1" data-way></span>
     <div class="wrap">
       <h2 id="wTitle">A world between earth and sky</h2>
@@ -91,7 +91,7 @@ const Lantern = `<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2v6" s
     </div>
   </section>
 
-  <section class="reading" aria-labelledby="bTitle" data-stop="Here's something small to learn today." data-land>
+  <section class="reading" aria-labelledby="bTitle" data-stop="Learning a little can make the dark less heavy." data-land>
     <div class="wrap">
       <div class="book">
         <div class="left"><span class="anchor a-book" data-anchor></span><img class="pose" src="/art/dove-book.webp" width="480" height="295" alt="A white dove reading an open book beside a softly glowing paper lantern" /></div>
@@ -108,18 +108,27 @@ const Lantern = `<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2v6" s
 
   <Scenery kind="dusk" />
 
-  <section class="night" aria-labelledby="nTitle" data-stop="Rest here whenever you like." data-land>
+  <section class="night" aria-labelledby="nTitle" data-stop="Every light you carry becomes a star." data-land>
     <span class="stars" aria-hidden="true"></span>
     <span class="moon" aria-hidden="true"></span>
+    <span class="sky-lanterns" aria-hidden="true" data-sky></span>
     <div class="wrap">
       <span class="perch"><span class="anchor a-night" data-anchor></span><img class="pose" src="/art/dove-lookup.webp" width="429" height="313" alt="" /></span>
-      <h2 id="nTitle">There is no right way to begin.</h2>
-      <p>You don't need to understand everything today. Every discovery brings a little more light, and your sky is your own.</p>
-      <a class="btn gold" href="/my-journey/">See my constellation</a>
+      <h2 id="nTitle">Light a lantern for someone you carry with you.</h2>
+      <p>In many places, people light a lamp, a candle or a paper lantern to remember someone. You can light one here. Write a name, or just a word, or nothing at all.</p>
+      <form class="ritual" data-ritual hidden>
+        <label for="lnName">A name or a word <span>(optional)</span></label>
+        <div class="ritual-row"><input id="lnName" name="n" maxlength="40" autocomplete="off" /><button class="btn gold" type="submit">Light a lantern</button></div>
+        <p class="ritual-note">Your lanterns stay on this device only. Nothing is sent anywhere. <button type="button" class="linkish" data-ritual-clear hidden>Put out my lanterns</button></p>
+        <p class="sr" role="status" data-ritual-status></p>
+      </form>
+      <noscript><p><a href="/my-journey/">Write about them in your private journal</a></p></noscript>
+      <p class="night-more"><a href="/my-journey/">See my constellation</a></p>
     </div>
   </section>
 </div>
   <script is:inline src="/trail.js"></script>
+  <script is:inline src="/lanterns.js"></script>
   <script is:inline define:vars={{ LS: LESSONS.map((l) => [l.slug, l.title, l.summary]) }}>
     (function(){var d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),x=LS[n%LS.length];
     document.querySelector('[data-today-title]').textContent=x[1];document.querySelector('[data-today-summary]').textContent=x[2];

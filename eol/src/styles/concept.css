@@ -106,6 +106,7 @@ html.immersive[data-theme='night'] .pin span { background: rgba(18,26,46,.75); }
   radial-gradient(1.2px 1.2px at 6% 64%, #FFF6DC, transparent), radial-gradient(1px 1px at 35% 76%, #FFF6DC, transparent), radial-gradient(1.5px 1.5px at 70% 70%, #FFF6DC, transparent),
   radial-gradient(1px 1px at 93% 82%, #FFF6DC, transparent), radial-gradient(1.2px 1.2px at 52% 58%, #FFF6DC, transparent); }
 .night .wrap { position: relative; z-index: 3; display: grid; gap: 1rem; justify-items: center; }
+.night h2 { max-width: 30rem; }
 .night img { width: 14rem; height: auto; position: relative; }
 .night .perch { position: relative; z-index: 3; display: grid; place-items: center; }
 .night .perch::before { content: ''; position: absolute; width: 18rem; height: 9rem; bottom: -2rem; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,214,130,.35), transparent); }
@@ -122,7 +123,7 @@ html.immersive[data-theme='night'] .pin span { background: rgba(18,26,46,.75); }
 @keyframes drift { to { transform: translateX(6vw); } }
 @keyframes rise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-60vh); opacity: 0; } }
 @keyframes glide { 50% { transform: translateY(-10px); } }
-html.simple .cloud, html.simple .mote, html.simple .dove-fly, html.simple .hill, html.simple .scenery, html.simple .trail, html.simple .traveller { display: none; }
+html.simple .hung, html.simple .cloud, html.simple .mote, html.simple .dove-fly, html.simple .hill, html.simple .scenery, html.simple .trail, html.simple .traveller { display: none; }
 
 /* One continuous landscape: the page is the painting. A faint paper grain over everything but the words. */
 .journey { position: relative; isolation: isolate; overflow-x: clip; }
@@ -153,9 +154,8 @@ html[data-theme='night'] .scenery.dusk { background: linear-gradient(var(--paper
 .world { position: relative; } .a-book { left: 50%; top: 55%; } .a-night { left: 50%; top: 50%; }
 .trail, .traveller { display: none; }
 html.travelling .trail { display: block; position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; overflow: visible; }
-.tr-glow { fill: none; stroke: #FFE2A0; stroke-width: 16; opacity: .32; filter: url(#tr-b); }
-.tr-dots { fill: none; stroke: #C9A25C; stroke-width: 2.4; stroke-dasharray: 1 11; stroke-linecap: round; opacity: .45; }
-.tr-lit { fill: none; stroke: #FFD27A; stroke-width: 3; stroke-linecap: round; opacity: .85; filter: drop-shadow(0 0 6px rgba(255,200,100,.9)); }
+.tr-lit { fill: none; stroke: none; }
+html.travelling .trail { visibility: hidden; }
 html.travelling .traveller { display: block; position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; transition: transform .25s linear; will-change: transform; }
 .traveller img { display: block; width: 150px; height: auto; margin: -50px 0 0 -75px; transition: transform .5s ease, opacity .5s ease; filter: drop-shadow(0 8px 10px rgba(32,48,82,.16)); }
 .traveller.flip img { transform: scaleX(-1); }
@@ -167,3 +167,34 @@ html.travelling .traveller { display: block; position: absolute; left: 0; top: 0
 .traveller.is-landed .tag { bottom: 120px; }
 html.travelling .dove-fly { display: none; }
 html.immersive .foot { background: #151946; }
+
+/* Lanterns the dove leaves behind at each stop */
+.hung { position: absolute; z-index: 2; width: 32px; margin-left: -16px; pointer-events: none; opacity: 0; translate: 0 -14px; transition: opacity 1.2s ease, translate 1.2s ease; transform-origin: 50% 0; }
+.hung svg { display: block; width: 100%; height: auto; position: relative; }
+.hung::before { content: ''; position: absolute; left: 50%; top: 60%; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,210,120,.55), transparent); }
+.hung.on { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: no-preference) { html:not(.calm) .hung.on { animation: sway 6s ease-in-out infinite; } }
+@keyframes sway { 0%, 100% { rotate: -3deg; } 50% { rotate: 3deg; } }
+html.dove-quiet .hung { display: none; }
+
+/* Light a lantern for someone */
+.ritual { width: min(100%, 34rem); display: grid; gap: .5rem; text-align: left; margin-top: .5rem; }
+.ritual label { font-weight: 700; color: #EEE8DA; }
+.ritual label span { font-weight: 400; color: #D3CCBC; }
+.ritual-row { display: flex; flex-wrap: wrap; gap: .6rem; }
+.ritual input { flex: 1 1 14rem; min-height: 48px; padding: .5rem .9rem; border-radius: 999px; border: 1.5px solid rgba(238,232,218,.55); background: rgba(14,18,48,.55); color: #FFF8E8; font: inherit; }
+.ritual input:focus-visible { outline: 3px solid #FFD27A; outline-offset: 2px; }
+.ritual-note { font-size: .92rem; color: #D3CCBC !important; margin: 0; }
+.linkish { background: none; border: 0; padding: 0; font: inherit; color: #F2D9A0; text-decoration: underline; cursor: pointer; min-height: 24px; }
+.night-more a { color: #F2D9A0; font-weight: 700; }
+.sky-lanterns { position: absolute; inset: 0 0 30% 0; z-index: 2; pointer-events: none; }
+.sky-lantern { position: absolute; display: grid; justify-items: center; gap: .2rem; translate: -50% 0; }
+.sky-lantern i { width: 14px; height: 18px; border-radius: 6px; background: radial-gradient(circle at 50% 60%, #FFE1A0, #F4B95A); box-shadow: 0 0 14px 5px rgba(255,200,110,.55), 0 0 40px 14px rgba(255,200,110,.2); }
+.sky-lantern b { font: 500 .85rem/1.2 var(--d); color: #F7EBCF; max-width: 9rem; text-align: center; text-shadow: 0 1px 6px rgba(10,14,40,.9); }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.calm) .sky-lantern.rise { animation: up 4.5s cubic-bezier(.2,.7,.3,1) both; }
+  html:not(.calm) .sky-lantern i { animation: flick 3.5s ease-in-out infinite; }
+}
+@keyframes up { from { transform: translateY(55vh); opacity: 0; } 15% { opacity: 1; } to { transform: none; opacity: 1; } }
+@keyframes flick { 50% { opacity: .82; } }
+@media (max-width: 759px) { .sky-lantern b { display: none; } .sky-lanterns { inset: 0 0 55% 0; } }
