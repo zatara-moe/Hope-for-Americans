@@ -55,7 +55,7 @@ const L = LESSONS[0];
     <div class="hill">
       <img src="/art/map-hillside.webp" width="1536" height="1024" alt="" />
       <span class="anchor a-world" data-anchor style={`left:${POS.observatory[0] - 8}%;top:${POS.observatory[1] + 8}%`}></span>
-      {PLACES.map((p) => <a class={p.open ? 'pin' : 'pin later'} href={p.open ? p.href : p.fallback!.href} style={`left:${POS[p.id][0]}%;top:${POS[p.id][1]}%`} aria-label={`${p.name}: ${p.plain}${p.open ? '' : ' (opening later)'}`}><i></i><span>{p.name}</span></a>)}
+      {PLACES.map((p) => <a class="pin" href={p.href} style={`left:${POS[p.id][0]}%;top:${POS[p.id][1]}%`} aria-label={`${p.name}: ${p.plain}`}><i></i><span>{p.name}</span></a>)}
     </div>
     <div class="wrap world-go">
       <span class="anchor a-w2" data-way aria-hidden="true"></span>

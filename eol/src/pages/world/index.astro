@@ -14,7 +14,8 @@ const rest = PLACES.slice(1);
         <div>
           <p class="eyebrow">{garden.name} · {garden.plain}</p>
           <h1>A world between earth and sky</h1>
-          <p class="lede">The path begins in a garden you know and rises toward the stars, from what we understand toward what remains a mystery. Go wherever you need. No place is a stage of dying or a level to finish.</p>
+          <p class="lede">Eight places, from the garden to the stars. Go wherever you need; none is a level to finish.</p>
+          <p class="hero-act"><a class="btn" href="#map">See the places</a></p>
           <Guide name={garden.guide} note={garden.guideNote}>Not sure where to go? <a href="/#doors">Tell us what brings you here</a>.</Guide>
           <p style="margin-top:1rem">Prefer a plain list? <a href="/resources/">Skip the world and go straight to help</a>.</p>
         </div>
@@ -25,7 +26,7 @@ const rest = PLACES.slice(1);
   <section class="band" aria-labelledby="map">
     <div class="wrap">
       <h2 id="map">The places</h2>
-      <p class="lede">Each place says plainly what you will find there. Three are open now; the others point to something useful today.</p>
+      <p class="lede">Each place says plainly what you will find there, and every one opens.</p>
       <ul class="grid" style="list-style:none;padding:0;margin:0">
         {rest.map((p) => (
           <li class="place">
@@ -34,8 +35,7 @@ const rest = PLACES.slice(1);
               <small class="pname">{p.name}</small>
               <h3 class="name">{p.plain}</h3>
               <p>{p.about}</p>
-              <p class="state">{p.open ? <span class="tag open">Open now</span> : <span class="tag">Opening soon</span>} <span class="muted">Guide: {p.guide}</span></p>
-              {p.open ? <a class="btn" href={p.href}>Visit the {p.name}</a> : <a class="go" href={p.fallback!.href}>For now: {p.fallback!.label}</a>}
+              <a class="btn" href={p.href}>{p.cta}</a>
             </div>
           </li>
         ))}

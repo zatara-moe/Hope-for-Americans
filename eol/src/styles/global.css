@@ -489,3 +489,17 @@ h1, h2, h3, h4, .lede, .eyebrow, .pname, .lamp b, .lamp small, .place-v b, .plac
 p, li, dd, small, .res .by, .facts, .note, .verified { text-wrap: pretty; }
 .btn { text-align: center; }
 @media (max-width: 599px) { .res .acts { display: grid; grid-template-columns: minmax(0,1fr); } .res .acts .btn { width: 100%; } .sky .btn, .world-go .btn, .book .btn { min-width: 15rem; } }
+
+/* One action first: the hero's single primary pill, right under the one-line answer. */
+.hero-act { margin: 1.1rem 0 .6rem; }
+.hero .lede + .small.muted, .hero-act + .small.muted { margin-top: .4rem; }
+@media (max-width: 599px) { .hero-act .btn { min-width: 15rem; } }
+
+/* Asked once, on the first visit: Simplified reading. Script shows it; without script it never appears. */
+main:focus { outline: none; }
+.offer { max-width: 40rem; margin: 1rem auto 0; padding: 0 1.25rem; text-align: center; }
+.offer p { margin: 0; text-wrap: balance; color: var(--ink-2); }
+.offer .offer-acts { display: flex; justify-content: center; gap: .6rem; margin-top: .7rem; }
+.offer .btn { min-width: 12rem; }
+@media (max-width: 599px) { .offer { margin-top: .6rem; } .offer p { font-size: .95rem; } .offer .offer-acts { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; } .offer .btn { width: 100%; min-width: 0; padding-inline: .6rem; } }
+.hero .small { text-wrap: balance; }

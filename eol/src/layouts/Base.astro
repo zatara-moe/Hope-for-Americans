@@ -86,7 +86,11 @@ const graph = [
       </div>
     </div>
   </header>
-  <main id="main"><slot /></main>
+  <aside class="offer" data-offer hidden aria-label="Reading comfort">
+    <p>Prefer plainer pages? You can change this any time in Comfort.</p>
+    <p class="offer-acts"><button class="btn" type="button" data-offer-on>Simplified reading</button><button class="btn ghost" type="button" data-offer-off>No thanks</button></p>
+  </aside>
+  <main id="main" tabindex="-1"><slot /></main>
   {!immersive && <nav class="turn" aria-label="Where to go next"><div class="wrap">
     <p class="eyebrow">Turn the page</p>
     <ul>
@@ -125,6 +129,11 @@ const graph = [
     $('[data-simple]').forEach(function(x){x.addEventListener('click',function(){r.classList.toggle('simple',x.dataset.simple==='1');st('hfa-simple',x.dataset.simple);sync()})});
     $('[data-calm]').forEach(function(x){x.addEventListener('click',function(){r.classList.toggle('calm',x.dataset.calm==='1');st('hfa-calm',x.dataset.calm);sync()})});
     $('[data-dove]').forEach(function(x){x.addEventListener('click',function(){r.classList.toggle('dove-quiet',x.dataset.dove==='1');st('hfa-quiet',x.dataset.dove);sync()})});
+    var of=document.querySelector('[data-offer]'),gk=function(k){try{return localStorage.getItem(k)}catch(e){return '1'}};
+    if(of&&!gk('hfa-offer')&&!gk('hfa-simple')){of.hidden=false;
+      var done=function(on){if(on){r.classList.add('simple');st('hfa-simple','1');sync()}st('hfa-offer','1');of.hidden=true;document.getElementById('main').focus({preventScroll:true})};
+      of.querySelector('[data-offer-on]').addEventListener('click',function(){done(true)});
+      of.querySelector('[data-offer-off]').addEventListener('click',function(){done(false)});}
     sync();})();
   </script>
 </body>
