@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import Painting from '../components/Painting.astro';
+import { SITE, PATHS } from '../data/site';
+import { LESSONS } from '../data/lessons';
+import { PLACES } from '../data/places';
+const open = PLACES.filter((p) => p.open && p.id !== 'welcome-garden');
+const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
+  { '@type': 'Question', name: 'What is Hope for Americans?', acceptedAnswer: { '@type': 'Answer', text: SITE.description } },
+  { '@type': 'Question', name: 'What should I do first when someone dies?', acceptedAnswer: { '@type': 'Answer', text: 'If the death was unexpected, call 911. If the person was in hospice, call the hospice team. There is usually no need to rush; see hopeforamericans.net/help-now/ for the first steps in order.' } },
+] };
+---
+<Base title="Home" description={SITE.description} schema={[faq]}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Free for everyone · All ages · All beliefs</p>
+        <h1>Understanding death. Appreciating life.</h1>
+        <p class="lede">Explore life's biggest questions, prepare for the future, care for the people you love, and find practical help when you need it.</p>
+        <div class="row">
+          <a class="btn" href="/resources/">Find help and resources</a>
+          <a class="btn ghost" href="/world/">Explore the world of Hope</a>
+        </div>
+        <p class="promise">No ads. No accounts. Nothing to sign up for.</p>
+      </div>
+      <div>
+        <Painting scene="world" alt="A watercolor landscape at dusk: a path climbs from a flowering garden past a river, a village and a small house with lit windows, toward a hilltop observatory under the first stars." />
+        <p class="art-note">Placeholder painting for review. Commissioned watercolors will replace it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="why">
+    <div class="wrap">
+      <h2 id="why">What brings you here today?</h2>
+      <p class="lede">Choose what fits. You can come back and choose something else any time.</p>
+      <div class="grid">
+        {PATHS.map((p) => <a class="card door" href={p.href}><b>{p.label}</b><span>{p.sub}</span></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ways">
+    <div class="wrap">
+      <h2 id="ways">Two ways to use Hope for Americans</h2>
+      <p class="lede">Both use the same lessons and the same checked resources. Pick whichever feels right.</p>
+      <div class="two-doors">
+        <a class="big-door" href="/world/"><b>Wander the illustrated world</b><span>Gardens, a village, a river crossing and an observatory under the stars. Each place holds lessons, a guide and resources about one part of life and death.</span></a>
+        <a class="big-door dark" href="/resources/"><b>Go straight to practical help</b><span>A plain, searchable directory of free national services, and step-by-step guidance for caregivers and after a death.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="today">
+    <div class="wrap grid-2" style="align-items:center">
+      <div>
+        <p class="eyebrow">A little discovery for today</p>
+        <h2 id="today" data-today-title>{LESSONS[0].title}</h2>
+        <p data-today-summary>{LESSONS[0].summary}</p>
+        <a class="btn" href={`/learn/${LESSONS[0].slug}/`} data-today-link>Read the lesson<span class="sr">: {LESSONS[0].title}</span></a>
+        <p class="small muted" style="margin-top:1rem">About {LESSONS[0].minutes} minutes. Written three ways: simply, to explore, and in depth.</p>
+      </div>
+      <Painting scene="house" seed={5} h={560} />
+    </div>
+  </section>
+
+  <section aria-labelledby="places">
+    <div class="wrap">
+      <h2 id="places">Places you can visit now</h2>
+      <div class="grid-2">
+        {open.map((p) => (
+          <a class="card place" href={p.href} style="text-decoration:none;color:inherit">
+            <div class="thumb"><Painting scene={p.scene} h={420} seed={p.name.length} /></div>
+            <div class="body"><span class="plain">{p.plain}</span><p class="name">{p.name}</p><p>{p.about}</p></div>
+          </a>
+        ))}
+      </div>
+      <p style="margin-top:1.25rem"><a href="/world/">See all eight places in the world</a></p>
+    </div>
+  </section>
+
+  <section class="band-night" aria-labelledby="begin">
+    <div class="wrap prose">
+      <h2 id="begin">There is no right way to begin.</h2>
+      <p>You don't need to understand everything today. Explore the questions that matter to you, find help that fits, and return whenever you feel ready.</p>
+      <p>If you like, keep a private journal and watch a small constellation of what you've explored grow. It stays on your device, and there is no finish line.</p>
+      <a class="btn gold" href="/my-journey/">Open My journey</a>
+    </div>
+  </section>
+  <script is:inline define:vars={{ L: LESSONS.map((l) => [l.slug, l.title, l.summary]) }}>
+    (function(){var d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),x=L[n%L.length];
+    document.querySelector('[data-today-title]').textContent=x[1];document.querySelector('[data-today-summary]').textContent=x[2];
+    var a=document.querySelector('[data-today-link]');a.href='/learn/'+x[0]+'/';a.querySelector('.sr').textContent=': '+x[1];})();
+  </script>
+</Base>

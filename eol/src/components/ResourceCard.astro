@@ -1,0 +1,27 @@
+---
+/* One resource, the same everywhere it appears (lesson, caregiver path, directory). Reads one record from resources.ts. */
+import { byId, NEEDS, type Resource } from '../data/resources';
+interface Props { id?: string; r?: Resource; level?: 2 | 3 }
+const r = Astro.props.r ?? byId(Astro.props.id!);
+const H = Astro.props.level === 2 ? 'h2' : 'h3';
+const needs = r.needs.map((n) => NEEDS.find((x) => x.id === n)?.label).filter(Boolean).join(', ');
+const nice = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+---
+<article class="card res" data-res={r.id} data-needs={r.needs.join(' ')} data-text={`${r.name} ${r.by} ${r.summary} ${needs}`.toLowerCase()}>
+  <H>{r.name}</H>
+  <p class="by">{r.by}</p>
+  <ul class="facts" aria-label="At a glance"><li>{r.cost}</li><li>{r.coverage}</li><li>{r.kind} resource</li></ul>
+  <p>{r.summary}</p>
+  {(r.phone || r.hours || r.eligibility || r.languages) && <dl>
+    {r.phone && <><dt>Phone</dt><dd><a href={`tel:${r.phone.replace(/[^0-9]/g, '')}`}>{r.phone}</a></dd></>}
+    {r.hours && <><dt>Hours</dt><dd>{r.hours}</dd></>}
+    {r.eligibility && <><dt>For</dt><dd>{r.eligibility}</dd></>}
+    {r.languages && <><dt>Languages</dt><dd>{r.languages}</dd></>}
+  </dl>}
+  {r.note && <p class="note">{r.note}</p>}
+  <div class="acts">
+    <a class="btn" href={r.url} rel="noopener">Visit {r.name}<span class="sr"> (opens the {r.by} website)</span></a>
+    <button class="btn ghost copy" type="button" data-copy={`${r.name} (${r.by}): ${r.url}${r.phone ? ' · ' + r.phone : ''}`} hidden>Copy details</button>
+  </div>
+  <p class="verified">Link checked {nice(r.verified)}. <a href={`mailto:hello@hopeforamericans.net?subject=${encodeURIComponent('Correction: ' + r.name)}`}>Report a problem</a></p>
+</article>

@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import ResourceCard from '../../components/ResourceCard.astro';
+import CopyScript from '../../components/CopyScript.astro';
+import { RESOURCES, NEEDS } from '../../data/resources';
+import { SITE } from '../../data/site';
+const list = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Library of Hope', itemListElement: RESOURCES.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.name, url: r.url })) };
+---
+<Base title="Library of Hope: free end-of-life resources" description="A checked directory of free national services for caregivers, serious illness and hospice, advance directives, grief support and the practical steps after a death." schema={[list]}>
+  <section class="hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="/">Home</a> › Find help</p>
+      <h1>The Library of Hope</h1>
+      <p class="lede">Free knowledge, guidance and real-world help. Every service here is free or free to use, covers the whole country, and was checked by hand.</p>
+      <div class="filters" data-filters hidden>
+        <label for="q" style="font-weight:700">Search</label>
+        <input class="search" id="q" type="search" placeholder="For example: respite, hospice, death certificate" autocomplete="off" />
+        <fieldset>
+          <legend>What would you like help with?</legend>
+          <div class="row" style="gap:.4rem">
+            <button class="chip" type="button" data-need="" aria-pressed="true">Everything</button>
+            {NEEDS.map((n) => <button class="chip" type="button" data-need={n.id} aria-pressed="false">{n.label}</button>)}
+          </div>
+        </fieldset>
+        <p class="count" role="status" aria-live="polite" data-count></p>
+      </div>
+      <p class="small muted">All {RESOURCES.length} resources were last checked on {new Date(SITE.checked + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}. Listing a service is not an endorsement. <a href="/our-sources/">How we choose and check resources</a>.</p>
+    </div>
+  </section>
+  <section class="band" aria-label="Resources" style="padding-top:2rem">
+    <div class="wrap">
+      <div class="grid-2" data-list>{RESOURCES.map((r) => <ResourceCard r={r} level={2} />)}</div>
+      <p data-empty hidden>Nothing matches yet. Try a shorter word, or <button class="chip" type="button" data-reset>show everything</button>.</p>
+    </div>
+  </section>
+  <section aria-labelledby="missing">
+    <div class="wrap prose">
+      <h2 id="missing">Coming next</h2>
+      <p>State-by-state help (Medicaid programs, state advance directive rules, local grief groups) and saved resource cards. Know a free service that belongs here? <a href={`mailto:${SITE.corrections}?subject=Suggest%20a%20resource`}>Suggest it</a>.</p>
+    </div>
+  </section>
+  <CopyScript />
+  <script is:inline>
+    (function(){var f=document.querySelector('[data-filters]');f.hidden=false;var q=document.getElementById('q'),cs=f.querySelectorAll('[data-need]'),cards=document.querySelectorAll('[data-res]'),
+      cnt=document.querySelector('[data-count]'),empty=document.querySelector('[data-empty]'),need='';
+      var u=new URLSearchParams(location.search);need=u.get('need')||'';q.value=u.get('q')||'';
+      function run(){var t=q.value.trim().toLowerCase(),n=0;cards.forEach(function(c){var ok=(!need||c.dataset.needs.split(' ').indexOf(need)>-1)&&(!t||c.dataset.text.indexOf(t)>-1);c.hidden=!ok;if(ok)n++});
+        cs.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.need===need))});
+        cnt.textContent=n===cards.length?'Showing all '+n+' resources':'Showing '+n+' of '+cards.length+' resources';empty.hidden=n>0;
+        var p=new URLSearchParams();if(need)p.set('need',need);if(t)p.set('q',t);try{history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:''))}catch(e){}}
+      cs.forEach(function(b){b.addEventListener('click',function(){need=b.dataset.need;run()})});q.addEventListener('input',run);
+      document.querySelector('[data-reset]').addEventListener('click',function(){need='';q.value='';run();q.focus()});run();})();
+  </script>
+</Base>

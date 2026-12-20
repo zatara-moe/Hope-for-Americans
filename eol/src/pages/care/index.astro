@@ -1,0 +1,93 @@
+---
+import Base from '../../layouts/Base.astro';
+import Painting from '../../components/Painting.astro';
+import Guide from '../../components/Guide.astro';
+import ResourceCard from '../../components/ResourceCard.astro';
+import CopyScript from '../../components/CopyScript.astro';
+const NEEDS = ['Bathing, dressing or moving around', 'Meals and groceries', 'Medicines and appointments', 'Rides', 'Bills, money and paperwork', 'Safety at home', 'Company and conversation', 'Time off for me'];
+const how = { '@context': 'https://schema.org', '@type': 'HowTo', name: 'A path for family caregivers', step: ['Take stock of what is needed', 'Find local services', 'Plan for breaks', 'Check benefits', 'Learn the skills', 'Talk about wishes', 'When illness becomes serious', 'Look after yourself'].map((n, i) => ({ '@type': 'HowToStep', position: i + 1, name: n })) };
+---
+<Base title="The Village: a path for caregivers" description="A step-by-step path for family caregivers: what help you need, free local services through the Eldercare Locator, respite, Veteran caregiver support, hospice, and looking after yourself." schema={[how]}>
+  <section class="hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="/">Home</a> › <a href="/world/">Explore</a> › The Village</p>
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">The Village · Caregiving and community help</p>
+          <h1>You don't have to care for someone alone</h1>
+          <p class="lede">Nearly one in four American adults, about 63 million people, cares for a family member or friend. This path walks through the help that exists, one step at a time. Start anywhere.</p>
+          <Guide name="The Companion" note="care, compassion and comfort" />
+        </div>
+        <Painting scene="village" seed={3} alt="A watercolor village of cottages with warm lit windows among green trees, under a soft morning sky." />
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="path">
+    <div class="wrap">
+      <h2 id="path">The caregiver path</h2>
+      <p class="lede">Eight steps. Each one names a free national service you can use today.</p>
+      <ol class="steps">
+        <li class="step card" id="stock">
+          <h3>Take stock of what's needed</h3>
+          <p>Before calling anyone, it helps to know what you are asking for. Tick what the person you care for needs help with. You can print this list for a call or an appointment.</p>
+          <fieldset style="border:0;padding:0;margin:0"><legend class="sr">Help needed</legend>
+            <ul class="checklist">{NEEDS.map((n, i) => <li><label><input type="checkbox" id={`need-${i}`} data-need={i} />{n}</label></li>)}</ul>
+          </fieldset>
+          <p class="small muted">Ticks stay in this browser only. <button class="chip no-print" type="button" data-print hidden>Print this page</button></p>
+        </li>
+        <li class="step card" id="local">
+          <h3>Find local services</h3>
+          <p>Your local Area Agency on Aging is the front door to meals, rides, in-home help, adult day programs and benefits counseling. The Eldercare Locator connects you to yours by phone or online.</p>
+          <ResourceCard id="eldercare-locator" level={3} />
+        </li>
+        <li class="step card" id="breaks">
+          <h3>Plan for breaks before you need them</h3>
+          <p>Respite care gives you a few hours, a day or a weekend off while someone else provides care. Caregivers who take breaks are able to keep caring longer.</p>
+          <ResourceCard id="respite-locator" />
+        </li>
+        <li class="step card" id="benefits">
+          <h3>Check what support you may qualify for</h3>
+          <p>Ask the Eldercare Locator about benefits counseling in your area. If the person you care for served in the military, the VA has its own caregiver support, training and a national line.</p>
+          <ResourceCard id="va-caregiver" />
+        </li>
+        <li class="step card" id="skills">
+          <h3>Learn the skills</h3>
+          <p>Moving someone safely, managing medicines, understanding dementia, hiring help: plain guides exist for all of it.</p>
+          <ResourceCard id="fca" />
+        </li>
+        <li class="step card" id="wishes">
+          <h3>Talk about wishes while you can</h3>
+          <p>Ask what matters most to them, and who they want to speak for them if they cannot. It is easier while things are calm.</p>
+          <p><a class="btn ghost" href="/learn/who-would-speak-for-you/">Try: Who would speak for you?</a></p>
+          <ResourceCard id="conversation-project" />
+        </li>
+        <li class="step card" id="serious">
+          <h3>When illness becomes serious</h3>
+          <p>Hospice brings a team to focus on comfort, usually at home. Under Medicare, hospice care itself costs $0 for people who qualify. Read what to expect in the body near the end of life, so changes are less frightening.</p>
+          <p><a href="/learn/what-happens-near-the-end/">Lesson: What happens in the body near the end of life?</a></p>
+          <ResourceCard id="medicare-hospice" />
+        </li>
+        <li class="step card" id="you">
+          <h3>Look after yourself</h3>
+          <p>Exhaustion, sadness, resentment and guilt are all common in caregivers, and none of them mean you are doing it wrong. Grief can start before a death. If it ever feels like too much, you can call or text 988 at any hour.</p>
+          <ResourceCard id="988" />
+        </li>
+      </ol>
+    </div>
+  </section>
+  <section aria-labelledby="more">
+    <div class="wrap prose">
+      <h2 id="more">More help</h2>
+      <p>See every checked service in the <a href="/resources/?need=caregiver">Library of Hope</a>. State-by-state resources come next.</p>
+      <p class="small muted">The 63 million figure is from AARP and the National Alliance for Caregiving, <a href="https://www.aarp.org/press/releases/2025-07-24-new-report-reveals-crisis-point-for-americas-63-million-family-caregivers">Caregiving in the U.S. 2025</a>. <a href="/our-sources/">Our sources</a>.</p>
+    </div>
+  </section>
+  <CopyScript />
+  <script is:inline>
+    (function(){var k='hfa-care-needs',v;try{v=JSON.parse(localStorage.getItem(k)||'[]')}catch(e){v=[]}
+      document.querySelectorAll('[data-need]').forEach(function(c){c.checked=v.indexOf(+c.dataset.need)>-1;c.addEventListener('change',function(){
+        var a=[];document.querySelectorAll('[data-need]').forEach(function(x){if(x.checked)a.push(+x.dataset.need)});try{localStorage.setItem(k,JSON.stringify(a))}catch(e){}})});
+      var p=document.querySelector('[data-print]');if(p){p.hidden=false;p.addEventListener('click',function(){try{window.print()}catch(e){}})}})();
+  </script>
+</Base>

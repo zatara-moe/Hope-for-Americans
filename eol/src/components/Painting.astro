@@ -1,0 +1,177 @@
+---
+/* Placeholder watercolor paintings, drawn as SVG so the slice ships with no stock art and no licensing questions.
+   Each scene layers soft washes through a watercolor filter (turbulence + displacement) on a paper grain.
+   Swap for commissioned paintings later: keep the `scene` names and the alt text; only this file changes.
+   Decorative by default (alt=""); pass `alt` when the painting carries meaning. */
+interface Props { scene: 'world' | 'garden' | 'house' | 'workshop' | 'village' | 'sanctuary' | 'river' | 'memory' | 'sky'; alt?: string; h?: number; seed?: number }
+const { scene, alt = '', h = 750, seed = 3 } = Astro.props;
+const W = 1200, H = h;
+const uid = `${scene}-${seed}-${Math.round(H)}`;
+
+// deterministic randomness so every build paints the same picture
+function rng(a: number) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const R = rng(seed * 997 + scene.length * 31);
+
+/** A soft ridge line across the width, closed to the bottom. */
+function hill(y: number, amp: number, k: number, ph: number) {
+  const pts: string[] = [];
+  for (let x = -20; x <= W + 20; x += 40) {
+    const yy = y + Math.sin(x / (170 * k) + ph) * amp + Math.sin(x / (63 * k) + ph * 2.3) * amp * 0.28;
+    pts.push(`${x},${yy.toFixed(1)}`);
+  }
+  return `M-20,${H + 20} L${pts.join(' L')} L${W + 20},${H + 20} Z`;
+}
+
+type Pal = { sky: [string, string, string]; far: string; mid: string; near: string; ground: string; sun: string; water: string; night: boolean };
+const PAL: Record<string, Pal> = {
+  dawn:  { sky: ['#C9D6EA', '#EADFD8', '#F6E3C2'], far: '#B7B3CF', mid: '#9DB08F', near: '#7F9A6E', ground: '#C9B98C', sun: '#FBE3A6', water: '#8FB2C9', night: false },
+  dusk:  { sky: ['#43507E', '#B69AB4', '#F2C99A'], far: '#7C7AA2', mid: '#6F8A72', near: '#55705A', ground: '#A99A73', sun: '#F7D08A', water: '#7C97BD', night: false },
+  night: { sky: ['#141C38', '#2C3A6A', '#6B6E9C'], far: '#3B4673', mid: '#2F4A4E', near: '#253B3E', ground: '#4A5560', sun: '#F3E7C6', water: '#3D5585', night: true },
+  world: { sky: ['#1B2547', '#5D6597', '#F3CF96'], far: '#8E8DB3', mid: '#8AA182', near: '#6E8C61', ground: '#C5B183', sun: '#FBE1A0', water: '#8DAFCB', night: true },
+};
+const pick: Record<string, keyof typeof PAL> = { world: 'world', garden: 'dawn', house: 'dawn', workshop: 'dawn', village: 'dawn', sanctuary: 'dusk', river: 'dusk', memory: 'dusk', sky: 'night' };
+const P = PAL[pick[scene]];
+
+const horizon = H * 0.56;
+const stars = P.night || scene === 'sanctuary' || scene === 'river'
+  ? Array.from({ length: scene === 'sky' ? 70 : scene === 'world' ? 55 : 18 }, () => ({ x: R() * W, y: R() * horizon * (scene === 'sky' ? 0.8 : 0.5), r: 0.8 + R() * 2.1, tw: R() > 0.7 }))
+  : [];
+
+// Trees: clusters of soft blobs
+const trees = Array.from({ length: scene === 'village' || scene === 'garden' ? 7 : 5 }, (_, i) => {
+  const side = i % 2 ? 1 : -1;
+  const x = W / 2 + side * (180 + R() * 380) + (R() - 0.5) * 80;
+  const y = horizon + 70 + R() * 60;
+  const s = 0.7 + R() * 0.6;
+  return { x, y, s, tint: R() > 0.5 ? P.mid : P.near };
+});
+
+const flowers = scene === 'garden' || scene === 'memory' || scene === 'world'
+  ? Array.from({ length: 90 }, () => ({ x: R() * W, y: H * 0.78 + R() * H * 0.22, r: 3 + R() * 5, c: ['#E8A3A0', '#F1D27E', '#C8B6E2', '#F4F0E6', '#E9B67A'][Math.floor(R() * 5)] }))
+  : [];
+
+// Buildings per scene: [x, y, w, h, kind]
+type B = { x: number; y: number; w: number; h: number; kind: 'house' | 'dome' | 'shed' | 'quiet' };
+const B_BY: Record<string, B[]> = {
+  world: [
+    { x: 250, y: horizon + 95, w: 90, h: 70, kind: 'house' }, { x: 470, y: horizon + 60, w: 70, h: 52, kind: 'shed' },
+    { x: 680, y: horizon + 70, w: 64, h: 50, kind: 'house' }, { x: 760, y: horizon + 82, w: 54, h: 42, kind: 'house' },
+    { x: 905, y: horizon + 30, w: 64, h: 44, kind: 'quiet' }, { x: 1040, y: horizon - 10, w: 70, h: 46, kind: 'dome' },
+  ],
+  house: [{ x: 520, y: horizon + 130, w: 220, h: 160, kind: 'house' }],
+  workshop: [{ x: 500, y: horizon + 130, w: 240, h: 140, kind: 'shed' }],
+  village: [
+    { x: 330, y: horizon + 120, w: 130, h: 100, kind: 'house' }, { x: 520, y: horizon + 95, w: 150, h: 120, kind: 'house' },
+    { x: 730, y: horizon + 115, w: 120, h: 95, kind: 'house' }, { x: 880, y: horizon + 140, w: 100, h: 80, kind: 'shed' },
+  ],
+  sanctuary: [{ x: 520, y: horizon + 120, w: 200, h: 140, kind: 'quiet' }],
+  sky: [{ x: 560, y: horizon + 40, w: 160, h: 110, kind: 'dome' }],
+  garden: [], river: [], memory: [],
+};
+const blds = B_BY[scene];
+
+const lanterns = scene === 'river'
+  ? Array.from({ length: 9 }, (_, i) => ({ x: 360 + i * 70 + (R() - 0.5) * 30, y: H * 0.74 + Math.sin(i) * 26 + R() * 20 }))
+  : scene === 'garden' || scene === 'world' || scene === 'memory'
+    ? [{ x: W * 0.5, y: H * 0.7 }, { x: W * 0.34, y: H * 0.8 }, { x: W * 0.66, y: H * 0.79 }]
+    : [];
+
+const hasRiver = scene === 'river' || scene === 'world';
+const river = `M${W * 0.08},${H + 10} C${W * 0.28},${H * 0.86} ${W * 0.18},${H * 0.74} ${W * 0.36},${horizon + 34} C${W * 0.48},${horizon + 14} ${W * 0.56},${horizon + 22} ${W * 0.62},${horizon + 8} L${W * 0.66},${horizon + 10} C${W * 0.58},${horizon + 40} ${W * 0.52},${horizon + 46} ${W * 0.46},${horizon + 70} C${W * 0.34},${H * 0.8} ${W * 0.46},${H * 0.9} ${W * 0.42},${H + 10} Z`;
+const path = `M${W * 0.58},${H + 10} C${W * 0.62},${H * 0.86} ${W * 0.5},${H * 0.8} ${W * 0.55},${horizon + 90} C${W * 0.6},${horizon + 60} ${W * 0.78},${horizon + 40} ${W * 0.86},${horizon + 5} L${W * 0.875},${horizon + 8} C${W * 0.8},${horizon + 50} ${W * 0.66},${horizon + 76} ${W * 0.62},${horizon + 100} C${W * 0.58},${H * 0.82} ${W * 0.72},${H * 0.88} ${W * 0.7},${H + 10} Z`;
+const sunY = scene === 'sky' ? H * 0.16 : horizon - 30;
+const sunX = scene === 'sky' ? W * 0.8 : scene === 'world' ? W * 0.62 : W * 0.7;
+---
+<div class="painting" role={alt ? 'img' : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : 'true'}>
+<svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" focusable="false" aria-hidden="true">
+  <defs>
+    <linearGradient id={`sky-${uid}`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color={P.sky[0]} /><stop offset=".55" stop-color={P.sky[1]} /><stop offset="1" stop-color={P.sky[2]} />
+    </linearGradient>
+    <radialGradient id={`sun-${uid}`}><stop offset="0" stop-color={P.sun} stop-opacity="1" /><stop offset=".35" stop-color={P.sun} stop-opacity=".55" /><stop offset="1" stop-color={P.sun} stop-opacity="0" /></radialGradient>
+    <radialGradient id={`lan-${uid}`}><stop offset="0" stop-color="#FFE7A8" stop-opacity=".95" /><stop offset="1" stop-color="#FFC765" stop-opacity="0" /></radialGradient>
+    <filter id={`wc-${uid}`} x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="3" seed={seed} result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G" result="d" />
+      <feGaussianBlur in="d" stdDeviation="1.1" />
+    </filter>
+    <filter id={`soft-${uid}`}><feGaussianBlur stdDeviation="6" /></filter>
+    <filter id={`grain-${uid}`}>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="9" />
+      <feColorMatrix values="0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .28  0 0 0 .16 0" />
+    </filter>
+    <filter id={`bloom-${uid}`} x="-50%" y="-50%" width="200%" height="200%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed={seed + 4} result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="34" />
+      <feGaussianBlur stdDeviation="2.2" />
+    </filter>
+  </defs>
+
+  <rect width={W} height={H} fill={`url(#sky-${uid})`} />
+  <g filter={`url(#bloom-${uid})`} opacity=".55">
+    <ellipse cx={W * 0.25} cy={H * 0.18} rx="260" ry="50" fill="#FFFFFF" opacity=".35" />
+    <ellipse cx={W * 0.7} cy={H * 0.3} rx="300" ry="40" fill="#FFFFFF" opacity=".25" />
+  </g>
+  {stars.map((s) => <circle class={s.tw ? 'twinkle' : undefined} cx={s.x.toFixed(1)} cy={s.y.toFixed(1)} r={s.r.toFixed(2)} fill="#FFF6DC" opacity=".9" />)}
+  {(scene === 'sky' || scene === 'world') && <g stroke="#F3E2B4" stroke-width="1.2" opacity=".55" fill="none"><path d={`M${W*0.12},${H*0.12} L${W*0.18},${H*0.2} L${W*0.26},${H*0.16} L${W*0.31},${H*0.24} L${W*0.38},${H*0.21}`} /></g>}
+  <circle cx={sunX} cy={sunY} r={scene === 'sky' ? 120 : 200} fill={`url(#sun-${uid})`} class="glow" />
+  <circle cx={sunX} cy={sunY} r={scene === 'sky' ? 34 : 46} fill={P.sun} filter={`url(#wc-${uid})`} opacity=".95" />
+
+  <g filter={`url(#wc-${uid})`}>
+    <path d={hill(horizon - 40, 34, 1.4, seed)} fill={P.far} opacity=".75" />
+    <path d={hill(horizon + 10, 28, 1.1, seed + 1.7)} fill={P.mid} opacity=".85" />
+    {hasRiver && <path d={river} fill={P.water} opacity=".85" />}
+    <path d={hill(horizon + 70, 22, 0.9, seed + 3.1)} fill={P.near} opacity=".9" />
+    {hasRiver && <path d={`M${W * 0.2},${H + 10} C${W * 0.32},${H * 0.88} ${W * 0.27},${H * 0.8} ${W * 0.4},${horizon + 76} L${W * 0.45},${horizon + 80} C${W * 0.36},${H * 0.82} ${W * 0.44},${H * 0.9} ${W * 0.36},${H + 10} Z`} fill={P.water} opacity=".8" />}
+    {(scene === 'garden' || scene === 'world' || scene === 'memory' || scene === 'house') && <path d={path} fill={P.ground} opacity=".85" />}
+    <path d={hill(H * 0.9, 14, 0.7, seed + 5)} fill={P.near} opacity=".55" />
+  </g>
+
+  {trees.map((t) => (
+    <g filter={`url(#wc-${uid})`} transform={`translate(${t.x.toFixed(1)} ${t.y.toFixed(1)}) scale(${t.s.toFixed(2)})`}>
+      <rect x="-6" y="-10" width="12" height="70" fill="#6C5640" opacity=".8" />
+      <circle cx="0" cy="-60" r="58" fill={t.tint} opacity=".85" />
+      <circle cx="-36" cy="-30" r="40" fill={t.tint} opacity=".8" />
+      <circle cx="34" cy="-34" r="42" fill={P.near} opacity=".7" />
+      <circle cx="10" cy="-92" r="34" fill={P.mid} opacity=".6" />
+    </g>
+  ))}
+
+  {blds.map((b) => (
+    <g filter={`url(#wc-${uid})`}>
+      {b.kind === 'dome' ? <>
+        <rect x={b.x} y={b.y - b.h * 0.5} width={b.w} height={b.h * 0.5} fill="#E8DCC6" />
+        <path d={`M${b.x},${b.y - b.h * 0.5} A${b.w / 2},${b.w / 2.2} 0 0 1 ${b.x + b.w},${b.y - b.h * 0.5} Z`} fill="#B9C2D9" />
+        <rect x={b.x + b.w * 0.44} y={b.y - b.h * 0.5 - b.w * 0.42} width={b.w * 0.12} height={b.w * 0.2} fill="#5C6A90" />
+        <rect x={b.x + b.w * 0.42} y={b.y - b.h * 0.34} width={b.w * 0.16} height={b.h * 0.22} fill="#F4C66C" class="glow" />
+      </> : b.kind === 'quiet' ? <>
+        <rect x={b.x} y={b.y - b.h} width={b.w} height={b.h} fill="#EFE3CF" />
+        <path d={`M${b.x - 10},${b.y - b.h} L${b.x + b.w / 2},${b.y - b.h * 1.55} L${b.x + b.w + 10},${b.y - b.h} Z`} fill="#8D6F7E" />
+        <path d={`M${b.x + b.w * 0.38},${b.y} L${b.x + b.w * 0.38},${b.y - b.h * 0.5} A${b.w * 0.12},${b.w * 0.12} 0 0 1 ${b.x + b.w * 0.62},${b.y - b.h * 0.5} L${b.x + b.w * 0.62},${b.y} Z`} fill="#F4C66C" class="glow" />
+      </> : <>
+        <rect x={b.x} y={b.y - b.h} width={b.w} height={b.h} fill={b.kind === 'shed' ? '#D9C4A0' : '#F0E2C8'} />
+        <path d={`M${b.x - b.w * 0.1},${b.y - b.h} L${b.x + b.w / 2},${b.y - b.h - b.h * 0.62} L${b.x + b.w * 1.1},${b.y - b.h} Z`} fill={b.kind === 'shed' ? '#7D6A55' : '#A5604A'} />
+        <rect x={b.x + b.w * 0.15} y={b.y - b.h * 0.7} width={b.w * 0.24} height={b.h * 0.28} fill="#F4C66C" class="glow" />
+        <rect x={b.x + b.w * 0.58} y={b.y - b.h * 0.62} width={b.w * 0.24} height={b.h * 0.62} fill="#6E5A47" />
+      </>}
+    </g>
+  ))}
+  {blds.filter((b) => b.kind !== 'dome').map((b) => <circle cx={b.x + b.w * 0.27} cy={b.y - b.h * 0.56} r={b.w * 0.42} fill={`url(#lan-${uid})`} opacity=".45" class="glow" />)}
+
+  {scene === 'memory' && <g filter={`url(#wc-${uid})`}><rect x={W * 0.44} y={H * 0.8} width="140" height="12" fill="#7B6148" /><rect x={W * 0.45} y={H * 0.81} width="8" height="40" fill="#7B6148" /><rect x={W * 0.44 + 124} y={H * 0.81} width="8" height="40" fill="#7B6148" /></g>}
+  {scene === 'workshop' && <g filter={`url(#wc-${uid})`}><rect x={W * 0.66} y={H * 0.84} width="170" height="14" fill="#7B6148" /><rect x={W * 0.67} y={H * 0.85} width="10" height="50" fill="#7B6148" /><rect x={W * 0.66 + 150} y={H * 0.85} width="10" height="50" fill="#7B6148" /><rect x={W * 0.69} y={H * 0.8} width="50" height="30" fill="#E6D3A8" /></g>}
+
+  {flowers.map((f) => <circle cx={f.x.toFixed(1)} cy={f.y.toFixed(1)} r={f.r.toFixed(1)} fill={f.c} opacity=".85" filter={`url(#soft-${uid})`} />)}
+  {flowers.filter((_, i) => i % 3 === 0).map((f) => <circle cx={f.x.toFixed(1)} cy={f.y.toFixed(1)} r={(f.r * 0.6).toFixed(1)} fill={f.c} />)}
+
+  {lanterns.map((l) => (
+    <g>
+      <circle cx={l.x} cy={l.y} r="46" fill={`url(#lan-${uid})`} class="glow" />
+      {scene !== 'river' && <rect x={l.x - 1.5} y={l.y} width="3" height="56" fill="#5B4A3A" />}
+      <rect x={l.x - 9} y={l.y - 14} width="18" height="24" rx="5" fill="#F7CF77" />
+    </g>
+  ))}
+
+  <rect width={W} height={H} filter={`url(#grain-${uid})`} style="mix-blend-mode:multiply" />
+</svg>
+</div>

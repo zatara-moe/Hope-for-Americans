@@ -1,0 +1,112 @@
+---
+/* Shared page frame: urgent bar, plain menu, Comfort settings, footer. Adapted from the DavidZatara.com display
+   settings (persistent size, simplified reading, theme), extended with warm paper / white / night and reduce motion.
+   Every page works without script; the Comfort button only appears when script can run it. */
+import '../styles/global.css';
+import { SITE, NAV } from '../data/site';
+interface Props { title: string; description: string; schema?: object[]; noindex?: boolean; urgent?: boolean }
+const { title, description, schema = [], noindex = false, urgent = true } = Astro.props;
+const path = Astro.url.pathname;
+const canonical = new URL(path, SITE.url).href;
+const full = path === '/' ? `${SITE.name}: ${SITE.tagline}` : `${title} | ${SITE.name}`;
+const isCurrent = (h: string) => path.startsWith(h);
+const graph = [
+  { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.name, url: `${SITE.url}/`, description: SITE.description },
+  { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#site`, name: SITE.name, url: `${SITE.url}/`, inLanguage: 'en-US', publisher: { '@id': `${SITE.url}/#org` } },
+  ...schema,
+];
+---
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{full}</title>
+  <meta name="description" content={description} />
+  {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+  <meta name="theme-color" content="#F7F1E6" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:title" content={full} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/fraunces-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/source-sans-3-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+  <script is:inline>
+    (function(){var r=document.documentElement;r.classList.add('js');function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
+    var s=g('hfa-size');if(s==='l'||s==='xl')r.dataset.size=s;
+    var t=g('hfa-theme');if(t==='white'||t==='night')r.dataset.theme=t;
+    if(g('hfa-simple')==='1')r.classList.add('simple');
+    if(g('hfa-calm')==='1')r.classList.add('calm');})();
+  </script>
+  <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {urgent && <div class="urgent" role="region" aria-label="Urgent help">
+    <div class="wrap"><span>Has someone just died?</span><a href="/help-now/">What to do first</a><span class="dot" aria-hidden="true">·</span><span>In crisis? Call or text <a href="tel:988">988</a>, any hour.</span></div>
+  </div>}
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#26355C"/><path d="M6 30c6-4 10-4 16 0s10 4 16 0v8H6z" fill="#7F9A6E"/><circle cx="22" cy="18" r="6" fill="#F4C66C"/><circle cx="12" cy="11" r="1.3" fill="#FFF6DC"/><circle cx="31" cy="9" r="1.1" fill="#FFF6DC"/><circle cx="35" cy="16" r="1" fill="#FFF6DC"/></svg>
+        <span><b>{SITE.name}</b><span>{SITE.tagline}</span></span>
+      </a>
+      <nav class="menu" aria-label="Main">
+        {NAV.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        <a class="now" href="/help-now/" aria-current={isCurrent('/help-now/') ? 'page' : undefined}>Help now</a>
+        <button class="cf-btn" id="cfBtn" type="button" aria-expanded="false" aria-controls="comfort" hidden>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+          Comfort settings
+        </button>
+      </nav>
+      <div class="comfort" id="comfort" role="group" aria-labelledby="cfTitle" hidden>
+        <h2 id="cfTitle" class="sr">Comfort settings</h2>
+        <div class="cf-row"><span id="cfSize">Reading size</span><div class="seg" role="group" aria-labelledby="cfSize">
+          <button type="button" data-size="" aria-pressed="true">Standard</button>
+          <button type="button" data-size="l" aria-pressed="false" style="font-size:1.1em">Large</button>
+          <button type="button" data-size="xl" aria-pressed="false" style="font-size:1.2em">Extra large</button></div></div>
+        <div class="cf-row"><span id="cfTheme">Appearance</span><div class="seg" role="group" aria-labelledby="cfTheme">
+          <button type="button" data-theme="paper" aria-pressed="true">Warm paper</button>
+          <button type="button" data-theme="white" aria-pressed="false">White</button>
+          <button type="button" data-theme="night" aria-pressed="false">Night</button></div></div>
+        <div class="cf-row"><span id="cfSimple">Simplified reading</span><div class="seg" role="group" aria-labelledby="cfSimple">
+          <button type="button" data-simple="0" aria-pressed="true">Off</button><button type="button" data-simple="1" aria-pressed="false" aria-describedby="cfSimpleNote">On</button></div></div>
+        <p class="cf-note" id="cfSimpleNote">Simplified reading hides the paintings, adds space between lines and keeps lines shorter.</p>
+        <div class="cf-row"><span id="cfCalm">Reduce animation</span><div class="seg" role="group" aria-labelledby="cfCalm">
+          <button type="button" data-calm="0" aria-pressed="true">Off</button><button type="button" data-calm="1" aria-pressed="false">On</button></div></div>
+        <p class="cf-note">These choices stay in this browser only. Nothing is sent to us.</p>
+      </div>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="foot">
+    <div class="wrap fgrid">
+      <div><b>{SITE.name}</b><p>{SITE.tagline} {SITE.promise}</p><p class="small">Educational information only. Not medical, legal or financial advice.</p></div>
+      <nav aria-label="Learn and prepare"><b>Learn and prepare</b><a href="/learn/">House of Life lessons</a><a href="/learn/who-would-speak-for-you/">Who would speak for you?</a><a href="/world/">Explore the world</a><a href="/my-journey/">My journey</a></nav>
+      <nav aria-label="Get help"><b>Get help</b><a href="/help-now/">Help now</a><a href="/care/">Caregiver path</a><a href="/resources/">Library of Hope</a></nav>
+      <nav aria-label="Trust"><b>Trust</b><a href="/our-sources/">Our sources and standards</a><a href={`mailto:${SITE.corrections}?subject=Correction`}>Report a mistake</a></nav>
+    </div>
+    <div class="wrap fbase"><span>© {new Date().getFullYear()} {SITE.name} · No ads, no accounts, no tracking.</span><span>Built by <a href={SITE.maker.url}>{SITE.maker.name}</a></span></div>
+  </footer>
+  <script is:inline>
+    (function(){var r=document.documentElement,$=function(s){return document.querySelectorAll(s)},b=document.getElementById('cfBtn'),p=document.getElementById('comfort');
+    function st(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+    function sync(){
+      $('[data-size]').forEach(function(x){x.setAttribute('aria-pressed',String((r.dataset.size||'')===x.dataset.size))});
+      $('.comfort [data-theme]').forEach(function(x){x.setAttribute('aria-pressed',String((r.dataset.theme||'paper')===x.dataset.theme))});
+      $('[data-simple]').forEach(function(x){x.setAttribute('aria-pressed',String(r.classList.contains('simple')===(x.dataset.simple==='1')))});
+      $('[data-calm]').forEach(function(x){x.setAttribute('aria-pressed',String(r.classList.contains('calm')===(x.dataset.calm==='1')))});
+    }
+    b.hidden=false;
+    b.addEventListener('click',function(){var o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o))});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){p.hidden=true;b.setAttribute('aria-expanded','false');b.focus()}});
+    $('[data-size]').forEach(function(x){x.addEventListener('click',function(){var s=x.dataset.size;if(s)r.dataset.size=s;else delete r.dataset.size;st('hfa-size',s);sync()})});
+    $('.comfort [data-theme]').forEach(function(x){x.addEventListener('click',function(){r.dataset.theme=x.dataset.theme;st('hfa-theme',x.dataset.theme);sync()})});
+    $('[data-simple]').forEach(function(x){x.addEventListener('click',function(){r.classList.toggle('simple',x.dataset.simple==='1');st('hfa-simple',x.dataset.simple);sync()})});
+    $('[data-calm]').forEach(function(x){x.addEventListener('click',function(){r.classList.toggle('calm',x.dataset.calm==='1');st('hfa-calm',x.dataset.calm);sync()})});
+    sync();})();
+  </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+/* Personal discovery prototype. Everything stays in this browser (localStorage): no account, nothing sent.
+   No streaks, no scores, no finish line. The page explains itself without script; the tools need it. */
+const STARS = [
+  ['life', 'Understanding life and death', 150, 250], ['body', 'Knowing what happens near the end', 260, 150], ['myths', 'Telling myth from fact', 390, 210],
+  ['wishes', 'Preparing my wishes', 500, 110], ['talk', 'Having meaningful conversations', 610, 200], ['care', 'Understanding caregiving', 720, 120],
+  ['support', 'Finding support', 820, 230], ['grief', 'Understanding grief', 930, 140], ['memories', 'Preserving memories', 1030, 240], ['beliefs', 'Exploring beliefs', 1090, 90],
+] as const;
+---
+<Base title="My journey" description="A private journal and a constellation of what you have explored. It stays on your device, with no account and no finish line." noindex>
+  <section class="hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="/">Home</a> › My journey</p>
+      <h1>My constellation</h1>
+      <p class="lede">Every discovery brings a little more light. There is no finish line, and your constellation is your own.</p>
+      <div class="sky-card">
+        <svg viewBox="0 0 1200 330" role="img" aria-labelledby="skyT" data-sky>
+          <title id="skyT">Your constellation</title>
+          <polyline points={STARS.map((s) => `${s[2]},${s[3]}`).join(' ')} fill="none" stroke="#F3E2B4" stroke-width="1.5" stroke-dasharray="3 7" opacity=".35" />
+          {Array.from({ length: 40 }, (_, i) => <circle cx={(i * 197) % 1200} cy={(i * 89) % 320} r={i % 3 ? 1 : 1.6} fill="#FFF6DC" opacity=".5" />)}
+          {STARS.map((s) => <g data-sky-star={s[0]}><circle cx={s[2]} cy={s[3]} r="26" fill="#F4C66C" opacity="0" class="halo" /><circle cx={s[2]} cy={s[3]} r="6" fill="#6B7194" class="core" /></g>)}
+        </svg>
+        <p style="margin:.5rem 0 0" data-sky-text>Mark what you've explored, or add stars from the end of each lesson.</p>
+      </div>
+      <h2 style="margin-top:1.5rem;font-size:1.3rem">Mark your discoveries</h2>
+      <ul class="star-list" data-stars hidden>
+        {STARS.map((s) => <li><button class="star-btn" type="button" data-s={s[0]} aria-pressed="false">{s[1]}</button></li>)}
+      </ul>
+      <p class="row" style="margin-top:.8rem"><button class="chip" type="button" data-new hidden>Begin a new constellation</button><span class="status" role="status" data-s-status></span></p>
+      <noscript><p>The constellation and journal need script to save on your device. Everything else on Hope for Americans works without it.</p></noscript>
+    </div>
+  </section>
+  <section class="band" aria-labelledby="jH">
+    <div class="wrap prose">
+      <h2 id="jH">A private journal</h2>
+      <p>Write whatever you like: a memory, a question, a wish. Entries are saved only in this browser on this device. Anyone using this device could read them, and clearing your browser data erases them.</p>
+      <div data-journal hidden>
+        <label for="jText" style="font-weight:700;display:block;margin-bottom:.4rem" data-prompt>What's on your mind today?</label>
+        <textarea id="jText" maxlength="5000"></textarea>
+        <div class="row" style="margin-top:.6rem"><button class="btn" type="button" data-save>Save entry</button><button class="btn ghost" type="button" data-copyall>Copy all entries</button><button class="chip" type="button" data-clear>Erase all entries</button></div>
+        <p class="status" role="status" data-j-status></p>
+        <div data-confirm hidden class="card" style="margin:.6rem 0"><p><b>Erase every journal entry on this device?</b> This can't be undone.</p><div class="row"><button class="btn" type="button" data-yes>Yes, erase them</button><button class="btn ghost" type="button" data-no>Keep them</button></div></div>
+        <h3 style="margin-top:1.5rem">Your entries</h3>
+        <div data-entries><p class="muted">No entries yet.</p></div>
+      </div>
+    </div>
+  </section>
+  <script is:inline>
+    (function(){
+      function get(k,d){try{return JSON.parse(localStorage.getItem(k)||d)}catch(e){return JSON.parse(d)}}
+      function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+      var list=document.querySelector('[data-stars]'),nw=document.querySelector('[data-new]'),ss=document.querySelector('[data-s-status]'),txt=document.querySelector('[data-sky-text]');
+      list.hidden=false;nw.hidden=false;
+      function paint(){var a=get('hfa-stars','[]');
+        list.querySelectorAll('[data-s]').forEach(function(b){b.setAttribute('aria-pressed',String(a.indexOf(b.dataset.s)>-1))});
+        document.querySelectorAll('[data-sky-star]').forEach(function(g){var on=a.indexOf(g.dataset.skyStar)>-1;g.querySelector('.halo').setAttribute('opacity',on?'.35':'0');g.querySelector('.core').setAttribute('fill',on?'#FFE7A8':'#6B7194');g.querySelector('.core').setAttribute('r',on?'9':'6')});
+        txt.textContent=a.length?a.length+(a.length===1?' star is':' stars are')+' lit in your sky.':"Mark what you've explored, or add stars from the end of each lesson.";}
+      list.querySelectorAll('[data-s]').forEach(function(b){b.addEventListener('click',function(){var a=get('hfa-stars','[]'),i=a.indexOf(b.dataset.s);if(i>-1)a.splice(i,1);else a.push(b.dataset.s);
+        ss.textContent=put('hfa-stars',a)?'':'This browser is not saving right now.';paint()})});
+      nw.addEventListener('click',function(){put('hfa-stars',[]);ss.textContent='Your sky is ready for new stars.';paint()});paint();
+
+      var j=document.querySelector('[data-journal]'),ta=document.getElementById('jText'),js=document.querySelector('[data-j-status]'),box=document.querySelector('[data-entries]'),cf=document.querySelector('[data-confirm]');j.hidden=false;
+      var pr=new URLSearchParams(location.search).get('prompt');if(pr){document.querySelector('[data-prompt]').textContent=pr.slice(0,200)}
+      var draft=get('hfa-journal-draft','""');if(draft)ta.value=draft;ta.addEventListener('input',function(){put('hfa-journal-draft',ta.value)});
+      function show(){var es=get('hfa-journal','[]');box.textContent='';if(!es.length){var p=document.createElement('p');p.className='muted';p.textContent='No entries yet.';box.appendChild(p);return}
+        es.slice().reverse().forEach(function(e){var d=document.createElement('div');d.className='entry';var t=document.createElement('time');t.textContent=new Date(e.t).toLocaleString();var q=document.createElement('p');q.className='small muted';q.textContent=e.p||'';var b=document.createElement('p');b.style.whiteSpace='pre-wrap';b.textContent=e.x;
+          var del=document.createElement('button');del.type='button';del.className='chip';del.textContent='Delete this entry';del.addEventListener('click',function(){put('hfa-journal',get('hfa-journal','[]').filter(function(x){return x.t!==e.t}));js.textContent='Entry deleted.';show()});
+          d.append(t);if(e.p)d.append(q);d.append(b,del);box.appendChild(d)})}
+      document.querySelector('[data-save]').addEventListener('click',function(){var x=ta.value.trim();if(!x){js.textContent='Write something first.';ta.focus();return}
+        var es=get('hfa-journal','[]');es.push({t:Date.now(),p:pr||'',x:x});if(put('hfa-journal',es)){ta.value='';put('hfa-journal-draft','');js.textContent='Saved on this device.'}else js.textContent='This browser is not saving, so copy your words somewhere safe.';show()});
+      document.querySelector('[data-copyall]').addEventListener('click',function(){var es=get('hfa-journal','[]');var s=es.map(function(e){return new Date(e.t).toLocaleString()+(e.p?'\n'+e.p:'')+'\n'+e.x}).join('\n\n');
+        try{navigator.clipboard.writeText(s||'').then(function(){js.textContent=es.length?'All entries copied.':'Nothing to copy yet.'},function(){js.textContent='Copying is not allowed here.'})}catch(e){js.textContent='Copying is not allowed here.'}});
+      document.querySelector('[data-clear]').addEventListener('click',function(){cf.hidden=false;cf.querySelector('[data-no]').focus()});
+      cf.querySelector('[data-no]').addEventListener('click',function(){cf.hidden=true});
+      cf.querySelector('[data-yes]').addEventListener('click',function(){put('hfa-journal',[]);cf.hidden=true;js.textContent='All entries erased.';show()});
+      show();
+    })();
+  </script>
+</Base>

@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import ResourceCard from '../../components/ResourceCard.astro';
+import CopyScript from '../../components/CopyScript.astro';
+const how = { '@context': 'https://schema.org', '@type': 'HowTo', name: 'What to do first when someone dies', step: ['If the death was unexpected, call 911', 'If the person was in hospice, call the hospice team', 'Take the time you need', 'Choose a funeral home or cremation provider', 'Get death certificates and notify agencies'].map((n, i) => ({ '@type': 'HowToStep', position: i + 1, name: n })) };
+---
+<Base title="Help now: what to do when someone has died" description="Plain first steps after a death: who to call, what can wait, your rights with funeral homes, death certificates and which agencies to notify." schema={[how]} urgent={false}>
+  <section class="hero">
+    <div class="wrap prose">
+      <p class="crumbs"><a href="/">Home</a> › Help now</p>
+      <h1>I'm so sorry. Here is what to do first.</h1>
+      <p class="lede">Take a breath. Most things can wait. These are the only steps that matter in the first hours.</p>
+      <div class="first">
+        <h2 style="font-size:1.35rem">Right now</h2>
+        <ol>
+          <li><b>If the death was unexpected, or you are not sure the person has died, call <a class="call" href="tel:911">911</a>.</b></li>
+          <li><b>If the person was in hospice care,</b> call the hospice team's number instead of 911. A nurse will come, confirm the death and help with next steps.</li>
+          <li><b>If they died in a hospital or care home,</b> the staff will guide you.</li>
+          <li><b>There is usually no rush.</b> When a death was expected, you can sit with the person, call family or a faith leader, and say goodbye before anyone is moved.</li>
+        </ol>
+      </div>
+      <p style="margin-top:1rem">If you are overwhelmed or having thoughts of harming yourself, call or text <a href="tel:988"><b>988</b></a>, or chat at <a href="https://chat.988lifeline.org/">chat.988lifeline.org</a>. Someone answers at any hour.</p>
+    </div>
+  </section>
+  <section class="band" aria-labelledby="days">
+    <div class="wrap prose">
+      <h2 id="days">In the next day or two</h2>
+      <ol>
+        <li><p><b>Choose a funeral home or cremation provider.</b> You do not have to use the first one you call. By law, funeral homes must give you prices by phone and an itemized price list, and you can buy only what you want. Embalming is not required by law for routine deaths.</p></li>
+        <li><p><b>Look for written wishes.</b> A will, a prepaid funeral plan or notes about burial or cremation may be with personal papers.</p></li>
+        <li><p><b>Order several certified death certificates.</b> Banks, insurers and agencies each may need one. The funeral home can usually order them for you.</p></li>
+      </ol>
+      <h2>In the weeks after</h2>
+      <ol>
+        <li><p><b>Notify agencies.</b> Funeral homes usually report the death to Social Security; ask yours to be sure. Others to tell include Medicare, the VA if the person was a Veteran, banks, insurers and the post office.</p></li>
+        <li><p><b>Ask about benefits.</b> Some survivors qualify for Social Security survivor benefits, and Veterans may be eligible for burial benefits.</p></li>
+        <li><p><b>Be gentle with yourself.</b> Grief can make it hard to focus. Ask someone to help with calls and paperwork.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section aria-labelledby="res">
+    <div class="wrap">
+      <h2 id="res">Checked guides for each step</h2>
+      <div class="grid-2"><ResourceCard id="usagov-death" /><ResourceCard id="usagov-report" /><ResourceCard id="ftc-funeral" /><ResourceCard id="988" /></div>
+      <p class="small muted" style="margin-top:1rem">The full Crossing, with a printable checklist in order, opens later. Educational information, not legal advice; rules for estates differ by state.</p>
+    </div>
+  </section>
+  <CopyScript />
+</Base>

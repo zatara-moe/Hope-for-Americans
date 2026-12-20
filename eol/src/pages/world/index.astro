@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import Painting from '../../components/Painting.astro';
+import Guide from '../../components/Guide.astro';
+import { PLACES } from '../../data/places';
+const garden = PLACES[0];
+const rest = PLACES.slice(1);
+---
+<Base title="Explore the world of Hope" description="An illustrated world between earth and sky. Eight places, each about one part of living, caring, dying and remembering. Every place is open; none is a level to complete.">
+  <section class="hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="/">Home</a> › Explore</p>
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">{garden.name} · {garden.plain}</p>
+          <h1>A world between earth and sky</h1>
+          <p class="lede">The path begins in a garden you know and rises toward the stars, from what we understand toward what remains a mystery. Go wherever you need. No place is a stage of dying or a level to finish.</p>
+          <Guide name={garden.guide} note={garden.guideNote}>Not sure where to go? <a href="/#why">Tell us what brings you here</a>.</Guide>
+          <p style="margin-top:1rem">Prefer a plain list? <a href="/resources/">Skip the world and go straight to help</a>.</p>
+        </div>
+        <Painting scene="world" seed={7} alt="A watercolor world at dusk. A path leaves a garden of lanterns and flowers, passes a river, a village and a quiet house, and climbs to an observatory under the stars." />
+      </div>
+    </div>
+  </section>
+  <section class="band" aria-labelledby="map">
+    <div class="wrap">
+      <h2 id="map">The places</h2>
+      <p class="lede">Each card says plainly what you will find there. Three places are open in this first version; the rest point to something useful today.</p>
+      <ul class="grid" style="list-style:none;padding:0;margin:0">
+        {rest.map((p) => (
+          <li class="card place">
+            <div class="thumb"><Painting scene={p.scene} h={420} seed={p.id.length} /></div>
+            <div class="body">
+              <span><span class={p.open ? 'tag open' : 'tag'}>{p.open ? 'Open now' : 'Opening later'}</span></span>
+              <h3 class="name">{p.name}</h3>
+              <span class="plain">{p.plain}</span>
+              <p>{p.about}</p>
+              <p class="small muted">Guide: {p.guide}</p>
+              {p.open ? <a class="btn" href={p.href}>Visit the {p.name}</a> : <a href={p.fallback!.href}>{p.fallback!.label}</a>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section aria-labelledby="rules">
+    <div class="wrap prose">
+      <h2 id="rules">How this world is made</h2>
+      <p>The world is an invitation, not an obstacle. Everything you can reach through it also has a plain page with its own address, so you can share it, print it or find it from a search.</p>
+      <p>The guides are illustrated companions, not spirits or religious authorities. They never claim to know what happens after death. The design is spiritual without being doctrinal, and people of every belief, and none, are welcome.</p>
+    </div>
+  </section>
+</Base>
