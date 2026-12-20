@@ -379,7 +379,7 @@ html[data-theme='night'] .menu .now { color: #2A2118; }
 @media (max-width: 600px) { .spot { width: 42%; margin: -.5rem 0 .25rem .75rem; } }
 html.simple .spot, html.simple .cf-lamp { display: none; }
 /* The back endpaper: doves and lanterns under the footer */
-html:not([data-theme='night']) .foot, html.immersive .foot, .foot { background: linear-gradient(rgba(46,53,125,.9), rgba(46,53,125,.9)), url('/art/endpaper.webp') 0 0 / 260px repeat, #2E357D; }
+html:not([data-theme='night']) .foot, html.immersive .foot, .foot { background: linear-gradient(rgba(46,53,125,.95), rgba(46,53,125,.95)), url('/art/endpaper.webp') 0 0 / 260px repeat, #2E357D; }
 /* My constellation: lanterns rising into the stars */
 .sky-card { background: linear-gradient(rgba(27,37,71,.35), rgba(27,37,71,.55)), url('/art/bg-lanterns.webp') center bottom / cover no-repeat, #1B2547; }
 @media (min-width: 1000px) { .hero .prose { position: relative; } .prose > .spot.small { float: none; position: absolute; left: calc(100% + 2rem); top: 2.5rem; width: 15rem; margin: 0; } }

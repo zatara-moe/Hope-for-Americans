@@ -283,3 +283,9 @@ html.immersive[data-theme='night'] body::before, html.simple body::before { disp
   .sky h1 { font-size: 2.35rem; line-height: 1.05; }
   .sky .lede, .sky-text > p:not(.eyebrow) { font-size: 1.02rem; }
 }
+/* The hillside joins the dusk palette: softer greens, a lavender veil, light from above */
+.hill img { filter: saturate(.72) brightness(1.03); }
+.hill::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(rgba(142,140,200,.32), rgba(233,201,207,.12) 45%, rgba(142,140,200,.22));
+  -webkit-mask-image: radial-gradient(ellipse 75% 72% at 50% 50%, #000 72%, transparent 100%); mask-image: radial-gradient(ellipse 75% 72% at 50% 50%, #000 72%, transparent 100%); mix-blend-mode: multiply; }
+html.simple .hill::after { display: none; }
