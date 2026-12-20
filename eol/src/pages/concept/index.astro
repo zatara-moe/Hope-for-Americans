@@ -4,7 +4,6 @@
 import Base from '../../layouts/Base.astro';
 import '../../styles/concept.css';
 import { SITE, PATHS } from '../../data/site';
-import { LESSONS } from '../../data/lessons';
 import { PLACES } from '../../data/places';
 // Where each place sits on the hillside: valley = daily life, river = the Crossing, slopes, summit = the Observatory.
 const POS: Record<string, [number, number]> = {
@@ -12,7 +11,6 @@ const POS: Record<string, [number, number]> = {
   crossing: [48.5, 51], sanctuary: [85, 37], 'memory-garden': [20, 26], observatory: [86.5, 7],
 };
 const PIC: Record<string, string> = { 'welcome-garden': 'welcome-garden', 'house-of-life': 'house-of-life', workshop: 'workshop', village: 'village', sanctuary: 'sanctuary', crossing: 'crossing', 'memory-garden': 'memory-garden', observatory: 'observatory' };
-const L = LESSONS[0];
 ---
 <Base title="Home (concept)" description={SITE.description} noindex immersive>
 <div class="journey" data-journey>
@@ -51,33 +49,19 @@ const L = LESSONS[0];
     <span class="anchor a-w1" data-way></span>
     <div class="wrap">
       <h2 id="wTitle">A world between <u class="brush">earth and sky</u></h2>
-      <p class="lede" style="margin-inline:auto">Everyday life in the valley, the river in the middle, quiet places on the slopes, and the big questions at the top under the first stars. Every place is open. Go wherever you need, in any order.</p>
+      <p class="lede" style="margin-inline:auto">Every place is open. Go anywhere, in any order.</p>
     </div>
-    <div class="hill">
+    <nav class="hill" aria-label="Places in the world">
       <img src="/art/map-hillside.webp" width="1536" height="1024" alt="" />
       <span class="anchor a-world" data-anchor style={`left:${POS.observatory[0] - 8}%;top:${POS.observatory[1] + 8}%`}></span>
-      {PLACES.map((p) => <a class="pin" href={p.href} style={`left:${POS[p.id][0]}%;top:${POS[p.id][1]}%`} aria-label={`${p.name}: ${p.plain}`}><i></i><span>{p.name}</span></a>)}
-    </div>
-    <div class="wrap world-go">
-      <span class="anchor a-w2" data-way aria-hidden="true"></span>
-      <a class="btn" href="/world/">Wander all eight places</a>
-      <p class="small muted">Each one says plainly what you will find there.</p>
-    </div>
-  </section>
-
-  <section class="reading" aria-labelledby="bTitle" data-stop="Learning a little can make the dark less heavy." data-land>
-    <div class="wrap">
-      <div class="book">
-        <div class="left"><span class="anchor a-book" data-anchor></span><img class="pose" src="/art/dove-book.webp" width="480" height="295" alt="A white dove reading an open book beside a softly glowing paper lantern" /></div>
-        <div class="right">
-          <p class="eyebrow">A little discovery for today</p>
-          <h2 id="bTitle" data-today-title>{L.title}</h2>
-          <p class="drop" data-today-summary>{L.summary}</p>
-          <a class="btn" href={`/learn/${L.slug}/`} data-today-link>Read the lesson<span class="sr">: {L.title}</span></a>
-          <p class="small muted" style="margin-top:1rem">About four minutes. Read it simply, explore it, or go in depth.</p>
-        </div>
-      </div>
-    </div>
+      {PLACES.map((p) => <a class="pin" href={p.href} style={`left:${POS[p.id][0]}%;top:${POS[p.id][1]}%`}><i aria-hidden="true"></i><span class="tagp"><b>{p.name}</b><small>{p.plain}</small></span></a>)}
+    </nav>
+    <nav class="trailmap" aria-label="Places in the world">
+      <svg class="tm-path" viewBox="0 0 100 800" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M50 0 C 90 40, 85 70, 70 100 S 20 160, 30 200 S 85 260, 70 300 S 15 360, 30 400 S 85 460, 70 500 S 15 560, 30 600 S 85 660, 70 700 S 40 770, 50 800" /></svg>
+      <ol>
+        {PLACES.map((p, i) => <li class={i % 2 ? "r" : "l"}><a class="tm-a" href={p.href}><img src={`/art/place-${PIC[p.id]}.webp`} width="760" height="760" alt="" loading="lazy" /><span class="tagp"><b>{p.name}</b><small>{p.plain}</small></span></a></li>)}
+      </ol>
+    </nav>
   </section>
 
 
@@ -102,9 +86,4 @@ const L = LESSONS[0];
 </div>
   <script is:inline src="/trail.js"></script>
   <script is:inline src="/lanterns.js"></script>
-  <script is:inline define:vars={{ LS: LESSONS.map((l) => [l.slug, l.title, l.summary]) }}>
-    (function(){var d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),x=LS[n%LS.length];
-    document.querySelector('[data-today-title]').textContent=x[1];document.querySelector('[data-today-summary]').textContent=x[2];
-    var a=document.querySelector('[data-today-link]');a.href='/learn/'+x[0]+'/';a.querySelector('.sr').textContent=': '+x[1];})();
-  </script>
 </Base>

@@ -309,3 +309,48 @@ html.simple .hill::after { display: none; }
 .lane figcaption { padding: 1rem 1.25rem; border-radius: 18px; background: radial-gradient(closest-side, rgba(247,241,230,.82), rgba(247,241,230,.55) 70%, rgba(247,241,230,0)); }
 /* Night theme: the painted night sky melts into the page instead of ending on a hard line. */
 html.immersive[data-theme='night'] body { background: linear-gradient(rgba(25,28,66,0) 55%, var(--paper) 100%) center top / max(100%, 2700px) calc(max(100vw, 2700px) * .3335) no-repeat, url('/art/bg-night.webp') center top / max(100%, 2700px) auto no-repeat, var(--paper); }
+
+/* ---- The world as one painted page (Dec 20, after The Well): no frame, no button, the places are the way in. ---- */
+.world .wrap > .lede { margin-bottom: 0; }
+.hill { width: min(100%, 1600px); margin-top: .5rem; }
+.hill img { -webkit-mask-image: radial-gradient(ellipse 58% 56% at 50% 52%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 58% 56% at 50% 52%, #000 62%, transparent 100%); }
+.hill::after { -webkit-mask-image: radial-gradient(ellipse 58% 56% at 50% 52%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 58% 56% at 50% 52%, #000 62%, transparent 100%); }
+.pin { gap: .35rem; }
+.tagp { display: grid; justify-items: center; gap: 0; padding: .35rem .9rem .4rem; border-radius: 18px; background: rgba(251,247,239,.94); box-shadow: 0 0 0 4px rgba(251,247,239,.5), 0 10px 22px -12px rgba(38,42,87,.45); text-align: center; white-space: nowrap; }
+.tagp b { font-family: var(--d); font-weight: 700; font-size: 1rem; line-height: 1.2; color: var(--ink); }
+.tagp small { font-size: .82rem; line-height: 1.25; color: var(--ink-3); }
+.pin span.tagp { background: rgba(251,247,239,.94); padding: .35rem .9rem .4rem; backdrop-filter: none; }
+.pin:hover .tagp, .pin:focus-visible .tagp { background: var(--ink); }
+.pin:hover .tagp b, .pin:hover .tagp small, .pin:focus-visible .tagp b, .pin:focus-visible .tagp small { color: var(--paper); }
+html.immersive[data-theme='night'] .pin span.tagp, html.immersive[data-theme='night'] .trailmap .tagp { background: rgba(37,42,94,.94); box-shadow: 0 0 0 4px rgba(37,42,94,.45); }
+html.immersive[data-theme='night'] .tagp b { color: #F3EEE2; } html.immersive[data-theme='night'] .tagp small { color: #D8D4EA; }
+.world-go, .reading { display: none; }
+
+/* Phone: the places climb down the page one after another, like a path through a picture book. */
+.trailmap { display: none; }
+@media (max-width: 760px) {
+  .hill { display: none; }
+  .trailmap { display: block; position: relative; z-index: 2; margin: 1rem auto 0; max-width: 30rem; padding: 0 .75rem 1rem; }
+  .tm-path { position: absolute; left: 0; right: 0; top: 2rem; bottom: 2rem; width: 100%; height: calc(100% - 4rem); z-index: 0; }
+  .tm-path path { fill: none; stroke: rgba(255,250,240,.75); stroke-width: 9; stroke-linecap: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 6px rgba(142,140,200,.35)); }
+  .trailmap ol { list-style: none; margin: 0; padding: 0; position: relative; z-index: 1; display: grid; gap: .25rem; }
+  .trailmap li { display: flex; }
+  .trailmap li.l { justify-content: flex-start; } .trailmap li.r { justify-content: flex-end; }
+  .trailmap a.tm-a { display: grid; justify-items: center; width: 64%; text-decoration: none; background: none; }
+  .trailmap img { width: 100%; height: auto; display: block; margin-bottom: -2.2rem; -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent 100%); mask-image: radial-gradient(closest-side, #000 70%, transparent 100%); }
+  .trailmap .tagp { position: relative; white-space: normal; }
+  .trailmap a:hover .tagp, .trailmap a:focus-visible .tagp { background: var(--ink); }
+  .trailmap a:hover .tagp b, .trailmap a:hover .tagp small, .trailmap a:focus-visible .tagp b, .trailmap a:focus-visible .tagp small { color: var(--paper); }
+  .world .wrap { padding-bottom: 0; }
+}
+html.simple .trailmap img, html.simple .tm-path { display: none; }
+html.simple .trailmap a { width: 100%; } html.simple .trailmap .tagp { width: 100%; }
+
+/* The lane painting begins softly instead of on a straight edge. */
+.lane img { -webkit-mask-image: linear-gradient(transparent 0, #000 22%); mask-image: linear-gradient(transparent 0, #000 22%); }
+.lane figcaption { background: radial-gradient(closest-side, rgba(247,241,230,.7), rgba(247,241,230,.35) 70%, rgba(247,241,230,0)); }
+.tagp small { font-family: var(--f); font-weight: 600; white-space: inherit; }
+.pin .tagp, .pin .tagp small { white-space: nowrap; }
+.trailmap a.tm-a { background: none; }
+html.immersive[data-theme='night'] .tm-path path { stroke: rgba(201,204,255,.32); filter: none; }
+.hill .pin { width: max-content; }
