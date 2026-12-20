@@ -1,0 +1,33 @@
+---
+/* The dove keeps the reader company on every page (like Rae on davidzatara.com): it sits in the corner and says
+   one short, kind line when you reach a part of the page marked data-dove-say. Decorative for screen readers.
+   Needs script; hidden by Quiet dove, Simplified reading, and while the footer is in view. */
+interface Props { say?: string }
+const path = Astro.url.pathname;
+const BY_PATH: [string, string][] = [
+  ['/help-now/', "One step at a time. You don't have to do it all today."],
+  ['/care/', 'Caring for someone is a lot. Go at your own pace.'],
+  ['/resources/', 'Search by what you need, or just look around.'],
+  ['/my-journey/', 'Your sky and your words stay on this device.'],
+  ['/learn/', 'Pick any lesson. There is no order.'],
+  ['/world/', 'Wander anywhere you like.'],
+];
+const say = Astro.props.say ?? (BY_PATH.find(([p]) => path === p)?.[1] || "Take your time. I'm right here.");
+---
+<div class="dc" data-dc aria-hidden="true">
+  <p class="dc-say" data-dc-say>{say}</p>
+  <img src="/art/dove-stand.webp" width="410" height="373" alt="" />
+</div>
+<script is:inline>
+  (function () {
+    var w = document.querySelector('[data-dc]'); if (!w) return;
+    var t = w.querySelector('[data-dc-say]'), first = t.textContent, timer;
+    function speak(s) { if (s) t.textContent = s; w.classList.add('talk'); clearTimeout(timer); timer = setTimeout(function () { w.classList.remove('talk'); }, 7000); }
+    setTimeout(function () { w.classList.add('here'); speak(first); }, 900);
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) speak(e.target.getAttribute('data-dove-say')); }); }, { rootMargin: '-45% 0px -45% 0px' });
+    document.querySelectorAll('[data-dove-say]').forEach(function (el) { io.observe(el); });
+    var f = document.querySelector('footer');
+    if (f) new IntersectionObserver(function (es) { w.classList.toggle('away', es[0].isIntersecting); }).observe(f);
+  })();
+</script>

@@ -22,7 +22,7 @@ const article = { '@context': 'https://schema.org', '@type': 'LearningResource',
         {D.map(([id, label], i) => <button class="chip" type="button" data-depth={id} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`d-${id}`}>{label}</button>)}
       </div>
       {D.map(([id, label, ps]) => (
-        <div class="depth" id={`d-${id}`} data-panel={id}>
+        <div class="depth" id={`d-${id}`} data-panel={id} data-dove-say="Read it simply, or go deeper. Whatever feels right.">
           <h2>{label}</h2>
           {ps.map((p) => <p>{p}</p>)}
         </div>
@@ -40,7 +40,7 @@ const article = { '@context': 'https://schema.org', '@type': 'LearningResource',
         ))}
       </div>}
 
-      <div class="reflect">
+      <div class="reflect" data-dove-say="There is no wrong answer here.">
         <p class="eyebrow" style="margin:0 0 .2rem">A question to sit with</p>
         <p style="margin:0">{l.reflect}</p>
         <p class="small" style="margin:.6rem 0 0"><a href={`/my-journey/?prompt=${encodeURIComponent(l.reflect)}`}>Write about it in your private journal</a></p>
@@ -53,7 +53,7 @@ const article = { '@context': 'https://schema.org', '@type': 'LearningResource',
     </div>
   </section>
 
-  {l.resources.length > 0 && <section class="band" aria-labelledby="help">
+  {l.resources.length > 0 && <section class="band" aria-labelledby="help" data-dove-say="If you need more help, these are good places to start.">
     <div class="wrap">
       <h2 id="help">Where to learn more or get help</h2>
       <div class="grid-2">{l.resources.map((id) => <ResourceCard id={id} />)}</div>
@@ -65,7 +65,7 @@ const article = { '@context': 'https://schema.org', '@type': 'LearningResource',
       {l.sources.length > 0 && <><h2 id="srcH" style="font-size:1.3rem">Sources</h2>
       <ul>{l.sources.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}</ul>
       <p class="small muted">Reviewed against these sources in December 2026. Educational information, not medical or legal advice. <a href="/our-sources/">How we check our facts</a>.</p></>}
-      <h2 id="nextH" style="font-size:1.3rem;margin-top:1.5rem">Continue exploring</h2>
+      <h2 data-dove-say="Rest whenever you need to. I'll be here." id="nextH" style="font-size:1.3rem;margin-top:1.5rem">Continue exploring</h2>
       <div class="grid">{next.map((n) => <a class="card door" href={`/learn/${n.slug}/`}><b>{n.title}</b><span>{n.summary}</span></a>)}</div>
       <p style="margin-top:1rem"><a href="/learn/">All House of Life lessons</a></p>
       <Guide name="The Steward" note="life, preparation and responsibility" />

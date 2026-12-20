@@ -3,6 +3,7 @@
    noindex until David approves; then it replaces "/". */
 import Base from '../../layouts/Base.astro';
 import '../../styles/concept.css';
+import Scenery from '../../components/Scenery.astro';
 import { SITE, PATHS } from '../../data/site';
 import { LESSONS } from '../../data/lessons';
 import { PLACES } from '../../data/places';
@@ -15,18 +16,21 @@ const L = LESSONS[0];
 const Lantern = `<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2v6" stroke="#7A5A1E" stroke-width="2" stroke-linecap="round"/><path d="M13 8h14" stroke="#7A5A1E" stroke-width="2.4" stroke-linecap="round"/><rect x="8" y="10" width="24" height="30" rx="11" fill="#FBE6B0" stroke="#B88A3E" stroke-width="1.6"/><path d="M14 11c-3 9-3 19 0 28M26 11c3 9 3 19 0 28M20 10v30" stroke="#C99A4E" stroke-width="1" fill="none" opacity=".7"/><ellipse cx="20" cy="27" rx="4" ry="6" fill="#FFC765"/><path d="M13 42h14" stroke="#7A5A1E" stroke-width="2.4" stroke-linecap="round"/></svg>`;
 ---
 <Base title="Home (concept)" description={SITE.description} noindex immersive>
-  <section class="sky" aria-labelledby="hTitle">
+<div class="journey" data-journey>
+  <svg class="trail" aria-hidden="true" focusable="false"><defs><filter id="tr-b"><feGaussianBlur stdDeviation="5" /></filter></defs><path class="tr-glow" d="" /><path class="tr-dots" d="" /><path class="tr-lit" d="" /></svg>
+  <div class="traveller" aria-hidden="true" data-traveller><p class="tag" data-tag></p><img src="/art/dove-glide.webp" width="632" height="356" alt="" /></div>
+  <section class="sky" aria-labelledby="hTitle" data-stop="I'll come along, wherever you go.">
+    <span class="anchor a-hero" data-anchor></span><span class="anchor a-hero2" data-way></span>
     <span class="cloud c1" aria-hidden="true"></span><span class="cloud c2" aria-hidden="true"></span><span class="cloud c3" aria-hidden="true"></span><span class="cloud c4" aria-hidden="true"></span>
     {[8, 17, 29, 38, 55, 63, 71, 84, 92].map((x, i) => <span class="mote" aria-hidden="true" style={`left:${x}%;bottom:${10 + (i % 3) * 8}%;animation-delay:${i * 1.6}s`}></span>)}
     <div class="sky-text">
-      <p class="eyebrow">Free for everyone · Every generation · Every belief</p>
+      <p class="eyebrow">Come in. Stay as long as you like.</p>
       <h1 id="hTitle">Understanding death. <em>Appreciating life.</em></h1>
-      <p class="lede">A gentle companion for living, preparing, caring, saying goodbye and remembering. Come as you are, and stay as long as you like.</p>
+      <p class="lede">A gentle companion for living, preparing, caring, saying goodbye and remembering. Wherever you are with it, you don't have to find your way alone.</p>
       <div class="row">
         <a class="btn" href="#doors">Find where to begin</a>
         <a class="btn soft" href="/resources/">Go straight to help</a>
       </div>
-      <p class="promise-line">No ads. No accounts. Nothing to sign up for.</p>
     </div>
     <span class="dove-fly" aria-hidden="true"><span class="lg"></span><img src="/art/dove-flight.webp" width="431" height="397" alt="" /></span>
     <svg class="horizon" viewBox="0 0 1600 260" preserveAspectRatio="none" aria-hidden="true">
@@ -37,7 +41,8 @@ const Lantern = `<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2v6" s
     </svg>
   </section>
 
-  <section class="doors" id="doors" aria-labelledby="dTitle">
+  <section class="doors" id="doors" aria-labelledby="dTitle" data-stop="Any lantern is a good place to start.">
+    <span class="anchor a-doors" data-anchor></span><span class="anchor a-doors2" data-way></span>
     <div class="wrap">
       <h2 id="dTitle">What brings you here today?</h2>
       <p class="lede" style="margin-inline:auto">Choose a lantern. You can always come back and choose another.</p>
@@ -47,7 +52,10 @@ const Lantern = `<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2v6" s
     </div>
   </section>
 
-  <section class="world" aria-labelledby="wTitle">
+  <Scenery kind="meadow" />
+
+  <section class="world" aria-labelledby="wTitle" data-stop="Every place is open. No order needed.">
+    <span class="anchor a-w1" data-way></span>
     <div class="wrap">
       <h2 id="wTitle">A world between earth and sky</h2>
       <p class="lede" style="margin-inline:auto">Everyday life in the valley, the river below, quiet places on the slopes, and the big questions at the top under the first stars. Every place is open. Go wherever you need, in any order.</p>
@@ -73,18 +81,20 @@ const Lantern = `<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2v6" s
             {Object.entries(POS).filter(([k]) => k !== 'welcome-garden').map(([, [x, y]]) => <path d={`M800 792 Q ${(800 + x * 16) / 2} ${(792 + y * 9) / 2 + 40} ${x * 16} ${y * 9}`} />)}
           </g>
         </svg>
+        <span class="anchor a-world" data-anchor style={`left:${POS.observatory[0] - 7}%;top:${POS.observatory[1] + 4}%`}></span>
         {PLACES.map((p) => <a class={p.open ? 'pin' : 'pin later'} href={p.open ? p.href : p.fallback!.href} style={`left:${POS[p.id][0]}%;top:${POS[p.id][1]}%`} aria-label={`${p.name}: ${p.plain}${p.open ? '' : ' (opening later)'}`}><i></i><span>{p.name}</span></a>)}
       </div>
       <ul class="places">
+        <li class="anchor a-w2" data-way aria-hidden="true"></li>
         {PLACES.map((p) => <li><a class={p.open ? undefined : 'later'} href={p.open ? p.href : p.fallback!.href}><b>{p.name}</b><span>{p.plain}. {p.about} {!p.open && <em>Opening later</em>}</span></a></li>)}
       </ul>
     </div>
   </section>
 
-  <section aria-labelledby="bTitle">
+  <section class="reading" aria-labelledby="bTitle" data-stop="Here's something small to learn today." data-land>
     <div class="wrap">
       <div class="book">
-        <div class="left"><img src="/art/dove-book.webp" width="480" height="295" alt="A white dove reading an open book beside a softly glowing paper lantern" /></div>
+        <div class="left"><span class="anchor a-book" data-anchor></span><img class="pose" src="/art/dove-book.webp" width="480" height="295" alt="A white dove reading an open book beside a softly glowing paper lantern" /></div>
         <div class="right">
           <p class="eyebrow">A little discovery for today</p>
           <h2 id="bTitle" data-today-title>{L.title}</h2>
@@ -96,16 +106,20 @@ const Lantern = `<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2v6" s
     </div>
   </section>
 
-  <section class="night" aria-labelledby="nTitle">
+  <Scenery kind="dusk" />
+
+  <section class="night" aria-labelledby="nTitle" data-stop="Rest here whenever you like." data-land>
     <span class="stars" aria-hidden="true"></span>
     <span class="moon" aria-hidden="true"></span>
     <div class="wrap">
-      <span class="perch"><img src="/art/dove-lookup.webp" width="429" height="313" alt="" /></span>
+      <span class="perch"><span class="anchor a-night" data-anchor></span><img class="pose" src="/art/dove-lookup.webp" width="429" height="313" alt="" /></span>
       <h2 id="nTitle">There is no right way to begin.</h2>
       <p>You don't need to understand everything today. Every discovery brings a little more light, and your sky is your own.</p>
       <a class="btn gold" href="/my-journey/">See my constellation</a>
     </div>
   </section>
+</div>
+  <script is:inline src="/trail.js"></script>
   <script is:inline define:vars={{ LS: LESSONS.map((l) => [l.slug, l.title, l.summary]) }}>
     (function(){var d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),x=LS[n%LS.length];
     document.querySelector('[data-today-title]').textContent=x[1];document.querySelector('[data-today-summary]').textContent=x[2];

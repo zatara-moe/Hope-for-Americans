@@ -4,6 +4,8 @@
    Every page works without script; the Comfort button only appears when script can run it. */
 import '../styles/global.css';
 import { SITE, NAV } from '../data/site';
+import DoveCompanion from '../components/DoveCompanion.astro';
+import Scenery from '../components/Scenery.astro';
 interface Props { title: string; description: string; schema?: object[]; noindex?: boolean; urgent?: boolean; immersive?: boolean }
 const { title, description, schema = [], noindex = false, urgent = true, immersive = false } = Astro.props;
 const path = Astro.url.pathname;
@@ -38,7 +40,8 @@ const graph = [
     var s=g('hfa-size');if(s==='l'||s==='xl')r.dataset.size=s;
     var t=g('hfa-theme');if(t==='white'||t==='night')r.dataset.theme=t;
     if(g('hfa-simple')==='1')r.classList.add('simple');
-    if(g('hfa-calm')==='1')r.classList.add('calm');})();
+    if(g('hfa-calm')==='1')r.classList.add('calm');
+    if(g('hfa-quiet')==='1')r.classList.add('dove-quiet');})();
   </script>
   <script type="application/ld+json" set:html={JSON.stringify(graph)} />
 </head>
@@ -77,11 +80,15 @@ const graph = [
         <p class="cf-note" id="cfSimpleNote">Simplified reading hides the paintings, adds space between lines and keeps lines shorter.</p>
         <div class="cf-row"><span id="cfCalm">Reduce animation</span><div class="seg" role="group" aria-labelledby="cfCalm">
           <button type="button" data-calm="0" aria-pressed="true">Off</button><button type="button" data-calm="1" aria-pressed="false">On</button></div></div>
+        <div class="cf-row"><span id="cfDove">The dove</span><div class="seg" role="group" aria-labelledby="cfDove">
+          <button type="button" data-dove="0" aria-pressed="true">Keep me company</button><button type="button" data-dove="1" aria-pressed="false">Quiet</button></div></div>
         <p class="cf-note">These choices stay in this browser only. Nothing is sent to us.</p>
       </div>
     </div>
   </header>
   <main id="main"><slot /></main>
+  {!immersive && <Scenery kind="dusk" cls="to-foot" />}
+  {!immersive && <DoveCompanion />}
   <footer class="foot">
     <div class="wrap fgrid">
       <div><b>{SITE.name}</b><p>{SITE.tagline} {SITE.promise}</p><p class="small">Educational information only. Not medical, legal or financial advice.</p></div>
@@ -89,7 +96,7 @@ const graph = [
       <nav aria-label="Get help"><b>Get help</b><a href="/help-now/">Help now</a><a href="/care/">Caregiver path</a><a href="/resources/">Library of Hope</a></nav>
       <nav aria-label="Trust"><b>Trust</b><a href="/our-sources/">Our sources and standards</a><a href={`mailto:${SITE.corrections}?subject=Correction`}>Report a mistake</a></nav>
     </div>
-    <div class="wrap fbase"><span>© {new Date().getFullYear()} {SITE.name} · No ads, no accounts, no tracking.</span><span>Built by <a href={SITE.maker.url}>{SITE.maker.name}</a></span></div>
+    <div class="wrap fbase"><span>© {new Date().getFullYear()} {SITE.name}</span><span>Built by <a href={SITE.maker.url}>{SITE.maker.name}</a></span></div>
   </footer>
   <script is:inline>
     (function(){var r=document.documentElement,$=function(s){return document.querySelectorAll(s)},b=document.getElementById('cfBtn'),p=document.getElementById('comfort');
@@ -99,6 +106,7 @@ const graph = [
       $('.comfort [data-theme]').forEach(function(x){x.setAttribute('aria-pressed',String((r.dataset.theme||'paper')===x.dataset.theme))});
       $('[data-simple]').forEach(function(x){x.setAttribute('aria-pressed',String(r.classList.contains('simple')===(x.dataset.simple==='1')))});
       $('[data-calm]').forEach(function(x){x.setAttribute('aria-pressed',String(r.classList.contains('calm')===(x.dataset.calm==='1')))});
+      $('[data-dove]').forEach(function(x){x.setAttribute('aria-pressed',String(r.classList.contains('dove-quiet')===(x.dataset.dove==='1')))});
     }
     b.hidden=false;
     b.addEventListener('click',function(){var o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o))});
@@ -107,6 +115,7 @@ const graph = [
     $('.comfort [data-theme]').forEach(function(x){x.addEventListener('click',function(){r.dataset.theme=x.dataset.theme;st('hfa-theme',x.dataset.theme);sync()})});
     $('[data-simple]').forEach(function(x){x.addEventListener('click',function(){r.classList.toggle('simple',x.dataset.simple==='1');st('hfa-simple',x.dataset.simple);sync()})});
     $('[data-calm]').forEach(function(x){x.addEventListener('click',function(){r.classList.toggle('calm',x.dataset.calm==='1');st('hfa-calm',x.dataset.calm);sync()})});
+    $('[data-dove]').forEach(function(x){x.addEventListener('click',function(){r.classList.toggle('dove-quiet',x.dataset.dove==='1');st('hfa-quiet',x.dataset.dove);sync()})});
     sync();})();
   </script>
 </body>

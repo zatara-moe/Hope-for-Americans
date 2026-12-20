@@ -3,9 +3,9 @@ export const SITE = {
   name: 'Hope for Americans',
   url: 'https://hopeforamericans.net',
   tagline: 'A companion for life, death and remembrance.',
-  promise: 'Free for everyone. Every generation. Every belief.',
+  promise: 'For every generation and every belief.',
   description:
-    'Hope for Americans is a free guide to life, death and remembrance: plain lessons about death, help for caregivers, practical steps after a loss and a checked directory of free U.S. resources. No ads, no accounts.',
+    'Hope for Americans is a free guide to life, death and remembrance: plain lessons about death, help for caregivers, practical steps after a loss and a checked directory of free U.S. resources.',
   corrections: 'hello@hopeforamericans.net',
   maker: { name: 'David Zatara', url: 'https://davidzatara.com/' },
   /** The date the slice's resource links were last checked by hand. */

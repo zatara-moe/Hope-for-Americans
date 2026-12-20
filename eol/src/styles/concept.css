@@ -1,10 +1,12 @@
 /* Home page concept: "a world between earth and sky". Light from above, no boxes, the world as the page.
    Every moving thing stops under reduced motion or the Comfort switch. */
 html.immersive {
+  --meadow: #E4E7CF;
   --sky-1: #DCE4F2; --sky-2: #F3E6DA; --sky-3: #FBE9C9; --sun: #FFF4D6;
   --hill-far: #C9C3DC; --hill-mid: #A9B99D; --hill-near: #8FA683; --valley: #B8C79F;
 }
 html.immersive[data-theme='night'] {
+  --meadow: #1D2B2A;
   --sky-1: #121A33; --sky-2: #2A3361; --sky-3: #5B5683; --sun: #F3E2B4;
   --hill-far: #343D66; --hill-mid: #2E4448; --hill-near: #253A3C; --valley: #2F4640;
 }
@@ -15,18 +17,18 @@ html.immersive[data-theme='night'] .urgent a { color: #F2D9A0; }
 html.immersive .top { background: transparent; border: 0; position: relative; z-index: 3; }
 
 /* Hero sky */
-.sky { position: relative; overflow: hidden; isolation: isolate; text-align: center; padding: clamp(2rem, 6vw, 4rem) 1rem 0;
+.sky { position: relative; overflow: hidden; text-align: center; padding: clamp(2rem, 6vw, 4rem) 1rem 0;
   background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 45%, var(--sky-3) 75%, var(--paper) 100%); }
-.sky::before { content: ''; position: absolute; inset: -20% -10% auto; height: 120%; z-index: -2;
+.sky::before { content: ''; position: absolute; inset: -20% -10% auto; height: 120%; z-index: 0;
   background: radial-gradient(ellipse 45% 40% at 50% 8%, var(--sun) 0%, transparent 70%),
               repeating-conic-gradient(from 180deg at 50% -10%, rgba(255,250,235,.16) 0deg 4deg, transparent 4deg 11deg);
   -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 85%); mask-image: linear-gradient(180deg, #000 30%, transparent 85%); }
-.cloud { position: absolute; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.85), rgba(255,255,255,0)); filter: blur(6px); }
+.cloud { position: absolute; z-index: 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.85), rgba(255,255,255,0)); filter: blur(6px); }
 html.immersive[data-theme='night'] .cloud { background: radial-gradient(closest-side, rgba(170,180,230,.22), rgba(170,180,230,0)); }
 .c1 { width: 46vw; height: 11vw; left: -8vw; top: 12%; } .c2 { width: 38vw; height: 9vw; right: -6vw; top: 26%; }
 .c3 { width: 30vw; height: 7vw; left: 22vw; top: 48%; opacity: .7; } .c4 { width: 52vw; height: 12vw; right: 10vw; top: 64%; opacity: .6; }
-.mote { position: absolute; z-index: -1; width: 7px; height: 7px; border-radius: 50%; background: #FFE3A0; box-shadow: 0 0 12px 4px rgba(255,214,130,.55); opacity: .0; }
-.sky-text { max-width: 46rem; margin: 0 auto; position: relative; }
+.mote { position: absolute; z-index: 0; width: 7px; height: 7px; border-radius: 50%; background: #FFE3A0; box-shadow: 0 0 12px 4px rgba(255,214,130,.55); opacity: .0; }
+.sky-text { max-width: 46rem; margin: 0 auto; position: relative; z-index: 3; }
 .sky .eyebrow { color: var(--gold-ink); letter-spacing: .02em; }
 .sky h1 { font-weight: 400; font-size: clamp(2.6rem, 1.6rem + 4.6vw, 5rem); line-height: 1.02; margin: .2em 0 .35em; font-variation-settings: 'SOFT' 100, 'opsz' 144; }
 .sky h1 em { font-style: italic; color: var(--gold-ink); }
@@ -37,14 +39,15 @@ html.immersive[data-theme='night'] .sky h1 em { color: #F2D9A0; }
 .btn.soft:hover { background: rgba(255,253,248,.95); }
 html.immersive[data-theme='night'] .btn.soft { background: rgba(28,39,66,.6); color: var(--ink); border-color: rgba(238,232,218,.3); }
 .promise-line { margin-top: 1.1rem; font-size: .98rem; color: var(--ink-2); }
-.dove-fly { position: relative; width: min(42vw, 300px); margin: 1.5rem auto -1rem; display: block; }
-@media (min-width: 1000px) { .dove-fly { position: absolute; right: 3vw; top: 1rem; margin: 0; width: 22vw; max-width: 340px; } .sky-text { padding-bottom: 1rem; } }
+.dove-fly { position: relative; z-index: 3; width: min(36vw, 200px); margin: 1.5rem auto -1rem; display: block; }
+@media (min-width: 1000px) { .dove-fly { position: absolute; right: 3vw; top: 1rem; margin: 0; width: 15vw; max-width: 230px; top: 3rem; } .sky-text { padding-bottom: 1rem; } }
 .dove-fly img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 18px rgba(32,48,82,.12)); }
 .dove-fly .lg { position: absolute; right: -6%; top: 70%; width: 40%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,220,140,.7), rgba(255,220,140,0)); transform: translate(10%, -20%); }
-.horizon { display: block; width: calc(100% + 2rem); max-width: none; height: clamp(90px, 14vw, 220px); margin: clamp(1.5rem, 5vw, 3rem) -1rem -1px; }
+.horizon { position: relative; z-index: 2; display: block; width: calc(100% + 2rem); max-width: none; height: clamp(90px, 14vw, 220px); margin: clamp(1.5rem, 5vw, 3rem) -1rem -1px; }
 
 /* Doors as lanterns, no boxes */
-.doors { padding-top: 1rem; text-align: center; }
+.doors { position: relative; padding-top: 1rem; text-align: center; }
+.doors .wrap, .world .wrap > h2, .world .wrap > p, .places, .book .right, .night .wrap { position: relative; z-index: 3; }
 .doors h2 { font-weight: 400; }
 .lamps { list-style: none; padding: 0; margin: 2rem auto 0; display: grid; gap: 1.6rem 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 60rem; }
 @media (min-width: 760px) { .lamps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.2rem 1.5rem; } }
@@ -59,12 +62,13 @@ html.immersive[data-theme='night'] .btn.soft { background: rgba(28,39,66,.6); co
 .lamp:hover b { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: .3em; }
 
 /* The hillside world */
-.world { text-align: center; padding-bottom: 0; }
+.world { text-align: center; padding-bottom: 0; padding-top: 0; background: linear-gradient(var(--meadow), var(--paper) 40%); }
 .world h2 { font-weight: 400; }
-.hill { position: relative; margin: 2rem auto 0; max-width: 1400px; border-radius: 28px; overflow: hidden;
-  background: linear-gradient(180deg, var(--sky-1), var(--sky-2) 55%, var(--sky-3)); box-shadow: 0 30px 60px -30px rgba(32,48,82,.35); }
+.hill { position: relative; z-index: 2; width: min(100vw, 1600px); margin: 1rem 0 0 50%; transform: translateX(-50%);
+  background: radial-gradient(ellipse 50% 45% at 80% 12%, rgba(255,244,214,.9), transparent 70%), linear-gradient(180deg, transparent, var(--sky-2) 30%, var(--sky-3) 55%);
+  -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 93%, transparent); mask-image: linear-gradient(transparent, #000 9%, #000 93%, transparent); }
 .hill svg { display: block; width: 100%; height: auto; }
-.pin { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: .25rem; text-decoration: none; color: var(--ink); }
+.pin { position: absolute; z-index: 3; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: .25rem; text-decoration: none; color: var(--ink); }
 .pin i { width: 18px; height: 18px; border-radius: 50%; background: #FFE7A8; box-shadow: 0 0 0 4px rgba(255,231,168,.35), 0 0 26px 10px rgba(255,205,110,.55); }
 .pin.later i { background: #F4EBD6; box-shadow: 0 0 0 4px rgba(255,255,255,.25), 0 0 12px 4px rgba(255,240,210,.35); }
 .pin span { font-family: var(--d); font-weight: 500; font-size: .98rem; background: rgba(255,253,248,.82); padding: .1rem .55rem; border-radius: 999px; white-space: nowrap; backdrop-filter: blur(4px); }
@@ -80,16 +84,16 @@ html.immersive[data-theme='night'] .pin span { background: rgba(18,26,46,.75); }
 .places em { font-style: normal; font-size: .85rem; font-weight: 700; color: var(--ink-3); }
 
 /* An open book for the daily discovery */
-.book { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 64rem; margin: 0 auto; background: var(--card); border-radius: 6px 6px 18px 18px; box-shadow: 0 2px 0 var(--line), 0 30px 50px -30px rgba(32,48,82,.4); }
-@media (min-width: 820px) { .book { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); background: linear-gradient(90deg, var(--card) 0 44.5%, rgba(32,48,82,.08) 45.4%, var(--card) 46.5%); } }
-.book .left { display: grid; place-items: end center; padding: 1.5rem 1rem 0; min-height: 15rem; background: radial-gradient(ellipse at 50% 85%, rgba(255,214,130,.35), transparent 60%); }
+.book { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 64rem; margin: 0 auto; align-items: center; }
+@media (min-width: 820px) { .book { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } }
+.book .left { position: relative; display: grid; place-items: end center; padding: 1.5rem 1rem 0; min-height: 15rem; background: radial-gradient(ellipse at 50% 85%, rgba(255,214,130,.35), transparent 60%); }
 .book .left img { width: min(100%, 22rem); height: auto; }
 .book .right { padding: clamp(1.5rem, 4vw, 3rem); align-self: center; }
 .book h2 { font-weight: 400; }
 .book .drop::first-letter { font-family: var(--d); font-style: italic; float: left; font-size: 3.4em; line-height: .85; padding: .05em .12em 0 0; color: var(--gold-ink); }
 
 /* Night: the stars come out */
-.night { position: relative; overflow: hidden; text-align: center; color: #EEE8DA; background: radial-gradient(ellipse at 80% 0%, #4A55A8 0%, #2B3482 38%, #1C2160 72%, #141845 100%); padding-top: clamp(3rem, 8vw, 6rem); }
+.night { position: relative; overflow: hidden; text-align: center; color: #EEE8DA; background: linear-gradient(#2E3580, #20266A 50%, #151946); padding-top: clamp(1rem, 4vw, 3rem); }
 .night .moon { position: absolute; z-index: 0; top: 1.5rem; right: 1rem; width: 5.5rem; aspect-ratio: 1; border-radius: 50%;
   background: radial-gradient(ellipse 30% 22% at 36% 40%, rgba(196,208,236,.45), transparent), radial-gradient(ellipse 34% 26% at 62% 62%, rgba(200,212,238,.4), transparent), radial-gradient(ellipse 22% 18% at 64% 30%, rgba(206,216,240,.35), transparent), radial-gradient(ellipse 20% 30% at 28% 70%, rgba(214,222,242,.3), transparent), radial-gradient(circle at 45% 45%, #FFFFFF, #F3F6FC 60%, #E2E9F6);
   box-shadow: 0 0 40px 12px rgba(235,240,255,.35), 0 0 140px 50px rgba(160,175,240,.28); }
@@ -101,9 +105,9 @@ html.immersive[data-theme='night'] .pin span { background: rgba(18,26,46,.75); }
   radial-gradient(1px 1px at 61% 30%, #FFF6DC, transparent), radial-gradient(1.4px 1.4px at 78% 16%, #FFF6DC, transparent), radial-gradient(1px 1px at 88% 48%, #FFF6DC, transparent),
   radial-gradient(1.2px 1.2px at 6% 64%, #FFF6DC, transparent), radial-gradient(1px 1px at 35% 76%, #FFF6DC, transparent), radial-gradient(1.5px 1.5px at 70% 70%, #FFF6DC, transparent),
   radial-gradient(1px 1px at 93% 82%, #FFF6DC, transparent), radial-gradient(1.2px 1.2px at 52% 58%, #FFF6DC, transparent); }
-.night .wrap { position: relative; z-index: 1; display: grid; gap: 1rem; justify-items: center; }
+.night .wrap { position: relative; z-index: 3; display: grid; gap: 1rem; justify-items: center; }
 .night img { width: 14rem; height: auto; position: relative; }
-.night .perch { position: relative; display: grid; place-items: center; }
+.night .perch { position: relative; z-index: 3; display: grid; place-items: center; }
 .night .perch::before { content: ''; position: absolute; width: 18rem; height: 9rem; bottom: -2rem; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,214,130,.35), transparent); }
 
 /* Gentle life, never under reduced motion */
@@ -118,4 +122,48 @@ html.immersive[data-theme='night'] .pin span { background: rgba(18,26,46,.75); }
 @keyframes drift { to { transform: translateX(6vw); } }
 @keyframes rise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-60vh); opacity: 0; } }
 @keyframes glide { 50% { transform: translateY(-10px); } }
-html.simple .cloud, html.simple .mote, html.simple .dove-fly, html.simple .hill { display: none; }
+html.simple .cloud, html.simple .mote, html.simple .dove-fly, html.simple .hill, html.simple .scenery, html.simple .trail, html.simple .traveller { display: none; }
+
+/* One continuous landscape: the page is the painting. A faint paper grain over everything but the words. */
+.journey { position: relative; isolation: isolate; overflow-x: clip; }
+.journey::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .5; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E"); }
+.journey > section { padding-block: clamp(2.5rem, 6vw, 5rem); }
+.journey > .sky { padding-bottom: 0; }
+.journey > .world { padding-top: 0; }
+
+/* Painted bands between parts */
+.scenery { position: relative; display: block; width: 100%; height: clamp(120px, 18vw, 300px); margin: -1px 0; }
+.scenery.meadow { background: linear-gradient(var(--paper), var(--paper) 30%, var(--meadow)); }
+.sc-far { fill: #CFC9E0; opacity: .7; } .sc-mid { fill: #B5C6A2; opacity: .75; } .sc-near { fill: #A3B98F; opacity: .8; } .sc-ground { fill: var(--meadow); }
+.sc-t1 { fill: #7E9F72; opacity: .62; } .sc-t2 { fill: #98B482; opacity: .58; } .sc-t3 { fill: #6E8E68; opacity: .6; } .sc-trunk { stroke: #7A6A55; opacity: .8; }
+.sc-f0 { fill: #EFC2B8; } .sc-f1 { fill: #F4DC98; } .sc-f2 { fill: #FFFDF6; }
+.scenery.dusk { height: clamp(140px, 20vw, 320px); background: linear-gradient(var(--paper) 0%, #EAD9D2 28%, #A49BC6 62%, #4A4F96 92%); }
+.sc-dfar { fill: #8A84B8; opacity: .7; } .sc-dmid { fill: #4F5498; opacity: .9; } .sc-dnear { fill: #2E3580; }
+.dusk .sc-t1, .dusk .sc-t2, .dusk .sc-t3 { fill: #3F4487; opacity: .85; } .dusk .sc-trunk { stroke: #353A78; }
+.sc-glow { fill: #FFD98A; opacity: .28; } .sc-post { stroke: #2A2F66; } .sc-lamp { fill: #FFD98A; }
+html[data-theme='night'] .scenery.meadow { background: linear-gradient(var(--paper), var(--meadow)); }
+html[data-theme='night'] .sc-far { fill: #3A4270; } html[data-theme='night'] .sc-mid { fill: #2F4646; } html[data-theme='night'] .sc-near { fill: #2A3E3C; }
+html[data-theme='night'] .sc-t1, html[data-theme='night'] .sc-t2, html[data-theme='night'] .sc-t3 { fill: #3D5A4E; }
+html[data-theme='night'] .scenery.dusk { background: linear-gradient(var(--paper), #2E3580); }
+
+/* The trail and the dove who travels it */
+.anchor { position: absolute; width: 2px; height: 2px; pointer-events: none; }
+.a-hero { right: 9%; top: 58%; } .a-hero2 { right: 7%; bottom: 6%; } .a-doors { left: 6%; top: 6rem; } .a-doors2 { left: 6%; bottom: 0; } .a-w1 { right: 7%; top: 2.5rem; } .a-w2 { left: -12%; top: 100%; }
+.world { position: relative; } .a-book { left: 50%; top: 55%; } .a-night { left: 50%; top: 50%; }
+.trail, .traveller { display: none; }
+html.travelling .trail { display: block; position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; overflow: visible; }
+.tr-glow { fill: none; stroke: #FFE2A0; stroke-width: 16; opacity: .32; filter: url(#tr-b); }
+.tr-dots { fill: none; stroke: #C9A25C; stroke-width: 2.4; stroke-dasharray: 1 11; stroke-linecap: round; opacity: .45; }
+.tr-lit { fill: none; stroke: #FFD27A; stroke-width: 3; stroke-linecap: round; opacity: .85; filter: drop-shadow(0 0 6px rgba(255,200,100,.9)); }
+html.travelling .traveller { display: block; position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; transition: transform .25s linear; will-change: transform; }
+.traveller img { display: block; width: 150px; height: auto; margin: -50px 0 0 -75px; transition: transform .5s ease, opacity .5s ease; filter: drop-shadow(0 8px 10px rgba(32,48,82,.16)); }
+.traveller.flip img { transform: scaleX(-1); }
+.traveller.is-landed img { opacity: 0; }
+.tag { position: absolute; left: -50px; bottom: 44px; width: max-content; max-width: 14rem; margin: 0; padding: .45rem .8rem .45rem 1rem; background: #FFFDF8; color: #2B3550; border: 1px solid #DCD3C0; border-radius: 4px 12px 12px 4px; box-shadow: 0 4px 14px rgba(32,48,82,.12); font: 600 .95rem/1.3 var(--f); opacity: 0; translate: 0 6px; transition: opacity .5s ease, translate .5s ease; }
+.tag::before { content: ''; position: absolute; left: 6px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: #C9A25C; }
+.traveller.tag-left .tag { left: auto; right: -50px; }
+.traveller.talk .tag { opacity: 1; translate: 0 0; }
+.traveller.is-landed .tag { bottom: 120px; }
+html.travelling .dove-fly { display: none; }
+html.immersive .foot { background: #151946; }

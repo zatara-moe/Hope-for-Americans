@@ -1,0 +1,48 @@
+---
+/* Painted scenery between parts of the page, so the page reads as one landscape instead of stacked boxes.
+   Layered see-through washes with a wobbly "wet edge" filter. Placeholder until David's background paintings
+   arrive: then each band becomes one <img>. Decorative only. */
+interface Props { kind: 'meadow' | 'dusk'; cls?: string }
+const { kind, cls = '' } = Astro.props;
+const id = `sc-${kind}`;
+// A watercolor tree: thin trunk and three overlapping washes of green.
+const tree = (x: number, y: number, s: number, tone: number) => `
+  <path d="M${x} ${y} q ${s * .06} ${-s * .5} 0 ${-s * .9}" class="sc-trunk" stroke-width="${Math.max(2, s * .07)}" fill="none" stroke-linecap="round"/>
+  <ellipse cx="${x - s * .18}" cy="${y - s * .95}" rx="${s * .42}" ry="${s * .36}" class="sc-t${tone}"/>
+  <ellipse cx="${x + s * .2}" cy="${y - s * 1.05}" rx="${s * .38}" ry="${s * .4}" class="sc-t${(tone % 3) + 1}"/>
+  <ellipse cx="${x}" cy="${y - s * 1.32}" rx="${s * .3}" ry="${s * .3}" class="sc-t${tone}"/>`;
+const flowers = (x0: number, x1: number, y: number, n: number, seed: number) =>
+  Array.from({ length: n }, (_, i) => {
+    const t = ((i * 9301 + seed * 49297) % 233280) / 233280;
+    const x = x0 + (x1 - x0) * ((i + t) / n);
+    const yy = y + Math.sin(i * 1.7 + seed) * 10;
+    return `<circle cx="${x.toFixed(0)}" cy="${yy.toFixed(0)}" r="${(3 + t * 3).toFixed(1)}" class="sc-f${i % 3}"/>`;
+  }).join('');
+const meadow = `
+  <path d="M-80 120 C180 70 330 95 520 80 S860 30 1050 60 1380 40 1680 70 V420 H-80Z" class="sc-far"/>
+  <path d="M-80 165 C200 120 400 150 600 135 S980 100 1180 125 1450 110 1680 120 V420 H-80Z" class="sc-mid"/>
+  ${tree(150, 175, 70, 1)}${tree(232, 168, 50, 2)}${tree(1330, 150, 80, 3)}${tree(1420, 158, 56, 1)}${tree(1180, 160, 44, 2)}
+  <path d="M-80 215 C260 180 520 205 800 195 S1300 180 1680 185 V420 H-80Z" class="sc-near"/>
+  ${flowers(40, 560, 228, 16, 1)}${flowers(1040, 1560, 220, 16, 2)}
+  <path d="M-80 262 C300 240 600 258 800 250 S1300 240 1680 236 V420 H-80Z" class="sc-ground"/>`;
+const post = (x: number, y: number) => `
+  <circle cx="${x}" cy="${y - 53}" r="46" class="sc-glow"/><circle cx="${x}" cy="${y - 53}" r="20" class="sc-glow"/>
+  <path d="M${x} ${y} V${y - 60}" class="sc-post" stroke-width="3" fill="none"/>
+  <rect x="${x - 7}" y="${y - 62}" width="14" height="18" rx="6" class="sc-lamp"/>`;
+const dusk = `
+  <path d="M-80 110 C220 60 420 90 640 70 S1020 20 1240 50 1480 40 1680 60 V420 H-80Z" class="sc-dfar"/>
+  ${tree(260, 150, 64, 1)}${tree(330, 155, 44, 2)}${tree(1310, 140, 70, 3)}
+  <path d="M-80 170 C260 130 520 160 820 145 S1340 120 1680 140 V420 H-80Z" class="sc-dmid"/>
+    <path d="M-80 240 C320 210 640 232 900 222 S1380 210 1680 215 V420 H-80Z" class="sc-dnear"/>`;
+---
+<svg class={`scenery ${kind} ${cls}`} viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id={id} x="-5%" y="-20%" width="110%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".018 .03" numOctaves="3" seed={kind === 'meadow' ? 4 : 9} result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="16" />
+      <feGaussianBlur stdDeviation=".7" />
+    </filter>
+  </defs>
+  <g filter={`url(#${id})`} set:html={kind === 'meadow' ? meadow : dusk} />
+  {kind === 'dusk' && <g set:html={post(520, 182) + post(1090, 176)} />}
+</svg>
