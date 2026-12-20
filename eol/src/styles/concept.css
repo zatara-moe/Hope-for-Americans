@@ -221,14 +221,14 @@ u.brush { text-decoration: none; background: url("data:image/svg+xml,%3Csvg xmln
 html.simple .steps img { display: none; }
 
 /* Storybook pass: clear choices, plain words first */
-.lamp b::after { content: ' →' / ''; color: var(--gold-ink); }
+.lamp b::after { content: '\00a0→' / ''; color: var(--gold-ink); }
 .lamp small { color: var(--ink-2); }
 .lamp b { font-size: 1.25rem; }
 .place-v .pname { font-family: var(--d); font-style: normal; font-size: 1rem; color: var(--gold-ink); margin-top: -.6rem; }
 .place-v b { font-size: 1.3rem; }
 .place-v span { color: var(--ink-2); }
 .place-v .go { font-style: normal; font-size: .95rem; font-weight: 700; color: var(--ink); text-decoration: none; background: linear-gradient(transparent 62%, rgba(213,163,75,.38) 62%); }
-.place-v .go::after { content: ' →' / ''; color: var(--gold-ink); }
+.place-v .go::after { content: '\00a0→' / ''; color: var(--gold-ink); }
 .place-v .go.soon { font-weight: 600; color: var(--ink-2); }
 .place-v .go i { font-style: normal; color: var(--ink-3); display: block; text-decoration: none; }
 .place-v img { max-width: 16rem; }
@@ -289,3 +289,13 @@ html.immersive[data-theme='night'] body::before, html.simple body::before { disp
   background: linear-gradient(rgba(142,140,200,.32), rgba(233,201,207,.12) 45%, rgba(142,140,200,.22));
   -webkit-mask-image: radial-gradient(ellipse 75% 72% at 50% 50%, #000 72%, transparent 100%); mask-image: radial-gradient(ellipse 75% 72% at 50% 50%, #000 72%, transparent 100%); mix-blend-mode: multiply; }
 html.simple .hill::after { display: none; }
+/* Phones: the six choices become one tidy list, each row lined up the same way */
+@media (max-width: 599px) {
+  .lamps { grid-template-columns: minmax(0, 1fr); gap: .25rem; max-width: 24rem; text-align: left; }
+  .lamp { grid-template-columns: 3rem minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: .9rem; row-gap: .05rem; justify-items: start; align-items: center; padding: .7rem .25rem; border-bottom: 1px solid rgba(142,140,200,.35); border-radius: 0; }
+  .lamp .lt { grid-row: 1 / span 3; width: 2.6rem; height: 3.2rem; }
+  .lamp .pname, .lamp b, .lamp small { grid-column: 2; text-align: left; }
+  .lamp b { font-size: 1.12rem; }
+  .book .right { text-align: center; }
+  .book .drop::first-letter { float: none; font-size: inherit; padding: 0; color: inherit; font-family: inherit; }
+}

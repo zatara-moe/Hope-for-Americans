@@ -326,7 +326,7 @@ html[data-theme='night'] span.tag.open { background: none; color: #D8EBCF; }
 .place .name { font-size: 1.35rem; }
 .place .state { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem .8rem; font-size: .9rem; margin: 0; }
 a.go { font-weight: 700; }
-a.go::after, .lesson-list b::after, a.door b::after, .big-door b::after { content: ' →' / ''; color: var(--gold-ink); }
+a.go::after, .lesson-list b::after, a.door b::after, .big-door b::after { content: '\00a0→' / ''; color: var(--gold-ink); }
 
 /* Your guide: a small lantern, not a gold blob in a box */
 .guide { background: transparent; border: 0; padding: .4rem 0; }
@@ -483,3 +483,9 @@ html[data-theme='night'] .card.res, html[data-theme='night'] .comfort, html[data
 
 /* No italics anywhere: emphasis comes from colour and weight */
 em, i, cite, q, address, dfn, var { font-style: normal; }
+
+/* Even lines everywhere: headings and short labels are balanced, paragraphs never leave one word alone */
+h1, h2, h3, h4, .lede, .eyebrow, .pname, .lamp b, .lamp small, .place-v b, .place-v span, .steps b, .btn, .chip, .turn a.go, .turn a.go span, .lane q, .tag, .crumbs, figcaption, legend, label { text-wrap: balance; }
+p, li, dd, small, .res .by, .facts, .note, .verified { text-wrap: pretty; }
+.btn { text-align: center; }
+@media (max-width: 599px) { .res .acts { display: grid; grid-template-columns: minmax(0,1fr); } .res .acts .btn { width: 100%; } .sky .btn, .world-go .btn, .book .btn { min-width: 15rem; } }
