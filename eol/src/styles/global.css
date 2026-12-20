@@ -538,3 +538,6 @@ html[data-theme='night'] .room img { opacity: .82; }
 html:not(.immersive):not([data-theme='night']) body:has(.hero.has-room) { background: linear-gradient(rgba(247,241,230,0) 0, rgba(244,234,234,.55) 45%, rgba(232,224,242,.85) 100%), url('/art/paper.webp') 0 0 / 600px repeat, var(--paper); }
 @media (max-width: 899px) { .has-room .crumbs, .has-room .crumbs a { color: var(--ink-2); text-shadow: 0 0 8px var(--paper), 0 0 3px var(--paper), 0 0 1px var(--paper); } }
 @media (max-width: 899px) { html[data-theme='night'] .room img { opacity: .6; } }
+/* Rooms breathe very slowly, like light shifting in a room; off with Reduce animation. */
+@media (prefers-reduced-motion: no-preference) { html:not(.calm) .room img { animation: room-kb 40s ease-in-out infinite alternate; transform-origin: 60% 50%; } }
+@keyframes room-kb { from { transform: scale(1); } to { transform: scale(1.04); } }
