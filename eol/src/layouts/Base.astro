@@ -5,7 +5,6 @@
 import '../styles/global.css';
 import { SITE, NAV } from '../data/site';
 import DoveCompanion from '../components/DoveCompanion.astro';
-import Scenery from '../components/Scenery.astro';
 interface Props { title: string; description: string; schema?: object[]; noindex?: boolean; urgent?: boolean; immersive?: boolean }
 const { title, description, schema = [], noindex = false, urgent = true, immersive = false } = Astro.props;
 const path = Astro.url.pathname;
@@ -87,9 +86,10 @@ const graph = [
     </div>
   </header>
   <main id="main"><slot /></main>
-  {!immersive && <Scenery kind="dusk" cls="to-foot" />}
+  {!immersive && <div class="dusk-foot" aria-hidden="true"><img src="/art/bg-dusk.webp" width="2000" height="667" alt="" loading="lazy" /></div>}
   {!immersive && <DoveCompanion />}
   <footer class="foot">
+    <img class="foot-dove" src="/art/dove-asleep.webp" width="360" height="461" alt="" loading="lazy" aria-hidden="true" />
     <div class="wrap fgrid">
       <div><b>{SITE.name}</b><p>{SITE.tagline} {SITE.promise}</p><p class="small">Educational information only. Not medical, legal or financial advice.</p></div>
       <nav aria-label="Learn and prepare"><b>Learn and prepare</b><a href="/learn/">House of Life lessons</a><a href="/learn/who-would-speak-for-you/">Who would speak for you?</a><a href="/world/">Explore the world</a><a href="/my-journey/">My journey</a></nav>

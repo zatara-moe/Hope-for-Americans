@@ -13,13 +13,15 @@ const BY_PATH: [string, string][] = [
   ['/world/', 'Wander anywhere you like.'],
 ];
 const say = Astro.props.say ?? (BY_PATH.find(([p]) => path === p)?.[1] || "Take your time. I'm right here.");
+// The pose fits the page: a candle where things are hardest, a note in the journal, otherwise the dove peeking in.
+const pose = path.startsWith('/help-now/') ? ['dove-candle', 380, 273] : path.startsWith('/my-journey/') ? ['dove-note', 380, 327] : ['dove-peek', 296, 326];
 ---
-<div class="dc" data-dc aria-hidden="true">
+<div class={`dc ${pose[0]}`} data-dc aria-hidden="true">
   <p class="dc-say" data-dc-say>{say}</p>
-  <img src="/art/dove-stand.webp" width="410" height="373" alt="" />
+  <img src={`/art/${pose[0]}.webp`} width={pose[1]} height={pose[2]} alt="" />
 </div>
 <script is:inline>
-  (function () {
+  function dcStart() {
     var w = document.querySelector('[data-dc]'); if (!w) return;
     var t = w.querySelector('[data-dc-say]'), first = t.textContent, timer;
     function speak(s) { if (s) t.textContent = s; w.classList.add('talk'); clearTimeout(timer); timer = setTimeout(function () { w.classList.remove('talk'); }, 7000); }
@@ -29,5 +31,6 @@ const say = Astro.props.say ?? (BY_PATH.find(([p]) => path === p)?.[1] || "Take 
     document.querySelectorAll('[data-dove-say]').forEach(function (el) { io.observe(el); });
     var f = document.querySelector('footer');
     if (f) new IntersectionObserver(function (es) { w.classList.toggle('away', es[0].isIntersecting); }).observe(f);
-  })();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', dcStart); else dcStart();
 </script>

@@ -4,7 +4,7 @@
 (function () {
   var r = document.documentElement, j = document.querySelector('[data-journey]'); if (!j) return;
   var svg = j.querySelector('.trail'), paths = [].slice.call(svg.querySelectorAll('path')), lit = svg.querySelector('.tr-lit'), hung = {};
-  var LAMP = '<svg viewBox="0 0 40 50"><path d="M20 0v8" stroke="#C9A25C" stroke-width="1.6"/><rect x="8" y="9" width="24" height="31" rx="11" fill="#FBE6B0" stroke="#C99A4E" stroke-width="1.4"/><path d="M14 10c-3 9-3 19 0 28M26 10c3 9 3 19 0 28" stroke="#D9AE62" fill="none" opacity=".7"/><ellipse cx="20" cy="26" rx="4" ry="6" fill="#FFC765"/></svg>';
+  var li = document.querySelector('.lamp img'), LAMPSRC = li ? li.getAttribute('src') : '';
   var tv = j.querySelector('[data-traveller]'), tag = tv.querySelector('[data-tag]');
   var stops = [].slice.call(j.querySelectorAll('[data-stop]'));
   var mq = matchMedia('(min-width: 1200px) and (prefers-reduced-motion: no-preference)');
@@ -24,7 +24,7 @@
     for (var k = 0; k <= 800; k++) { var l = total * k / 800, pt = lit.getPointAtLength(l); Ls.push(l); Y.push(pt.y); X.push(pt.x); }
     pts.forEach(function (p, n) {
       if (!p.s || p.s.hasAttribute('data-land')) return;
-      var h = hung[n]; if (!h) { h = hung[n] = document.createElement('span'); h.className = 'hung'; h.setAttribute('aria-hidden', 'true'); h.innerHTML = LAMP; j.appendChild(h); }
+      var h = hung[n]; if (!h) { h = hung[n] = document.createElement('span'); h.className = 'hung'; h.setAttribute('aria-hidden', 'true'); h.innerHTML = "<img src=\"" + LAMPSRC + "\" width=\"240\" height=\"292\" alt=\"\">"; j.appendChild(h); }
       h.style.left = (p.x + (p.x > jb.width / 2 ? -70 : 70)) + 'px'; h.style.top = (p.y + 26) + 'px';
     });
     tick();

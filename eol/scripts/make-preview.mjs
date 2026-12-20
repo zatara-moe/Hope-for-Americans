@@ -30,7 +30,7 @@ for (const f of walk(out)) {
     if (depth === 0 && f.endsWith('index.html')) s = s.replace('</title>', '</title><meta name="claude:search" content="A clickable preview of a calm, illustrated website about life, death and remembrance. Visitors pick a starting point, read short lessons at three depths, follow a caregiver path, search a directory of free national resources and keep a private journal. Warm paper, deep indigo and soft watercolor landscapes.">');
     fs.writeFileSync(f, s);
   } else if (f.endsWith('.css')) {
-    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(/url\((['"]?)\/fonts\//g, `url($1${pre}fonts/`));
+    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(/url\((['"]?)\/(fonts|art)\//g, `url($1${pre}$2/`));
   }
 }
 console.log('preview ready in', out);

@@ -2,6 +2,7 @@
    never sent anywhere. Each lantern rises into the night sky and stays there on later visits. */
 (function () {
   var f = document.querySelector('[data-ritual]'), sky = document.querySelector('[data-sky]'); if (!f || !sky) return;
+  var li = document.querySelector('.lamp img'), SRC = li ? li.getAttribute('src').replace('lantern-on', 'lantern-float') : '';
   var K = 'hfa-lanterns', inp = f.querySelector('input'), st = f.querySelector('[data-ritual-status]'), clr = f.querySelector('[data-ritual-clear]');
   var SPOTS = [[9, 30], [20, 52], [14, 72], [27, 22], [80, 60], [90, 40], [72, 80], [86, 78], [33, 64], [67, 46], [5, 50], [94, 66]];
   function get() { try { return JSON.parse(localStorage.getItem(K) || '[]'); } catch (e) { return []; } }
@@ -10,7 +11,7 @@
     var p = SPOTS[i % SPOTS.length], el = document.createElement('span');
     el.className = 'sky-lantern' + (rise ? ' rise' : '');
     el.style.left = p[0] + '%'; el.style.top = (p[1] - Math.floor(i / SPOTS.length) * 6) + '%';
-    el.innerHTML = '<i></i>'; if (item.n) { var b = document.createElement('b'); b.textContent = item.n; el.appendChild(b); }
+    var im = document.createElement('img'); im.src = SRC; im.alt = ''; im.width = 240; im.height = 313; el.appendChild(im); if (item.n) { var b = document.createElement('b'); b.textContent = item.n; el.appendChild(b); }
     sky.appendChild(el);
   }
   function all() { sky.textContent = ''; var a = get(); a.forEach(function (x, i) { draw(x, i, false); }); clr.hidden = !a.length; }
