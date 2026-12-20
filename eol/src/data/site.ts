@@ -23,10 +23,10 @@ export const NAV = [
 
 /** "What brings you here today?" Every door is an ordinary link, so it works without script. */
 export const PATHS = [
-  { href: '/learn/', label: "I'm curious about death", sub: 'Short, honest lessons for any age' },
-  { href: '/learn/who-would-speak-for-you/', label: 'I want to prepare', sub: 'Start with one question' },
-  { href: '/care/', label: "I'm caring for someone", sub: 'A step-by-step caregiver path' },
-  { href: '/resources/?need=hospice', label: "I'm facing serious illness", sub: 'Hospice, comfort and your rights' },
-  { href: '/help-now/', label: 'Someone has died', sub: 'What to do first, in plain steps' },
-  { href: '/resources/?need=grief', label: "I'm living with grief", sub: 'Support, and you are not alone' },
+  { href: '/learn/', label: "I'm curious about death", sub: 'Short, honest lessons for any age', place: 'House of Life' },
+  { href: '/learn/who-would-speak-for-you/', label: 'I want to prepare', sub: 'Start with one question', place: 'Workshop' },
+  { href: '/care/', label: "I'm caring for someone", sub: 'A step-by-step caregiver path', place: 'Village' },
+  { href: '/resources/?need=hospice', label: "I'm facing serious illness", sub: 'Hospice, comfort and your rights', place: 'Sanctuary' },
+  { href: '/help-now/', label: 'Someone has died', sub: 'What to do first, in plain steps', place: 'Crossing' },
+  { href: '/resources/?need=grief', label: "I'm living with grief", sub: 'Support, and you are not alone', place: 'Memory Garden' },
 ];

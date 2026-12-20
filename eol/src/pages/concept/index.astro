@@ -41,7 +41,7 @@ const L = LESSONS[0];
       <h2 id="dTitle">What brings you <u class="brush">here today?</u></h2>
       <p class="lede" style="margin-inline:auto">Choose a lantern. You can always come back and choose another.</p>
       <ul class="lamps">
-        {PATHS.map((p) => <li><a class="lamp" href={p.href}><span class="lt"><img src="/art/lantern-3.webp" width="300" height="330" alt="" /></span><b>{p.label}</b><small>{p.sub}</small></a></li>)}
+        {PATHS.map((p) => <li><a class="lamp" href={p.href}><span class="lt"><img src="/art/lantern-3.webp" width="300" height="330" alt="" /></span><span class="pname">{p.place}</span><b>{p.label}</b><small>{p.sub}</small></a></li>)}
       </ul>
     </div>
   </section>
@@ -83,7 +83,7 @@ const L = LESSONS[0];
 
   <figure class="dusk lane"><img src="/art/bg-lane.webp" width="2000" height="667" alt="" loading="lazy" /><figcaption><q>For we are very lucky, with a lamp before the door,<br />And Leerie stops to light it as he lights so many more.</q><cite>Robert Louis Stevenson, <i>The Lamplighter</i>, 1885</cite></figcaption></figure>
 
-  <section class="night" aria-labelledby="nTitle" data-stop="Every light you carry becomes a star." data-land>
+  <section class="night" id="light" aria-labelledby="nTitle" data-stop="Every light you carry becomes a star." data-land>
     <span class="sky-lanterns" aria-hidden="true" data-sky></span>
     <div class="wrap">
       <span class="perch"><span class="anchor a-night" data-anchor></span><img class="pose" src="/art/dove-offer.webp" width="900" height="609" alt="A white dove holding a glowing paper lantern out toward you" /></span>
