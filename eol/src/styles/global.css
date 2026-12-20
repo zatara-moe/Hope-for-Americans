@@ -34,8 +34,7 @@ h1 { font-size: clamp(2.1rem, 1.4rem + 3vw, 3.3rem); }
 h2 { font-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.2rem); }
 h3 { font-size: 1.25rem; }
 p { margin: 0 0 1em; }
-a { color: var(--link); text-underline-offset: .18em; text-decoration-thickness: .08em; }
-a:hover { text-decoration-thickness: .14em; }
+a { color: var(--link); text-decoration: none; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
 button { font: inherit; color: inherit; }
 .wrap { width: min(100% - 2rem, var(--wrap)); margin-inline: auto; }
@@ -72,7 +71,7 @@ section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 .menu { display: flex; flex-wrap: wrap; gap: .15rem .25rem; align-items: center; }
 .menu a { display: inline-flex; align-items: center; min-height: 44px; padding: .3rem .7rem; border-radius: 8px; color: var(--ink); text-decoration: none; font-weight: 600; }
 .menu a:hover { background: var(--paper-2); }
-.menu a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 3px; text-underline-offset: .4em; }
+.menu a[aria-current='page'] { background: rgba(213,163,75,.28); border-radius: 999px; }
 .menu .now { background: var(--card); border: 1.5px solid var(--ink); }
 .cf-btn { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .3rem .8rem; border-radius: 8px; border: 1.5px solid var(--line); background: var(--card); cursor: pointer; font-weight: 600; }
 .comfort { flex-basis: 100%; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 1rem 1.1rem; box-shadow: var(--shadow); display: grid; gap: .9rem; }
@@ -277,7 +276,7 @@ html.calm .dc, html.calm .dc-say { transition: none; }
 @media print { .dc { display: none !important; } }
 
 /* Every page sits in the same painted world: a dawn wash at the top, dusk hills into the night footer */
-html:not(.immersive) body { background: url('/art/bg-header.webp') center top / max(100%, 1500px) auto no-repeat, url('/art/paper.webp') 0 0 / 600px repeat, var(--paper); }
+html:not(.immersive) body { background: url('/art/bg-header.webp') center top / max(100%, 1500px) auto no-repeat, linear-gradient(rgba(247,241,230,0) 0, rgba(244,234,234,.55) 45%, rgba(232,224,242,.85) 100%), url('/art/paper.webp') 0 0 / 600px repeat, var(--paper); }
 html:not(.immersive) .top { background: transparent; border-bottom-color: transparent; }
 html[data-theme='night']:not(.immersive) body { background: var(--paper); }
 .scenery.to-foot { background: linear-gradient(var(--paper) 0%, #EAD9D2 30%, #A49BC6 64%, #4A4F96 94%); margin-top: clamp(2rem, 5vw, 4rem); }
@@ -339,7 +338,7 @@ a.go::after, .lesson-list b::after, a.door b::after, .big-door b::after { conten
 .lesson-list li.card { padding: 0; }
 .lesson-list a { padding: 1rem .25rem; }
 .lesson-list a::before { background: none; color: var(--gold-ink); font-style: italic; font-size: 1.6rem; width: 2.4rem; height: auto; }
-.lesson-list a:hover b { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: .25em; }
+.lesson-list a:hover b { color: var(--gold-ink); }
 
 /* Lesson depth, myths and reflection sit on the page */
 .depth { background: transparent; border: 0; padding: .5rem 0; }
@@ -348,7 +347,7 @@ a.go::after, .lesson-list b::after, a.door b::after, .big-door b::after { conten
 
 /* Doors and choices: clear words and an arrow, no box */
 a.door { border: 0; border-left: 0; background: var(--rule) left bottom / 100% 8px no-repeat; padding-inline: .25rem; box-shadow: none; }
-a.door:hover b, .big-door:hover b { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: .25em; }
+a.door:hover b, .big-door:hover b { color: var(--gold-ink); }
 .big-door { background: transparent; border: 0; box-shadow: none; padding-inline: .25rem; background: var(--rule) left bottom / 100% 8px no-repeat; border-radius: 0; }
 .big-door.dark { background: transparent; color: var(--ink); }
 .big-door.dark b { color: var(--ink); }
@@ -364,7 +363,7 @@ a.door:hover b, .big-door:hover b { text-decoration: underline; text-decoration-
 /* Help now hangs from the top of the page like a gold ribbon bookmark */
 .menu .now { position: relative; background: #D9A540 url('/art/ribbon-gold.webp') center bottom / 100% auto no-repeat; border: 0; border-radius: 0; color: #2A2118; font-weight: 800;
   padding: 1.3rem 1rem 1.55rem; margin-block: -.75rem -1.2rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); filter: drop-shadow(0 4px 6px rgba(32,48,82,.18)); }
-.menu .now:hover, .menu .now[aria-current='page'] { background-color: #E7B656; text-decoration: underline; }
+.menu .now:hover, .menu .now[aria-current='page'] { background-color: #E7B656; }
 html[data-theme='night'] .menu .now { color: #2A2118; }
 /* Comfort settings: the reading lamp */
 .cf-btn .cf-icon { width: 26px; height: auto; margin: -4px 0; }
@@ -384,3 +383,19 @@ html:not([data-theme='night']) .foot, html.immersive .foot, .foot { background: 
 /* My constellation: lanterns rising into the stars */
 .sky-card { background: linear-gradient(rgba(27,37,71,.35), rgba(27,37,71,.55)), url('/art/bg-lanterns.webp') center bottom / cover no-repeat, #1B2547; }
 @media (min-width: 1000px) { .hero .prose { position: relative; } .prose > .spot.small { float: none; position: absolute; left: calc(100% + 2rem); top: 2.5rem; width: 15rem; margin: 0; } }
+
+/* Links without underlines: a soft gold wash, like a highlighter stroke in a storybook margin.
+   Simple mode keeps classic underlines for readers who rely on them. */
+a:not([class]) { background: linear-gradient(transparent 60%, rgba(213,163,75,.36) 60%); font-weight: 600; border-radius: 2px; transition: background-size .2s; }
+a:not([class]):hover { background: rgba(213,163,75,.36); }
+.menu a:not([class]), .foot nav a, .mmenu a { background: none; font-weight: 600; }
+.foot a:not([class]), .band-night a:not([class]), .urgent a:not([class]) { background: linear-gradient(transparent 60%, rgba(242,217,160,.3) 60%); }
+.foot nav a:hover { color: #FFF3D6; }
+html.simple a { text-decoration: underline; background: none; }
+/* Sections no longer sit on flat rectangles: the page is one sky */
+.band { background: none; }
+.menu .links a[aria-current='page'], .mmenu a[aria-current='page'] { background: rgba(213,163,75,.3); border-radius: 999px; }
+.foot nav a:not([class]) { background: none; color: #F2D9A0; }
+.foot nav a:not([class]):hover { color: #FFF3D6; background: none; }
+/* Spaced gold capitals for small labels, like gold foil on a card */
+.eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: .78rem; font-weight: 700; }

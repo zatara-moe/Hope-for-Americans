@@ -46,16 +46,6 @@ const L = LESSONS[0];
     </div>
   </section>
 
-  <section class="company" aria-labelledby="cTitle">
-    <div class="wrap">
-      <h2 id="cTitle">How the dove <u class="brush">keeps you company</u></h2>
-      <ol class="steps">
-        <li><img src="/art/dove-welcome.webp" width="380" height="331" alt="" loading="lazy" /><b>Come as you are</b><span>Curious, caring for someone, or grieving. There is no wrong reason to be here, and no right order.</span></li>
-        <li><img src="/art/dove-listen.webp" width="360" height="386" alt="" loading="lazy" /><b>Go at your own pace</b><span>Every lesson can be read simply, explored, or read in depth. Stop whenever you need to.</span></li>
-        <li><img src="/art/dove-hang.webp" width="380" height="244" alt="" loading="lazy" /><b>Leave a light</b><span>Keep a star for what you learned, write in a private journal, or light a lantern for someone.</span></li>
-      </ol>
-    </div>
-  </section>
 
   <section class="world" aria-labelledby="wTitle" data-stop="Every place here holds someone's story. Go anywhere.">
     <span class="anchor a-w1" data-way></span>
@@ -68,14 +58,10 @@ const L = LESSONS[0];
       <span class="anchor a-world" data-anchor style={`left:${POS.observatory[0] - 8}%;top:${POS.observatory[1] + 8}%`}></span>
       {PLACES.map((p) => <a class={p.open ? 'pin' : 'pin later'} href={p.open ? p.href : p.fallback!.href} style={`left:${POS[p.id][0]}%;top:${POS[p.id][1]}%`} aria-label={`${p.name}: ${p.plain}${p.open ? '' : ' (opening later)'}`}><i></i><span>{p.name}</span></a>)}
     </div>
-    <div class="wrap">
-      <ul class="places">
-        <li class="anchor a-w2" data-way aria-hidden="true"></li>
-        {PLACES.map((p) => <li><a class={p.open ? 'place-v' : 'place-v later'} href={p.open ? p.href : p.fallback!.href}>
-          <img src={`/art/place-${PIC[p.id]}.webp`} width="760" height="760" alt="" loading="lazy" decoding="async" />
-          <small class="pname">{p.name}</small><b>{p.plain}</b><span>{p.about}</span>{p.open ? <em class="go">Go in</em> : <em class="go soon"><i>Opening soon.</i> For now: {p.fallback!.label}</em>}
-        </a></li>)}
-      </ul>
+    <div class="wrap world-go">
+      <span class="anchor a-w2" data-way aria-hidden="true"></span>
+      <a class="btn" href="/world/">Wander all eight places</a>
+      <p class="small muted">Each one says plainly what you will find there.</p>
     </div>
   </section>
 
@@ -94,20 +80,6 @@ const L = LESSONS[0];
     </div>
   </section>
 
-  <section class="gentle" aria-labelledby="gTitle">
-    <div class="wrap">
-      <h2 id="gTitle"><u class="brush">Gentle</u> by design</h2>
-      <div class="stamp">
-        <ul>
-          <li>Every fact is checked against a named source, and the date it was checked is on the page.</li>
-          <li>Written for every belief, and for none. We never tell you what happens after death.</li>
-          <li>Your journal, stars and lanterns stay on your own device.</li>
-          <li>Help is one tap away at the top of every page, any hour.</li>
-        </ul>
-        <p class="stamp-sign"><a href="/our-sources/">How we check our facts</a></p>
-      </div>
-    </div>
-  </section>
 
   <figure class="dusk lane"><img src="/art/bg-lane.webp" width="2000" height="667" alt="" loading="lazy" /><figcaption><q>For we are very lucky, with a lamp before the door,<br />And Leerie stops to light it as he lights so many more.</q><cite>Robert Louis Stevenson, <i>The Lamplighter</i>, 1885</cite></figcaption></figure>
 
