@@ -5,9 +5,9 @@
 @font-face { font-family: 'Source Sans 3'; src: url('/fonts/source-sans-3-latin-wght.woff2') format('woff2'); font-weight: 200 900; font-display: swap; }
 
 :root {
-  --paper: #F7F1E6; --paper-2: #EFE6D6; --card: #FFFDF8; --ink: #203052; --ink-2: #3B4867; --ink-3: #4A5675;
-  --line: #D9CDB8; --gold: #D5A34B; --gold-ink: #7A5A1E; --sky: #E9E4F1; --indigo: #26355C; --on-indigo: #FFFDF8;
-  --sage: #5E7559; --link: #3E4A8C; --focus: #B5481F;
+  --paper: #F7F1E6; --paper-2: #F1E7E2; --card: #FFFDF8; --ink: #262A57; --ink-2: #3E4270; --ink-3: #4D5178;
+  --line: #DCCFC4; --gold: #D9A845; --gold-ink: #7A5A1E; --sky: #E6E2F2; --indigo: #2E357D; --rose: #E9C9CF; --peri: #8E8CC8; --on-indigo: #FFFDF8;
+  --sage: #5E7559; --link: #383E8E; --focus: #B5481F;
   --f: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif; --d: 'Fraunces', Georgia, serif;
   --r: 14px; --shadow: 0 1px 2px rgba(32,48,82,.06), 0 10px 26px rgba(32,48,82,.08);
   --wrap: 1180px; --measure: 68ch;
@@ -18,9 +18,9 @@ html[data-size='l'] { font-size: 120%; }
 html[data-size='xl'] { font-size: 137.5%; }
 html[data-theme='white'] { --paper: #FFFFFF; --paper-2: #F4F2EE; --card: #FFFFFF; --line: #DDD8CF; }
 html[data-theme='night'] {
-  --paper: #121A2E; --paper-2: #18223A; --card: #1C2742; --ink: #EEE8DA; --ink-2: #D3CCBC; --ink-3: #BDB6A6;
-  --line: #34405F; --gold: #E5BE6E; --gold-ink: #E5BE6E; --sky: #1E2944; --indigo: #0C1222; --on-indigo: #EEE8DA;
-  --link: #B9C3FF; --focus: #FFB38A; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 26px rgba(0,0,0,.35); color-scheme: dark;
+  --paper: #191C42; --paper-2: #1F2350; --card: #252A5E; --ink: #EEE8DA; --ink-2: #D3CCBC; --ink-3: #BDB6A6;
+  --line: #3C4180; --gold: #E5BE6E; --gold-ink: #E5BE6E; --sky: #22265A; --indigo: #12143A; --on-indigo: #EEE8DA;
+  --link: #C9CCFF; --focus: #FFB38A; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 26px rgba(0,0,0,.35); color-scheme: dark;
 }
 
 * { box-sizing: border-box; min-width: 0; }
@@ -386,8 +386,8 @@ html:not([data-theme='night']) .foot, html.immersive .foot, .foot { background: 
 
 /* Links without underlines: a soft gold wash, like a highlighter stroke in a storybook margin.
    Simple mode keeps classic underlines for readers who rely on them. */
-a:not([class]) { background: linear-gradient(transparent 60%, rgba(213,163,75,.36) 60%); font-weight: 600; border-radius: 2px; transition: background-size .2s; }
-a:not([class]):hover { background: rgba(213,163,75,.36); }
+a:not([class]) { background: linear-gradient(transparent 60%, rgba(142,140,200,.38) 60%); font-weight: 600; border-radius: 2px; transition: background-size .2s; }
+a:not([class]):hover { background: rgba(142,140,200,.38); }
 .menu a:not([class]), .foot nav a, .mmenu a { background: none; font-weight: 600; }
 .foot a:not([class]), .band-night a:not([class]), .urgent a:not([class]) { background: linear-gradient(transparent 60%, rgba(242,217,160,.3) 60%); }
 .foot nav a:hover { color: #FFF3D6; }
@@ -399,3 +399,29 @@ html.simple a { text-decoration: underline; background: none; }
 .foot nav a:not([class]):hover { color: #FFF3D6; background: none; }
 /* Spaced gold capitals for small labels, like gold foil on a card */
 .eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: .78rem; font-weight: 700; }
+
+/* ── Phones: a clean top, and a bottom bar within thumb reach ── */
+@media (max-width: 760px) {
+  .urgent { font-size: .9rem; }
+  .urgent .u-l { display: none; }
+  .urgent .wrap { justify-content: center; padding-block: .35rem; }
+  .top .wrap { flex-wrap: nowrap; padding-block: .6rem; }
+  .brand { margin-right: 0; }
+  .brand .mark { width: 40px; height: 40px; }
+  .brand b { font-size: 1.15rem; }
+  /* the menu, Help now and Comfort live in a bar at the bottom of the screen */
+  .menu { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: 1fr 1.2fr 1fr; align-items: stretch;
+    padding: .35rem .6rem calc(.35rem + env(safe-area-inset-bottom)); background: rgba(250,246,238,.94); backdrop-filter: blur(10px); border-top: 1px solid rgba(213,163,75,.45); box-shadow: 0 -6px 20px rgba(32,48,82,.08); }
+  .menu .mmenu { order: 1; } .menu .now { order: 2; } .menu .cf-btn { order: 3; }
+  .mmenu summary, .cf-btn { width: 100%; justify-content: center; border: 0; background: none; min-height: 48px; font-weight: 700; }
+  .mmenu summary::before { content: ''; width: 18px; height: 12px; margin-right: .45rem; background: linear-gradient(currentColor 0 0) top / 100% 2px no-repeat, linear-gradient(currentColor 0 0) center / 100% 2px no-repeat, linear-gradient(currentColor 0 0) bottom / 100% 2px no-repeat; }
+  .mmenu[open] > div { top: auto; bottom: calc(100% + .6rem); left: 0; min-width: 14rem; }
+  .menu .now { margin: -.35rem 0 -.35rem; padding: .9rem .5rem 1.1rem; text-align: center; display: flex; align-items: center; justify-content: center; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%); }
+  .comfort { position: fixed; left: .5rem; right: .5rem; bottom: calc(4.4rem + env(safe-area-inset-bottom)); max-height: 70vh; overflow: auto; z-index: 41; }
+  body { padding-bottom: 4.2rem; }
+  html.js .dc { bottom: calc(4.6rem + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 760px) { html[data-theme='night'] .menu { background: rgba(24,30,58,.94); } }
+
+html[data-theme='night'] a:not([class]) { background: linear-gradient(transparent 60%, rgba(201,204,255,.22) 60%); }
+@media (max-width: 600px) { .spot { width: 34%; } .hero .spot + h1 + .lede, .hero .spot ~ .lede { clear: both; } }
