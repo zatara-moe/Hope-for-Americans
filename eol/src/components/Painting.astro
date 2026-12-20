@@ -2,11 +2,11 @@
 /* David's storybook paintings (Dec 2026), one per place, plus the hillside map for "world".
    The scene names stay the same as the old SVG placeholders, so every page picked up the real art from this file.
    Decorative by default (alt=""); pass `alt` when the painting carries meaning. */
-interface Props { scene: 'world' | 'garden' | 'house' | 'workshop' | 'village' | 'sanctuary' | 'river' | 'memory' | 'sky'; alt?: string; h?: number; seed?: number }
+interface Props { scene: 'world' | 'garden' | 'house' | 'workshop' | 'village' | 'sanctuary' | 'river' | 'memory' | 'sky' | 'care' | 'help' | 'library'; alt?: string; h?: number; seed?: number }
 const { scene, alt = '' } = Astro.props;
 const FILE: Record<Props['scene'], string> = {
   world: 'map-hillside', garden: 'place-welcome-garden', house: 'place-house-of-life', workshop: 'place-workshop', village: 'place-village',
-  sanctuary: 'place-sanctuary', river: 'place-crossing', memory: 'place-memory-garden', sky: 'place-observatory',
+  sanctuary: 'place-sanctuary', river: 'place-crossing', memory: 'place-memory-garden', sky: 'place-observatory', care: 'spot-care', help: 'spot-help', library: 'spot-library',
 };
 const wide = scene === 'world';
 ---

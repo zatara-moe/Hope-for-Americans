@@ -60,12 +60,13 @@ const graph = [
         <details class="mmenu"><summary>Menu</summary><div>{NAV.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}</div></details>
         <a class="now" href="/help-now/" aria-current={isCurrent('/help-now/') ? 'page' : undefined}>Help now</a>
         <button class="cf-btn" id="cfBtn" type="button" aria-expanded="false" aria-controls="comfort" hidden>
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+          <img class="cf-icon" src="/art/reading-lamp.webp" width="480" height="421" alt="" />
           <span class="cf-long">Comfort settings</span><span class="cf-short">Comfort</span>
         </button>
       </nav>
       <div class="comfort" id="comfort" role="group" aria-labelledby="cfTitle" hidden>
         <h2 id="cfTitle" class="sr">Comfort settings</h2>
+        <img class="cf-lamp" src="/art/reading-lamp.webp" width="480" height="421" alt="" loading="lazy" />
         <div class="cf-row"><span id="cfSize">Reading size</span><div class="seg" role="group" aria-labelledby="cfSize">
           <button type="button" data-size="" aria-pressed="true">Standard</button>
           <button type="button" data-size="l" aria-pressed="false" style="font-size:1.1em">Large</button>

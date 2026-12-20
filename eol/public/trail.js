@@ -42,6 +42,7 @@
     tv.classList.toggle('tag-left', x > j.clientWidth / 2);
     tv.classList.toggle('talk', !!near);
     if (near && cur !== near) { tag.textContent = near.s.getAttribute('data-stop'); cur = near; }
+    tv.style.setProperty('--lit', Math.min(1, Math.max(.05, y / Y[Y.length - 1])).toFixed(3));
     tv.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
   }
   function req() { if (!raf) raf = requestAnimationFrame(tick); }

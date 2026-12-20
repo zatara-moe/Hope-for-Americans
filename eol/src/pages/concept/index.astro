@@ -17,7 +17,7 @@ const L = LESSONS[0];
 <Base title="Home (concept)" description={SITE.description} noindex immersive>
 <div class="journey" data-journey>
   <svg class="trail" aria-hidden="true" focusable="false"><path class="tr-lit" d="" /></svg>
-  <div class="traveller" aria-hidden="true" data-traveller><p class="tag" data-tag></p><img src="/art/dove-glide.webp" width="632" height="356" alt="" /></div>
+  <div class="traveller" aria-hidden="true" data-traveller><p class="tag" data-tag></p><span class="dv"><img src="/art/dove-carry.webp" width="900" height="678" alt="" /><i class="glow"></i></span></div>
 
   <section class="sky" aria-labelledby="hTitle" data-stop="I carry a small light for anyone who needs one.">
     <span class="anchor a-hero" data-anchor></span><span class="anchor a-hero2" data-way></span>
@@ -31,16 +31,17 @@ const L = LESSONS[0];
         <a class="btn soft" href="/resources/">Go straight to help</a>
       </div>
     </div>
-    <span class="dove-fly" aria-hidden="true"><img src="/art/dove-flight.webp" width="431" height="397" alt="" /></span>
+    <span class="dove-fly dv" aria-hidden="true"><img src="/art/dove-carry.webp" width="900" height="678" alt="" /><i class="glow"></i></span>
   </section>
 
   <section class="doors" id="doors" aria-labelledby="dTitle" data-stop="Wherever you start, I'll light the way a little.">
     <span class="anchor a-doors" data-anchor></span><span class="anchor a-doors2" data-way></span>
     <div class="wrap">
+      <img class="garland" src="/art/garland.webp" width="1400" height="296" alt="" loading="lazy" />
       <h2 id="dTitle">What brings you <u class="brush">here today?</u></h2>
       <p class="lede" style="margin-inline:auto">Choose a lantern. You can always come back and choose another.</p>
       <ul class="lamps">
-        {PATHS.map((p) => <li><a class="lamp" href={p.href}><span class="lt"><img src="/art/lantern-on.webp" width="240" height="292" alt="" /></span><b>{p.label}</b><small>{p.sub}</small></a></li>)}
+        {PATHS.map((p) => <li><a class="lamp" href={p.href}><span class="lt"><img src="/art/lantern-3.webp" width="300" height="330" alt="" /></span><b>{p.label}</b><small>{p.sub}</small></a></li>)}
       </ul>
     </div>
   </section>
@@ -108,12 +109,12 @@ const L = LESSONS[0];
     </div>
   </section>
 
-  <div class="dusk" aria-hidden="true"><img src="/art/bg-dusk.webp" width="2000" height="667" alt="" loading="lazy" /></div>
+  <figure class="dusk lane"><img src="/art/bg-lane.webp" width="2000" height="667" alt="" loading="lazy" /><figcaption><q>For we are very lucky, with a lamp before the door,<br />And Leerie stops to light it as he lights so many more.</q><cite>Robert Louis Stevenson, <i>The Lamplighter</i>, 1885</cite></figcaption></figure>
 
   <section class="night" aria-labelledby="nTitle" data-stop="Every light you carry becomes a star." data-land>
     <span class="sky-lanterns" aria-hidden="true" data-sky></span>
     <div class="wrap">
-      <span class="perch"><span class="anchor a-night" data-anchor></span><img class="pose" src="/art/dove-release.webp" width="380" height="364" alt="" /></span>
+      <span class="perch"><span class="anchor a-night" data-anchor></span><img class="pose" src="/art/dove-offer.webp" width="900" height="609" alt="A white dove holding a glowing paper lantern out toward you" /></span>
       <h2 id="nTitle">Light a lantern for someone you carry with you.</h2>
       <p>In many places, people light a lamp, a candle or a paper lantern to remember someone. You can light one here. Write a name, or just a word, or nothing at all.</p>
       <form class="ritual" data-ritual hidden>

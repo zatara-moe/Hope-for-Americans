@@ -277,7 +277,7 @@ html.calm .dc, html.calm .dc-say { transition: none; }
 @media print { .dc { display: none !important; } }
 
 /* Every page sits in the same painted world: a dawn wash at the top, dusk hills into the night footer */
-html:not(.immersive) body { background: url('/art/bg-header.webp') center top / max(100%, 1500px) auto no-repeat, var(--paper); }
+html:not(.immersive) body { background: url('/art/bg-header.webp') center top / max(100%, 1500px) auto no-repeat, url('/art/paper.webp') 0 0 / 600px repeat, var(--paper); }
 html:not(.immersive) .top { background: transparent; border-bottom-color: transparent; }
 html[data-theme='night']:not(.immersive) body { background: var(--paper); }
 .scenery.to-foot { background: linear-gradient(var(--paper) 0%, #EAD9D2 30%, #A49BC6 64%, #4A4F96 94%); margin-top: clamp(2rem, 5vw, 4rem); }
@@ -359,3 +359,28 @@ a.door:hover b, .big-door:hover b { text-decoration: underline; text-decoration-
 /* Caregiver steps: gold numbers on a quiet page */
 .step .card { padding-top: 1rem; }
 .res h2, .res h3 { margin: 0; font-size: 1.4rem; }
+
+/* ── Set 2: the book's own parts ── */
+/* Help now hangs from the top of the page like a gold ribbon bookmark */
+.menu .now { position: relative; background: #D9A540 url('/art/ribbon-gold.webp') center bottom / 100% auto no-repeat; border: 0; border-radius: 0; color: #2A2118; font-weight: 800;
+  padding: 1.3rem 1rem 1.55rem; margin-block: -.75rem -1.2rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); filter: drop-shadow(0 4px 6px rgba(32,48,82,.18)); }
+.menu .now:hover, .menu .now[aria-current='page'] { background-color: #E7B656; text-decoration: underline; }
+html[data-theme='night'] .menu .now { color: #2A2118; }
+/* Comfort settings: the reading lamp */
+.cf-btn .cf-icon { width: 26px; height: auto; margin: -4px 0; }
+.comfort { position: relative; }
+.cf-lamp { position: absolute; right: 1rem; top: .6rem; width: 7rem; height: auto; pointer-events: none; opacity: .95; }
+@media (max-width: 700px) { .cf-lamp { display: none; } }
+/* Library bookplates: painted corners instead of a box */
+.card.res { background: url('/art/corner-tl.webp') left top / 2.6rem auto no-repeat, url('/art/corner-br.webp') right bottom / 2.6rem auto no-repeat; padding: 1.6rem 1.6rem 1.4rem; }
+/* Spot paintings at the top of inner pages */
+.spot { float: right; width: min(40%, 22rem); margin: -1.5rem 0 .5rem 1.5rem; }
+.spot.small { width: min(36%, 13rem); margin-top: -.5rem; }
+.spot img { display: block; width: 100%; height: auto; }
+@media (max-width: 600px) { .spot { width: 42%; margin: -.5rem 0 .25rem .75rem; } }
+html.simple .spot, html.simple .cf-lamp { display: none; }
+/* The back endpaper: doves and lanterns under the footer */
+html:not([data-theme='night']) .foot, html.immersive .foot, .foot { background: linear-gradient(rgba(46,53,125,.9), rgba(46,53,125,.9)), url('/art/endpaper.webp') 0 0 / 260px repeat, #2E357D; }
+/* My constellation: lanterns rising into the stars */
+.sky-card { background: linear-gradient(rgba(27,37,71,.35), rgba(27,37,71,.55)), url('/art/bg-lanterns.webp') center bottom / cover no-repeat, #1B2547; }
+@media (min-width: 1000px) { .hero .prose { position: relative; } .prose > .spot.small { float: none; position: absolute; left: calc(100% + 2rem); top: 2.5rem; width: 15rem; margin: 0; } }

@@ -2,7 +2,7 @@
    never sent anywhere. Each lantern rises into the night sky and stays there on later visits. */
 (function () {
   var f = document.querySelector('[data-ritual]'), sky = document.querySelector('[data-sky]'); if (!f || !sky) return;
-  var li = document.querySelector('.lamp img'), SRC = li ? li.getAttribute('src').replace('lantern-on', 'lantern-float') : '';
+  var li = document.querySelector('.lamp img'), SRC = li ? li.getAttribute('src').replace('lantern-3', 'lantern-float') : '';
   var K = 'hfa-lanterns', inp = f.querySelector('input'), st = f.querySelector('[data-ritual-status]'), clr = f.querySelector('[data-ritual-clear]');
   var SPOTS = [[9, 30], [20, 52], [14, 72], [27, 22], [80, 60], [90, 40], [72, 80], [86, 78], [33, 64], [67, 46], [5, 50], [94, 66]];
   function get() { try { return JSON.parse(localStorage.getItem(K) || '[]'); } catch (e) { return []; } }
