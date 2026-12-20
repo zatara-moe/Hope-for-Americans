@@ -240,3 +240,17 @@ html.simple .hero-grid { grid-template-columns: minmax(0, 1fr); }
   a[href^='http']::after { content: ' (' attr(href) ')'; font-size: .85em; }
 }
 @media (max-width: 600px) { .urgent .dot { display: none; } }
+
+/* Phone header: logo, Menu, Help now, Comfort in one or two short rows */
+.mmenu { display: none; position: relative; }
+.mmenu summary { display: inline-flex; align-items: center; min-height: 44px; padding: .3rem .8rem; border-radius: 8px; border: 1.5px solid var(--line); background: var(--card); font-weight: 700; cursor: pointer; list-style: none; }
+.mmenu summary::-webkit-details-marker { display: none; }
+.mmenu[open] > div { position: absolute; left: 0; top: calc(100% + .4rem); z-index: 30; background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: .4rem; display: grid; min-width: 12rem; }
+.cf-short { display: none; }
+@media (max-width: 760px) {
+  .menu .links { display: none; }
+  .mmenu { display: block; }
+  .brand span span { display: none; }
+  .cf-long { display: none; } .cf-short { display: inline; }
+  .top .wrap { gap: .5rem; }
+}

@@ -4,8 +4,8 @@
    Every page works without script; the Comfort button only appears when script can run it. */
 import '../styles/global.css';
 import { SITE, NAV } from '../data/site';
-interface Props { title: string; description: string; schema?: object[]; noindex?: boolean; urgent?: boolean }
-const { title, description, schema = [], noindex = false, urgent = true } = Astro.props;
+interface Props { title: string; description: string; schema?: object[]; noindex?: boolean; urgent?: boolean; immersive?: boolean }
+const { title, description, schema = [], noindex = false, urgent = true, immersive = false } = Astro.props;
 const path = Astro.url.pathname;
 const canonical = new URL(path, SITE.url).href;
 const full = path === '/' ? `${SITE.name}: ${SITE.tagline}` : `${title} | ${SITE.name}`;
@@ -17,7 +17,7 @@ const graph = [
 ];
 ---
 <!doctype html>
-<html lang="en" data-theme="paper">
+<html lang="en" data-theme="paper" class={immersive ? 'immersive' : undefined}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -50,15 +50,16 @@ const graph = [
   <header class="top">
     <div class="wrap">
       <a class="brand" href="/">
-        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#26355C"/><path d="M6 30c6-4 10-4 16 0s10 4 16 0v8H6z" fill="#7F9A6E"/><circle cx="22" cy="18" r="6" fill="#F4C66C"/><circle cx="12" cy="11" r="1.3" fill="#FFF6DC"/><circle cx="31" cy="9" r="1.1" fill="#FFF6DC"/><circle cx="35" cy="16" r="1" fill="#FFF6DC"/></svg>
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" class="mark"><defs><radialGradient id="mk-g"><stop offset="0" stop-color="#FFE7A8"/><stop offset="1" stop-color="#FFE7A8" stop-opacity="0"/></radialGradient></defs><circle cx="22" cy="22" r="21" fill="#26355C"/><circle cx="22" cy="24" r="13" fill="url(#mk-g)" opacity=".55"/><path d="M4 33c7-3 12-3 18-1s11 2 18-1v6H4z" fill="#5E7559"/><path d="M22 6l1.3 3.2L26.5 10l-3.2 1.3L22 14.5l-1.3-3.2L17.5 10l3.2-.8z" fill="#FFF3CF"/><rect x="18" y="19" width="8" height="10" rx="3" fill="#F7CF77"/><path d="M19 19h6M19 29h6M22 16v3" stroke="#7A5A1E" stroke-width="1.2" stroke-linecap="round"/></svg>
         <span><b>{SITE.name}</b><span>{SITE.tagline}</span></span>
       </a>
       <nav class="menu" aria-label="Main">
-        {NAV.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        <span class="links">{NAV.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}</span>
+        <details class="mmenu"><summary>Menu</summary><div>{NAV.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}</div></details>
         <a class="now" href="/help-now/" aria-current={isCurrent('/help-now/') ? 'page' : undefined}>Help now</a>
         <button class="cf-btn" id="cfBtn" type="button" aria-expanded="false" aria-controls="comfort" hidden>
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
-          Comfort settings
+          <span class="cf-long">Comfort settings</span><span class="cf-short">Comfort</span>
         </button>
       </nav>
       <div class="comfort" id="comfort" role="group" aria-labelledby="cfTitle" hidden>

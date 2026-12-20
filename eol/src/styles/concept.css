@@ -1,0 +1,117 @@
+/* Home page concept: "a world between earth and sky". Light from above, no boxes, the world as the page.
+   Every moving thing stops under reduced motion or the Comfort switch. */
+html.immersive {
+  --sky-1: #DCE4F2; --sky-2: #F3E6DA; --sky-3: #FBE9C9; --sun: #FFF4D6;
+  --hill-far: #C9C3DC; --hill-mid: #A9B99D; --hill-near: #8FA683; --valley: #B8C79F;
+}
+html.immersive[data-theme='night'] {
+  --sky-1: #121A33; --sky-2: #2A3361; --sky-3: #5B5683; --sun: #F3E2B4;
+  --hill-far: #343D66; --hill-mid: #2E4448; --hill-near: #253A3C; --valley: #2F4640;
+}
+html.immersive body { background: linear-gradient(var(--sky-1), var(--sky-1)) top / 100% 16rem no-repeat, var(--paper); }
+html.immersive .urgent { background: transparent; color: var(--ink); position: relative; z-index: 3; }
+html.immersive .urgent a { color: var(--link); }
+html.immersive[data-theme='night'] .urgent a { color: #F2D9A0; }
+html.immersive .top { background: transparent; border: 0; position: relative; z-index: 3; }
+
+/* Hero sky */
+.sky { position: relative; overflow: hidden; isolation: isolate; text-align: center; padding: clamp(2rem, 6vw, 4rem) 1rem 0;
+  background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 45%, var(--sky-3) 75%, var(--paper) 100%); }
+.sky::before { content: ''; position: absolute; inset: -20% -10% auto; height: 120%; z-index: -2;
+  background: radial-gradient(ellipse 45% 40% at 50% 8%, var(--sun) 0%, transparent 70%),
+              repeating-conic-gradient(from 180deg at 50% -10%, rgba(255,250,235,.16) 0deg 4deg, transparent 4deg 11deg);
+  -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 85%); mask-image: linear-gradient(180deg, #000 30%, transparent 85%); }
+.cloud { position: absolute; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.85), rgba(255,255,255,0)); filter: blur(6px); }
+html.immersive[data-theme='night'] .cloud { background: radial-gradient(closest-side, rgba(170,180,230,.22), rgba(170,180,230,0)); }
+.c1 { width: 46vw; height: 11vw; left: -8vw; top: 12%; } .c2 { width: 38vw; height: 9vw; right: -6vw; top: 26%; }
+.c3 { width: 30vw; height: 7vw; left: 22vw; top: 48%; opacity: .7; } .c4 { width: 52vw; height: 12vw; right: 10vw; top: 64%; opacity: .6; }
+.mote { position: absolute; z-index: -1; width: 7px; height: 7px; border-radius: 50%; background: #FFE3A0; box-shadow: 0 0 12px 4px rgba(255,214,130,.55); opacity: .0; }
+.sky-text { max-width: 46rem; margin: 0 auto; position: relative; }
+.sky .eyebrow { color: var(--gold-ink); letter-spacing: .02em; }
+.sky h1 { font-weight: 400; font-size: clamp(2.6rem, 1.6rem + 4.6vw, 5rem); line-height: 1.02; margin: .2em 0 .35em; font-variation-settings: 'SOFT' 100, 'opsz' 144; }
+.sky h1 em { font-style: italic; color: var(--gold-ink); }
+html.immersive[data-theme='night'] .sky h1 em { color: #F2D9A0; }
+.sky .lede { margin: 0 auto 1.6rem; font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem); }
+.sky .row { justify-content: center; }
+.btn.soft { background: rgba(255,253,248,.72); color: var(--ink); border-color: rgba(32,48,82,.25); backdrop-filter: blur(6px); }
+.btn.soft:hover { background: rgba(255,253,248,.95); }
+html.immersive[data-theme='night'] .btn.soft { background: rgba(28,39,66,.6); color: var(--ink); border-color: rgba(238,232,218,.3); }
+.promise-line { margin-top: 1.1rem; font-size: .98rem; color: var(--ink-2); }
+.heron-fly { position: relative; width: min(46vw, 440px); margin: 1.5rem auto -1rem; display: block; }
+@media (min-width: 1000px) { .heron-fly { position: absolute; right: 3vw; top: 1rem; margin: 0; width: 25vw; max-width: 420px; } .sky-text { padding-bottom: 1rem; } }
+.heron-fly img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 18px rgba(32,48,82,.12)); }
+.heron-fly .lg { position: absolute; right: 5%; top: 62%; width: 34%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,220,140,.7), rgba(255,220,140,0)); transform: translate(10%, -20%); }
+.horizon { display: block; width: calc(100% + 2rem); max-width: none; height: clamp(90px, 14vw, 220px); margin: clamp(1.5rem, 5vw, 3rem) -1rem -1px; }
+
+/* Doors as lanterns, no boxes */
+.doors { padding-top: 1rem; text-align: center; }
+.doors h2 { font-weight: 400; }
+.lamps { list-style: none; padding: 0; margin: 2rem auto 0; display: grid; gap: 1.6rem 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 60rem; }
+@media (min-width: 760px) { .lamps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.2rem 1.5rem; } }
+.lamp { display: grid; justify-items: center; gap: .35rem; padding: .6rem .5rem 1rem; text-decoration: none; color: var(--ink); border-radius: 18px; }
+.lamp .lt { width: 3.4rem; height: 4.2rem; position: relative; }
+.lamp .lt::before { content: ''; position: absolute; inset: -60%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,214,130,.55), rgba(255,214,130,0)); transition: opacity .4s; opacity: .55; }
+.lamp .lt svg { position: relative; width: 100%; height: 100%; }
+.lamp b { font-family: var(--d); font-weight: 500; font-size: 1.2rem; line-height: 1.2; }
+.lamp small { color: var(--ink-3); font-size: .95rem; }
+@media (max-width: 759px) { .lamp .lt { width: 2.6rem; height: 3.2rem; } .lamp b { font-size: 1.05rem; } .lamp small { font-size: .88rem; } .lamps { gap: 1rem .5rem; } }
+.lamp:hover .lt::before, .lamp:focus-visible .lt::before { opacity: 1; }
+.lamp:hover b { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: .3em; }
+
+/* The hillside world */
+.world { text-align: center; padding-bottom: 0; }
+.world h2 { font-weight: 400; }
+.hill { position: relative; margin: 2rem auto 0; max-width: 1400px; border-radius: 28px; overflow: hidden;
+  background: linear-gradient(180deg, var(--sky-1), var(--sky-2) 55%, var(--sky-3)); box-shadow: 0 30px 60px -30px rgba(32,48,82,.35); }
+.hill svg { display: block; width: 100%; height: auto; }
+.pin { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: .25rem; text-decoration: none; color: var(--ink); }
+.pin i { width: 18px; height: 18px; border-radius: 50%; background: #FFE7A8; box-shadow: 0 0 0 4px rgba(255,231,168,.35), 0 0 26px 10px rgba(255,205,110,.55); }
+.pin.later i { background: #F4EBD6; box-shadow: 0 0 0 4px rgba(255,255,255,.25), 0 0 12px 4px rgba(255,240,210,.35); }
+.pin span { font-family: var(--d); font-weight: 500; font-size: .98rem; background: rgba(255,253,248,.82); padding: .1rem .55rem; border-radius: 999px; white-space: nowrap; backdrop-filter: blur(4px); }
+html.immersive[data-theme='night'] .pin span { background: rgba(18,26,46,.75); }
+.pin:hover span, .pin:focus-visible span { background: var(--ink); color: var(--paper); }
+@media (max-width: 760px) { .pin span { display: none; } .pin { padding: 10px; } }
+.places { list-style: none; padding: 0; margin: 2rem auto 0; max-width: 60rem; display: grid; gap: .2rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); text-align: left; }
+.places a { display: grid; grid-template-columns: auto 1fr; gap: .1rem .9rem; padding: .75rem .4rem; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--line); }
+.places a::before { content: ''; grid-row: span 2; width: 14px; height: 14px; margin-top: .45rem; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px 3px rgba(213,163,75,.45); }
+.places a.later::before { background: var(--line); box-shadow: none; }
+.places b { font-family: var(--d); font-weight: 500; font-size: 1.15rem; }
+.places span { color: var(--ink-3); font-size: .96rem; }
+.places em { font-style: normal; font-size: .85rem; font-weight: 700; color: var(--ink-3); }
+
+/* An open book for the daily discovery */
+.book { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 64rem; margin: 0 auto; background: var(--card); border-radius: 6px 6px 18px 18px; box-shadow: 0 2px 0 var(--line), 0 30px 50px -30px rgba(32,48,82,.4); }
+@media (min-width: 820px) { .book { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); background: linear-gradient(90deg, var(--card) 0 44.5%, rgba(32,48,82,.08) 45.4%, var(--card) 46.5%); } }
+.book .left { display: grid; place-items: end center; padding: 1.5rem 1rem 0; min-height: 15rem; background: radial-gradient(ellipse at 50% 85%, rgba(255,214,130,.35), transparent 60%); }
+.book .left img { width: min(100%, 15rem); height: auto; }
+.book .right { padding: clamp(1.5rem, 4vw, 3rem); align-self: center; }
+.book h2 { font-weight: 400; }
+.book .drop::first-letter { font-family: var(--d); font-style: italic; float: left; font-size: 3.4em; line-height: .85; padding: .05em .12em 0 0; color: var(--gold-ink); }
+
+/* Night: the stars come out */
+.night { position: relative; overflow: hidden; text-align: center; color: #EEE8DA; background: radial-gradient(ellipse at 50% 0%, #34477A 0%, #1B2547 55%, #10172E 100%); }
+.night h2 { color: #EEE8DA; font-weight: 400; font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); }
+.night p { color: #D3CCBC; max-width: 38rem; margin-inline: auto; }
+.night .stars { position: absolute; inset: 0; z-index: 0; background-image:
+  radial-gradient(1.4px 1.4px at 12% 18%, #FFF6DC, transparent), radial-gradient(1px 1px at 28% 42%, #FFF6DC, transparent), radial-gradient(1.6px 1.6px at 44% 12%, #FFF6DC, transparent),
+  radial-gradient(1px 1px at 61% 30%, #FFF6DC, transparent), radial-gradient(1.4px 1.4px at 78% 16%, #FFF6DC, transparent), radial-gradient(1px 1px at 88% 48%, #FFF6DC, transparent),
+  radial-gradient(1.2px 1.2px at 6% 64%, #FFF6DC, transparent), radial-gradient(1px 1px at 35% 76%, #FFF6DC, transparent), radial-gradient(1.5px 1.5px at 70% 70%, #FFF6DC, transparent),
+  radial-gradient(1px 1px at 93% 82%, #FFF6DC, transparent), radial-gradient(1.2px 1.2px at 52% 58%, #FFF6DC, transparent); }
+.night .wrap { position: relative; z-index: 1; display: grid; gap: 1rem; justify-items: center; }
+.night img { width: 9rem; height: auto; position: relative; }
+.night .perch { position: relative; display: grid; place-items: center; }
+.night .perch::before { content: ''; position: absolute; width: 18rem; height: 9rem; bottom: -2rem; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,214,130,.35), transparent); }
+
+/* Gentle life, never under reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.calm) .cloud { animation: drift 60s ease-in-out infinite alternate; }
+  html:not(.calm) .c2, html:not(.calm) .c4 { animation-duration: 80s; animation-direction: alternate-reverse; }
+  html:not(.calm) .mote { animation: rise 14s linear infinite; }
+  html:not(.calm) .heron-fly { animation: glide 9s ease-in-out infinite; }
+  html:not(.calm) .night .stars { animation: tw 7s ease-in-out infinite; }
+  html:not(.calm) .pin i { animation: gl 5s ease-in-out infinite; }
+}
+@keyframes drift { to { transform: translateX(6vw); } }
+@keyframes rise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-60vh); opacity: 0; } }
+@keyframes glide { 50% { transform: translateY(-10px); } }
+html.simple .cloud, html.simple .mote, html.simple .heron-fly, html.simple .hill { display: none; }
