@@ -299,3 +299,13 @@ html.simple .hill::after { display: none; }
   .book .right { text-align: center; }
   .book .drop::first-letter { float: none; font-size: inherit; padding: 0; color: inherit; font-family: inherit; }
 }
+
+/* Night: the form follows the centred heading and words; text a step brighter on the painted sky. */
+.night p { color: #E4DED0; }
+.ritual { margin-inline: auto; text-align: center; justify-items: center; }
+.ritual-row { justify-content: center; width: 100%; }
+.ritual-note { color: #E4DED0 !important; }
+/* The Stevenson lines sit on a soft paper glow so they read on any part of the dusk painting. */
+.lane figcaption { padding: 1rem 1.25rem; border-radius: 18px; background: radial-gradient(closest-side, rgba(247,241,230,.82), rgba(247,241,230,.55) 70%, rgba(247,241,230,0)); }
+/* Night theme: the painted night sky melts into the page instead of ending on a hard line. */
+html.immersive[data-theme='night'] body { background: linear-gradient(rgba(25,28,66,0) 55%, var(--paper) 100%) center top / max(100%, 2700px) calc(max(100vw, 2700px) * .3335) no-repeat, url('/art/bg-night.webp') center top / max(100%, 2700px) auto no-repeat, var(--paper); }

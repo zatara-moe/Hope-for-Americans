@@ -495,11 +495,19 @@ p, li, dd, small, .res .by, .facts, .note, .verified { text-wrap: pretty; }
 .hero .lede + .small.muted, .hero-act + .small.muted { margin-top: .4rem; }
 @media (max-width: 599px) { .hero-act .btn { min-width: 15rem; } }
 
-/* Asked once, on the first visit: Simplified reading. Script shows it; without script it never appears. */
+/* Asked once, on the first visit, on the home page only: one quiet line under the hero's two pills. */
 main:focus { outline: none; }
-.offer { max-width: 40rem; margin: 1rem auto 0; padding: 0 1.25rem; text-align: center; }
-.offer p { margin: 0; text-wrap: balance; color: var(--ink-2); }
-.offer .offer-acts { display: flex; justify-content: center; gap: .6rem; margin-top: .7rem; }
-.offer .btn { min-width: 12rem; }
-@media (max-width: 599px) { .offer { margin-top: .6rem; } .offer p { font-size: .95rem; } .offer .offer-acts { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; } .offer .btn { width: 100%; min-width: 0; padding-inline: .6rem; } }
+.offer { margin: 1rem 0 0; font-size: .95rem; color: var(--ink-2); text-wrap: balance; }
 .hero .small { text-wrap: balance; }
+
+/* Caregiver steps: the gold number never touches the heading. */
+.steps > .step { padding-left: 3.6rem; }
+.steps > .step::before { top: 1.2rem; }
+@media (max-width: 599px) { .steps > .step { padding-left: 0; padding-top: 4rem; } .steps > .step::before { top: 1.1rem; } }
+.offer .linkish { color: var(--link); font-weight: 700; background: linear-gradient(transparent 60%, rgba(142,140,200,.38) 60%); }
+html[data-theme='night'] .offer .linkish { color: #D9D7FF; }
+/* Facts: every item gets the same small dot, so a wrapped line never starts with a stray separator. */
+.facts { gap: .2rem 1rem; }
+.facts li::before, .facts li + li::before { content: ''; display: inline-block; width: .38rem; height: .38rem; border-radius: 50%; background: var(--peri); margin: 0 .45rem 0 0; vertical-align: .12em; }
+/* Same rhythm on every page: the words start right under the breadcrumbs, the painting sits beside them. */
+@media (min-width: 900px) { .hero-grid { align-items: start; } }
