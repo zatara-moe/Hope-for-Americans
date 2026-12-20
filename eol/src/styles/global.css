@@ -434,3 +434,49 @@ html[data-theme='night'] a:not([class]) { background: linear-gradient(transparen
 .turn a.go:hover { color: var(--gold-ink); }
 @media print { .turn { display: none; } }
 .menu a.now[aria-current='page'] { background: #E7B656 url('/art/ribbon-gold.webp') center bottom / 100% auto no-repeat; border-radius: 0; }
+
+/* ══ Storybook UI kit: one family of controls, so every page flows the same way ══
+   Buttons: always a pill, 48px tall, the same padding and weight.
+     Primary = dusk ink with cream text (the one thing to do next).
+     Secondary = cream with a dusk-ink outline (everything else).
+   Frames: one "stamp" frame (cream page, dashed gold line) for anything boxed.
+   Radii: 999px for controls, 18px for frames. Nothing else. */
+:root { --pill-h: 48px; --pill-pad: .55rem 1.25rem; --frame-r: 18px; --outline: rgba(38,42,87,.32); }
+.btn, .chip, .seg button, .star-btn, .cf-btn, .mmenu summary, .menu a.now, .btn.ghost, .btn.soft, .choice {
+  min-height: var(--pill-h); border-radius: 999px; font-family: var(--f); font-weight: 700; font-size: 1rem; line-height: 1.2; }
+.btn { padding: var(--pill-pad); }
+.chip, .seg button, .cf-btn, .mmenu summary, .btn.ghost, .btn.soft, .star-btn, .choice {
+  background: var(--card); color: var(--ink); border: 1.5px solid var(--outline); padding: var(--pill-pad); box-shadow: none; }
+.chip:hover, .seg button:hover, .cf-btn:hover, .mmenu summary:hover, .btn.ghost:hover, .btn.soft:hover, .star-btn:hover, .choice:hover { border-color: var(--ink); background: var(--card); }
+.chip[aria-pressed='true'], .seg button[aria-pressed='true'], .star-btn[aria-pressed='true'], .choice[aria-pressed='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); box-shadow: none; }
+.choice::before { border-color: currentColor; }
+.choice[aria-pressed='true']::before { background: var(--paper); border-color: var(--paper); box-shadow: inset 0 0 0 3px var(--ink); }
+.star-btn[aria-pressed='true']::before { color: #F2D9A0; }
+.search { border-radius: 999px; min-height: var(--pill-h); border: 1.5px solid var(--outline); padding-inline: 1.25rem; }
+
+/* Help now: a primary pill with a small lit lantern, never a ribbon */
+.menu a.now, .menu a.now[aria-current='page'] { background: var(--ink); color: var(--paper); border: 1.5px solid var(--ink); clip-path: none; filter: none; margin: 0;
+  padding: var(--pill-pad); display: inline-flex; align-items: center; gap: .45rem; text-decoration: none; }
+.menu a.now::before { content: ''; width: 16px; height: 18px; flex: none; background: url('/art/lantern-3.webp') center / contain no-repeat; filter: drop-shadow(0 0 4px rgba(255,205,110,.8)); }
+.menu a.now:hover { background: var(--ink-2); border-color: var(--ink-2); }
+.menu a.now[aria-current='page'] { box-shadow: 0 0 0 3px rgba(142,140,200,.45); }
+html[data-theme='night'] .menu a.now { background: #F2D9A0; color: #1F2240; border-color: #F2D9A0; }
+.cf-btn { display: inline-flex; align-items: center; gap: .45rem; }
+
+/* One frame for everything boxed: Help now steps, resources, comfort, the menu */
+.first, .card.res, .comfort, .mmenu[open] > div, .stamp, .sky-card { border-radius: var(--frame-r); }
+.card.res, .comfort, .mmenu[open] > div { background: var(--card); border: 1.5px dashed rgba(201,162,92,.75); box-shadow: 0 0 0 5px var(--card), 0 18px 34px -22px rgba(38,42,87,.35); }
+.card.res { padding: 1.3rem 1.4rem; margin: 5px; }
+.first { border: 1.5px dashed rgba(201,162,92,.85); box-shadow: 0 0 0 5px var(--card), 0 18px 34px -22px rgba(38,42,87,.35); }
+.stamp { rotate: 0deg; border-width: 1.5px; outline: 0; box-shadow: 0 0 0 5px var(--card), 0 18px 34px -22px rgba(38,42,87,.35); }
+html[data-theme='night'] .card.res, html[data-theme='night'] .comfort, html[data-theme='night'] .mmenu[open] > div, html[data-theme='night'] .first { box-shadow: 0 0 0 5px var(--card); }
+
+/* Phones: the bottom bar uses the same three pills */
+@media (max-width: 760px) {
+  .menu { grid-template-columns: 1fr 1fr 1fr; gap: .4rem; padding-inline: .5rem; }
+  .menu a.now, .mmenu summary, .cf-btn { width: 100%; justify-content: center; padding-inline: .5rem; min-height: 46px; font-size: .95rem; }
+  .mmenu summary, .cf-btn { background: var(--card); border: 1.5px solid var(--outline); }
+  .menu a.now { margin: 0; }
+}
+.menu a.now, .menu a.now[aria-current='page'] { border-radius: 999px; white-space: nowrap; }
+.menu .links a[aria-current='page'], .mmenu a[aria-current='page'] { background: rgba(142,140,200,.28); }
