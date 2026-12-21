@@ -10,14 +10,15 @@ import '../../styles/tree.css';
 import { SITE } from '../../data/site';
 // Lantern light over the painting (wide x/y, phone x/y), so the tree glows softly.
 const GLOW = [[31.5, 55.0, 27.3, 59.1], [14.3, 67.2, 13.5, 68.0], [28.2, 76.5, 25.2, 74.5], [71.5, 55.3, 72.6, 59.8], [85.3, 67.2, 85.9, 67.6], [65.2, 75.2, 67.4, 73.8]];
+// Lantern i in the tree opens CHOICES[lamp == i]; a lantern stays lit once any page in `seen` has been read.
 // The six reasons people come, most urgent first, each with its painted place and what waits inside.
 const CHOICES = [
-  { href: '/help-now/', art: 'place-crossing', label: 'Someone has died', find: 'Who to call first, then the first day, week and month.', meta: '17 short steps' },
-  { href: '/resources/?need=grief', art: 'place-memory-garden', label: "I'm living with grief", find: 'Support lines, groups, and help for children and teens.', meta: 'Checked services' },
-  { href: '/resources/?need=hospice', art: 'place-sanctuary', label: "I'm facing serious illness", find: 'Hospice, comfort care and what Medicare covers.', meta: 'Checked services' },
-  { href: '/care/', art: 'place-village', label: "I'm caring for someone", find: 'A path for family caregivers, with free local help.', meta: '8 steps' },
-  { href: '/learn/who-would-speak-for-you/', art: 'place-workshop', label: 'I want to prepare', find: 'Choose who would speak for you if you could not.', meta: 'A two-minute activity' },
-  { href: '/learn/', art: 'place-house-of-life', label: "I'm curious about death", find: 'Five honest lessons, for any age, read simply or in depth.', meta: '5 lessons, about 4 minutes each' },
+  { lamp: 4, seen: ['/help-now/', '/after-a-death/'], href: '/help-now/', art: 'place-crossing', label: 'Someone has died', find: 'Who to call first, then the first day, week and month.', meta: '17 short steps' },
+  { lamp: 5, seen: ['need=grief', '/stories/'], href: '/resources/?need=grief', art: 'place-memory-garden', label: "I'm living with grief", find: 'Support lines, groups, and help for children and teens.', meta: 'Checked services' },
+  { lamp: 3, seen: ['need=hospice', '/learn/what-happens-near-the-end/'], href: '/resources/?need=hospice', art: 'place-sanctuary', label: "I'm facing serious illness", find: 'Hospice, comfort care and what Medicare covers.', meta: 'Checked services' },
+  { lamp: 2, seen: ['/care/'], href: '/care/', art: 'place-village', label: "I'm caring for someone", find: 'A path for family caregivers, with free local help.', meta: '8 steps' },
+  { lamp: 1, seen: ['/learn/who-would-speak-for-you/'], href: '/learn/who-would-speak-for-you/', art: 'place-workshop', label: 'I want to prepare', find: 'Choose who would speak for you if you could not.', meta: 'A two-minute activity' },
+  { lamp: 0, seen: ['/learn/'], href: '/learn/', art: 'place-house-of-life', label: "I'm curious about death", find: 'Five honest lessons, for any age, read simply or in depth.', meta: '5 lessons, about 4 minutes each' },
 ];
 import { LIGHTS } from '../../data/stories';
 ---
@@ -28,7 +29,7 @@ import { LIGHTS } from '../../data/stories';
         <p class="eyebrow">Come in. Stay as long as you like.</p>
         <h1 id="hTitle">Understanding death. <span>Appreciating life.</span></h1>
         <p class="lede">An illustrated guide to death, caregiving and grief, for every age and every belief.<span class="tl-more"> Plain steps when you need them, gentle pages when you have time.</span></p>
-        <p class="tl-act"><a class="btn" href="#start">Find where to start</a></p>
+        <p class="tl-act"><a class="btn" href="#start">Find where to start</a><span class="tl-hint" data-hint hidden><span class="tl-h-wide">or choose a lantern in the tree</span><span class="tl-h-ph">or tap a lantern</span></span></p>
         <p class="tl-back" data-back hidden>Welcome back. <a href="/my-journey/" data-back-link>Your lights are still here</a></p>
       </div>
       <div class="tl-paint">
@@ -36,7 +37,7 @@ import { LIGHTS } from '../../data/stories';
           <source media="(max-width: 1099px)" srcset="/art/tree-phone.webp" width="1024" height="1956" />
           <img class="tl-art" src="/art/tree-wide.webp" width="1672" height="1161" alt="A great tree at golden hour, with spring blossom on one side and autumn leaves on the other. Paper lanterns glow in its branches and a white dove rests on a low bough." fetchpriority="high" />
         </picture>
-        <span class="tl-glows" aria-hidden="true">{GLOW.map(([x, y, mx, my], i) => <i style={`--x:${x}%;--y:${y}%;--mx:${mx}%;--my:${my}%;animation-delay:-${(i * 1.9).toFixed(1)}s`}></i>)}</span>
+        <span class="tl-glows" aria-hidden="true">{GLOW.map(([x, y, mx, my], i) => { const c = CHOICES.find((k) => k.lamp === i)!; return <a class="gl" href={c.href} tabindex="-1" title={c.label} data-seen={c.seen.join('|')} style={`--x:${x}%;--y:${y}%;--mx:${mx}%;--my:${my}%;animation-delay:-${(i * 1.9).toFixed(1)}s`}></a>; })}</span>
       </div>
     </div>
   </section>
@@ -50,7 +51,7 @@ import { LIGHTS } from '../../data/stories';
       <ul class="hl-choices">
         {CHOICES.map((c) => <li><a href={c.href}>
           <img src={`/art/${c.art}.webp`} width="760" height="760" alt="" loading="lazy" />
-          <b>{c.label}</b><span>{c.find}</span><small>{c.meta}</small>
+          <b>{c.label}</b><span>{c.find}</span><small>{c.meta}<span class="hl-seen" data-seen={c.seen.join('|')} hidden> · You have been here</span></small>
         </a></li>)}
       </ul>
       <p class="hl-act"><a class="btn ghost" href="/stories/">Or start with a story you know</a></p>
@@ -137,6 +138,11 @@ import { LIGHTS } from '../../data/stories';
     /* A different light each day, the same one all day. */
     (function(){var el=document.querySelector('[data-light]');if(!el)return;try{var L=JSON.parse(el.getAttribute('data-lights'));var d=new Date();var n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);var l=L[n%L.length];el.querySelector('blockquote').textContent=l.text;el.querySelector('figcaption').textContent=l.who?l.who+', '+l.from:'';}catch(e){}})();
     /* Welcome back: only from what this device already keeps. Nothing is sent anywhere. */
+    (function(){var a=[];try{a=JSON.parse(localStorage.getItem('hfa-seen')||'[]')}catch(e){}
+      var h=document.querySelector('[data-hint]');if(h)h.hidden=false;
+      document.querySelectorAll('[data-seen]').forEach(function(el){var ps=el.dataset.seen.split('|');
+        var seen=a.some(function(u){return ps.some(function(p){return u.indexOf(p)>-1})});
+        if(el.classList.contains('gl'))el.classList.toggle('lit',seen);else el.hidden=!seen;});})();
     (function(){var b=document.querySelector('[data-back]');if(!b)return;function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
       var last=null;try{last=JSON.parse(g('hfa-last')||'null')}catch(e){}
       var lit=0;['hfa-lanterns','hfa-mystars'].forEach(function(k){try{lit+=JSON.parse(g(k)||'[]').length}catch(e){}});

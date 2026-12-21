@@ -1,0 +1,71 @@
+---
+/* Carry a light: the small ritual at the end of a chapter page. One verb that belongs to the reader.
+   Without script the breathing steps are written out in full; with script, the lantern brightens as you breathe
+   in (4 seconds) and dims as you breathe out (6 seconds), three times, then rests. Under Calm or reduced motion
+   the words still guide the timing and the lantern stays still. Breaths are counted in this browser only. */
+interface Props { prompt: string }
+const { prompt } = Astro.props;
+const write = `/my-journey/?prompt=${encodeURIComponent(prompt)}#jH`;
+---
+<section class="rt" aria-labelledby="rtH">
+  <div class="wrap rt-wrap">
+    <p class="eyebrow"><img class="rt-mini" src="/art/lantern-on.webp" width="240" height="292" alt="" loading="lazy" />Before you go</p>
+    <h2 id="rtH">Carry a light with you</h2>
+    <p class="rt-lede">One small thing, less than a minute. Nothing is shared.</p>
+    <div class="rt-row">
+      <div class="rt-lamp" data-rt-lamp aria-hidden="true"><img src="/art/lantern-on.webp" width="240" height="292" alt="" loading="lazy" /></div>
+      <div>
+        <ol class="rt-how">
+          <li>Breathe in slowly while the lantern brightens.</li>
+          <li>Breathe out, a little longer, while it dims.</li>
+          <li>Three breaths is enough.</li>
+        </ol>
+        <p class="rt-say" data-rt-say aria-live="polite"></p>
+      </div>
+    </div>
+    <p class="rt-act">
+      <button class="btn" type="button" data-rt-go hidden>Breathe with the lantern</button>
+      <a class="btn ghost" href={write}>Write one line</a>
+    </p>
+    <p class="rt-q">Your line could answer: {prompt}</p>
+  </div>
+</section>
+<script is:inline>
+(function(){var r=document.querySelector('.rt');if(!r)return;var go=r.querySelector('[data-rt-go]'),lamp=r.querySelector('[data-rt-lamp]'),say=r.querySelector('[data-rt-say]'),t=[];
+  go.hidden=false;
+  function at(ms,f){t.push(setTimeout(f,ms))}
+  go.addEventListener('click',function(){t.forEach(clearTimeout);t=[];go.disabled=true;var ms=0;
+    for(var n=1;n<=3;n++){(function(n){at(ms,function(){lamp.classList.add('in');say.textContent='Breathe in'+(n===1?'…':', '+n+' of 3')});ms+=4000;
+      at(ms,function(){lamp.classList.remove('in');say.textContent='Breathe out…'});ms+=6000;})(n)}
+    at(ms,function(){say.textContent='Thank you. Your light goes with you.';go.disabled=false;go.textContent='Breathe again';
+      try{localStorage.setItem('hfa-breaths',String((+localStorage.getItem('hfa-breaths')||0)+1))}catch(e){}});
+  });})();
+</script>
+<style>
+  .rt { padding: 3rem 0 2.5rem; }
+  .rt-wrap { max-width: 46rem; }
+  .rt .eyebrow { display: flex; align-items: center; gap: .5rem; color: var(--accent, #4F4C9C); margin: 0; }
+  .rt-mini { width: 1.5rem; height: auto; }
+  .rt h2 { margin: .3rem 0 .4rem; }
+  .rt-lede { margin: 0 0 1.4rem; color: var(--ink-2); }
+  .rt-row { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.2rem; align-items: center; }
+  .rt-lamp { position: relative; width: 6.5rem; }
+  .rt-lamp img { position: relative; display: block; width: 100%; height: auto; filter: brightness(.85) saturate(.8); transition: filter 4s ease-in-out; }
+  .rt-lamp::before { content: ''; position: absolute; left: 50%; top: 58%; width: 190%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(255,222,140,.75), rgba(255,214,130,0)); opacity: .2; transition: opacity 4s ease-in-out, scale 4s ease-in-out; scale: .8; }
+  .rt-lamp.in img { filter: none; }
+  .rt-lamp.in::before { opacity: 1; scale: 1.1; }
+  .rt-lamp:not(.in)::before, .rt-lamp:not(.in) img { transition-duration: 6s; }
+  @media (prefers-reduced-motion: reduce) { .rt-lamp::before, .rt-lamp img { transition: none !important; } }
+  :global(html.calm) .rt-lamp::before, :global(html.calm) .rt-lamp img { transition: none !important; }
+  .rt-how { margin: 0; padding-left: 1.2rem; }
+  .rt-how li { margin: .15rem 0; }
+  .rt-say { min-height: 1.6em; margin: .5rem 0 0; font-family: var(--d); font-weight: 700; font-size: 1.3rem; color: var(--ink); }
+  .rt-act { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.6rem 0 0; }
+  .rt-act [hidden] { display: none; }
+  .rt-q { margin: .9rem 0 0; color: var(--ink-3); font-size: .95rem; }
+  @media (max-width: 560px) { .rt-row { grid-template-columns: 4.8rem 1fr; } .rt-lamp { width: 4.8rem; } }
+  :global(html.simple) .rt-lamp { display: none; }
+  :global(html.simple) .rt-row { grid-template-columns: 1fr; }
+  @media print { .rt { display: none; } }
+</style>

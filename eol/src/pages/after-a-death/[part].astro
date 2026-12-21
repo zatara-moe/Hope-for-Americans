@@ -19,9 +19,10 @@ const next = after
   ? { href: `/after-a-death/${after.slug}/`, label: `Next: ${after.title}`, sub: `${after.steps.length} steps · about ${after.mins} minutes` }
   : { href: '/river/', label: 'Light a lantern for them', sub: 'A quiet moment at the river' };
 const how = { '@context': 'https://schema.org', '@type': 'HowTo', name: `After a death: ${p.title.toLowerCase()}`, step: p.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.body.join(' ') })) };
+const RIT: Record<string, string> = { 'first-day': 'What do you want to remember about today?', 'first-week': 'Who or what helped you this week?', 'first-month': 'What would you tell them, if you could?' };
 const tel = (s: string) => s.replace(/[^0-9]/g, '');
 ---
-<Base title={`${p.title} after a death`} description={`${p.lede} ${p.steps.map((s) => s.title).join('. ')}.`} schema={[how]} chapter={{ ...CHAPTER, part: `Part ${p.n} of ${PARTS.length}` }} next={next}>
+<Base title={`${p.title} after a death`} description={`${p.lede} ${p.steps.map((s) => s.title).join('. ')}.`} schema={[how]} chapter={{ ...CHAPTER, part: `Part ${p.n} of ${PARTS.length}` }} next={next} ritual={RIT[p.slug]}>
   <header class="cx-hero">
     <picture class="cx-art">
       <img src={`/art/${p.art}-wide.webp`} width="1536" height="1024" alt="" fetchpriority="high" />

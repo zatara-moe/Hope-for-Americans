@@ -5,8 +5,9 @@
 import '../styles/global.css';
 import { SITE, NAV } from '../data/site';
 import DoveCompanion from '../components/DoveCompanion.astro';
-interface Props { title: string; description: string; schema?: object[]; noindex?: boolean; urgent?: boolean; immersive?: boolean; next?: { href: string; label: string; sub: string }; chapter?: { n: number; name: string; plain: string; href: string; part?: string } }
-const { title, description, schema = [], noindex = false, urgent = true, immersive = false, next, chapter } = Astro.props;
+interface Props { title: string; description: string; schema?: object[]; noindex?: boolean; urgent?: boolean; immersive?: boolean; next?: { href: string; label: string; sub: string }; chapter?: { n: number; name: string; plain: string; href: string; part?: string }; ritual?: string }
+const { title, description, schema = [], noindex = false, urgent = true, immersive = false, next, chapter, ritual } = Astro.props;
+import Ritual from '../components/Ritual.astro';
 const path = Astro.url.pathname;
 const canonical = new URL(path, SITE.url).href;
 const full = path === '/' ? `${SITE.name}: ${SITE.tagline}` : `${title} | ${SITE.name}`;
@@ -84,10 +85,12 @@ const graph = [
     </div>
   </header>
   <main id="main" tabindex="-1">
+    <script is:inline>try{var k='hfa-seen',u=location.pathname+location.search,a=JSON.parse(localStorage.getItem(k)||'[]');if(a.indexOf(u)<0){a.push(u);localStorage.setItem(k,JSON.stringify(a.slice(-80)))}}catch(e){}</script>
     {chapter && <script is:inline define:vars={{ cl: chapter.plain, sub: !!chapter.part }}>document.addEventListener('DOMContentLoaded',function(){var h=document.querySelector('main h1');var n=cl+(sub&&h&&h.textContent.trim()!==cl?', '+h.textContent.trim():'');try{localStorage.setItem('hfa-last',JSON.stringify({h:location.pathname,n:n}))}catch(e){}});</script>}
 
     {chapter && <p class="chapter-line"><span class="wrap"><a href={chapter.href}><span class="cl-n">Chapter {chapter.n} · </span>{chapter.name}</a><span class="cl-plain"> · {chapter.plain}</span>{chapter.part && <span> · {chapter.part}</span>}</span></p>}
     <slot />
+    {ritual && <Ritual prompt={ritual} />}
   </main>
   {!immersive && <nav class="turn" aria-label="Where to go next"><div class="wrap">
     <p class="eyebrow">Turn the page</p>
