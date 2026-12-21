@@ -541,3 +541,5 @@ html:not(.immersive):not([data-theme='night']) body:has(.hero.has-room) { backgr
 /* Rooms breathe very slowly, like light shifting in a room; off with Reduce animation. */
 @media (prefers-reduced-motion: no-preference) { html:not(.calm) .room img { animation: room-kb 40s ease-in-out infinite alternate; transform-origin: 60% 50%; } }
 @keyframes room-kb { from { transform: scale(1); } to { transform: scale(1.04); } }
+/* The dove keeps company without speech cards (Dec 20): nothing covers it. */
+.dc-say { display: none !important; }
