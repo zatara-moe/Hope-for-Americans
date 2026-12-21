@@ -1,0 +1,5 @@
+<script is:inline>
+  document.querySelectorAll('button.copy').forEach(function(b){b.hidden=false;b.addEventListener('click',function(){var t=b.dataset.copy,l=b.textContent;
+    function done(m){b.textContent=m;setTimeout(function(){b.textContent=l},1800)}
+    try{navigator.clipboard.writeText(t).then(function(){done('Copied')},function(){done('Copy not allowed here')})}catch(e){done('Copy not allowed here')}})});
+</script>

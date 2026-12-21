@@ -1,0 +1,7 @@
+---
+/* The painted room a page opens inside (art round 3, Dec 2026). Sits behind the hero: on the right on wide
+   screens, across the top on phones, fading into the page on every edge. Decorative unless `alt` is given. */
+interface Props { scene: 'learn' | 'workshop' | 'village' | 'sanctuary' | 'crossing' | 'memory' | 'observatory' | 'library' | 'constellation'; alt?: string; src?: string }
+const { scene, alt = '', src } = Astro.props;
+---
+<figure class={`room room-${scene}${src ? ' room-lesson' : ''}`}><img src={src ?? `/art/room-${scene}.webp`} width="1024" height="1536" alt={alt} fetchpriority="high" decoding="async" /></figure>

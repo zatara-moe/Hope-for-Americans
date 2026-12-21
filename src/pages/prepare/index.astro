@@ -1,0 +1,54 @@
+---
+/* Prepare your wishes (the Workshop, in the morning). A short path from choosing who would speak for you to
+   telling someone where the papers are. Legal steps point to each state's own forms; this is not legal advice. */
+import Room from '../../components/Room.astro';
+import Base from '../../layouts/Base.astro';
+import StepPath, { type PathStep } from '../../components/StepPath.astro';
+import CopyScript from '../../components/CopyScript.astro';
+import '../../styles/crossing.css';
+const STEPS: PathStep[] = [
+  { id: 'agent', icon: 'envelope', title: 'Choose who would speak for you', body: ['If you became too ill to speak, someone would need to make health decisions for you. Choose a person who knows you well, will follow your wishes and can stay calm under pressure.'], link: { href: '/learn/who-would-speak-for-you/', label: 'Try the two-minute activity' } },
+  { id: 'talk', icon: 'phone', title: 'Tell them what matters to you', body: ['The form matters less than the talk. Say what a good day looks like for you, what you fear, and where you would want to be cared for.'], script: { label: 'Words you can use', text: "I'm not ill, but I've been thinking about what I'd want if I ever were. Can I tell you, so you'd know?" }, who: ['conversation-project'] },
+  { id: 'directive', icon: 'document', title: 'Write it down on your state\'s form', body: ['An advance directive records your wishes and names your health care agent. Every state has its own form and its own rules for witnesses or a notary. The forms are free.'], who: ['caringinfo-ad'] },
+  { id: 'copies', icon: 'wallet', title: 'Give copies to the right people', body: ['Give a copy to your agent, your doctor and anyone close to you. Keep one where it is easy to find, not in a locked safe deposit box. Look at it again after a big change in your life.'] },
+  { id: 'funeral', icon: 'candle', title: 'Write down your funeral wishes', body: ['Burial or cremation, a service or none, music, readings, who to tell. Writing it down spares your family from guessing.', 'Funeral homes must give you an itemized price list, and you can choose only the items you want.'], who: ['ftc-funeral'] },
+  { id: 'papers', icon: 'keys', title: 'Say where the important papers are', body: ['Make one list and tell one person where it is:'], list: ['will or trust, and advance directive', 'insurance policies and bank accounts', 'deed, car title and loans', 'military discharge papers, if any', 'who to contact: lawyer, accountant, faith leader'] },
+  { id: 'digital', icon: 'laptop', title: 'Plan for your phone and accounts', body: ['Write down which accounts matter and who should handle them. Many phones and email services let you name a legacy contact who can reach your photos and files after you die. Do not write passwords on a shared list; say where they are kept.'] },
+  { id: 'pets', icon: 'pet', title: 'Name who will care for your pets', body: ['Ask someone now, and write down their name with your pet\'s food, medicine and vet.'] },
+];
+const how = { '@context': 'https://schema.org', '@type': 'HowTo', name: 'Prepare your wishes, one step at a time', step: STEPS.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.body.join(' ') })) };
+---
+<Base title="Prepare your wishes: a short path" description="Plain steps to prepare: choose who would speak for you, talk about what matters, your state's advance directive form, funeral wishes, papers, accounts and pets." schema={[how]} chapter={{ n: 3, name: 'The Workshop', plain: 'Prepare your wishes', href: '/prepare/' }} ritual="What do you want the people you love to know?">
+  <section class="hero has-room">
+    <Room scene="workshop" />
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">For any adult, at any age</p>
+          <h1>Prepare your wishes, a little at a time</h1>
+          <p class="lede">A few calm decisions now are a gift to the people you love later. Start with one; the rest can wait.</p>
+          <p class="hero-act"><a class="btn" href="#path">Start with one step</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <StepPath part="prepare" heading="Eight steps to get ready" lede="About 6 minutes to read. Each step can be done on its own, on a different day." steps={STEPS} />
+
+  <section class="rest-page rest-small" id="rest" aria-labelledby="restH">
+    <img src="/art/jar-full.webp" width="320" height="456" alt="" loading="lazy" />
+    <div class="wrap">
+      <h2 id="restH">Every step you take is a kindness.</h2>
+      <p>You do not have to finish this today. Even one conversation makes a difference.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="more">
+    <div class="wrap prose">
+      <h2 id="more">More help</h2>
+      <p>See every checked planning service in the <a href="/resources/?need=legal">Library of Hope</a>. Rules for wills and directives differ by state; this is general information, not legal advice.</p>
+    </div>
+  </section>
+  <CopyScript />
+  <script is:inline src="/steps.js"></script>
+</Base>

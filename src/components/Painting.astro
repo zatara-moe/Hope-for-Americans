@@ -1,0 +1,15 @@
+---
+/* David's storybook paintings (Dec 2026), one per place, plus the hillside map for "world".
+   The scene names stay the same as the old SVG placeholders, so every page picked up the real art from this file.
+   Decorative by default (alt=""); pass `alt` when the painting carries meaning. */
+interface Props { scene: 'world' | 'garden' | 'house' | 'workshop' | 'village' | 'sanctuary' | 'river' | 'memory' | 'sky' | 'care' | 'help' | 'library'; alt?: string; h?: number; seed?: number }
+const { scene, alt = '', h } = Astro.props;
+/* Hero paintings (no `h`) load right away; smaller ones further down wait until they are near. */
+const loading = h ? 'lazy' : 'eager';
+const FILE: Record<Props['scene'], string> = {
+  world: 'map-hillside', garden: 'place-welcome-garden', house: 'place-house-of-life', workshop: 'place-workshop', village: 'place-village',
+  sanctuary: 'place-sanctuary', river: 'place-crossing', memory: 'place-memory-garden', sky: 'place-observatory', care: 'spot-care', help: 'spot-help', library: 'spot-library',
+};
+const wide = scene === 'world';
+---
+<figure class={`painting ${wide ? 'wide' : 'vignette'}`}><img src={`/art/${FILE[scene]}.webp`} width={wide ? 1536 : 760} height={wide ? 1024 : 760} alt={alt} loading={loading} decoding="async" /></figure>

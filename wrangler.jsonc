@@ -1,26 +1,26 @@
-// Cloudflare Workers config for hopeforamericans.net (Next.js via OpenNext).
-// Having this file in the repo stops `wrangler deploy` from running its
-// auto-config (which failed the deploy in Nov 2026).
-//
-// How a deploy runs: Cloudflare's build step runs `npm run build`, which does
-// next build, the link and meta checks, then `opennextjs-cloudflare build
-// --skipNextBuild` to turn the Next.js output into a Worker in .open-next/.
-// `npx wrangler deploy` then sees an OpenNext project and uploads it.
+// Cloudflare Workers config for hopeforamericans.net (Cloudflare account "David Zatara").
+// Workers Builds runs from main at the repo root: build "npm run build", deploy "npx wrangler deploy".
+// The name must stay "hope-for-americans" so the hopeforamericans.net domains stay attached.
+// Local test: npm run build && npx wrangler dev
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "hope-for-americans",
-  "main": ".open-next/worker.js",
+  "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
-  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
-    "directory": ".open-next/assets",
-    "binding": "ASSETS"
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/lake/"]
   },
-  "services": [
-    {
-      "binding": "WORKER_SELF_REFERENCE",
-      "service": "hope-for-americans"
-    }
-  ],
+  "durable_objects": { "bindings": [{ "name": "LAKE", "class_name": "Lake" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Lake"] }],
+  // At most 4 lanterns a minute from one connection. Cloudflare keeps this count, not us.
+  "ratelimits": [{ "name": "LAKE_LIMIT", "namespace_id": "1001", "simple": { "limit": 4, "period": 60 } }],
+  // Pull request previews get their own lake and their own rate-limit count, never the live ones.
+  "previews": {
+    "durable_objects": { "bindings": [{ "name": "LAKE", "class_name": "Lake" }] },
+    "ratelimits": [{ "name": "LAKE_LIMIT", "namespace_id": "1002", "simple": { "limit": 4, "period": 60 } }]
+  },
   "observability": { "enabled": true }
 }

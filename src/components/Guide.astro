@@ -1,0 +1,8 @@
+---
+interface Props { name: string; note: string }
+const { name, note } = Astro.props;
+---
+<aside class="guide" aria-label={`Your guide: ${name}`}>
+  <span class="orb" aria-hidden="true"></span>
+  <p><b>{name}</b>, your guide here, stands for {note}. <span class="muted">An illustrated companion, not a spiritual authority.</span> <slot /></p>
+</aside>

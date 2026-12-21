@@ -1,0 +1,169 @@
+---
+/* Your keepsakes: everything the reader has lit, written and read in this book, on their own small lake at night.
+   Lanterns they lit float on the water; every line written and star placed shines in the sky. All of it stays in
+   this browser (localStorage) and can be downloaded, printed or erased. No scores, no streaks, no finish line.
+   Without script the page explains itself and links to where keepsakes are made. */
+import Base from '../../layouts/Base.astro';
+import LakeStage from '../../components/LakeStage.astro';
+import { CHOICES } from '../../data/choices';
+---
+<Base title="Your keepsakes" description="Everything you have lit, written and read in Hope for Americans, kept privately on your device." noindex immersive>
+  <div class="ks">
+    <section class="ks-top" aria-labelledby="ksH">
+      <div class="ks-col">
+        <p class="eyebrow">Kept on this device only</p>
+        <h1 id="ksH">Your keepsakes</h1>
+        <p class="ks-lede">Everything you light, write and read in this book gathers here, on your own small lake. Your names and words never leave this device.</p>
+        <p class="ks-sum" data-sum aria-live="polite">Your lake is waiting for its first light.</p>
+      </div>
+    </section>
+    <LakeStage mine label="Your own small lake at night. Each lantern on the water is one you lit, and each star is something you wrote or placed." />
+
+    <section class="ks-sec" aria-labelledby="lnH">
+      <div class="ks-col">
+        <p class="eyebrow"><img class="ks-mini" src="/art/lantern-on.webp" width="240" height="292" alt="" />On the water</p>
+        <h2 id="lnH">Lanterns you have lit</h2>
+        <p>Each one is for someone you carry with you.</p>
+        <ul class="ks-list" data-lanterns></ul>
+        <p class="ks-empty" data-lanterns-empty>No lanterns yet.</p>
+        <p class="ks-act"><a class="btn gold" href="/lake/">Set a lantern on the lake</a></p>
+      </div>
+    </section>
+
+    <section class="ks-sec" aria-labelledby="jH">
+      <div class="ks-col">
+        <p class="eyebrow"><img class="ks-mini" src="/art/star-1.webp" width="300" height="300" alt="" />In the sky</p>
+        <h2 id="jH" tabindex="-1">Words you have written</h2>
+        <p>Each line you save becomes a star above your lake. Anyone using this device could read them.</p>
+        <div data-journal hidden>
+          <label class="ks-label" for="jText" data-prompt>What's on your mind today?</label>
+          <textarea id="jText" maxlength="5000" rows="5"></textarea>
+          <p class="ks-act ks-act-tight"><button class="btn" type="button" data-save>Save as a star</button></p>
+          <p class="ks-status" role="status" data-j-status></p>
+          <ul class="ks-words" data-entries></ul>
+        </div>
+        <noscript><p>Writing and keeping lines needs script, because they are saved only in this browser.</p></noscript>
+        <div class="ks-ideas">
+          <p class="ks-label">Not sure what to write? Try one of these.</p>
+          <ul>
+            <li><a href="?prompt=What%20is%20one%20thing%20they%20taught%20you%3F#jH">What is one thing they taught you?</a></li>
+            <li><a href="?prompt=What%20small%20moment%20today%20was%20worth%20living%20for%3F#jH">What small moment today was worth living for?</a></li>
+            <li><a href="?prompt=What%20do%20you%20want%20the%20people%20you%20love%20to%20know%3F#jH">What do you want the people you love to know?</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="ks-sec" aria-labelledby="chH">
+      <div class="ks-col">
+        <p class="eyebrow"><img class="ks-mini" src="/art/lantern-on.webp" width="240" height="292" alt="" />In the tree</p>
+        <h2 id="chH">Chapters you have opened</h2>
+        <p>The lanterns in the tree stay lit for the chapters you have read. Come back to any of them.</p>
+        <ul class="ks-ch">
+          {CHOICES.map((c) => <li data-ch={c.seen.join('|')}><a href={c.href}>
+            <span class="ks-lamp" aria-hidden="true"><img class="off" src="/art/lantern-off.webp" width="240" height="292" alt="" loading="lazy" /><img class="on" src="/art/lantern-on.webp" width="240" height="292" alt="" loading="lazy" /></span>
+            <b>{c.label}</b><small data-ch-state>Not opened yet</small></a></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="ks-sec ks-last" aria-labelledby="sfH">
+      <div class="ks-col">
+        <p class="eyebrow"><img class="ks-mini" src="/art/lantern-on.webp" width="240" height="292" alt="" />Keep them safe</p>
+        <h2 id="sfH">Take them with you</h2>
+        <p>Your keepsakes live only in this browser. Clearing browser data erases them, so download a copy to keep.</p>
+        <p class="ks-act" data-tools hidden><button class="btn" type="button" data-dl>Download my keepsakes</button><button class="btn ghost" type="button" data-print>Print</button><button class="btn ghost" type="button" data-erase>Erase everything</button></p>
+        <div class="ks-confirm" data-confirm hidden><p><b>Erase every lantern, line and lit chapter on this device?</b> This cannot be undone.</p><p class="ks-act ks-act-tight"><button class="btn" type="button" data-yes>Yes, erase them</button><button class="btn ghost" type="button" data-no>Keep them</button></p></div>
+        <p class="ks-status" role="status" data-k-status></p>
+      </div>
+    </section>
+  </div>
+  <script is:inline src="/lake.js"></script>
+  <script is:inline>
+  (function(){
+    function get(k){try{return JSON.parse(localStorage.getItem(k)||'[]')||[]}catch(e){return []}}
+    function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+    function day(d){try{return new Date(d).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'})}catch(e){return ''}}
+    function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+    var ln=get('hfa-lanterns'),js=get('hfa-journal'),ms=get('hfa-mystars'),seen=get('hfa-seen');
+    /* summary */
+    var parts=[];if(ln.length)parts.push(ln.length+(ln.length>1?' lanterns':' lantern'));if(js.length)parts.push(js.length+(js.length>1?' lines written':' line written'));
+    var chs=[].slice.call(document.querySelectorAll('[data-ch]')),read=0;
+    chs.forEach(function(li){var ps=li.dataset.ch.split('|'),on=seen.some(function(u){return ps.some(function(p){return u.indexOf(p)>-1})});li.classList.toggle('lit',on);if(on){read++;li.querySelector('[data-ch-state]').textContent='Opened. Read again'}});
+    if(read)parts.push(read+(read>1?' chapters opened':' chapter opened'));
+    if(parts.length)document.querySelector('[data-sum]').textContent=parts.join(', ').replace(/, ([^,]*)$/,' and $1')+'.';
+    /* lanterns */
+    var ul=document.querySelector('[data-lanterns]');ln.slice().reverse().forEach(function(l){var li=el('li');var im=el('img');im.src=document.querySelector('.ks-mini').getAttribute('src').replace('lantern-on.webp','lake-lantern.webp');im.alt='';im.width=260;im.height=178;li.append(im);var d=el('div');d.append(el('b','',l.n?'For '+l.n:'A lantern'));d.append(el('span','',(l.d?day(l.d)+' · ':'')+(l.lake?'On the lake':'At the river')));li.append(d);ul.append(li)});
+    document.querySelector('[data-lanterns-empty]').hidden=ln.length>0;
+    /* journal */
+    var j=document.querySelector('[data-journal]'),ta=document.getElementById('jText'),st=document.querySelector('[data-j-status]'),box=document.querySelector('[data-entries]');j.hidden=false;
+    var pr=new URLSearchParams(location.search).get('prompt');if(pr){document.querySelector('[data-prompt]').textContent=pr.slice(0,200)}
+    try{var dr=JSON.parse(localStorage.getItem('hfa-journal-draft')||'""');if(dr)ta.value=dr}catch(e){}
+    ta.addEventListener('input',function(){put('hfa-journal-draft',ta.value)});
+    function show(){var es=get('hfa-journal');box.textContent='';es.slice().reverse().forEach(function(e){var li=el('li');li.append(el('time','',day(e.t)));if(e.p)li.append(el('p','ks-q',e.p));var b=el('p','ks-x',e.x);li.append(b);
+      var del=el('button','chip','Delete this line');del.type='button';del.addEventListener('click',function(){put('hfa-journal',get('hfa-journal').filter(function(x){return x.t!==e.t}));st.textContent='Line deleted.';show()});li.append(del);box.append(li)})}
+    document.querySelector('[data-save]').addEventListener('click',function(){var x=ta.value.trim();if(!x){st.textContent='Write something first.';ta.focus();return}
+      var es=get('hfa-journal');es.push({t:Date.now(),p:pr||'',x:x});if(put('hfa-journal',es)){ta.value='';put('hfa-journal-draft','');st.textContent='Saved. A new star is shining over your lake.'}else st.textContent='This browser is not saving, so copy your words somewhere safe.';show()});
+    show();
+    /* keep safe */
+    var tools=document.querySelector('[data-tools]'),ks=document.querySelector('[data-k-status]'),cf=document.querySelector('[data-confirm]');tools.hidden=false;
+    document.querySelector('[data-dl]').addEventListener('click',function(){var L=['Your keepsakes from Hope for Americans','Saved '+day(Date.now()),''];
+      var a=get('hfa-lanterns');if(a.length){L.push('Lanterns');a.forEach(function(l){L.push('- '+(l.n?'For '+l.n:'A lantern')+(l.d?' ('+day(l.d)+')':''))});L.push('')}
+      var e=get('hfa-journal');if(e.length){L.push('Words');e.forEach(function(x){L.push(day(x.t)+(x.p?' · '+x.p:''));L.push(x.x);L.push('')})}
+      var m=get('hfa-mystars');if(m.length){L.push('Stars');m.forEach(function(s){L.push('- '+(s.n||'A star'))});L.push('')}
+      try{var blob=new Blob([L.join('\n')],{type:'text/plain'}),u=URL.createObjectURL(blob),a2=document.createElement('a');a2.href=u;a2.download='my-keepsakes.txt';document.body.append(a2);a2.click();a2.remove();setTimeout(function(){URL.revokeObjectURL(u)},2000);ks.textContent='Your keepsakes were downloaded as a text file.'}catch(err){ks.textContent='Downloading is not allowed here. Try Print instead.'}});
+    document.querySelector('[data-print]').addEventListener('click',function(){try{window.print()}catch(e){}});
+    document.querySelector('[data-erase]').addEventListener('click',function(){cf.hidden=false;cf.querySelector('[data-no]').focus()});
+    cf.querySelector('[data-no]').addEventListener('click',function(){cf.hidden=true});
+    cf.querySelector('[data-yes]').addEventListener('click',function(){['hfa-lanterns','hfa-lake','hfa-journal','hfa-journal-draft','hfa-mystars','hfa-obs','hfa-seen','hfa-stars','hfa-breaths','hfa-last','hfa-crossing','hfa-care-needs'].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});location.reload()});
+  })();
+  </script>
+  <style is:global>
+    .ks { background: linear-gradient(#13226A, #13226A) top / 100% 30rem no-repeat, #1A2547; color: #EDEBFB; }
+    .ks a:not(.btn) { color: #D9D7FF; }
+    .ks .eyebrow { color: #C9CCFF; margin: 0; display: flex; align-items: center; gap: .5rem; }
+    .ks h1, .ks h2 { color: #FFFDF8; }
+    .ks-col { width: min(100% - 2rem, 46rem); margin-left: max(1rem, (100% - var(--wrap, 1180px)) / 2); margin-right: auto; }
+    .ks-top { padding: 2.2rem 0 0; }
+    .ks-top h1 { margin: .3rem 0 .5rem; font-size: clamp(2.1rem, 1.4rem + 3vw, 3.6rem); }
+    .ks-lede { margin: 0; color: #E4E2FA; }
+    .ks-sum { margin: .9rem 0 0; font-family: var(--d); font-weight: 700; font-size: 1.3rem; color: #FFFDF8; }
+    .ks-mini { width: 1.5rem; height: auto; }
+    .ks-sec { padding: 3rem 0 0; }
+    .ks-sec h2 { margin: .3rem 0 .4rem; }
+    .ks-sec > .ks-col > p:not(.eyebrow):not(.ks-act):not(.ks-status):not(.ks-empty) { margin: 0; color: #E4E2FA; }
+    .ks-last { padding-bottom: 4rem; }
+    .ks-act { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.6rem 0 0; }
+    .ks-act[hidden], .ks-confirm[hidden], .ks-empty[hidden], [data-journal][hidden] { display: none; }
+    .ks-act-tight { margin-top: .8rem; }
+    .ks .btn.ghost { background: transparent; color: #FFFDF8; border-color: rgba(217,215,255,.55); }
+    .ks .btn:not(.ghost):not(.gold) { background: #FFFDF8; color: #262A57; border-color: #FFFDF8; }
+    .ks-list { list-style: none; margin: 1.3rem 0 0; padding: 0; display: grid; gap: .9rem; }
+    .ks-list li { display: grid; grid-template-columns: 4rem 1fr; gap: 1rem; align-items: center; }
+    .ks-list img { width: 4rem; height: auto; }
+    .ks-list b { display: block; font-family: var(--d); font-weight: 700; font-size: 1.3rem; color: #FFFDF8; }
+    .ks-list span { color: #C9CCFF; font-size: .95rem; }
+    .ks-empty { margin: 1.1rem 0 0; color: #C9CCFF; }
+    .ks-label { display: block; font-weight: 700; margin: 1.3rem 0 .4rem; color: #FFFDF8; }
+    .ks textarea { width: 100%; border-radius: 18px; border: 1.5px solid rgba(217,215,255,.5); background: rgba(255,253,248,.08); color: #FFFDF8; padding: .8rem 1rem; font: inherit; line-height: 1.6; }
+    .ks-status { margin: .5rem 0 0; color: #C9CCFF; min-height: 1.4em; }
+    .ks-words { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 1.2rem; }
+    .ks-words li { padding-left: 1.1rem; border-left: 2px solid rgba(244,198,108,.55); }
+    .ks-words time { font-size: .95rem; font-weight: 700; color: #C9CCFF; }
+    .ks-q { margin: .2rem 0 0; color: #C9CCFF; }
+    .ks-x { margin: .3rem 0 .5rem; white-space: pre-wrap; color: #FFFDF8; font-size: 1.1rem; }
+    .ks-ideas ul { margin: 0; padding-left: 1.2rem; }
+    .ks-ideas li { margin: .35rem 0; }
+    .ks-ch { list-style: none; margin: 1.3rem 0 0; padding: 0; display: grid; gap: .5rem; }
+    .ks-ch a { display: grid; grid-template-columns: 2.4rem 1fr; column-gap: .9rem; align-items: center; min-height: 48px; text-decoration: none; background: none; }
+    .ks-ch b { color: #FFFDF8; font-weight: 700; font-family: var(--d); font-size: 1.15rem; }
+    .ks-ch small { grid-column: 2; color: #C9CCFF; font-size: .95rem; }
+    .ks-lamp { grid-row: 1 / 3; position: relative; width: 2.4rem; height: 2.9rem; }
+    .ks-lamp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    .ks-lamp .on { opacity: 0; }
+    .ks-ch li.lit .ks-lamp .on { opacity: 1; } .ks-ch li.lit .ks-lamp .off { opacity: 0; }
+    .ks-ch li:not(.lit) .ks-lamp { opacity: .6; }
+    .ks-confirm { margin: 1.2rem 0 0; }
+    @media print { .ks, .ks * { background: none !important; color: #000 !important; } .lk-stage, .ks-act, .ks-ideas, [data-journal] textarea, .ks-words button, .ks-label { display: none !important; } }
+  </style>
+</Base>

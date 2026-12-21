@@ -1,0 +1,54 @@
+---
+/* Facing a serious illness (the Sanctuary, in the afternoon). Steps checked against Medicare's hospice booklet,
+   NIA's palliative and hospice care pages and the services named in each step. */
+import Room from '../../components/Room.astro';
+import Base from '../../layouts/Base.astro';
+import StepPath, { type PathStep } from '../../components/StepPath.astro';
+import CopyScript from '../../components/CopyScript.astro';
+import '../../styles/crossing.css';
+const STEPS: PathStep[] = [
+  { id: 'ask', icon: 'document', title: 'Ask what to expect', body: ['It is fine to ask the care team plain questions, and to ask again. Some people bring a friend to listen and take notes.'], list: ['What is likely to happen next, in the best case and the hardest case?', 'What will treatment involve, and what will it feel like?', 'What can we do to keep you comfortable?', 'Who do we call at night or on a weekend?'], script: { label: 'Words you can use', text: 'Can you tell us honestly what to expect, so we can plan for what matters most?' } },
+  { id: 'palliative', icon: 'candle', title: 'Ask about palliative care early', body: ['Palliative care is extra support for comfort and quality of life: pain, breathing, sleep, worry and family stress. It can start as early as the day of a diagnosis, at any age.', 'You do not have to give up treatment to get it. It is offered in hospitals, clinics, nursing homes and at home. Ask for a referral if no one has offered one.'], who: ['nia-palliative', 'palliative-directory'] },
+  { id: 'hospice', icon: 'rest', title: 'Understand hospice before you need it', body: ['Hospice is care focused on comfort when treatment to cure the illness has stopped and a doctor expects the person to live six months or less. It is usually given at home, by a team of nurses, aides, a social worker and a chaplain if you want one.', 'Under Medicare, hospice care has no deductible. You may pay up to $5 per prescription for pain and symptom medicine, and 5% for short inpatient respite stays. You can stop hospice at any time.'], who: ['medicare-hospice', 'nia-palliative'] },
+  { id: 'wishes', icon: 'envelope', title: 'Say what matters most', body: ['Tell the people close to you what you want, and choose someone to speak for you if you cannot. Writing it in an advance directive makes it easier for everyone to follow.'], who: ['caringinfo-ad', 'conversation-project'], link: { href: '/prepare/', label: 'Prepare your wishes' } },
+  { id: 'helpers', icon: 'phone', title: 'Get help for the people caring', body: ['Family caregivers need breaks too. Hospice includes short respite stays, and local services can bring meals, rides and help at home.'], who: ['eldercare-locator', 'respite-locator'], link: { href: '/care/', label: 'The caregiver path' } },
+  { id: 'near', icon: 'soup', title: 'Know what happens near the end', body: ['Knowing the common changes in the last weeks, like sleeping more, eating less and changes in breathing, can make them less frightening, and help you know when to call the care team.'], who: ['nia-eol'], link: { href: '/learn/what-happens-near-the-end/', label: 'What happens near the end of life' } },
+  { id: 'living', icon: 'photo', title: 'Make room for living', body: ['Illness can take over every conversation. It is all right to set aside time that is not about it: a favorite meal, music, old photos, a visit, a walk outside.', 'Some people use this time to say thank you, I forgive you, or I love you.'], link: { href: '/bedside/', label: 'What to say when someone is dying' } },
+  { id: 'you', icon: 'calendar', title: 'Look after your own heart', body: ['Fear, anger, sadness and even relief are all common, for the person who is ill and for the people who love them. Grief can begin before a death.', 'If it ever feels like too much, call or text 988 at any hour.'], who: ['988'] },
+];
+const how = { '@context': 'https://schema.org', '@type': 'HowTo', name: 'Facing a serious illness, one step at a time', step: STEPS.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.body.join(' ') })) };
+---
+<Base title="Facing a serious illness: palliative care and hospice" description="Plain steps for a serious illness: questions to ask, palliative care alongside treatment, how hospice and Medicare work, and help for caregivers." schema={[how]} chapter={{ n: 5, name: 'The Sanctuary', plain: 'Facing a serious illness', href: '/serious-illness/' }} ritual="What would make tomorrow a good day?">
+  <section class="hero has-room">
+    <Room scene="sanctuary" />
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">For the person who is ill, and the people who love them</p>
+          <h1>Comfort, choices and help for a serious illness</h1>
+          <p class="lede">What to ask, what palliative care and hospice are, and how to keep the focus on what matters most.</p>
+          <p class="hero-act"><a class="btn" href="#path">Start with one step</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <StepPath part="illness" heading="Eight steps for the road ahead" lede="About 7 minutes. Each one names a free service or a plain guide you can use today." steps={STEPS} />
+
+  <section class="rest-page" id="rest" aria-labelledby="restH">
+    <img src="/art/hospice-room-wide.webp" width="1536" height="1024" alt="" loading="lazy" />
+    <div class="wrap">
+      <h2 id="restH">Comfort is care too.</h2>
+      <p>Choosing comfort is not giving up. It is choosing how to spend the time.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="more">
+    <div class="wrap prose">
+      <h2 id="more">More help</h2>
+      <p>See every checked hospice and care service in the <a href="/resources/?need=hospice">Library of Hope</a>.</p>
+    </div>
+  </section>
+  <CopyScript />
+  <script is:inline src="/steps.js"></script>
+</Base>

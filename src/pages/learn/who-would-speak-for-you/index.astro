@@ -1,0 +1,84 @@
+---
+import Room from '../../../components/Room.astro';
+import Base from '../../../layouts/Base.astro';
+import Painting from '../../../components/Painting.astro';
+import ResourceCard from '../../../components/ResourceCard.astro';
+import CopyScript from '../../../components/CopyScript.astro';
+/* The first interactive learning activity (Workshop preview). One question; the answer teaches one idea.
+   Nothing is saved or sent. Without script, every answer is readable as an open list. */
+const CHOICES = [
+  { id: 'family', label: 'A family member', title: 'Choosing someone in your family',
+    body: ['Many people choose a spouse, partner, adult child or sibling. What matters most is not closeness alone, but whether they can follow your wishes even when they would choose differently, and stay steady in a hospital under pressure.',
+      'If you name no one, most states have a law that sets which relatives may decide for you, often in a fixed order. Naming someone yourself means the person you trust most is the one who is asked.'] },
+  { id: 'friend', label: 'A close friend or trusted person', title: 'Choosing a friend or someone outside your family',
+    body: ['You can usually choose any adult you trust. They do not have to be related to you. A friend can be a wise choice when family live far away or might disagree.',
+      'Because a friend is not on the default list most states use, it is especially important to name them in writing so doctors know they are your choice. Some states do not allow your own doctor or care staff to serve.'] },
+  { id: 'unsure', label: "I'm not sure yet", title: "Not sure yet? That's a good place to start",
+    body: ['Try asking yourself: Who knows what matters most to me? Who could make a hard decision and live with it? Who would speak up for me with doctors?',
+      'You can also talk it through first. Many people start with a conversation, then put the choice in writing later.'] },
+  { id: 'none', label: "I don't have someone in mind", title: "If there isn't anyone right now",
+    body: ['That is more common than people think. You can still write down your wishes in an advance directive (sometimes called a living will) so your care team knows what you would want.',
+      'A doctor, hospital social worker or chaplain can help you think it through, and you can add a person later if someone comes to mind.'] },
+];
+---
+<Base title="Who would speak for you?" description="A two-minute activity about choosing a health care agent: the person who would make medical decisions for you if you could not. Nothing is saved." chapter={{ n: 3, name: 'The Workshop', plain: 'Prepare your wishes', href: '/prepare/', part: 'Activity' }}>
+  <section class="hero has-room">
+    <Room scene="workshop" />
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="prose">
+          <p class="eyebrow">A two-minute activity</p>
+          <h1>Who would speak for you?</h1>
+          <p class="lede">Imagine you became seriously ill and could not tell your doctors what you want. Who would you want to help make decisions for you?</p>
+          <div class="choices" role="group" aria-label="Choose one answer" data-choices hidden>
+            {CHOICES.map((c) => <button class="choice" type="button" aria-pressed="false" aria-controls="answer" data-choice={c.id}>{c.label}</button>)}
+          </div>
+          <p class="disclaim">Educational illustration only. This is not a legal appointment or a medical directive, and nothing you choose is saved or sent.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="band" aria-labelledby="answers" id="answer" aria-live="polite">
+    <div class="wrap prose">
+      <h2 id="answers" class="js-hide">What each answer means</h2>
+      {CHOICES.map((c) => (
+        <div class="answer" data-answer={c.id} style="margin-bottom:1rem">
+          <h3>{c.title}</h3>
+          {c.body.map((p) => <p>{p}</p>)}
+        </div>
+      ))}
+      <div class="card" style="margin-top:1.25rem">
+        <h3>What you just learned</h3>
+        <p>The person you choose is often called a <b>health care agent</b> or <b>health care proxy</b>. Some states say <b>durable power of attorney for health care</b>. You name them in your state's advance directive form.</p>
+        <ol>
+          <li>Talk with the person first and ask if they are willing.</li>
+          <li>Tell them what matters most to you, not only which treatments you would want.</li>
+          <li>Fill in your state's free form, follow its witness or notary rules, and give copies to them and your doctor.</li>
+        </ol>
+        <p class="row no-print"><button class="btn ghost" type="button" data-star="wishes" aria-pressed="false" hidden>Keep this as a star</button><span class="status" role="status" data-star-status></span></p>
+      </div>
+    </div>
+  </section>
+  <section aria-labelledby="forms">
+    <div class="wrap">
+      <h2 id="forms">Free help to take the next step</h2>
+      <div class="grid-2"><ResourceCard id="caringinfo-ad" /><ResourceCard id="conversation-project" /></div>
+    </div>
+  </section>
+  <CopyScript />
+  <script is:inline>
+    (function(){var g=document.querySelector('[data-choices]'),as=document.querySelectorAll('[data-answer]');g.hidden=false;
+      document.querySelectorAll('.js-hide').forEach(function(h){h.className='sr'});
+      as.forEach(function(a){a.hidden=true});var sec=document.getElementById('answer'),rest=sec.querySelector('.card');rest.hidden=true;
+      g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+        g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+        as.forEach(function(a){a.hidden=a.dataset.answer!==b.dataset.choice});rest.hidden=false;
+        var t=sec.querySelector('[data-answer="'+b.dataset.choice+'"] h3');if(t){t.setAttribute('tabindex','-1');t.focus({preventScroll:true});t.scrollIntoView({block:'start'})}
+      })});
+      var s=document.querySelector('[data-star]'),st=document.querySelector('[data-star-status]');
+      function get(){try{return JSON.parse(localStorage.getItem('hfa-stars')||'[]')}catch(e){return []}}
+      function sync(){var on=get().indexOf('wishes')>-1;s.setAttribute('aria-pressed',String(on));s.textContent=on?'This is a star in your keepsakes':'Keep this as a star'}
+      s.hidden=false;sync();s.addEventListener('click',function(){var a=get(),i=a.indexOf('wishes');if(i>-1)a.splice(i,1);else a.push('wishes');try{localStorage.setItem('hfa-stars',JSON.stringify(a));st.textContent=i>-1?'Star removed.':'Star added, on this device only.'}catch(e){}sync()});
+    })();
+  </script>
+</Base>

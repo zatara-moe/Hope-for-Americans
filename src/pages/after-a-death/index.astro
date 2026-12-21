@@ -1,0 +1,49 @@
+---
+/* Chapter cover: The Crossing, After a death. One painting at dawn, one plain sentence, where they died
+   and the contents (the where-did-they-die doors live on Help now only): three short parts with reading times. */
+import Base from '../../layouts/Base.astro';
+import '../../styles/crossing.css';
+import { PARTS, CHAPTER } from '../../data/crossing';
+import { byId } from '../../data/resources';
+const total = PARTS.reduce((n, p) => n + p.steps.length, 0);
+const who = ['usagov-death', 'ftc-funeral', 'ssa-death', '988'].map(byId);
+const how = { '@context': 'https://schema.org', '@type': 'HowTo', name: 'What to do after someone dies', step: PARTS.flatMap((p) => p.steps.map((s) => s.title)).map((n, i) => ({ '@type': 'HowToStep', position: i + 1, name: n })) };
+const first = PARTS[0];
+---
+<Base title="What to do when someone dies: a step-by-step guide" description="What to do when someone dies, step by step: the first day, the first week and the first month. Who to call, funeral rights, certificates and Social Security." schema={[how]} chapter={CHAPTER} next={{ href: `/after-a-death/${first.slug}/`, label: `Begin: ${first.title}`, sub: `${first.steps.length} steps · about ${first.mins} minutes` }}>
+  <section class="cv" aria-labelledby="cvH">
+    <figure class="cx-art"><img src="/art/room-crossing.webp" width="1024" height="1536" alt="" fetchpriority="high" /></figure>
+    <div class="cx-words">
+      <p class="eyebrow">Three short parts</p>
+      <h1 id="cvH">After a death</h1>
+      <p class="lede">I'm so sorry. You don't have to do everything at once. This chapter walks with you through the first day, the first week and the first month.</p>
+      <p class="cx-meta">{PARTS.length} short parts · {total} steps · checked against official sources</p>
+      <p class="hero-act"><a class="btn" href={`/after-a-death/${first.slug}/`}>Begin with the first day</a></p>
+      <p class="cx-urgent">If it just happened, <a href="/help-now/">start with Help now</a>: who to call first, wherever they died.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="inside">
+    <div class="wrap prose">
+      <h2 id="inside">In this chapter</h2>
+      <p>Read one part at a time. Each step is one screen, and you can stop anywhere.</p>
+      <ol class="contents">
+        {PARTS.map((p) => <li><a href={`/after-a-death/${p.slug}/`}>
+          <img src={`/art/${p.art}-phone.webp`} width="1024" height="1536" alt="" loading="lazy" />
+          <span><b>{p.title}</b><span>{p.lede}</span><small>{p.steps.length} steps · about {p.mins} minutes</small></span>
+        </a></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="who">
+    <div class="wrap prose">
+      <h2 id="who">Who can help</h2>
+      <ul>
+        {who.map((r) => <li><a href={r.url} rel="noopener">{r.name}</a> · {r.by}{r.phone && <> · <a href={`tel:${r.phone.replace(/[^0-9]/g, '')}`}>{r.phone}</a></>}</li>)}
+      </ul>
+      <p><a href="/resources/?need=after-death">See everything for after a death in the Library of Hope</a></p>
+      <p class="small muted">Each step is checked against the official source named beside it. This is general information, not legal advice; rules for estates differ by state.</p>
+    </div>
+  </section>
+</Base>

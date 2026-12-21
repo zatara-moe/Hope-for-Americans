@@ -1,0 +1,49 @@
+---
+import Room from '../../components/Room.astro';
+import Base from '../../layouts/Base.astro';
+import Painting from '../../components/Painting.astro';
+import { LESSONS } from '../../data/lessons';
+import { PLACES } from '../../data/places';
+const house = PLACES.find((p) => p.id === 'house-of-life')!;
+---
+<Base title="House of Life: lessons about life and death" description="Five short, honest lessons about death for every age: life cycles, the body near the end of life, grief, common myths and how people remember." chapter={{ n: 2, name: 'House of Life', plain: 'Learn about life and death', href: '/learn/' }}>
+  <section class="hero has-room">
+    <Room scene="learn" />
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Five short lessons</p>
+          <h1>Honest answers to life's oldest questions</h1>
+          <p class="lede">Five short lessons, each written three ways: <b>Simply</b>, <b>Explore</b> or <b>In depth</b>.</p>
+          <p class="hero-act"><a class="btn" href="#lessons">Choose a lesson</a> <a class="btn ghost" href="/stories/">Or start with a story</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="band" aria-labelledby="lessons">
+    <div class="wrap">
+      <h2 id="lessons">The lessons</h2>
+      <ol class="lesson-list">
+        {LESSONS.map((l) => <li class="card"><a href={`/learn/${l.slug}/`}><b>{l.title}</b><span>{l.summary} About {l.minutes} minutes.</span></a></li>)}
+      </ol>
+    </div>
+  </section>
+  <section aria-labelledby="try">
+    <div class="wrap grid-2" style="align-items:center">
+      <div>
+        <p class="eyebrow">A moment to learn</p>
+        <h2 id="try">Who would speak for you?</h2>
+        <p>A two-minute activity about choosing someone to make health care decisions if you can't. You learn by answering one question; nothing is saved or sent.</p>
+        <a class="btn" href="/learn/who-would-speak-for-you/">Try the activity</a>
+      </div>
+      <Painting scene="workshop" seed={4} h={520} />
+    </div>
+  </section>
+  <section class="band" aria-labelledby="families">
+    <div class="wrap prose">
+      <h2 id="families">Learning together</h2>
+      <p>These lessons are written so a curious teenager, a caregiver and a grandparent can read the same page. Parents can read the <b>Simply</b> version aloud with a child and stop at the reflection question to talk.</p>
+      <p>Use clear words like "died". Children often understand more than adults expect, and honest answers are less frightening than silence.</p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,105 @@
+---
+/* Stories that help: films, shows, books and a game about death, grief and remembering, shelved by what you need.
+   Our own words only; no scenes or lines reproduced; not connected to any studio, network, publisher or author.
+   Every story has the same five parts in the same order: picture, title, why, what to know, a question to answer. */
+import Base from '../../layouts/Base.astro';
+import '../../styles/stories.css';
+import { SHELVES, ALL_STORIES } from '../../data/stories';
+const COUNT = ALL_STORIES.length;
+const meta = (t: (typeof ALL_STORIES)[number]) => [t.kind, t.year, t.rating ? `Rated ${t.rating}` : '', t.for].filter(Boolean).join(' · ');
+const write = (t: (typeof ALL_STORIES)[number]) => `/my-journey/?prompt=${encodeURIComponent(`${t.ask} (after ${t.title})`)}#jH`;
+const first = ALL_STORIES[0];
+---
+<Base title="Films, shows and books about death and grief" description="Films, TV, books and a game that help people of every age talk about death, grief and remembering, with a plain content note and one question for each." ritual="Which story would you share with someone you love, and why?">
+  <section class="st-cover" aria-labelledby="stH">
+    <div class="st-col">
+      <p class="eyebrow">Stories that help</p>
+      <h1 id="stH">Some things are easier to feel in a story</h1>
+      <p class="lede">{COUNT} films, shows, books and one game about death, grief and remembering. Each one says what to expect before you press play, and leaves you one question to answer.</p>
+    </div>
+  </section>
+
+  <section class="st-tonight" aria-labelledby="tonH" data-tonight data-stories={JSON.stringify(ALL_STORIES.map((t) => ({ id: t.id, title: t.title, why: t.why, art: t.art, meta: meta(t) })))}>
+    <div class="st-col st-tonight-in">
+      <img data-t-art src={`/art/${first.art}.webp`} alt="" width="200" height="200" />
+      <div>
+        <h2 id="tonH" class="st-k">Tonight's story</h2>
+        <p class="st-t-title" data-t-title>{first.title}</p>
+        <p class="st-t-meta" data-t-meta>{meta(first)}</p>
+        <p class="st-t-why" data-t-why>{first.why}</p>
+        <p class="st-act"><a class="btn" data-t-link href={`#${first.id}`}>Read about it</a></p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="st-shelves" aria-label="What do you need?">
+    <div class="st-col"><p class="st-k">What do you need?</p>
+    <ul>{SHELVES.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}<li><a href="#together">How to watch together</a></li></ul></div>
+  </nav>
+
+  {SHELVES.map((s) => (
+    <section class="st-shelf" id={s.id} aria-labelledby={`${s.id}-h`}>
+      <div class="st-col">
+        <h2 id={`${s.id}-h`}>{s.title}</h2>
+        <p class="st-line">{s.line}</p>
+        <ul class="st-list">
+          {s.stories.slice(0, 3).map((t) => (
+            <li class="st-story" id={t.id}>
+              <img src={`/art/${t.art}.webp`} alt="" width="120" height="120" loading="lazy" />
+              <div class="st-body">
+                <h3>{t.title}</h3>
+                <p class="st-meta">{meta(t)}</p>
+                <p>{t.offers}</p>
+                <p class="st-know"><b>What to know</b> {t.know}</p>
+                <p class="st-ask"><b>Afterwards</b> {t.ask} <a class="st-write" href={write(t)}>Write your answer</a></p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        {s.stories.length > 3 && <details class="st-more">
+          <summary class="btn ghost">Show {s.stories.length - 3} more</summary>
+          <ul class="st-list">
+            {s.stories.slice(3).map((t) => (
+            <li class="st-story" id={t.id}>
+              <img src={`/art/${t.art}.webp`} alt="" width="120" height="120" loading="lazy" />
+              <div class="st-body">
+                <h3>{t.title}</h3>
+                <p class="st-meta">{meta(t)}</p>
+                <p>{t.offers}</p>
+                <p class="st-know"><b>What to know</b> {t.know}</p>
+                <p class="st-ask"><b>Afterwards</b> {t.ask} <a class="st-write" href={write(t)}>Write your answer</a></p>
+              </div>
+            </li>
+            ))}
+          </ul>
+        </details>}
+      </div>
+    </section>
+  ))}
+
+  <section class="st-shelf st-together" id="together" aria-labelledby="togH">
+    <div class="st-col">
+      <h2 id="togH">How to watch together</h2>
+      <p class="st-line">A story opens the door. Three steps help you walk through it with someone you love.</p>
+      <ol class="st-steps">
+        <li><b>Before</b><span>Watch it yourself first if you can. Tell a child it is a sad story with a hopeful ending, and that you will be right there.</span></li>
+        <li><b>During</b><span>Let them pause, leave the room or ask questions. Tears are welcome, theirs and yours.</span></li>
+        <li><b>After</b><span>Ask one question, then listen more than you talk. "I don't know" is an honest answer. Come back to it another day.</span></li>
+      </ol>
+      <div class="st-if">
+        <p class="st-if-k">If a child asks "Will you die?"</p>
+        <p>"Everyone dies one day, but I expect to be here for a very, very long time. I am taking care of myself so I can take care of you. And there are lots of people who love you."</p>
+      </div>
+      <p class="st-small">Hope for Americans is not connected to any of these studios, networks, publishers or authors. Descriptions are our own. Ratings are the official ones, checked December 2026; every child is different, so watch first if you are unsure. Your answers stay in your journal on this device.</p>
+      <p class="st-act"><a class="btn" href="/learn/why-death-brings-feelings/">Read: why death brings feelings</a><a class="btn ghost" href="/resources/?need=grief">Find grief support</a></p>
+    </div>
+  </section>
+  <script is:inline>
+    /* A link to a story inside a closed shelf opens that shelf first */
+    (function(){function op(){var h=location.hash&&document.getElementById(location.hash.slice(1));var d=h&&h.closest&&h.closest('details');if(d&&!d.open){d.open=true;h.scrollIntoView()}}window.addEventListener('hashchange',op);op()})();
+    /* Tonight's story: a different one each day, the same one all day. */
+    (function(){var s=document.querySelector('[data-tonight]');if(!s)return;try{var L=JSON.parse(s.getAttribute('data-stories'));var d=new Date();var n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);var t=L[(n*7)%L.length];
+      var im=s.querySelector('[data-t-art]');im.src=im.src.replace(/[^\/]+\.webp$/,t.art+'.webp');
+      s.querySelector('[data-t-title]').textContent=t.title;s.querySelector('[data-t-meta]').textContent=t.meta;s.querySelector('[data-t-why]').textContent=t.why;s.querySelector('[data-t-link]').setAttribute('href','#'+t.id);}catch(e){}})();
+  </script>
+</Base>

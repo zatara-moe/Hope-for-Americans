@@ -1,0 +1,149 @@
+---
+/* Shared page frame: urgent bar, plain menu, Comfort settings, footer. Adapted from the DavidZatara.com display
+   settings (persistent size, simplified reading, theme), extended with warm paper / white / night and reduce motion.
+   Every page works without script; the Comfort button only appears when script can run it. */
+import '../styles/global.css';
+import { SITE, NAV } from '../data/site';
+import DoveCompanion from '../components/DoveCompanion.astro';
+interface Props { title: string; description: string; schema?: object[]; noindex?: boolean; urgent?: boolean; immersive?: boolean; next?: { href: string; label: string; sub: string }; chapter?: { n: number; name: string; plain: string; href: string; part?: string }; ritual?: string }
+const { title, description, schema = [], noindex = false, urgent = true, immersive = false, next, chapter, ritual } = Astro.props;
+import Ritual from '../components/Ritual.astro';
+const path = Astro.url.pathname;
+const canonical = new URL(path, SITE.url).href;
+const OG: [string, string][] = [['/after-a-death/','after-a-death'],['/first-','after-a-death'],['/help-now/','help-now'],['/grief/','grief'],['/serious-illness/','serious-illness'],['/bedside/','serious-illness'],['/prepare/','prepare'],['/who-would-speak/','prepare'],['/care/','care'],['/learn/','learn'],['/lessons/','learn'],['/resources/','resources'],['/observatory/','observatory'],['/world/','world'],['/lake/','lake']];
+const ogName = OG.find(([pre]) => path.startsWith(pre))?.[1] ?? 'home';
+const ogImage = new URL(`/og/${ogName}.jpg`, SITE.url).href;
+const full = path === '/' ? `${SITE.name}: a free guide to death, caregiving and grief` : `${title} | ${SITE.name}`;
+const isCurrent = (h: string) => path.startsWith(h);
+const graph = [
+  { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.name, url: `${SITE.url}/`, description: SITE.description },
+  { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${canonical}#page`, url: canonical, name: full, description, inLanguage: 'en-US', isPartOf: { '@id': `${SITE.url}/#site` }, dateModified: SITE.checked, primaryImageOfPage: ogImage },
+  { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#site`, name: SITE.name, url: `${SITE.url}/`, inLanguage: 'en-US', publisher: { '@id': `${SITE.url}/#org` } },
+  ...schema,
+];
+---
+<!doctype html>
+<html lang="en" data-theme="paper" class={immersive ? 'immersive' : undefined}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{full}</title>
+  <meta name="description" content={description} />
+  {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+  <meta name="theme-color" content="#F7F1E6" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:title" content={full} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A watercolor painting from Hope for Americans" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/fraunces-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/source-sans-3-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+  <script is:inline>
+    (function(){var r=document.documentElement;r.classList.add('js');function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
+    var s=g('hfa-size');if(s==='l'||s==='xl')r.dataset.size=s;
+    var t=g('hfa-theme');if(t==='white'||t==='night')r.dataset.theme=t;
+    if(g('hfa-simple')==='1')r.classList.add('simple');
+    if(g('hfa-calm')==='1')r.classList.add('calm');
+    if(g('hfa-quiet')==='1')r.classList.add('dove-quiet');})();
+  </script>
+  <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <img class="mark" src="/art/brand-dove.webp" width="52" height="52" alt="" />
+        <span><b>{SITE.name}</b><span>{SITE.tagline}</span></span>
+      </a>
+      <nav class="menu" aria-label="Main">
+        <span class="links">{NAV.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}</span>
+        <details class="mmenu"><summary>Menu</summary><div>{NAV.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}<p class="mm-crisis">In crisis? Call or text <a href="tel:988">988</a>, any hour.</p></div></details>
+        <a class="now" href="/help-now/" aria-current={isCurrent('/help-now/') ? 'page' : undefined}>Help now</a>
+        <button class="cf-btn" id="cfBtn" type="button" aria-expanded="false" aria-controls="comfort" hidden>
+          <img class="cf-icon" src="/art/reading-lamp.webp" width="480" height="421" alt="" />
+          <span class="cf-long">Comfort settings</span><span class="cf-short"><span aria-hidden="true">Aa </span>Comfort</span>
+        </button>
+      </nav>
+      <div class="comfort" id="comfort" role="group" aria-labelledby="cfTitle" hidden>
+        <h2 id="cfTitle" class="sr">Comfort settings</h2>
+        <img class="cf-lamp" src="/art/reading-lamp.webp" width="480" height="421" alt="" loading="lazy" />
+        <div class="cf-row"><span id="cfSize">Reading size</span><div class="seg" role="group" aria-labelledby="cfSize">
+          <button type="button" data-size="" aria-pressed="true">Standard</button>
+          <button type="button" data-size="l" aria-pressed="false" style="font-size:1.1em">Large</button>
+          <button type="button" data-size="xl" aria-pressed="false" style="font-size:1.2em">Extra large</button></div></div>
+        <div class="cf-row"><span id="cfTheme">Appearance</span><div class="seg" role="group" aria-labelledby="cfTheme">
+          <button type="button" data-theme="paper" aria-pressed="true">Warm paper</button>
+          <button type="button" data-theme="white" aria-pressed="false">White</button>
+          <button type="button" data-theme="night" aria-pressed="false">Night</button></div></div>
+        <div class="cf-row"><span id="cfSimple">Simplified reading</span><div class="seg" role="group" aria-labelledby="cfSimple">
+          <button type="button" data-simple="0" aria-pressed="true">Off</button><button type="button" data-simple="1" aria-pressed="false" aria-describedby="cfSimpleNote">On</button></div></div>
+        <p class="cf-note" id="cfSimpleNote">Simplified reading hides the paintings, adds space between lines and keeps lines shorter.</p>
+        <div class="cf-row"><span id="cfCalm">Reduce animation</span><div class="seg" role="group" aria-labelledby="cfCalm">
+          <button type="button" data-calm="0" aria-pressed="true">Off</button><button type="button" data-calm="1" aria-pressed="false">On</button></div></div>
+        <div class="cf-row"><span id="cfDove">The dove</span><div class="seg" role="group" aria-labelledby="cfDove">
+          <button type="button" data-dove="0" aria-pressed="true">Keep me company</button><button type="button" data-dove="1" aria-pressed="false">Quiet</button></div></div>
+        <p class="cf-note">These choices stay in this browser only. Nothing is sent to us.</p>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <script is:inline>try{var k='hfa-seen',u=location.pathname+location.search,a=JSON.parse(localStorage.getItem(k)||'[]');if(a.indexOf(u)<0){a.push(u);localStorage.setItem(k,JSON.stringify(a.slice(-80)))}}catch(e){}</script>
+    {chapter && <script is:inline define:vars={{ cl: chapter.plain, sub: !!chapter.part }}>document.addEventListener('DOMContentLoaded',function(){var h=document.querySelector('main h1');var n=cl+(sub&&h&&h.textContent.trim()!==cl?', '+h.textContent.trim():'');try{localStorage.setItem('hfa-last',JSON.stringify({h:location.pathname,n:n}))}catch(e){}});</script>}
+
+    {chapter && <p class="chapter-line"><span class="wrap"><a href={chapter.href}>{chapter.plain}</a><span class="cl-plain"> · {chapter.name}</span>{chapter.part && <span> · {chapter.part}</span>}</span></p>}
+    <slot />
+    {ritual && <Ritual prompt={ritual} />}
+  </main>
+  {!immersive && <nav class="turn" aria-label="Where to go next"><div class="wrap">
+    <p class="eyebrow">Turn the page</p>
+    <ul>
+      {next && <li><a class="go" href={next.href} rel="next">{next.label}<span>{next.sub}</span></a></li>}
+      {chapter && chapter.part ? <li><a class="go" href={chapter.href}>Back to the chapter<span>{chapter.plain}</span></a></li> : <li><a class="go" href="/#start">Back to the tree<span>Choose another place to start</span></a></li>}
+      {isCurrent('/help-now/') ? <li><a class="go" href="/resources/?need=grief">Grief support<span>People and places that can help</span></a></li> : !(next && next.href === '/lake/') && <li><a class="go" href="/lake/">Light a lantern for someone<span>At the lake of lights</span></a></li>}
+    </ul>
+  </div></nav>}
+  {!immersive && <div class="dusk-foot" aria-hidden="true"><img src="/art/bg-dusk.webp" width="2000" height="667" alt="" loading="lazy" /></div>}
+  {!immersive && <DoveCompanion />}
+  <footer class="foot">
+    <img class="foot-dove" src="/art/dove-asleep.webp" width="360" height="461" alt="" loading="lazy" aria-hidden="true" />
+    <div class="wrap fgrid">
+      <div><b>{SITE.name}</b><p>{SITE.tagline} {SITE.promise}</p><p class="foot-crisis">In crisis? Call or text <a href="tel:988">988</a>, any hour.</p><p class="small">Educational information only. Not medical, legal or financial advice.</p></div>
+      <nav aria-label="Learn and prepare"><b>Learn and prepare</b><a href="/learn/">House of Life lessons</a><a href="/prepare/">Prepare your wishes</a><a href="/stories/">Stories that help</a><a href="/world/">Explore the valley</a><a href="/lake/">The lake of lights</a><a href="/my-journey/">Your keepsakes</a></nav>
+      <nav aria-label="Get help"><b>Get help</b><a href="/help-now/">Help now</a><a href="/grief/">Living with grief</a><a href="/serious-illness/">Facing a serious illness</a><a href="/bedside/">At the bedside</a><a href="/care/">Caregiver path</a><a href="/resources/">Library of Hope</a></nav>
+      <nav aria-label="Trust"><b>Trust</b><a href="/our-sources/">Our sources and standards</a><a href="/privacy/">Privacy</a><a href="/accessibility/">Accessibility</a><a href={`mailto:${SITE.corrections}?subject=Correction`}>Report a mistake</a></nav>
+    </div>
+    <div class="wrap fbase"><span>© {new Date().getFullYear()} {SITE.name}</span><span>Built by <a href={SITE.maker.url}>{SITE.maker.name}</a></span></div>
+  </footer>
+  <script is:inline>
+    (function(){var r=document.documentElement,$=function(s){return document.querySelectorAll(s)},b=document.getElementById('cfBtn'),p=document.getElementById('comfort');
+    function st(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+    function sync(){
+      $('button[data-size]').forEach(function(x){x.setAttribute('aria-pressed',String((r.dataset.size||'')===x.dataset.size))});
+      $('.comfort [data-theme]').forEach(function(x){x.setAttribute('aria-pressed',String((r.dataset.theme||'paper')===x.dataset.theme))});
+      $('[data-simple]').forEach(function(x){x.setAttribute('aria-pressed',String(r.classList.contains('simple')===(x.dataset.simple==='1')))});
+      $('[data-calm]').forEach(function(x){x.setAttribute('aria-pressed',String(r.classList.contains('calm')===(x.dataset.calm==='1')))});
+      $('[data-dove]').forEach(function(x){x.setAttribute('aria-pressed',String(r.classList.contains('dove-quiet')===(x.dataset.dove==='1')))});
+    }
+    b.hidden=false;
+    b.addEventListener('click',function(){var o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o))});
+    document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(!p.hidden){p.hidden=true;b.setAttribute('aria-expanded','false');b.focus()}$('details.mmenu[open]').forEach(function(d){d.open=false;d.querySelector('summary').focus()})});
+    document.addEventListener('click',function(e){$('details.mmenu[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})});
+    $('button[data-size]').forEach(function(x){x.addEventListener('click',function(){var s=x.dataset.size;if(s)r.dataset.size=s;else delete r.dataset.size;st('hfa-size',s);sync()})});
+    $('.comfort [data-theme]').forEach(function(x){x.addEventListener('click',function(){r.dataset.theme=x.dataset.theme;st('hfa-theme',x.dataset.theme);sync()})});
+    $('[data-simple]').forEach(function(x){x.addEventListener('click',function(){r.classList.toggle('simple',x.dataset.simple==='1');st('hfa-simple',x.dataset.simple);sync()})});
+    $('[data-calm]').forEach(function(x){x.addEventListener('click',function(){r.classList.toggle('calm',x.dataset.calm==='1');st('hfa-calm',x.dataset.calm);sync()})});
+    $('[data-dove]').forEach(function(x){x.addEventListener('click',function(){r.classList.toggle('dove-quiet',x.dataset.dove==='1');st('hfa-quiet',x.dataset.dove);sync()})});
+    var of=document.querySelector('[data-offer]'),gk=function(k){try{return localStorage.getItem(k)}catch(e){return '1'}};
+    if(of&&!gk('hfa-offer')&&!gk('hfa-simple')){of.hidden=false;st('hfa-offer','1');
+      of.querySelector('[data-offer-on]').addEventListener('click',function(){r.classList.add('simple');st('hfa-simple','1');sync();of.textContent='Simplified reading is on. You can change it any time in Comfort.'});}
+    sync();})();
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../data/site';
+---
+<Base title="Our sources and standards" description="How Hope for Americans chooses sources, checks resources, writes about medicine, law and belief, and corrects mistakes.">
+  <section class="hero">
+    <div class="wrap prose">
+      <p class="eyebrow">Trust</p>
+      <h1>How we check what we publish</h1>
+      <p class="lede">People come here at hard moments. Everything on this site should be something you can trust, and easy to verify for yourself.</p>
+      <h2>Where facts come from</h2>
+      <ul>
+        <li><b>Health and dying:</b> the National Institute on Aging (NIH), Medicare.gov and other public health agencies first; reviewed nonprofit sources second.</li>
+        <li><b>Law and money:</b> the federal agency responsible (for example, the FTC for funeral rules) and each state's own forms. Laws differ by state, and we say so.</li>
+        <li><b>Grief and caregiving:</b> established national nonprofits such as Family Caregiver Alliance and the Dougy Center.</li>
+        <li><b>Beliefs and culture:</b> written with respect, never as established fact about what happens after death. Each custom names the source it was checked against, and we welcome corrections from people who live it.</li>
+      </ul>
+      <h2>How resources are listed</h2>
+      <p>Every resource has one record with its cost, coverage, contact details and the date its link was last opened and the page read. The same record is used everywhere it appears. We list only free or free-to-use services in this first version. Listing is not an endorsement, and we take no payment for placement.</p>
+      <h2>What this site is not</h2>
+      <p>Hope for Americans is educational. It is not medical, legal or financial advice, and it is not a crisis service. In an emergency, call 911. For emotional crisis, call or text 988.</p>
+      <h2>Privacy</h2>
+      <p>What you write or tick is kept in your own browser and never sent to us. A lantern's light can join the shared lake, but never its name. <a href="/privacy/">Read the privacy page</a>.</p>
+      <h2>Corrections</h2>
+      <p>If something is wrong, out of date or unkind, please tell us: <a href={`mailto:${SITE.corrections}?subject=Correction`}>{SITE.corrections}</a>. We fix errors and note the date.</p>
+    </div>
+  </section>
+</Base>

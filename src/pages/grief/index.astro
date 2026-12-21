@@ -1,0 +1,55 @@
+---
+/* Living with grief (the Memory Garden, at dusk). Eight steps checked against NIA's "Coping with grief and loss",
+   the Dougy Center and the national peer groups named in each step. No step claims a clinician reviewed it. */
+import Room from '../../components/Room.astro';
+import Base from '../../layouts/Base.astro';
+import StepPath, { type PathStep } from '../../components/StepPath.astro';
+import CopyScript from '../../components/CopyScript.astro';
+import '../../styles/crossing.css';
+const STEPS: PathStep[] = [
+  { id: 'feel', icon: 'rest', title: 'Know that what you feel is grief', body: ['Numbness, shock, anger, fear and guilt are all common. So are trouble sleeping, not wanting to eat, and finding it hard to think or decide.', 'Good days and bad days are both normal, often in the same week. There is no right or wrong way to mourn.'], who: ['nia-grief'] },
+  { id: 'body', icon: 'soup', title: 'Look after your body', body: ['Grief is tiring. A few small things help more than they seem to:'], list: ['Eat at regular times, even when eating alone feels hard.', 'Get outside and move a little each day.', 'Go easy on alcohol.', 'Wait to make big decisions, like selling a home, until you feel steadier.'], who: ['nia-grief'] },
+  { id: 'people', icon: 'phone', title: 'Let people help, one thing at a time', body: ['People often want to help but do not know how. A small, specific ask is easier for them to say yes to.'], script: { label: 'Words you can use', text: "I'm having a hard week. Could you call me on Sunday evening, or bring dinner on Tuesday?" } },
+  { id: 'days', icon: 'calendar', title: 'Plan for the hard days', body: ['Birthdays, holidays and the anniversary of the death can bring grief back strongly, even years later. That is normal.', 'Decide ahead of time what you want: keep a tradition, change it, or skip it this year. Tell one person your plan, and give yourself a way to leave early.'] },
+  { id: 'things', icon: 'photo', title: 'Go through their things slowly', body: ['There is no deadline. When you are ready, some people sort belongings into three piles: keep, give away, and not sure yet.', 'Keeping one special thing, like a watch or a photo, to give a child or grandchild later can mean a great deal.'], who: ['nia-grief'] },
+  { id: 'child', icon: 'envelope', title: 'Help a child grieve', body: ['Use the plain word "died". Answer questions honestly and simply, even when the answer is "I don\'t know". Let them see that you are sad too, and keep everyday routines as steady as you can.', 'Children often grieve in short bursts and come back to it as they grow.'], who: ['dougy'], link: { href: '/stories/#child', label: 'Stories to share with a child' } },
+  { id: 'others', icon: 'candle', title: 'Find people who understand', body: ['Support groups, in person or online, let you talk with others who have lost someone too. Hospices offer grief support to the community, even if the person who died did not use hospice.', 'Some groups are for one kind of loss: the death of a child, or of someone who served in the military.'], who: ['compassionate-friends', 'taps', 'nia-grief'] },
+  { id: 'heavy', icon: 'keys', title: 'Know when grief is too heavy to carry alone', body: ['Talk to a doctor or a grief counselor if, after many months:'], list: ['you still cannot accept that the person has died,', 'you cannot get back to daily life or plan ahead, or', 'nothing feels meaningful any more.'], who: ['nia-grief', '988'] },
+];
+const how = { '@context': 'https://schema.org', '@type': 'HowTo', name: 'Living with grief, one step at a time', step: STEPS.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.body.join(' ') })) };
+---
+<Base title="Living with grief: one step at a time" description="Plain, gentle steps for living with grief: what grief feels like, looking after yourself, hard days, a child's grief, support groups and when to get more help." schema={[how]} chapter={{ n: 7, name: 'The Memory Garden', plain: 'Living with grief', href: '/grief/' }} ritual="What is one thing about them you never want to forget?">
+  <section class="hero has-room">
+    <Room scene="memory" />
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">For anyone missing someone</p>
+          <h1>Living with grief, one day at a time</h1>
+          <p class="lede">There is no right way to do this and no timetable. These steps are here when you want them, in any order.</p>
+          <p class="hero-act"><a class="btn" href="#path">Start with one step</a></p>
+          <p class="small muted">If it feels like too much right now, call or text <a href="tel:988">988</a>, any hour.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <StepPath part="grief" heading="Eight gentle steps" lede="Eight steps, about 6 minutes. Read one, or all of them. Come back any time." steps={STEPS} />
+
+  <section class="rest-page rest-small" id="rest" aria-labelledby="restH">
+    <img src="/art/grief-walking.webp" width="508" height="452" alt="" loading="lazy" />
+    <div class="wrap">
+      <h2 id="restH">You carry them with you.</h2>
+      <p>Love does not end when a life does. It changes shape, and it stays.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="more">
+    <div class="wrap prose">
+      <h2 id="more">More help</h2>
+      <p>See every checked grief service in the <a href="/resources/?need=grief">Library of Hope</a>, or read <a href="/learn/why-death-brings-feelings/">why death brings so many feelings</a>.</p>
+    </div>
+  </section>
+  <CopyScript />
+  <script is:inline src="/steps.js"></script>
+</Base>

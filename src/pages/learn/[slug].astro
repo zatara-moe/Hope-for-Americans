@@ -1,0 +1,91 @@
+---
+import Room from '../../components/Room.astro';
+import Base from '../../layouts/Base.astro';
+import ResourceCard from '../../components/ResourceCard.astro';
+import CopyScript from '../../components/CopyScript.astro';
+import { LESSONS, MYTHS, getLesson, type Lesson } from '../../data/lessons';
+export function getStaticPaths() { return LESSONS.map((l) => ({ params: { slug: l.slug }, props: { lesson: l } })); }
+const { lesson: l } = Astro.props as { lesson: Lesson };
+const idx = LESSONS.indexOf(l) + 1;
+const next = l.next.map((s) => getLesson(s) ?? (s === 'who-would-speak-for-you' ? { slug: s, title: 'Activity: Who would speak for you?', summary: 'Choose someone to make health care decisions if you cannot.' } : null)).filter(Boolean) as { slug: string; title: string; summary: string }[];
+const after = LESSONS[idx] ? { href: `/learn/${LESSONS[idx].slug}/`, label: `Next lesson: ${LESSONS[idx].title}`, sub: `Lesson ${idx + 1} of ${LESSONS.length} \u00b7 about ${LESSONS[idx].minutes} minutes` } : { href: '/learn/who-would-speak-for-you/', label: 'Next: Who would speak for you?', sub: 'A two-minute activity' };
+const D = [['simply', 'Simply', l.simply], ['explore', 'Explore', l.explore], ['deep', 'In depth', l.deep]] as const;
+const article = { '@context': 'https://schema.org', '@type': 'LearningResource', name: l.title, description: l.summary, educationalLevel: 'All ages', inLanguage: 'en-US', isAccessibleForFree: true, timeRequired: `PT${l.minutes}M` };
+---
+<Base title={l.title} description={l.meta ?? l.summary} schema={[article]} next={after} chapter={{ n: 2, name: 'House of Life', plain: 'Learn about life and death', href: '/learn/', part: `Lesson ${idx} of ${LESSONS.length}` }} ritual="What stayed with you from this lesson?">
+  <section class="hero has-room">
+    <Room scene="learn" src={`/art/lesson-${l.slug}.webp`} />
+    <div class="wrap prose">
+      <p class="eyebrow">Lesson {idx} · about {l.minutes} minutes</p>
+      <h1>{l.title}</h1>
+      <p class="lede">{l.summary}</p>
+      <div class="depth-tabs no-print" role="group" aria-label="How deep to go" data-tabs hidden>
+        {D.map(([id, label], i) => <button class="chip" type="button" data-depth={id} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`d-${id}`}>{label}</button>)}
+      </div>
+      {D.map(([id, label, ps]) => (
+        <div class="depth" id={`d-${id}`} data-panel={id} data-dove-say="Read it simply, or go deeper. Whatever feels right.">
+          <h2>{label}</h2>
+          {ps.map((p) => <p>{p}</p>)}
+        </div>
+      ))}
+
+      {l.slug === 'myths-about-death' && <div aria-labelledby="mythsH">
+        <h2 id="mythsH">True or not?</h2>
+        <p>Make a guess in your head, or tap one, then open the answer. There is no score.</p>
+        {MYTHS.map((m, i) => (
+          <details class="myth" data-myth={i}>
+            <summary>"{m.claim}"</summary>
+            <p><span class="verdict">{m.verdict}.</span> {m.answer}</p>
+            <p class="small"><a href={m.src} rel="noopener">Source</a></p>
+          </details>
+        ))}
+      </div>}
+
+      <div class="reflect" data-dove-say="There is no wrong answer here.">
+        <p class="eyebrow" style="margin:0 0 .2rem">A question to sit with</p>
+        <p style="margin:0">{l.reflect}</p>
+        <p class="small" style="margin:.6rem 0 0"><a href={`/my-journey/?prompt=${encodeURIComponent(l.reflect)}`}>Write about it in your keepsakes</a></p>
+        {l.also && <p class="small" style="margin:.4rem 0 0"><a href={l.also.href}>{l.also.label}</a></p>}
+      </div>
+      <p class="row no-print" style="margin-top:1rem">
+        <button class="btn ghost" type="button" data-star={l.star} aria-pressed="false" hidden>Keep this lesson as a star</button>
+        <span class="status" role="status" data-star-status></span>
+      </p>
+      {l.review && <p class="note card small">{l.review}</p>}
+    </div>
+  </section>
+
+  {l.resources.length > 0 && <section class="band" aria-labelledby="help" data-dove-say="If you need more help, these are good places to start.">
+    <div class="wrap">
+      <h2 id="help">Where to learn more or get help</h2>
+      <div class="grid-2">{l.resources.map((id) => <ResourceCard id={id} />)}</div>
+    </div>
+  </section>}
+
+  <section aria-labelledby="nextH">
+    <div class="wrap prose">
+      {l.sources.length > 0 && <><h2 id="srcH" style="font-size:1.3rem">Sources</h2>
+      <ul>{l.sources.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}</ul>
+      <p class="small muted">Reviewed against these sources in December 2026. Educational information, not medical or legal advice. <a href="/our-sources/">How we check our facts</a>.</p></>}
+      <h2 data-dove-say="Rest whenever you need to. I'll be here." id="nextH" style="font-size:1.3rem;margin-top:1.5rem">Continue exploring</h2>
+      <div class="grid">{next.map((n) => <a class="card door" href={`/learn/${n.slug}/`}><b>{n.title}</b><span>{n.summary}</span></a>)}</div>
+      <p style="margin-top:1rem"><a href="/learn/">All House of Life lessons</a></p>
+    </div>
+  </section>
+  <CopyScript />
+  <script is:inline>
+    (function(){
+      var t=document.querySelector('[data-tabs]');if(t){t.hidden=false;var bs=t.querySelectorAll('button'),ps=document.querySelectorAll('[data-panel]');
+        var pref;try{pref=localStorage.getItem('hfa-depth')}catch(e){}
+        function show(id){bs.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.depth===id))});ps.forEach(function(p){p.hidden=p.dataset.panel!==id})}
+        bs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.depth);try{localStorage.setItem('hfa-depth',b.dataset.depth)}catch(e){}})});
+        show(pref==='explore'||pref==='deep'?pref:'simply');}
+      var s=document.querySelector('[data-star]'),st=document.querySelector('[data-star-status]');if(!s)return;
+      function get(){try{return JSON.parse(localStorage.getItem('hfa-stars')||'[]')}catch(e){return []}}
+      function sync(){var on=get().indexOf(s.dataset.star)>-1;s.setAttribute('aria-pressed',String(on));s.textContent=on?'This lesson is a star in your keepsakes':'Keep this lesson as a star'}
+      s.hidden=false;sync();
+      s.addEventListener('click',function(){var a=get(),i=a.indexOf(s.dataset.star);if(i>-1)a.splice(i,1);else a.push(s.dataset.star);
+        try{localStorage.setItem('hfa-stars',JSON.stringify(a));st.textContent=i>-1?'Star removed.':'Star added. It is saved on this device only.'}catch(e){st.textContent='This browser is not saving, so the star will not be kept.'}sync()});
+    })();
+  </script>
+</Base>

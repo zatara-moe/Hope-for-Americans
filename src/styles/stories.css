@@ -1,0 +1,70 @@
+/* Stories that help: one column, one left edge; every story has the same parts in the same order. */
+.st-col { width: min(100% - 2rem, 46rem); margin-left: max(1rem, (100% - var(--wrap, 1180px)) / 2); margin-right: auto; }
+.st-cover { padding: clamp(2rem, 6vw, 4rem) 0 1rem; }
+.st-cover h1 { max-width: 18ch; }
+.st-cover .lede { max-width: 38rem; margin: 0; }
+.st-act { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.2rem 0 0; }
+.st-k { margin: 0 0 .3rem; font: 700 .95rem/1.4 var(--f); color: #4F4C9C; letter-spacing: .01em; }
+html[data-theme='night'] .st-k, html[data-theme='night'] .st-meta { color: #C9CCFF; }
+/* Story pictures: soft painted vignettes, never a box */
+.st-story > img, .st-tonight img { display: block; aspect-ratio: 1; object-fit: cover; border-radius: 50%;
+  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent); mask-image: radial-gradient(closest-side, #000 72%, transparent); }
+/* Tonight's story */
+.st-tonight { padding: 1rem 0 2rem; }
+.st-tonight-in { display: grid; grid-template-columns: 9rem 1fr; gap: 1.2rem; align-items: center; }
+.st-tonight img { width: 9rem; height: 9rem; }
+.st-tonight .st-k { font-size: .95rem; }
+.st-t-title { margin: 0; font: 700 clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem)/1.15 var(--d); color: var(--ink); }
+.st-t-meta { margin: .3rem 0 .2rem; font-weight: 700; font-size: .95rem; color: var(--ink-3); }
+.st-t-why { margin: 0; color: var(--ink-2); font-size: 1.08rem; }
+/* What do you need? */
+/* Every shelf is visible at once: the chips wrap, nothing scrolls sideways out of sight */
+.st-shelves { background: var(--paper); border-block: 1px solid var(--line); padding: .6rem 0; }
+.st-shelves .st-k { margin: 0 0 .2rem; }
+.st-shelves ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.st-shelves li { flex: none; }
+.st-shelves a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .95rem; border-radius: 999px; white-space: nowrap; font-weight: 700; color: var(--ink); background: none; border: 1.5px solid var(--line); text-decoration: none; }
+.st-shelves a:hover, .st-shelves a:focus-visible { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+/* Shelves and stories */
+.st-shelf { padding: clamp(2.5rem, 6vw, 4rem) 0 1rem; scroll-margin-top: 7rem; }
+.st-line { color: var(--ink-2); margin: 0 0 1.4rem; }
+.st-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.2rem; }
+.st-story { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1.2rem; align-items: start; padding-top: 1.6rem; border-top: 1px solid var(--line); scroll-margin-top: 7rem; }
+.st-story > img { width: 7.5rem; height: 7.5rem; }
+.st-story h3 { margin: 0 0 .2rem; font-size: 1.3rem; }
+.st-meta { margin: 0 0 .5rem; font-weight: 700; font-size: .95rem; color: #4F4C9C; }
+.st-body p { margin: 0 0 .6rem; }
+.st-why { font: 700 1.08rem/1.4 var(--d); color: var(--ink); }
+.st-know, .st-ask { color: var(--ink-2); }
+.st-know b, .st-ask b { color: var(--ink); margin-right: .2rem; }
+.st-write { margin-top: .2rem; }
+@media (max-width: 560px) {
+  .st-story { grid-template-columns: 4.5rem 1fr; gap: .9rem; }
+  .st-story > img { width: 4.5rem; height: 4.5rem; }
+  .st-tonight-in { grid-template-columns: 6rem 1fr; }
+  .st-tonight img { width: 6rem; height: 6rem; }
+}
+/* How to watch together */
+.st-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+.st-steps li { display: grid; gap: .15rem; }
+.st-steps b { font-family: var(--d); font-size: 1.3rem; }
+.st-if { max-width: 33rem; margin: 2rem 0 1rem; padding: 1rem 1.2rem; border: 2px dashed #C9A25C; border-radius: 18px; }
+.st-if p { margin: 0; }
+.st-if-k { font-weight: 700; margin-bottom: .3rem !important; }
+.st-small { font-size: .95rem; color: var(--ink-3); max-width: 33rem; }
+.st-together { padding-bottom: 3rem; }
+html.simple .st-story > img, html.simple .st-tonight img { display: none; }
+html.simple .st-story, html.simple .st-tonight-in { grid-template-columns: 1fr; }
+@media print { .st-shelves, .st-act, .st-write, .st-tonight { display: none; } }
+.st-write { display: inline-block; margin-left: .2rem; font-weight: 700; white-space: nowrap; }
+.st-write::after { content: '\00a0→'; color: #4F4C9C; }
+.st-list { gap: 1.3rem; } .st-story { padding-top: 1.2rem; } .st-body p:last-child { margin-bottom: 0; }
+.st-body p { text-wrap: pretty; }
+.st-write { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Each shelf shows three stories; the rest wait behind one pill, so the page ends (Dec 21 2026) */
+.st-more { margin-top: 1rem; }
+.st-more > summary { list-style: none; display: inline-flex; cursor: pointer; }
+.st-more > summary::-webkit-details-marker { display: none; }
+.st-more[open] > summary { display: none; }
+@media print { .st-more > summary { display: none; } .st-more > .st-list { display: block; } }

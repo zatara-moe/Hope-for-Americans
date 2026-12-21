@@ -1,0 +1,99 @@
+---
+import Room from '../../components/Room.astro';
+import Base from '../../layouts/Base.astro';
+import CopyScript from '../../components/CopyScript.astro';
+import '../../styles/crossing.css';
+import { byId } from '../../data/resources';
+const tel = (x: string) => x.replace(/[^0-9]/g, '');
+type S = { id: string; icon: string; title: string; body: string[]; who?: string[]; link?: { href: string; label: string } };
+const STEPS: S[] = [
+  { id: 'stock', icon: 'document', title: "Take stock of what's needed", body: ['Before calling anyone, it helps to know what you are asking for. Tick what the person you care for needs help with, then print the list for a call or an appointment.'] },
+  { id: 'local', icon: 'phone', title: 'Find local services', body: ['Your local Area Agency on Aging is the front door to meals, rides, in-home help, adult day programs and benefits counseling. The Eldercare Locator connects you to yours by phone or online.'], who: ['eldercare-locator'] },
+  { id: 'breaks', icon: 'calendar', title: 'Plan for breaks before you need them', body: ['Respite care gives you a few hours, a day or a weekend off while someone else provides care. Caregivers who take breaks are able to keep caring longer.'], who: ['respite-locator'] },
+  { id: 'benefits', icon: 'wallet', title: 'Check what support you may qualify for', body: ['Ask the Eldercare Locator about benefits counseling in your area. If the person you care for served in the military, the VA has its own caregiver support, training and a national line.'], who: ['va-caregiver', 'eldercare-locator'] },
+  { id: 'skills', icon: 'soup', title: 'Learn the skills', body: ['Moving someone safely, managing medicines, understanding dementia, hiring help: plain guides exist for all of it.'], who: ['fca'] },
+  { id: 'wishes', icon: 'envelope', title: 'Talk about wishes while you can', body: ['Ask what matters most to them, and who they want to speak for them if they cannot. It is easier while things are calm.'], who: ['conversation-project'], link: { href: '/learn/who-would-speak-for-you/', label: 'Try: Who would speak for you?' } },
+  { id: 'serious', icon: 'candle', title: 'When illness becomes serious', body: ['Hospice brings a team to focus on comfort, usually at home. Under Medicare, hospice care itself costs $0 for people who qualify.', 'Knowing what to expect in the body near the end of life can make the changes less frightening.'], who: ['medicare-hospice'], link: { href: '/learn/what-happens-near-the-end/', label: 'What happens near the end of life' } },
+  { id: 'you', icon: 'rest', title: 'Look after yourself', body: ['Exhaustion, sadness, resentment and guilt are all common in caregivers, and none of them mean you are doing it wrong. Grief can start before a death.', 'If it ever feels like too much, you can call or text 988 at any hour.'], who: ['988'] },
+];
+const NEEDS = ['Bathing, dressing or moving around', 'Meals and groceries', 'Medicines and appointments', 'Rides', 'Bills, money and paperwork', 'Safety at home', 'Company and conversation', 'Time off for me'];
+const how = { '@context': 'https://schema.org', '@type': 'HowTo', name: 'A path for family caregivers', step: STEPS.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.body.join(' ') })) };
+---
+<Base title="Help for family caregivers, one step at a time" description="A step-by-step path for family caregivers: finding free local help, respite, Veteran caregiver support, hospice, and looking after yourself." schema={[how]} chapter={{ n: 4, name: 'The Village', plain: 'Caregiving and community help', href: '/care/' }} ritual="What did you do today that took care of you?">
+  <section class="hero has-room">
+    <Room scene="village" />
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">For family caregivers</p>
+          <h1>You don't have to care for someone alone</h1>
+          <p class="lede">Free help exists near you. This path shows it one step at a time, and you can start anywhere.</p>
+          <p class="hero-act"><a class="btn" href="#path">Start the caregiver path</a></p>
+          <p class="small muted">You are one of about 63 million Americans caring for someone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="path" style="padding-top:1rem">
+    <div class="wrap sc-wrap" data-steps-root data-part="care">
+      <h2 id="path">The caregiver path</h2>
+      <p class="lede">Eight steps, about 6 minutes. Each one names a free national service you can use today. Start with any step.</p>
+      <ol class="sc-dots" data-dots hidden aria-hidden="true">{STEPS.map(() => <li />)}</ol>
+      <ol class="sc" data-steps>
+        {STEPS.map((s, i) => <li class="sc-card" id={s.id}>
+          <img class="sc-icon" src={`/art/step-${s.icon}.webp`} width="300" height="300" alt="" loading={i ? 'lazy' : undefined} />
+          <div class="sc-body">
+            <p class="sc-num">Step {i + 1} of {STEPS.length}</p>
+            <h2 tabindex="-1">{s.title}</h2>
+            {s.body.map((b) => <p>{b}</p>)}
+            {s.id === 'stock' && <fieldset style="border:0;padding:0;margin:0"><legend class="sr">Help needed</legend>
+              <ul class="checklist">{NEEDS.map((n, j) => <li><label><input type="checkbox" id={`need-${j}`} data-need={j} />{n}</label></li>)}</ul>
+            </fieldset>}
+            {s.link && <p><a class="btn ghost" href={s.link.href}>{s.link.label}</a></p>}
+            {s.who && <details class="sc-who" open={i === 1 ? true : undefined}><summary>Who can help</summary><ul>
+              {s.who.map(byId).map((r) => <li><b><a href={r.url} rel="noopener">{r.name}</a></b><span>{r.by}{r.phone && <> · <a href={`tel:${tel(r.phone)}`}>{r.phone}</a></>}</span></li>)}
+            </ul></details>}
+            {s.who && <p class="sc-checked">Checked against {s.who.map(byId).map((r, j, a) => <>{j > 0 && (j === a.length - 1 ? ' and ' : ', ')}<a href={r.url} rel="noopener">{r.name}</a></>)}.</p>}
+            <label class="sc-done"><input type="checkbox" data-done={`care/${s.id}`} />I've done this</label>
+          </div>
+        </li>)}
+      </ol>
+      <div class="sc-nav" data-sc-nav hidden>
+        <button class="btn ghost" type="button" data-prev>Back</button>
+        <p class="sc-pos" data-pos aria-live="polite"></p>
+        <button class="btn" type="button" data-next>Next step</button>
+        <a class="btn" href="#rest" data-onward hidden>Rest for a moment</a>
+      </div>
+      <div class="sc-tools" data-sc-tools hidden>
+        <button class="chip" type="button" data-all aria-pressed="false">Show all steps on one page</button>
+        <button class="chip" type="button" data-print>Print these steps</button>
+      </div>
+      <p class="small muted" style="margin-top:1.5rem">Ticks stay in this browser only. General information, not medical or legal advice.</p>
+    </div>
+  </section>
+
+  <section class="rest-page" id="rest" aria-labelledby="restH">
+    <img src="/art/rest-tea.webp" width="1536" height="1024" alt="" loading="lazy" />
+    <div class="wrap">
+      <h2 id="restH">Caring for someone is a kind of love.</h2>
+      <p>You do not have to do every step this week. Come back to any of them when you are ready.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="more">
+    <div class="wrap prose">
+      <h2 id="more">More help</h2>
+      <p>See every checked service in the <a href="/resources/?need=caregiver">Library of Hope</a>. State-by-state resources come next.</p>
+      <p class="small muted">The 63 million figure is from AARP and the National Alliance for Caregiving, <a href="https://www.aarp.org/press/releases/2025-07-24-new-report-reveals-crisis-point-for-americas-63-million-family-caregivers">Caregiving in the U.S. 2025</a>. <a href="/our-sources/">Our sources</a>.</p>
+    </div>
+  </section>
+  <CopyScript />
+  <script is:inline src="/steps.js"></script>
+  <script is:inline>
+    (function(){var k='hfa-care-needs',v;try{v=JSON.parse(localStorage.getItem(k)||'[]')}catch(e){v=[]}
+      document.querySelectorAll('[data-need]').forEach(function(c){c.checked=v.indexOf(+c.dataset.need)>-1;c.addEventListener('change',function(){
+        var a=[];document.querySelectorAll('[data-need]').forEach(function(x){if(x.checked)a.push(+x.dataset.need)});try{localStorage.setItem(k,JSON.stringify(a))}catch(e){}})});
+    })();
+  </script>
+</Base>

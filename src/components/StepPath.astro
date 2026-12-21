@@ -1,0 +1,46 @@
+---
+/* A chapter's path of step cards: one step per screen with JS (public/steps.js), every step listed without it.
+   Used by grief, serious illness and prepare. Ticks are kept as `<part>/<step id>` in hfa-crossing. */
+import { byId } from '../data/resources';
+export type PathStep = { id: string; icon: string; title: string; body: string[]; list?: string[]; script?: { label: string; text: string }; who?: string[]; link?: { href: string; label: string } };
+interface Props { part: string; heading: string; lede: string; steps: PathStep[] }
+const { part, heading, lede, steps } = Astro.props;
+const tel = (x: string) => x.replace(/[^0-9]/g, '');
+---
+<section aria-labelledby="path" style="padding-top:1rem">
+  <div class="wrap sc-wrap" data-steps-root data-part={part}>
+    <h2 id="path">{heading}</h2>
+    <p class="lede">{lede}</p>
+    <ol class="sc-dots" data-dots hidden aria-hidden="true">{steps.map(() => <li />)}</ol>
+    <ol class="sc" data-steps>
+      {steps.map((s, i) => <li class="sc-card" id={s.id}>
+        <img class="sc-icon" src={`/art/step-${s.icon}.webp`} width="300" height="300" alt="" loading={i ? 'lazy' : undefined} />
+        <div class="sc-body">
+          <p class="sc-num">Step {i + 1} of {steps.length}</p>
+          <h2 tabindex="-1">{s.title}</h2>
+          {s.body.slice(0, 1).map((b) => <p>{b}</p>)}
+          {s.list && <ul>{s.list.map((l) => <li>{l}</li>)}</ul>}
+          {s.body.slice(1).map((b) => <p>{b}</p>)}
+          {s.script && <div class="sc-script"><p><b>{s.script.label}</b></p><q>{s.script.text}</q><p style="margin:.7rem 0 0"><button class="chip copy" type="button" data-copy={s.script.text} hidden>Copy these words</button></p></div>}
+          {s.link && <p><a class="btn ghost" href={s.link.href}>{s.link.label}</a></p>}
+          {s.who && <details class="sc-who"><summary>Who can help</summary><ul>
+            {s.who.map(byId).map((r) => <li><b><a href={r.url} rel="noopener">{r.name}</a></b><span>{r.by}{r.phone && <> · <a href={`tel:${tel(r.phone)}`}>{r.phone}</a></>}</span></li>)}
+          </ul></details>}
+          {s.who && <p class="sc-checked">Checked against {s.who.map(byId).map((r, j, a) => <>{j > 0 && (j === a.length - 1 ? ' and ' : ', ')}<a href={r.url} rel="noopener">{r.name}</a></>)}.</p>}
+          <label class="sc-done"><input type="checkbox" data-done={`${part}/${s.id}`} />I've done this</label>
+        </div>
+      </li>)}
+    </ol>
+    <div class="sc-nav" data-sc-nav hidden>
+      <button class="btn ghost" type="button" data-prev>Back</button>
+      <p class="sc-pos" data-pos aria-live="polite"></p>
+      <button class="btn" type="button" data-next>Next step</button>
+      <a class="btn" href="#rest" data-onward hidden>Rest for a moment</a>
+    </div>
+    <div class="sc-tools" data-sc-tools hidden>
+      <button class="chip" type="button" data-all aria-pressed="false">Show all steps on one page</button>
+      <button class="chip" type="button" data-print>Print these steps</button>
+    </div>
+    <p class="small muted" style="margin-top:1.5rem">Ticks stay in this browser only. General information, not medical or legal advice.</p>
+  </div>
+</section>

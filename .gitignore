@@ -1,9 +1,7 @@
 node_modules/
-.next/
-.open-next/
+dist/
+.astro/
+preview/
 .wrangler/
-.vercel/
-.dev.vars
-.env*.local
-*.tsbuildinfo
 .DS_Store
+.dev.vars

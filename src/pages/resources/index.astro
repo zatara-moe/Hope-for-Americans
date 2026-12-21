@@ -1,0 +1,65 @@
+---
+import Room from '../../components/Room.astro';
+import Base from '../../layouts/Base.astro';
+import ResourceCard from '../../components/ResourceCard.astro';
+import CopyScript from '../../components/CopyScript.astro';
+import { RESOURCES, NEEDS } from '../../data/resources';
+import { SITE } from '../../data/site';
+const list = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Library of Hope', itemListElement: RESOURCES.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.name, url: r.url })) };
+---
+<Base title="Library of Hope: free end-of-life resources" description="A checked directory of free U.S. services for caregivers, serious illness and hospice, advance directives, grief support and the steps after a death." schema={[list]}>
+  <section class="hero has-room">
+    <Room scene="library" />
+    <div class="wrap">
+      <p class="eyebrow">Find help</p>
+      <h1>The Library of Hope</h1>
+      <p class="lede">Free national services, each one checked by hand. Search, or tap what you need.</p>
+      <div class="filters" data-filters hidden>
+        <label for="q" style="font-weight:700">Search</label>
+        <input class="search" id="q" type="search" placeholder="For example: respite, hospice, death certificate" autocomplete="off" />
+        <fieldset>
+          <legend>What would you like help with?</legend>
+          <div class="row" style="gap:.4rem">
+            <button class="chip" type="button" data-need="" aria-pressed="true">Everything</button>
+            {NEEDS.map((n) => <button class="chip" type="button" data-need={n.id} aria-pressed="false">{n.label}</button>)}
+          </div>
+        </fieldset>
+        <p class="count" role="status" aria-live="polite" data-count></p>
+      </div>
+      <p class="small muted">All {RESOURCES.length} resources were checked by hand; each one shows the date its link was last checked. Listing a service is not an endorsement. <a href="/our-sources/">How we choose and check resources</a>.</p>
+    </div>
+  </section>
+  <section class="band" aria-label="Resources" style="padding-top:2rem">
+    <div class="wrap">
+      <div class="grid-2" data-list>{RESOURCES.map((r) => <ResourceCard r={r} level={2} />)}</div>
+      <p style="margin-top:1.2rem"><button class="btn ghost" type="button" data-more hidden>See all</button></p>
+      <p data-empty hidden>Nothing matches yet. Try a shorter word, or <button class="chip" type="button" data-reset>show everything</button>.</p>
+    </div>
+  </section>
+  <section aria-labelledby="missing">
+    <div class="wrap prose">
+      <h2 id="missing">Know a free service that belongs here?</h2>
+      <p>Every service is checked by hand before it is listed. <a href={`mailto:${SITE.corrections}?subject=Suggest%20a%20resource`}>Suggest it</a>.</p>
+    </div>
+  </section>
+  <CopyScript />
+  <script is:inline>
+    (function(){var f=document.querySelector('[data-filters]');f.hidden=false;var q=document.getElementById('q'),cs=f.querySelectorAll('[data-need]'),cards=document.querySelectorAll('[data-res]'),
+      cnt=document.querySelector('[data-count]'),empty=document.querySelector('[data-empty]'),need='';
+      var u=new URLSearchParams(location.search);need=u.get('need')||'';q.value=u.get('q')||'';
+      var more=document.querySelector('[data-more]'),open=false,phone=window.matchMedia('(max-width: 760px)');
+      function run(){var t=q.value.trim().toLowerCase(),ok=[];cards.forEach(function(c){var n=c.dataset.needs.split(' ');if((!need||n.indexOf(need)>-1)&&(!t||c.dataset.text.indexOf(t)>-1))ok.push(c)});
+        /* On a phone the Library reads like an index: the three best matches first (those made mainly for this need), then See all. */
+        var best=ok.filter(function(c){return need&&c.dataset.needs.split(' ')[0]===need}).concat(ok.filter(function(c){return !(need&&c.dataset.needs.split(' ')[0]===need)}));
+        var cut=phone.matches&&!open&&best.length>3?best.slice(0,3):best;
+        cards.forEach(function(c){c.hidden=cut.indexOf(c)<0});
+        cs.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.need===need))});
+        var n=ok.length;cnt.textContent=cut.length<n?'Showing the '+cut.length+' best matches of '+n:(n===cards.length?'Showing all '+n+' resources':'Showing '+n+' of '+cards.length+' resources');empty.hidden=n>0;
+        more.hidden=cut.length>=n;more.textContent='See all '+n;
+        var p=new URLSearchParams();if(need)p.set('need',need);if(t)p.set('q',t);try{history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:''))}catch(e){}}
+      more.addEventListener('click',function(){open=true;run()});
+      phone.addEventListener&&phone.addEventListener('change',run);
+      cs.forEach(function(b){b.addEventListener('click',function(){need=b.dataset.need;open=false;run()})});q.addEventListener('input',function(){open=false;run()});
+      document.querySelector('[data-reset]').addEventListener('click',function(){need='';q.value='';open=false;run();q.focus()});run();})();
+  </script>
+</Base>
