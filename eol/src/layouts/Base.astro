@@ -84,6 +84,8 @@ const graph = [
     </div>
   </header>
   <main id="main" tabindex="-1">
+    {chapter && <script is:inline define:vars={{ cl: chapter.plain, sub: !!chapter.part }}>document.addEventListener('DOMContentLoaded',function(){var h=document.querySelector('main h1');var n=cl+(sub&&h&&h.textContent.trim()!==cl?', '+h.textContent.trim():'');try{localStorage.setItem('hfa-last',JSON.stringify({h:location.pathname,n:n}))}catch(e){}});</script>}
+
     {chapter && <p class="chapter-line"><span class="wrap"><a href={chapter.href}><span class="cl-n">Chapter {chapter.n} · </span>{chapter.name}</a><span class="cl-plain"> · {chapter.plain}</span>{chapter.part && <span> · {chapter.part}</span>}</span></p>}
     <slot />
   </main>
@@ -92,7 +94,7 @@ const graph = [
     <ul>
       {next && <li><a class="go" href={next.href} rel="next">{next.label}<span>{next.sub}</span></a></li>}
       {chapter && chapter.part && <li><a class="go" href={chapter.href}>Back to the chapter<span>{chapter.name} · {chapter.plain}</span></a></li>}
-      {!(chapter && chapter.part && next) && <li><a class="go" href="/#doors">Back to the lanterns<span>Choose another place to start</span></a></li>}
+      {!(chapter && chapter.part && next) && <li><a class="go" href="/#start">Back to the lanterns<span>Choose another place to start</span></a></li>}
       {!next && <li><a class="go" href="/river/">Light a lantern for someone<span>A quiet moment to remember</span></a></li>}
       {isCurrent('/help-now/') ? <li><a class="go" href="/resources/?need=grief">Grief support<span>People and places that can help</span></a></li> : <li><a class="go" href="/help-now/">Help now<span>What to do first, and who to call</span></a></li>}
     </ul>

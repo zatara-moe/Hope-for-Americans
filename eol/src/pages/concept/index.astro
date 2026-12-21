@@ -19,6 +19,22 @@ const CHOICES = [
   { href: '/learn/who-would-speak-for-you/', art: 'place-workshop', label: 'I want to prepare', find: 'Choose who would speak for you if you could not.', meta: 'A two-minute activity' },
   { href: '/learn/', art: 'place-house-of-life', label: "I'm curious about death", find: 'Five honest lessons, for any age, read simply or in depth.', meta: '5 lessons, about 4 minutes each' },
 ];
+const LIGHTS = [
+  'Love does not end when a life does. It changes shape, and keeps going.',
+  'You do not have to be strong today. You only have to be here.',
+  'Small things still count: a glass of water, a short walk, one message back.',
+  'The people we lose are carried forward in how we live.',
+  'It is all right to laugh again. It does not mean you have forgotten.',
+  'Every evening ends in light somewhere: a window, a lamp, a star.',
+  'Ask for one thing today. People often want to help and do not know how.',
+  'Caring for someone is a kind of love that does not need words.',
+  'Planning ahead is a gift to the people you love.',
+  'Some days are heavy. Tomorrow is a new page.',
+  'Say their name. Tell one story. That is how memory stays warm.',
+  'Rest is not giving up. Rest is how you keep going.',
+  'Hope is not pretending things are fine. It is trusting they can become gentler.',
+  'You are not walking this alone. Someone has walked it before you and left a light.',
+];
 ---
 <Base title="Home (concept)" description={SITE.description} noindex immersive>
   <section class="tl" aria-labelledby="hTitle">
@@ -28,6 +44,7 @@ const CHOICES = [
         <h1 id="hTitle">Understanding death. <span>Appreciating life.</span></h1>
         <p class="lede">An illustrated guide to death, caregiving and grief, for every age and every belief. Plain steps when you need them, gentle pages when you have time.</p>
         <p class="tl-act"><a class="btn" href="#start">Find where to start</a></p>
+        <p class="tl-back" data-back hidden>Welcome back. <a href="/my-journey/" data-back-link>Your lights are still here</a></p>
       </div>
       <div class="tl-paint">
         <picture>
@@ -41,7 +58,7 @@ const CHOICES = [
 
   <section class="hl hl-start" id="start" aria-labelledby="startH">
     <div class="hl-wrap">
-      <p class="eyebrow">Each lantern opens a chapter</p>
+      <p class="eyebrow"><span class="hl-lamp" aria-hidden="true"><img class="off" src="/art/lantern-off.webp" width="240" height="292" alt="" loading="lazy" /><img class="on" src="/art/lantern-on.webp" width="240" height="292" alt="" loading="lazy" /></span>Each lantern opens a chapter</p>
       <h2 id="startH">Where are you today?</h2>
       <p class="hl-lede">Start with what fits. You can come back for any other part, in any order.</p>
       <p class="offer" data-offer hidden role="status">Prefer plainer pages? <button class="linkish" type="button" data-offer-on>Turn on Simplified reading</button></p>
@@ -54,9 +71,11 @@ const CHOICES = [
     </div>
   </section>
 
+  <div class="hl-pass hl-pass-lane" aria-hidden="true"><img src="/art/bg-lane.webp" width="2000" height="667" alt="" loading="lazy" /></div>
+
   <section class="hl hl-how" aria-labelledby="howH">
     <div class="hl-wrap">
-      <p class="eyebrow">How this book works</p>
+      <p class="eyebrow"><span class="hl-lamp" aria-hidden="true"><img class="off" src="/art/lantern-off.webp" width="240" height="292" alt="" loading="lazy" /><img class="on" src="/art/lantern-on.webp" width="240" height="292" alt="" loading="lazy" /></span>How this book works</p>
       <h2 id="howH">One gentle page at a time</h2>
       <ol class="hl-beats">
         <li><img src="/art/lantern-on.webp" width="240" height="292" alt="" loading="lazy" /><b>Choose what fits today</b><span>Each lantern opens a chapter: after a death, grief, illness, caregiving, planning or simply learning.</span></li>
@@ -68,7 +87,7 @@ const CHOICES = [
 
   <section class="hl hl-inside" aria-labelledby="inH">
     <div class="hl-wrap">
-      <p class="eyebrow">A look inside</p>
+      <p class="eyebrow"><span class="hl-lamp" aria-hidden="true"><img class="off" src="/art/lantern-off.webp" width="240" height="292" alt="" loading="lazy" /><img class="on" src="/art/lantern-on.webp" width="240" height="292" alt="" loading="lazy" /></span>A look inside</p>
       <h2 id="inH">Plain help, beautifully told</h2>
       <div class="hl-spread">
         <a class="hl-page hl-step" href="/after-a-death/first-day/#tell">
@@ -91,15 +110,18 @@ const CHOICES = [
     </div>
   </section>
 
+  <div class="hl-pass hl-pass-dusk" aria-hidden="true"><img src="/art/bg-dusk.webp" width="2000" height="667" alt="" loading="lazy" /></div>
+
   <section class="hl hl-care" aria-labelledby="careH">
     <div class="hl-wrap">
-      <p class="eyebrow">Made with care</p>
+      <p class="eyebrow"><span class="hl-lamp" aria-hidden="true"><img class="off" src="/art/lantern-off.webp" width="240" height="292" alt="" loading="lazy" /><img class="on" src="/art/lantern-on.webp" width="240" height="292" alt="" loading="lazy" /></span>Made with care</p>
       <h2 id="careH">You can trust what you read here</h2>
       <ul class="hl-trust">
-        <li><img src="/art/step-document.webp" width="261" height="313" alt="" loading="lazy" /><b>Checked against official sources</b><span>Every step names where it comes from: Medicare, the National Institute on Aging, the FTC, Social Security, the VA. <a href="/our-sources/">How we check</a></span></li>
+        <li><img src="/art/step-document.webp" width="261" height="313" alt="" loading="lazy" /><b>Checked against official sources</b><span>Every step names where it comes from: Medicare, the National Institute on Aging, the FTC, Social Security, the VA.</span></li>
         <li><img src="/art/reading-lamp.webp" width="480" height="421" alt="" loading="lazy" /><b>Made for every mind</b><span>Comfort settings give you larger text, simplified pages, a calm night theme and no motion. One step per screen, always the same buttons.</span></li>
         <li><img src="/art/star-5.webp" width="224" height="212" alt="" loading="lazy" /><b>For every belief, and none</b><span>Customs and beliefs are shown side by side, without telling you what to believe.</span></li>
       </ul>
+      <p class="hl-act"><a class="btn ghost" href="/our-sources/">How we check our sources</a></p>
     </div>
   </section>
 
@@ -109,14 +131,31 @@ const CHOICES = [
       <img src="/art/night-wide.webp" width="1536" height="1024" alt="" loading="lazy" />
     </picture>
     <div class="hl-night-words">
-      <p class="eyebrow">When you are ready</p>
+      <p class="eyebrow"><span class="hl-lamp" aria-hidden="true"><img class="off" src="/art/lantern-off.webp" width="240" height="292" alt="" loading="lazy" /><img class="on" src="/art/lantern-on.webp" width="240" height="292" alt="" loading="lazy" /></span>When you are ready</p>
       <h2 id="nightH">Light a lantern for someone</h2>
       <p>At the river, you can name someone you love and let a small light go. It stays here, on your device, among the others.</p>
-      <p class="hl-night-act"><a class="btn gold" href="/river/">Go down to the river</a><a class="btn ghost" href="/world/">Wander the valley</a></p>
+      <p class="hl-act hl-night-act"><a class="btn gold" href="/river/">Go down to the river</a><a class="btn ghost" href="/world/">Wander the valley</a></p>
     </div>
   </section>
   <section class="hl-close" aria-label="The end of the first page">
     <img src="/art/dove-asleep.webp" width="360" height="461" alt="" loading="lazy" />
-    <p>The book stays open. Come back any time.</p>
+    <p class="hl-light-k">A light for today</p>
+    <p class="hl-light" data-light data-lights={JSON.stringify(LIGHTS)}>{LIGHTS[0]}</p>
+    <p class="hl-light-s">A new one waits here each day. The book stays open. Come back any time.</p>
   </section>
+  <script is:inline>
+    /* The dove lights each section's lantern as you arrive. Without JavaScript every lantern is already lit. */
+    (function(){var r=document.documentElement;if(!('IntersectionObserver' in window))return;r.classList.add('hl-lamps-on');
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-lit');io.unobserve(e.target);}});},{rootMargin:'0px 0px -35% 0px'});
+      document.querySelectorAll('.hl, .hl-night').forEach(function(s){io.observe(s);});})();
+    /* A different light each day, the same one all day. */
+    (function(){var el=document.querySelector('[data-light]');if(!el)return;try{var L=JSON.parse(el.getAttribute('data-lights'));var d=new Date();var n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);el.textContent=L[n%L.length];}catch(e){}})();
+    /* Welcome back: only from what this device already keeps. Nothing is sent anywhere. */
+    (function(){var b=document.querySelector('[data-back]');if(!b)return;function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
+      var last=null;try{last=JSON.parse(g('hfa-last')||'null')}catch(e){}
+      var lit=0;['hfa-lanterns','hfa-mystars'].forEach(function(k){try{lit+=JSON.parse(g(k)||'[]').length}catch(e){}});
+      var a=b.querySelector('a');
+      if(last&&last.h&&last.n){a.href=last.h;a.textContent='Pick up where you left off: '+last.n;b.hidden=false;}
+      else if(lit){a.textContent=lit===1?'Your light is still here':'Your '+lit+' lights are still here';b.hidden=false;}})();
+  </script>
 </Base>

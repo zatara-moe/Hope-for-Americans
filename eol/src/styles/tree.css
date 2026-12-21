@@ -117,7 +117,7 @@ html[data-theme='night'] .hl-choices a:hover, html[data-theme='night'] .hl-choic
 .hl-night { position: relative; display: grid; background: #262F7B; color: #EEE8DA; }
 .hl-night > * { grid-area: 1 / 1; }
 .hl-night picture { display: block; }
-.hl-night img { display: block; width: 100%; height: auto; max-height: 90vh; object-fit: cover; object-position: 50% 100%; }
+.hl-night picture img { display: block; width: 100%; height: auto; max-height: 90vh; object-fit: cover; object-position: 50% 100%; }
 .hl-night-words { align-self: start; z-index: 1; text-align: left; padding: clamp(2rem, 6vw, 5rem) 1.2rem 0 max(1.2rem, calc((100vw - 68rem) / 2)); max-width: 34rem; }
 .hl-night-words .eyebrow { color: #C9CCFF; margin: 0; }
 .hl-night-words h2 { color: #FFFDF8; font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3rem); margin: .2rem 0 .5rem; }
@@ -223,5 +223,61 @@ html.simple .hl-choices b, html.simple .hl-choices span, html.simple .hl-choices
   .hl-night-words { order: -1; }
   html:not([data-theme='night']) .hl-night { background: linear-gradient(#B9B9E4, #2A3380 2.5rem); }
   .hl-night-words { padding: 3rem 1.2rem .5rem; }
-  .hl-night img { max-height: none; aspect-ratio: 1024 / 1080; object-fit: cover; object-position: 50% 100%; -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); }
+  .hl-night picture img { max-height: none; aspect-ratio: 1024 / 1080; object-fit: cover; object-position: 50% 100%; -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); }
 }
+
+/* ── Journey and alignment pass (Dec 21 2026) ──
+   One column for the whole page: the cover words, every section and the night share the same left edge and width.
+   Every section has the same four parts in the same order: lantern label, heading, one sentence, content, then at most
+   one row of actions, left aligned. Painted passages carry the time of day forward between sections. */
+:root { --col: 68rem; --gutter: 1.2rem; }
+.tl-words { max-width: calc(var(--col) + 2 * var(--gutter)); width: 100%; box-sizing: border-box; padding-inline: var(--gutter); text-align: left; }
+.tl-words .lede { margin-left: 0; max-width: 38rem; }
+.tl-words h1 { max-width: 16ch; }
+@media (min-width: 1100px) { .tl-words { width: 100%; } }
+.hl-wrap, .hl-night-words { max-width: var(--col); }
+.hl-night-words { box-sizing: content-box; padding-left: max(var(--gutter), calc((100vw - var(--col)) / 2)); max-width: 36rem; }
+.hl .eyebrow, .hl-night .eyebrow, .tl-words .eyebrow { display: flex; align-items: center; gap: .5rem; min-height: 2rem; }
+.hl h2 { margin: .3rem 0 .5rem; }
+.hl-lede { margin: 0 0 2rem; }
+.hl-act { display: flex; flex-wrap: wrap; gap: .7rem; margin: 2.2rem 0 0; }
+
+/* The section lantern: unlit until you arrive, then the dove's light catches. Gold only because it is real light. */
+.hl-lamp { position: relative; display: inline-block; width: 1.5rem; height: 1.82rem; flex: none; }
+.hl-lamp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity 1.4s ease; }
+.hl-lamp .on { filter: drop-shadow(0 0 6px rgba(255,200,110,.75)); }
+html.hl-lamps-on :is(.hl, .hl-night):not(.is-lit) .hl-lamp .on { opacity: 0; }
+html.hl-lamps-on :is(.hl, .hl-night).is-lit .hl-lamp .off { opacity: 0; }
+html:not(.hl-lamps-on) .hl-lamp .off { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .hl-lamp img { transition: none; } }
+html.calm .hl-lamp img { transition: none; }
+
+/* Painted passages: a strip of the same valley, feathered into the colours on either side */
+.hl-pass { position: relative; margin: 0; line-height: 0; }
+.hl-pass img { display: block; width: 100%; height: clamp(9rem, 24vw, 22rem); object-fit: cover; object-position: 50% 60%;
+  -webkit-mask-image: linear-gradient(transparent, #000 28%, #000 72%, transparent); mask-image: linear-gradient(transparent, #000 28%, #000 72%, transparent); }
+html:not([data-theme='night']) .hl-pass-lane { background: linear-gradient(#F7EEE6, #F7EEE6); }
+html:not([data-theme='night']) .hl-pass-dusk { background: linear-gradient(#ECE3EF, #ECE3EF); }
+html.simple .hl-pass { display: none; }
+/* Sections either side of a passage meet it without a seam */
+.hl-start { padding-bottom: 1rem; } .hl-how { padding-top: 1rem; }
+.hl-inside { padding-bottom: 1rem; } .hl-care { padding-top: 1rem; }
+
+/* Night: the river runs straight into the sleeping dove, no band between them */
+.hl-night { background-color: #1C2560; }
+.hl-night picture img { -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+.hl-close { background: #1C2560; padding-top: 0; }
+@media (max-width: 760px) { .hl-night picture img { -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 80%, transparent); } }
+/* Hero words on the page's one column, whatever the painting's width */
+@media (min-width: 1100px) { .tl-words { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); padding-inline: max(var(--gutter), calc((100vw - var(--col)) / 2)); } }
+.tl-back { margin: .9rem 0 0; color: #3E4270; }
+.tl-back[hidden] { display: none; }
+.tl-back a { font-weight: 700; color: #262A57; }
+/* A light for today: the reason to come back is a small, new, hopeful line */
+.hl-close { padding-bottom: 4rem; }
+.hl-light-k { margin: .6rem 0 .3rem !important; font: 700 .95rem/1.4 var(--f) !important; color: #C9CCFF !important; }
+.hl-close .hl-light { max-width: 30rem; margin: 0 auto !important; font: 700 clamp(1.3rem, 1.1rem + .8vw, 1.7rem)/1.3 var(--d) !important; color: #FFF3D6 !important; text-wrap: balance; }
+.hl-light-s { max-width: 30rem; margin: .9rem auto 0 !important; font: 400 1rem/1.6 var(--f) !important; color: #D3CCBC !important; }
+/* Dusk into night without an edge: the river painting fades in at the top and out at the bottom into the dove's night */
+html:not([data-theme='night']) .hl-night { background: linear-gradient(#B9B9E4, #2A3380 6rem, #263078 55%, #1C2560); }
+@media (min-width: 761px) { .hl-night picture img { -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 78%, transparent); } }
