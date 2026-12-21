@@ -590,3 +590,56 @@ html.simple .lpath { aspect-ratio: auto; }
   .night .scene img { -webkit-mask-image: none; mask-image: none; }
 }
 @media (max-width: 760px) { .night .scene { margin-top: 0; } }
+
+/* ---- Motion pass (Dec 20 evening) ---- */
+/* The painted lanterns on the path breathe, and the one beside the label you point at or tab to glows brighter. */
+.lglows { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.lg { position: absolute; left: var(--x); top: var(--y); width: 5.5%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,226,150,.75), rgba(255,210,120,.25) 55%, rgba(255,210,120,0)); mix-blend-mode: screen; opacity: .45; transition: opacity .6s ease, scale .6s ease; }
+@media (max-width: 760px) { .lg { left: var(--mx); top: var(--my); width: 16%; } }
+@media (prefers-reduced-motion: no-preference) { html:not(.calm) .lg { animation: glow 6s ease-in-out infinite alternate; } }
+.lpath:has(li:nth-child(1) .lamp:is(:hover, :focus-visible)) .lg:nth-child(1),
+.lpath:has(li:nth-child(2) .lamp:is(:hover, :focus-visible)) .lg:nth-child(2),
+.lpath:has(li:nth-child(3) .lamp:is(:hover, :focus-visible)) .lg:nth-child(3),
+.lpath:has(li:nth-child(4) .lamp:is(:hover, :focus-visible)) .lg:nth-child(4),
+.lpath:has(li:nth-child(5) .lamp:is(:hover, :focus-visible)) .lg:nth-child(5),
+.lpath:has(li:nth-child(6) .lamp:is(:hover, :focus-visible)) .lg:nth-child(6) { opacity: 1; scale: 1.7; animation: none; }
+html.simple .lglows { display: none; }
+.lpath .lamp { transition: background-color .25s ease; }
+.lpath .lamp *, .pin .tagp, .pin .tagp * { transition: color .25s ease, background-color .25s ease; }
+/* The dove glides (eased in script), rests on things in the painting, and settles onto the boat at the river. */
+html.travelling .traveller { transition: opacity .8s ease; }
+.a-perch1 { left: 85.6%; top: 66%; }
+.a-w1 { right: 9%; top: 3rem; }
+.a-night-in { left: 12%; top: 40%; }
+.a-boat { left: 31.6%; top: 66.5%; }
+.traveller .dv .perch { position: absolute; left: 50%; bottom: 50%; width: 70px; height: auto; margin: 0 0 -6px -35px; opacity: 0; transition: opacity .5s ease; }
+.traveller.perched .dv > img:first-child { opacity: 0; }
+.traveller.perched .dv .perch { opacity: 1; }
+.traveller.perched .glow { opacity: .4; }
+.traveller.is-landed .dv .perch { opacity: 0; }
+.traveller .dv > img:first-child { transition: opacity .5s ease; }
+/* A newly lit lantern fades in at the edge of the sky; nothing rises up the screen. */
+@keyframes appear { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
+@media (prefers-reduced-motion: no-preference) { html:not(.calm) .sky-lantern.rise { animation: appear 2.4s ease-out both; } }
+.night .sky-lanterns { -webkit-mask-image: none; mask-image: none; }
+@media (min-width: 761px) { .night .sky-lanterns { inset: 0 0 35% 0; } }
+.traveller.is-landed .glow, .traveller.perched .glow { opacity: 0; }
+.traveller .dv { position: relative; }
+/* Desktop: each painting dissolves into the next instead of meeting on bare paper. */
+@media (min-width: 761px) {
+  .scene.gate img { -webkit-mask-image: linear-gradient(transparent 0, #000 10%, #000 80%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 10%, #000 80%, transparent 100%); }
+  .journey > .doors.doors { margin-top: -9rem; }
+  .lp-bg { -webkit-mask-image: linear-gradient(transparent 0, #000 22%, #000 80%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 22%, #000 80%, transparent 100%); }
+  .journey > .world.world { margin-top: -7rem; }
+  .hill img, .hill::after { -webkit-mask-image: linear-gradient(transparent 0, #000 16%); mask-image: linear-gradient(transparent 0, #000 16%); }
+  .world > .wrap { top: clamp(3.5rem, 6vw, 6rem); }
+}
+@media (min-width: 761px) {
+  .journey > .doors.doors { margin-top: -5rem; position: relative; z-index: 3; }
+  .doors > .wrap { top: 5.5rem; }
+  .lp-bg { -webkit-mask-image: linear-gradient(transparent 0, #000 16%, #000 86%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 16%, #000 86%, transparent 100%); }
+  .journey > .world.world { margin-top: -4rem; }
+}
+.a-perch1 { left: 87.2%; top: 75%; }
+@media (min-width: 761px) { .world > .wrap { top: 7.5rem; } .hill img, .hill::after { -webkit-mask-image: linear-gradient(transparent 0, #000 12%); mask-image: linear-gradient(transparent 0, #000 12%); } .world > .wrap h2 { text-shadow: 0 0 14px rgba(251,245,236,.75); } }
+@media (min-width: 761px) { .world > .wrap { top: 5rem; } .hill img, .hill::after { -webkit-mask-image: linear-gradient(transparent 0, #000 9%); mask-image: linear-gradient(transparent 0, #000 9%); } .world > .wrap .lede, html[data-theme='night'] .world > .wrap .lede { background: radial-gradient(closest-side, rgba(251,245,236,.6), rgba(251,245,236,0)); padding: .6rem 2rem; } }

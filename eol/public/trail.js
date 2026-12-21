@@ -16,7 +16,7 @@
     if (!on) return;
     var jb = j.getBoundingClientRect(), top = jb.top + scrollY, h = j.offsetHeight;
     svg.setAttribute('width', jb.width); svg.setAttribute('height', h); svg.setAttribute('viewBox', '0 0 ' + jb.width + ' ' + h);
-    pts = [].slice.call(j.querySelectorAll('[data-anchor],[data-way]')).map(function (a) { var b = a.getBoundingClientRect(); return { x: b.left + b.width / 2 - jb.left, y: b.top + b.height / 2 + scrollY - top, s: a.hasAttribute('data-anchor') ? a.closest('[data-stop]') : null }; }).sort(function (p, q) { return p.y - q.y; });
+    pts = [].slice.call(j.querySelectorAll('[data-anchor],[data-way]')).map(function (a) { var b = a.getBoundingClientRect(); return { x: b.left + b.width / 2 - jb.left, y: b.top + b.height / 2 + scrollY - top, s: a.hasAttribute('data-anchor') ? a.closest('[data-stop]') : null, perch: a.hasAttribute('data-perch') }; }).sort(function (p, q) { return p.y - q.y; });
     var d = 'M' + pts[0].x + ' ' + pts[0].y;
     for (var i = 1; i < pts.length; i++) { var p = pts[i - 1], q = pts[i], m = (q.y - p.y) * .5; d += ' C' + p.x + ' ' + (p.y + m) + ' ' + q.x + ' ' + (q.y - m) + ' ' + q.x + ' ' + q.y; }
     paths.forEach(function (e) { e.setAttribute('d', d); });
@@ -30,7 +30,7 @@
     tick();
   }
   function tick() {
-    raf = 0; if (!r.classList.contains('travelling') || !Y.length) return;
+    raf = 0; cancelAnimationFrame(graf); if (!r.classList.contains('travelling') || !Y.length) return;
     var ty = scrollY + innerHeight * .55 - (j.getBoundingClientRect().top + scrollY), i = 0;
     while (i < Y.length - 1 && Y[i] < ty) i++;
     var x = X[i], y = Y[i], dir = X[Math.min(i + 6, X.length - 1)] - X[Math.max(i - 6, 0)], near = null;
@@ -38,14 +38,25 @@
     stops.forEach(function (s) { s.classList.toggle('is-here', !!near && near.s === s); });
     pts.forEach(function (p, n) { if (hung[n] && y >= p.y - 40) hung[n].classList.add('on'); });
     tv.classList.toggle('is-landed', !!near && near.s.hasAttribute('data-land') && Math.abs(near.y - y) < 110);
-    var riv = document.getElementById('light');
-    tv.classList.toggle('home', scrollY < innerHeight * .45 || (riv && riv.getBoundingClientRect().top < innerHeight * .7));
+    var perch = null; pts.forEach(function (p) { if (p.perch && Math.abs(p.y - y) < 70) perch = p; });
+    if (perch) { x = perch.x; y = perch.y; }
+    tv.classList.toggle('perched', !!perch);
+    tv.classList.toggle('home', scrollY < innerHeight * .45);
     tv.classList.toggle('flip', dir < -3);
     tv.classList.toggle('tag-left', x > j.clientWidth / 2);
     tv.classList.toggle('talk', !!near);
     if (near && cur !== near) { tag.textContent = near.s.getAttribute('data-stop'); cur = near; }
     tv.style.setProperty('--lit', Math.min(1, Math.max(.05, y / Y[Y.length - 1])).toFixed(3));
-    tv.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+    tx = x; tyy = y; if (cx === null) { cx = x; cy = y; }
+    glide();
+  }
+  /* The dove eases toward where the scroll says it should be, so a quick flick becomes a calm glide, never a dart. */
+  var cx = null, cy = null, tx = 0, tyy = 0, graf = 0;
+  function glide() {
+    graf = 0; var dx = tx - cx, dy = tyy - cy;
+    cx += dx * .09; cy += dy * .09;
+    if (Math.abs(dx) < .5 && Math.abs(dy) < .5) { cx = tx; cy = tyy; } else graf = requestAnimationFrame(glide);
+    tv.style.transform = 'translate(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px)';
   }
   function req() { if (!raf) raf = requestAnimationFrame(tick); }
   var rt; function later() { clearTimeout(rt); rt = setTimeout(layout, 120); }

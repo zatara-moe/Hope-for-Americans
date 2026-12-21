@@ -1,10 +1,10 @@
 /* "Light a lantern for someone": a small remembrance ritual. Names stay in this browser (localStorage) and are
-   never sent anywhere. Each lantern rises into the night sky and stays there on later visits. */
+   never sent anywhere. Each lantern appears softly at the edge of the night sky and stays there on later visits. */
 (function () {
   var f = document.querySelector('[data-ritual]'), sky = document.querySelector('[data-sky]'); if (!f || !sky) return;
   var li = document.querySelector('.lamp img'), SRC = li ? li.getAttribute('src').replace('lantern-3', 'lantern-float') : '';
   var K = 'hfa-lanterns', inp = f.querySelector('input'), st = f.querySelector('[data-ritual-status]'), clr = f.querySelector('[data-ritual-clear]');
-  var SPOTS = [[9, 30], [20, 52], [14, 72], [27, 22], [80, 60], [90, 40], [72, 80], [86, 78], [33, 64], [67, 46], [5, 50], [94, 66]];
+  var SPOTS = [[10, 34], [88, 46], [16, 58], [82, 24], [6, 50], [93, 64], [19, 26], [79, 70], [12, 76], [91, 30], [22, 44], [84, 56]];
   function get() { try { return JSON.parse(localStorage.getItem(K) || '[]'); } catch (e) { return []; } }
   function put(a) { try { localStorage.setItem(K, JSON.stringify(a)); return true; } catch (e) { return false; } }
   function draw(item, i, rise) {
