@@ -93,7 +93,7 @@ import { CHOICES } from '../../data/choices';
     if(read)parts.push(read+(read>1?' chapters opened':' chapter opened'));
     if(parts.length)document.querySelector('[data-sum]').textContent=parts.join(', ').replace(/, ([^,]*)$/,' and $1')+'.';
     /* lanterns */
-    var ul=document.querySelector('[data-lanterns]');ln.slice().reverse().forEach(function(l){var li=el('li');var im=el('img');im.src='/art/lake-lantern.webp';im.alt='';im.width=260;im.height=178;li.append(im);var d=el('div');d.append(el('b','',l.n?'For '+l.n:'A lantern'));d.append(el('span','',(l.d?day(l.d)+' · ':'')+(l.lake?'On the lake':'At the river')));li.append(d);ul.append(li)});
+    var ul=document.querySelector('[data-lanterns]');ln.slice().reverse().forEach(function(l){var li=el('li');var im=el('img');im.src=document.querySelector('.ks-mini').getAttribute('src').replace('lantern-on.webp','lake-lantern.webp');im.alt='';im.width=260;im.height=178;li.append(im);var d=el('div');d.append(el('b','',l.n?'For '+l.n:'A lantern'));d.append(el('span','',(l.d?day(l.d)+' · ':'')+(l.lake?'On the lake':'At the river')));li.append(d);ul.append(li)});
     document.querySelector('[data-lanterns-empty]').hidden=ln.length>0;
     /* journal */
     var j=document.querySelector('[data-journal]'),ta=document.getElementById('jText'),st=document.querySelector('[data-j-status]'),box=document.querySelector('[data-entries]');j.hidden=false;

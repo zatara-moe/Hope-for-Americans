@@ -37,7 +37,7 @@
   var lights = []; for (var k = 0; k < Math.min(demo.tonight || 0, 40); k++) lights.push(lantern(k * 31 + 1));
   var shim = []; for (var m = 0; m < 34; m++) { var yy = HORIZON + 10 + rng(m + 4e3) * 520, spread = 30 + (yy - HORIZON) * .32; shim.push({ x: MOON[0] + (rng(m + 5e3) - .5) * 2 * spread, y: yy, l: 18 + rng(m + 6e3) * 50 * (1 + (yy - HORIZON) / 400), p: 8 + rng(m + 7e3) * 4, ph: rng(m + 8e3) * 6.28 }); }
 
-  var img = new Image(); img.src = '/art/lake-lantern.webp';
+  var img = new Image(); img.src = (stage.querySelector('.lk-sky').getAttribute('src') || '/art/lake-sky.webp').replace('lake-sky.webp', 'lake-lantern.webp');
   var today = new Date().toISOString().slice(0, 10), mine = null, glide = null;
   try { var saved = JSON.parse(g('hfa-lake') || 'null'); if (!MINE && saved && saved.d === today) mine = lantern(777, true); } catch (e) {}
   if (mine) lights.push(mine);
@@ -74,8 +74,9 @@
       lx.beginPath(); lx.moveTo(h.x - h.l / 2, h.y); lx.lineTo(h.x + h.l / 2, h.y); lx.stroke();
     }
     lx.globalAlpha = 1;
-    var hz = lx.createLinearGradient(0, HORIZON - 16, 0, HORIZON + 30); hz.addColorStop(0, 'rgba(160,170,225,0)'); hz.addColorStop(.4, 'rgba(160,170,225,.32)'); hz.addColorStop(1, 'rgba(160,170,225,0)');
-    lx.fillStyle = hz; lx.fillRect(0, HORIZON - 16, W, 46);
+    /* the far hills' soft reflection, so the shore meets the water without a hard line */
+    var hz = lx.createLinearGradient(0, HORIZON - 30, 0, HORIZON + 60); hz.addColorStop(0, 'rgba(64,74,150,0)'); hz.addColorStop(.3, 'rgba(64,74,150,.75)'); hz.addColorStop(1, 'rgba(40,52,112,0)');
+    lx.fillStyle = hz; lx.fillRect(0, HORIZON - 30, W, 90);
     var order = lights.slice().sort(function (a, b) { return a.y - b.y; });
     for (var j = 0; j < order.length; j++) {
       var L = order[j], x = L.x0 + (still ? 0 : L.A * Math.sin(t * 6.283 / L.P + L.ph)), y = L.y + (still ? 0 : 2.5 * Math.sin(t * 6.283 / 7 + L.ph)), w = L.w;

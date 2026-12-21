@@ -24,6 +24,7 @@ const { mine = false, demo, label } = Astro.props;
     .lk-c { position: absolute; top: 0; bottom: 0; width: calc(1672 / var(--vis) * 100%); left: calc((var(--vis) - 1672) / 2 / var(--vis) * 100%); }
     .lk-c > * { position: absolute; left: 0; width: 100%; display: block; }
     .lk-sky, .lk-hills { top: -10.345%; height: 64.9%; }
+    .lk-hills { -webkit-mask-image: linear-gradient(#000 95%, transparent); mask-image: linear-gradient(#000 95%, transparent); }
     .lk-sky { -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); }
     .lk-stars { top: 0; height: 55%; }
     .lk-water { top: 51.72%; height: 64.9%; }
