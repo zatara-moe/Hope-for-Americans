@@ -3,7 +3,7 @@
    settings (persistent size, simplified reading, theme), extended with warm paper / white / night and reduce motion.
    Every page works without script; the Comfort button only appears when script can run it. */
 import '../styles/global.css';
-import { SITE, NAV } from '../data/site';
+import { SITE, NAV, MENU } from '../data/site';
 import DoveCompanion from '../components/DoveCompanion.astro';
 interface Props { title: string; description: string; schema?: object[]; noindex?: boolean; urgent?: boolean; immersive?: boolean; next?: { href: string; label: string; sub: string }; chapter?: { n: number; name: string; plain: string; href: string; part?: string }; ritual?: string }
 const { title, description, schema = [], noindex = false, urgent = true, immersive = false, next, chapter, ritual } = Astro.props;
@@ -64,7 +64,7 @@ const graph = [
       </a>
       <nav class="menu" aria-label="Main">
         <span class="links">{NAV.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}</span>
-        <details class="mmenu"><summary>Menu</summary><div>{NAV.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}<p class="mm-crisis">In crisis? Call or text <a href="tel:988">988</a>, any hour.</p></div></details>
+        <details class="mmenu"><summary>Menu</summary><div>{MENU.map((g) => <><p class="mm-h">{g.title}</p>{g.items.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}</>)}<p class="mm-crisis">In crisis? Call or text <a href="tel:988">988</a>, any hour.</p></div></details>
         <a class="now" href="/help-now/" aria-current={isCurrent('/help-now/') ? 'page' : undefined}>Help now</a>
         <button class="cf-btn" id="cfBtn" type="button" aria-expanded="false" aria-controls="comfort" hidden>
           <img class="cf-icon" src="/art/reading-lamp.webp" width="480" height="421" alt="" />

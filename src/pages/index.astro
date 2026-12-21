@@ -29,7 +29,7 @@ const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: 
       </div>
       <div class="tl-paint">
         <picture>
-          <source media="(max-width: 1099px)" srcset="/art/tree-phone.webp" width="1024" height="1956" />
+          <source media="(max-width: 699px)" srcset="/art/tree-phone.webp" width="1024" height="1956" />
           <img class="tl-art" src="/art/tree-wide.webp" width="1672" height="1161" alt="A great tree at golden hour, with spring blossom on one side and autumn leaves on the other. Paper lanterns glow in its branches and a white dove rests on a low bough." fetchpriority="high" />
         </picture>
         <span class="tl-glows" aria-hidden="true">{GLOW.map(([x, y, mx, my], i) => { const c = CHOICES.find((k) => k.lamp === i)!; return <a class="gl" href={c.href} tabindex="-1" title={c.label} data-seen={c.seen.join('|')} style={`--x:${x}%;--y:${y}%;--mx:${mx}%;--my:${my}%;animation-delay:-${(i * 1.9).toFixed(1)}s`}></a>; })}</span>

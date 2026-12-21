@@ -8,7 +8,7 @@ html.immersive body:has(.tl)::before { display: none; }
 body:has(.tl) .top .brand b, body:has(.tl) .top .brand span span, body:has(.tl) .top .menu .links a { color: #262A57; }
 
 .tl { position: relative; padding: 0 !important; }
-@media (min-width: 1100px) { .tl { background: linear-gradient(#B7B7F6 0, #B7B7F8 20%, #D1B5E9 30%, #F7B3C7 40%, #FDB69D 50%, #FCBD94 60%, #FDBE99 70%, #E7BEA3 79%, #B7AE72 86%, #A7A058 90%, #F3ECDD 100%); } }
+@media (min-width: 700px) { .tl { background: linear-gradient(#B7B7F6 0, #B7B7F8 20%, #D1B5E9 30%, #F7B3C7 40%, #FDB69D 50%, #FCBD94 60%, #FDBE99 70%, #E7BEA3 79%, #B7AE72 86%, #A7A058 90%, #F3ECDD 100%); } }
 .tl-scene { position: relative; margin: 0 auto; }
 .tl picture { display: block; }
 .tl-art { display: block; width: 100%; height: auto; }
@@ -31,7 +31,7 @@ body:has(.tl) .top .brand b, body:has(.tl) .top .brand span span, body:has(.tl) 
 @media (prefers-reduced-motion: no-preference) { html:not(.calm) .tl-glows .gl { animation: tl-breathe 6s ease-in-out infinite alternate; } }
 @keyframes tl-breathe { from { opacity: .35; } to { opacity: .75; } }
 /* Wide screens: one picture, words in its sky, each choice hanging under its own lantern */
-@media (min-width: 1100px) {
+@media (min-width: 700px) {
   .tl-scene { width: min(100%, calc((100svh - 4.6rem) * 1672 / 1161)); min-width: 1060px; max-width: 1700px; }
   .tl-art { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%), linear-gradient(#000 86%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%), linear-gradient(#000 86%, transparent); mask-composite: intersect; }
   .tl-words { position: absolute; left: 50%; top: 2.5%; translate: -50% 0; width: min(92%, 52rem); }
@@ -40,7 +40,7 @@ body:has(.tl) .top .brand b, body:has(.tl) .top .brand span span, body:has(.tl) 
 }
 
 /* Phones and tablets: the tall painting with the words in its sky, then the choices below the tree */
-@media (max-width: 1099px) {
+@media (max-width: 699px) {
   .tl-scene { display: grid; }
   .tl-scene > picture, .tl-scene > .tl-words, .tl-scene > .tl-glows { grid-area: 1 / 1; }
   .tl-glows .gl { left: var(--mx); top: var(--my); width: 9%; }
@@ -61,7 +61,7 @@ html.immersive[data-theme='night'] .tl-words .btn.soft { background: rgba(255,25
 /* Cover buttons */
 .tl-act { margin: 0 0 .5rem; }
 .tl-words .btn:not(.soft) { background: #262A57; border-color: #262A57; color: #FFFDF8; }
-@media (max-width: 1099px) { .tl-scene { margin-bottom: -3rem; } }
+@media (max-width: 699px) { .tl-scene { margin-bottom: -3rem; } }
 
 /* The scroll below the cover: golden hour into dusk, then night */
 .hl { position: relative; padding: clamp(3rem, 7vw, 5.5rem) 1.2rem; }
@@ -146,7 +146,7 @@ html:not([data-theme='night']) .hl-night { background: linear-gradient(#B9B9E4, 
 html.simple .hl img, html.simple .hl-night picture, html.simple .hl-close img { display: none; }
 html.simple .hl-choices a { grid-template-columns: 1fr; }
 html.simple .hl-night-words { padding-bottom: 3rem; }
-@media (max-width: 1099px) {
+@media (max-width: 699px) {
   .tl-words .lede { font-size: 1.05rem; }
     .tl-words .offer { display: none; }
 }
@@ -159,7 +159,7 @@ html.simple .hl-night-words { padding-bottom: 3rem; }
 .tl-paint { position: relative; }
 .tl-words .offer { background: none; padding: 0; border-radius: 0; }
 .tl-words h1 { line-height: 1.08; }
-@media (max-width: 1099px) {
+@media (max-width: 699px) {
   .tl-scene { display: block; margin-bottom: 0; }
   .tl-words { padding: 1.6rem 1.2rem .4rem; margin: 0 auto; }
   .tl-paint { max-width: 46rem; margin: 0 auto; }
@@ -168,7 +168,7 @@ html.simple .hl-night-words { padding-bottom: 3rem; }
     -webkit-mask-image: linear-gradient(transparent, #000 7%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 7%, #000 88%, transparent); }
   .tl-glows .gl { top: calc((var(--my) - 41.2%) * 1.701); }
 }
-@media (min-width: 700px) and (max-width: 1099px) {
+@media (min-width: 700px) and (max-width: 699px) {
   .tl-art { -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(transparent, #000 7%, #000 88%, transparent); -webkit-mask-composite: source-in;
     mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(transparent, #000 7%, #000 88%, transparent); mask-composite: intersect; }
 }
@@ -198,7 +198,7 @@ html.simple .hl-night-words { padding-bottom: 3rem; }
   .hl-choices small { font-size: .95rem; }
 }
 html.simple .hl-choices a { grid-template-columns: 1fr; }
-@media (min-width: 1100px) { .tl-words { z-index: 2; } }
+@media (min-width: 700px) { .tl-words { z-index: 2; } }
 /* Keep each choice's words together beside its picture */
 .hl-choices a { grid-template-rows: 1fr auto auto auto 1fr; }
 .hl-choices img { grid-row: 1 / -1; grid-column: 1; align-self: center; }
@@ -207,7 +207,7 @@ html.simple .hl-choices a { grid-template-columns: 1fr; }
 html.simple .hl-choices b, html.simple .hl-choices span, html.simple .hl-choices small { grid-column: 1; }
 /* Wide screens: the words sit in plain sky above the tree, and the painting's empty sky slides up beneath them.
    The page's sky continues behind the painting edge to edge, measured against the painting's own box. */
-@media (min-width: 1100px) {
+@media (min-width: 700px) {
   .tl { background: none; }
   .tl-words { position: relative; left: auto; top: auto; translate: none; margin: 0 auto; padding-top: 1.4rem; z-index: 2; }
   .tl-paint { margin-top: -16%; isolation: isolate; }
@@ -216,7 +216,7 @@ html.simple .hl-choices b, html.simple .hl-choices span, html.simple .hl-choices
   .tl-art { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%), linear-gradient(transparent, #000 8%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%), linear-gradient(transparent, #000 8%, #000 86%, transparent); }
 }
 .hl-start .offer { margin: -1rem 0 1.6rem; }
-@media (min-width: 1100px) { .tl-paint::before { -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); } }
+@media (min-width: 700px) { .tl-paint::before { -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); } }
 /* Phones: the night words sit above the river painting, never on it */
 @media (max-width: 760px) {
   .hl-night { display: flex; flex-direction: column; }
@@ -234,7 +234,7 @@ html.simple .hl-choices b, html.simple .hl-choices span, html.simple .hl-choices
 .tl-words { max-width: calc(var(--col) + 2 * var(--gutter)); width: 100%; box-sizing: border-box; padding-inline: var(--gutter); text-align: left; }
 .tl-words .lede { margin-left: 0; max-width: 38rem; }
 .tl-words h1 { max-width: 16ch; }
-@media (min-width: 1100px) { .tl-words { width: 100%; } }
+@media (min-width: 700px) { .tl-words { width: 100%; } }
 .hl-wrap, .hl-night-words { max-width: var(--col); }
 .hl-night-words { box-sizing: content-box; padding-left: max(var(--gutter), calc((100vw - var(--col)) / 2)); max-width: 36rem; }
 .hl .eyebrow, .hl-night .eyebrow, .tl-words .eyebrow { display: flex; align-items: center; gap: .5rem; min-height: 2rem; }
@@ -269,7 +269,7 @@ html.simple .hl-pass { display: none; }
 .hl-close { background: #1C2560; padding-top: 0; }
 @media (max-width: 760px) { .hl-night picture img { -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 80%, transparent); } }
 /* Hero words on the page's one column, whatever the painting's width */
-@media (min-width: 1100px) { .tl-words { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); padding-inline: max(var(--gutter), calc((100vw - var(--col)) / 2)); } }
+@media (min-width: 700px) { .tl-words { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); padding-inline: max(var(--gutter), calc((100vw - var(--col)) / 2)); } }
 .tl-back { margin: .9rem 0 0; color: #3E4270; }
 .tl-back[hidden] { display: none; }
 .tl-back a { font-weight: 700; color: #262A57; }
@@ -314,3 +314,13 @@ html:not([data-theme='night']) .hl-night { background: linear-gradient(#B9B9E4, 
 .hl-choices b { grid-row: 1; padding-top: .45rem; } .hl-choices span { grid-row: 2; } .hl-choices small { grid-row: 3; }
 .hl-choices img { align-self: start; }
 html.simple .hl-choices b { grid-row: auto; } html.simple .hl-choices span, html.simple .hl-choices small { grid-row: auto; }
+
+/* Dec 21 2026, smoother cover (David: transitions felt off).
+   Tablets and small laptops (700px and up) now get the wide painting edge to edge, like big screens,
+   instead of a narrow portrait with visible side edges. The sky behind the painting fades straight into
+   the paper colour of the next section, without the olive band, so the cover has no seam. */
+@media (min-width: 700px) {
+  .tl-scene { min-width: 0; }
+  .tl-paint::before { background: linear-gradient(#B7B7F6 0, #B7B7F8 20%, #D1B5E9 30%, #F7B3C7 40%, #FDB69D 50%, #FCBD94 60%, #FDBE99 70%, #F6D3B8 82%, #F7F1E6 100%); }
+}
+html:not([data-theme='night']) .hl-start { background: linear-gradient(#F7F1E6, #F7EEE6); }
