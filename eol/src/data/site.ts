@@ -18,7 +18,7 @@ export const NAV = [
   { href: '/care/', label: 'Caregiving' },
   { href: '/resources/', label: 'Find help' },
   { href: '/world/', label: 'Explore' },
-  { href: '/my-journey/', label: 'My journey' },
+  { href: '/my-journey/', label: 'Keepsakes' },
 ];
 
 /** "What brings you here today?" Every door is an ordinary link, so it works without script. */

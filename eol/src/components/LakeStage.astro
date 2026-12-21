@@ -1,0 +1,33 @@
+---
+/* The lake painting: four still layers and two light layers drawn by /lake.js. `mine` shows only the reader's
+   own lights (Your keepsakes); otherwise everyone's lights for tonight and the shared stars. */
+interface Props { mine?: boolean; demo?: { tonight: number; stars: number }; label: string }
+const { mine = false, demo, label } = Astro.props;
+---
+<div class="lk-stage" data-lake data-mine={mine ? '1' : undefined} data-demo={demo ? JSON.stringify(demo) : undefined}>
+      <div class="lk-c">
+        <img class="lk-sky" src="/art/lake-sky.webp" width="1672" height="941" alt="" />
+        <canvas class="lk-stars" data-stars aria-hidden="true"></canvas>
+        <img class="lk-hills" src="/art/lake-hills.webp" width="1672" height="941" alt="" />
+        <img class="lk-water" src="/art/lake-water.webp" width="1672" height="941" alt="" />
+        <canvas class="lk-lights" data-lights aria-hidden="true"></canvas>
+        <img class="lk-shore" src="/art/lake-shore.webp" width="1672" height="941" alt="" />
+      </div>
+      <p class="sr">{label}</p>
+    </div>
+<style>
+    /* One picture from four paintings. Canvas units: 1672 x 1450 (the top 150 of the sky is cropped).
+       Phones see the middle 900 units, tablets 1300, wide screens all of it. */
+    .lk-stage { --vis: 900; position: relative; overflow: hidden; aspect-ratio: var(--vis) / 1450; margin-top: -1px; }
+    @media (min-width: 700px) { .lk-stage { --vis: 1300; } }
+    @media (min-width: 1100px) { .lk-stage { --vis: 1672; } }
+    .lk-c { position: absolute; top: 0; bottom: 0; width: calc(1672 / var(--vis) * 100%); left: calc((var(--vis) - 1672) / 2 / var(--vis) * 100%); }
+    .lk-c > * { position: absolute; left: 0; width: 100%; display: block; }
+    .lk-sky, .lk-hills { top: -10.345%; height: 64.9%; }
+    .lk-sky { -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); }
+    .lk-stars { top: 0; height: 55%; }
+    .lk-water { top: 51.72%; height: 64.9%; }
+    .lk-lights { top: 0; height: 100%; }
+    .lk-shore { top: 35.1%; height: 64.9%; -webkit-mask-image: linear-gradient(#000 92%, transparent); mask-image: linear-gradient(#000 92%, transparent); }
+  :global(html.simple) .lk-stage { display: none; }
+</style>

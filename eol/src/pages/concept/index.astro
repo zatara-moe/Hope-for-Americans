@@ -10,16 +10,7 @@ import '../../styles/tree.css';
 import { SITE } from '../../data/site';
 // Lantern light over the painting (wide x/y, phone x/y), so the tree glows softly.
 const GLOW = [[31.5, 55.0, 27.3, 59.1], [14.3, 67.2, 13.5, 68.0], [28.2, 76.5, 25.2, 74.5], [71.5, 55.3, 72.6, 59.8], [85.3, 67.2, 85.9, 67.6], [65.2, 75.2, 67.4, 73.8]];
-// Lantern i in the tree opens CHOICES[lamp == i]; a lantern stays lit once any page in `seen` has been read.
-// The six reasons people come, most urgent first, each with its painted place and what waits inside.
-const CHOICES = [
-  { lamp: 4, seen: ['/help-now/', '/after-a-death/'], href: '/help-now/', art: 'place-crossing', label: 'Someone has died', find: 'Who to call first, then the first day, week and month.', meta: '17 short steps' },
-  { lamp: 5, seen: ['need=grief', '/stories/'], href: '/resources/?need=grief', art: 'place-memory-garden', label: "I'm living with grief", find: 'Support lines, groups, and help for children and teens.', meta: 'Checked services' },
-  { lamp: 3, seen: ['need=hospice', '/learn/what-happens-near-the-end/'], href: '/resources/?need=hospice', art: 'place-sanctuary', label: "I'm facing serious illness", find: 'Hospice, comfort care and what Medicare covers.', meta: 'Checked services' },
-  { lamp: 2, seen: ['/care/'], href: '/care/', art: 'place-village', label: "I'm caring for someone", find: 'A path for family caregivers, with free local help.', meta: '8 steps' },
-  { lamp: 1, seen: ['/learn/who-would-speak-for-you/'], href: '/learn/who-would-speak-for-you/', art: 'place-workshop', label: 'I want to prepare', find: 'Choose who would speak for you if you could not.', meta: 'A two-minute activity' },
-  { lamp: 0, seen: ['/learn/'], href: '/learn/', art: 'place-house-of-life', label: "I'm curious about death", find: 'Five honest lessons, for any age, read simply or in depth.', meta: '5 lessons, about 4 minutes each' },
-];
+import { CHOICES } from '../../data/choices';
 import { LIGHTS } from '../../data/stories';
 ---
 <Base title="Home (concept)" description={SITE.description} noindex immersive>
@@ -120,8 +111,8 @@ import { LIGHTS } from '../../data/stories';
     <div class="hl-night-words">
       <p class="eyebrow"><span class="hl-lamp" aria-hidden="true"><img class="off" src="/art/lantern-off.webp" width="240" height="292" alt="" loading="lazy" /><img class="on" src="/art/lantern-on.webp" width="240" height="292" alt="" loading="lazy" /></span>When you are ready</p>
       <h2 id="nightH">Light a lantern for someone</h2>
-      <p>At the river, you can name someone you love and let a small light go. It stays here, on your device, among the others.</p>
-      <p class="hl-act hl-night-act"><a class="btn gold" href="/river/">Go down to the river</a><a class="btn ghost" href="/world/">Wander the valley</a></p>
+      <p>At the lake of lights, you can set a lantern on the water for someone you love. Tonight's lanterns float together, and past ones become stars.</p>
+      <p class="hl-act hl-night-act"><a class="btn gold" href="/lake/">Visit the lake of lights</a><a class="btn ghost" href="/world/">Wander the valley</a></p>
     </div>
   </section>
   <section class="hl-close" aria-label="The end of the first page">

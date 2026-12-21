@@ -6,6 +6,7 @@
    PREVIEW: the shared count is not switched on yet, so the other lights are clearly labelled placeholders.
    Your own lantern is kept on this device only (hfa-lake for today, and hfa-lanterns for your keepsakes). */
 import Base from '../../layouts/Base.astro';
+import LakeStage from '../../components/LakeStage.astro';
 const DEMO = { tonight: 14, stars: 2140 };
 ---
 <Base title="The lake of lights" description="A quiet lake at night where anyone can set a lantern on the water to remember someone. Tonight's lanterns float; past lights become stars." immersive>
@@ -15,17 +16,7 @@ const DEMO = { tonight: 14, stars: 2140 };
       <h1 id="lkH">The lake of lights</h1>
       <p class="lk-lede">Every lantern here was set down by someone remembering someone. Tonight's float on the water. Past ones have become stars.</p>
     </div>
-    <div class="lk-stage" data-lake data-demo={JSON.stringify(DEMO)}>
-      <div class="lk-c">
-        <img class="lk-sky" src="/art/lake-sky.webp" width="1672" height="941" alt="" />
-        <canvas class="lk-stars" data-stars aria-hidden="true"></canvas>
-        <img class="lk-hills" src="/art/lake-hills.webp" width="1672" height="941" alt="" />
-        <img class="lk-water" src="/art/lake-water.webp" width="1672" height="941" alt="" />
-        <canvas class="lk-lights" data-lights aria-hidden="true"></canvas>
-        <img class="lk-shore" src="/art/lake-shore.webp" width="1672" height="941" alt="" />
-      </div>
-      <p class="sr">A calm lake at night under a full moon, with low hills on the far shore and a small wooden dock where a white dove sleeps. Paper lanterns float on the water and stars fill the sky.</p>
-    </div>
+    <LakeStage demo={DEMO} label="A calm lake at night under a full moon, with low hills on the far shore and a small wooden dock where a white dove sleeps. Paper lanterns float on the water and stars fill the sky." />
     <div class="lk-below">
       <p class="lk-count" data-count aria-live="polite">{DEMO.tonight} lanterns are on the lake tonight. {DEMO.stars.toLocaleString('en-US')} lights have become stars.</p>
       <p class="lk-demo">Preview: the other lights are placeholders until the shared lake is switched on. Only your own lantern is real, and it stays on this device.</p>
@@ -46,19 +37,6 @@ const DEMO = { tonight: 14, stars: 2140 };
     .lk-words .eyebrow { color: #C9CCFF; margin: 0; }
     .lk-words h1 { color: #FFFDF8; margin: .3rem 0 .5rem; font-size: clamp(2.1rem, 1.4rem + 3vw, 3.8rem); }
     .lk-lede { color: #E4E2FA; max-width: 38rem; margin: 0; }
-    /* One picture from four paintings. Canvas units: 1672 x 1450 (the top 150 of the sky is cropped).
-       Phones see the middle 900 units, tablets 1300, wide screens all of it. */
-    .lk-stage { --vis: 900; position: relative; overflow: hidden; aspect-ratio: var(--vis) / 1450; margin-top: -1px; }
-    @media (min-width: 700px) { .lk-stage { --vis: 1300; } }
-    @media (min-width: 1100px) { .lk-stage { --vis: 1672; } }
-    .lk-c { position: absolute; top: 0; bottom: 0; width: calc(1672 / var(--vis) * 100%); left: calc((var(--vis) - 1672) / 2 / var(--vis) * 100%); }
-    .lk-c > * { position: absolute; left: 0; width: 100%; display: block; }
-    .lk-sky, .lk-hills { top: -10.345%; height: 64.9%; }
-    .lk-sky { -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); }
-    .lk-stars { top: 0; height: 55%; }
-    .lk-water { top: 51.72%; height: 64.9%; }
-    .lk-lights { top: 0; height: 100%; }
-    .lk-shore { top: 35.1%; height: 64.9%; -webkit-mask-image: linear-gradient(#000 92%, transparent); mask-image: linear-gradient(#000 92%, transparent); }
     .lk-below { padding-top: 1.4rem; padding-bottom: 3rem; }
     .lk-count { font-family: var(--d); font-weight: 700; font-size: 1.3rem; line-height: 1.35; color: #FFFDF8; margin: 0; }
     .lk-demo { font-size: .95rem; color: #C9CCFF; margin: .5rem 0 0; max-width: 40rem; }
@@ -71,6 +49,5 @@ const DEMO = { tonight: 14, stars: 2140 };
     .lk-done { margin: 1.6rem 0 0; font-size: 1.1rem; color: #FFFDF8; }
     .lk-act { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.6rem 0 0; }
     .lk .btn.ghost { background: transparent; color: #FFFDF8; border-color: rgba(217,215,255,.55); }
-    html.simple .lk-stage { display: none; }
   </style>
 </Base>

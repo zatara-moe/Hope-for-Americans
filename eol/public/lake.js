@@ -5,7 +5,10 @@
 (function () {
   var stage = document.querySelector('[data-lake]'); if (!stage) return;
   var sc = stage.querySelector('[data-stars]'), lc = stage.querySelector('[data-lights]');
-  var demo = JSON.parse(stage.dataset.demo || '{}'), W = 1672, H = 1450;
+  var demo = JSON.parse(stage.dataset.demo || '{}'), W = 1672, H = 1450, MINE = !!stage.dataset.mine;
+  function arr(k) { try { return JSON.parse(localStorage.getItem(k) || '[]') || []; } catch (e) { return []; } }
+  /* Your keepsakes: only your own lights. Lanterns you lit float; every line you wrote and star you placed shines. */
+  if (MINE) demo = { tonight: arr('hfa-lanterns').length, stars: arr('hfa-journal').length + arr('hfa-mystars').length + arr('hfa-obs').length };
   var HORIZON = 791, MOON = [836, 206, 235], DOCK = [836, 1270];
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('calm');
   function g(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -21,22 +24,22 @@
     else { x = a * W; y = b * 740; }
     if (y < 8 || y > HORIZON - 40) continue;
     var dx = x - MOON[0], dy = y - MOON[1]; if (dx * dx + dy * dy < MOON[2] * MOON[2]) continue;
-    stars.push({ x: x, y: y, r: .5 + Math.pow(rng(i + 5e5), 3) * 1.6, a: .3 + rng(i + 6e5) * .55, tw: rng(i + 8e5) < .1, p: 4 + rng(i + 1e6) * 4, ph: rng(i + 2e6) * 6.28 });
+    stars.push({ x: x, y: y, r: MINE ? 2 + rng(i + 5e5) * 1.4 : .5 + Math.pow(rng(i + 5e5), 3) * 1.6, a: MINE ? .9 : .3 + rng(i + 6e5) * .55, tw: rng(i + 8e5) < .1, p: 4 + rng(i + 1e6) * 4, ph: rng(i + 2e6) * 6.28 });
   }
   var riverGlow = N > 1500 ? Math.min(.35, Math.log10(N / 1500) * .25) : 0;
-  var fresh = stars.slice(-3).map(function (st, j) { st.born = 2 + j * 20; return st; });
+  var fresh = MINE ? [] : stars.slice(-3).map(function (st, j) { st.born = 2 + j * 20; return st; });
 
   /* Tonight's lanterns: at most 40 drawn; farther ones are smaller and nearer the far shore. */
   function lantern(seed, mine) {
-    var d = mine ? .78 : rng(seed + 11), y = 840 + d * d * 380, t = (y - 800) / 420;
-    return { x0: mine ? 700 : 240 + rng(seed + 12) * (W - 480), y: y, w: 26 + 92 * t, A: (mine ? 60 : 40 + 110 * t) * (rng(seed + 13) < .5 ? -1 : 1), P: 90 + rng(seed + 14) * 90, ph: rng(seed + 15) * 6.28, fl: rng(seed + 16) * 6.28, mine: !!mine };
+    var d = mine ? .78 : MINE ? .45 + rng(seed + 11) * .5 : rng(seed + 11), y = 840 + d * d * 380, t = (y - 800) / 420;
+    return { x0: mine ? 700 : MINE ? 520 + rng(seed + 12) * 640 : 240 + rng(seed + 12) * (W - 480), y: y, w: 26 + 92 * t, A: (mine ? 60 : 40 + 110 * t) * (rng(seed + 13) < .5 ? -1 : 1), P: 90 + rng(seed + 14) * 90, ph: rng(seed + 15) * 6.28, fl: rng(seed + 16) * 6.28, mine: !!mine };
   }
   var lights = []; for (var k = 0; k < Math.min(demo.tonight || 0, 40); k++) lights.push(lantern(k * 31 + 1));
   var shim = []; for (var m = 0; m < 34; m++) { var yy = HORIZON + 10 + rng(m + 4e3) * 520, spread = 30 + (yy - HORIZON) * .32; shim.push({ x: MOON[0] + (rng(m + 5e3) - .5) * 2 * spread, y: yy, l: 18 + rng(m + 6e3) * 50 * (1 + (yy - HORIZON) / 400), p: 8 + rng(m + 7e3) * 4, ph: rng(m + 8e3) * 6.28 }); }
 
   var img = new Image(); img.src = '/art/lake-lantern.webp';
   var today = new Date().toISOString().slice(0, 10), mine = null, glide = null;
-  try { var saved = JSON.parse(g('hfa-lake') || 'null'); if (saved && saved.d === today) mine = lantern(777, true); } catch (e) {}
+  try { var saved = JSON.parse(g('hfa-lake') || 'null'); if (!MINE && saved && saved.d === today) mine = lantern(777, true); } catch (e) {}
   if (mine) lights.push(mine);
 
   var sx, lx, k1 = 1, k2 = 1, dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -58,7 +61,7 @@
       if (st.born !== undefined && !still) a *= Math.max(0, Math.min(1, (t - st.born) / 6));
       if (a <= 0) continue;
       sx.globalAlpha = a; sx.fillStyle = '#FFF8E6'; sx.beginPath(); sx.arc(st.x, st.y, st.r, 0, 6.283); sx.fill();
-      if (st.r > 1.8) { sx.globalAlpha = a * .25; sx.beginPath(); sx.arc(st.x, st.y, st.r * 3, 0, 6.283); sx.fill(); }
+      if (st.r > 1.8 || MINE) { sx.globalAlpha = a * .25; sx.beginPath(); sx.arc(st.x, st.y, st.r * 3, 0, 6.283); sx.fill(); }
     }
     sx.globalAlpha = 1;
   }
@@ -96,7 +99,8 @@
   document.addEventListener('visibilitychange', function () { document.hidden ? stop() : go(); });
 
   /* Your lantern: one a day, set down at the dock, glides out in 8 seconds. Kept on this device only. */
-  var f = document.querySelector('[data-lk-form]'), done = document.querySelector('[data-lk-done]'), cnt = document.querySelector('[data-count]');
+  var f = document.querySelector('[data-lk-form]'); if (!f) return;
+  var done = document.querySelector('[data-lk-done]'), cnt = document.querySelector('[data-count]');
   function say(name) {
     done.hidden = false; f.hidden = true;
     done.textContent = (name ? 'Your lantern for ' + name : 'Your lantern') + ' is on the lake with ' + (lights.length - 1) + ' others tonight. Tomorrow it will be a star.';
