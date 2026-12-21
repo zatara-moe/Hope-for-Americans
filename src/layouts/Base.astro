@@ -119,7 +119,7 @@ const graph = [
       <nav aria-label="Get help"><b>Get help</b><a href="/help-now/">Help now</a><a href="/grief/">Living with grief</a><a href="/serious-illness/">Facing a serious illness</a><a href="/bedside/">At the bedside</a><a href="/care/">Caregiver path</a><a href="/resources/">Library of Hope</a></nav>
       <nav aria-label="Trust"><b>Trust</b><a href="/our-sources/">Our sources and standards</a><a href="/privacy/">Privacy</a><a href="/accessibility/">Accessibility</a><a href={`mailto:${SITE.corrections}?subject=Correction`}>Report a mistake</a></nav>
     </div>
-    <div class="wrap fbase"><span>© {new Date().getFullYear()} {SITE.name}</span><span>Built by <a href={SITE.maker.url}>{SITE.maker.name}</a></span></div>
+    <div class="wrap fbase"><span>© {new Date().getFullYear()} {SITE.name}</span><span class="fb-links"><a href="/privacy/">Privacy</a><span aria-hidden="true">·</span><a class="maker" href={SITE.maker.url} rel="noopener" aria-label={`Website by ${SITE.maker.name}`}>Website by <span class="sig" aria-hidden="true"></span></a></span></div>
   </footer>
   <script is:inline>
     (function(){var r=document.documentElement,$=function(s){return document.querySelectorAll(s)},b=document.getElementById('cfBtn'),p=document.getElementById('comfort');
