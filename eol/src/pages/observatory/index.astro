@@ -1,0 +1,174 @@
+---
+/* The Observatory: beliefs and big questions, at night. The eight painted stars in the picture are the eight
+   customs below. Tapping a star opens it in the sky and lights it (kept on this device). Without script, each star is
+   a plain link to its place in the list, and the whole list is always on the page, so nothing hides behind a tap.
+   Calm play only: no counts, no scores; a lit star means "you have been here". */
+import Base from '../../layouts/Base.astro';
+import '../../styles/concept.css';
+import { TRADITIONS, VIEWS } from '../../data/traditions';
+const ask = (q: string) => `/my-journey/?prompt=${encodeURIComponent(q)}`;
+---
+<Base title="The Observatory: beliefs and big questions" description="How people around the world remember the dead, and what different traditions believe about death, side by side. Eight stars to explore, at your own pace." immersive>
+<div class="obs" data-obs>
+  <section class="obs-top" aria-labelledby="oTitle">
+    <div class="wrap">
+      <p class="crumbs"><a href="/">Home</a> › <a href="/world/">Explore</a> › Observatory · Beliefs and big questions</p>
+      <h1 id="oTitle">Everyone has looked up and wondered.</h1>
+      <p class="obs-lede">People everywhere remember the dead in their own ways. Each star in this sky is one of them. None is the right one, and yours belongs here too.</p>
+      <p class="obs-what">8 stars · about 6 minutes · tap any star, or read them all as a list below.</p>
+    </div>
+  </section>
+
+  <section class="obs-sky" aria-label="The night sky">
+    <div class="obs-frame">
+      <img class="obs-art" src="/art/observatory-wide.webp" width="1536" height="1024" alt="A night sky over a small hilltop observatory, with a full moon and a dove carrying a lantern." />
+      <span class="obs-mine" data-mine aria-hidden="true"></span>
+      <ul class="obs-stars">
+        {TRADITIONS.map((t) => (
+          <li style={`left:${t.star[0]}%;top:${t.star[1]}%`} class={t.star[0] > 80 ? 'edge-r' : t.star[0] < 8 ? 'edge-l' : undefined}>
+            <a class="obs-star" href={`#t-${t.id}`} data-star={t.id}><i aria-hidden="true"></i><span>{t.short}</span></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="wrap">
+      <article class="obs-card" data-card hidden tabindex="-1" aria-live="polite">
+        <img data-card-img src="" width="400" height="440" alt="" />
+        <div>
+          <h2 data-card-title></h2>
+          <p class="obs-from" data-card-from></p>
+          <div data-card-body></div>
+          <p class="obs-card-act"><button class="btn soft" type="button" data-next>Next star</button><button class="btn soft" type="button" data-close>Back to the sky</button></p>
+        </div>
+      </article>
+      <form class="ritual obs-ritual" data-place hidden>
+        <label for="myStar">Place a star of your own <span>(a name, a hope or one word; optional)</span></label>
+        <div class="ritual-row"><input id="myStar" maxlength="32" autocomplete="off" /><button class="btn gold" type="submit">Place my star</button></div>
+        <p class="ritual-note">Your stars stay on this device only. Nothing is sent anywhere. <button type="button" class="linkish" data-take hidden>Take my stars down</button></p>
+        <p class="sr" role="status" data-place-status></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="obs-list" aria-labelledby="listH">
+    <div class="wrap">
+      <h2 id="listH">Eight ways people remember</h2>
+      <p>The same eight stars, as a list. Read any of them, in any order.</p>
+      <ol class="trad-list">
+        {TRADITIONS.map((t) => (
+          <li id={`t-${t.id}`}>
+            <img src={`/art/trad-${t.id === 'river' ? 'river-lanterns' : t.id === 'candle' ? 'window-candle' : t.id === 'table' ? 'empty-chair' : t.id}.webp`} width="400" height="440" alt="" loading="lazy" />
+            <div>
+              <h3>{t.title}</h3>
+              <p class="obs-from">{t.from}</p>
+              {t.body.map((b) => <p>{b}</p>)}
+              {t.src[0] && <p class="obs-src">Checked against <a href={t.src[1]}>{t.src[0]}</a></p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="obs-views" aria-labelledby="viewsH">
+    <div class="wrap">
+      <h2 id="viewsH">What happens after we die?</h2>
+      <p>No one knows for certain. Here is what many people believe, side by side, in no order of importance.</p>
+      <ul class="views">{VIEWS.map(([who, what]) => <li><b>{who}</b> {what}</li>)}</ul>
+      <p>Inside every tradition, people believe different things. The best way to learn about a faith or a culture is to ask someone who lives it.</p>
+    </div>
+  </section>
+
+  <section class="obs-wonder" aria-labelledby="wonderH">
+    <div class="wrap">
+      <h2 id="wonderH">Questions to sit with</h2>
+      <p>There are no right answers. You can think about them, talk about them, or write them down in your private journal.</p>
+      <ul class="wonder">
+        {['What do I hope happens after we die?', 'How do I want to be remembered?', 'Who do I carry with me, and how?'].map((q) => <li><span>{q}</span><a class="btn soft" href={ask(q)}>Write about this</a></li>)}
+      </ul>
+      <h3>Wondering with a child</h3>
+      <ul class="tips">
+        <li>It is fine to say "I don't know" or "People believe different things. Here is what our family believes."</li>
+        <li>Use the plain word "died". Words like "sleeping" can make bedtime frightening.</li>
+        <li>Pick one star together and talk about how your family remembers people.</li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="obs-next" aria-label="Where to go next">
+    <div class="wrap">
+      <p>The path goes on</p>
+      <a class="btn gold" href="/river/">Light a lantern at the river</a>
+      <a class="btn soft" href="/world/">Back to the valley</a>
+      <a class="btn soft" href="/learn/how-people-remember/">Read the lesson on remembering</a>
+    </div>
+  </nav>
+</div>
+<script is:inline src="/observatory.js"></script>
+</Base>
+
+<style is:global>
+  html.immersive body:has(.obs) { background: #262A57; }
+  html.immersive body:has(.obs)::before { display: none; }
+  body:has(.obs) .top .brand b, body:has(.obs) .top .brand span, body:has(.obs) .menu .links a { color: #EEE8DA; }
+  body:has(.obs) .menu .links a[aria-current] { color: #FFFFFF; }
+  .obs { --sky: #262A57; --sky2: #2E357D; --moon: #EEE8DA; --soft: #D3CCBC; --lilac: #D9D7FF; color: var(--moon); background: linear-gradient(var(--sky), var(--sky2) 40%, var(--sky) 100%); }
+  .obs a:not(.btn) { color: var(--lilac); }
+  .obs h1, .obs h2, .obs h3 { color: var(--moon); font-weight: 700; }
+  .obs p, .obs li { color: var(--soft); }
+  .obs .crumbs, .obs .crumbs a { color: var(--soft); }
+  .obs > section { padding-block: 0; }
+  .obs-top { padding: clamp(1rem, 3vw, 2rem) 0 .5rem !important; text-align: center; }
+  .obs-top h1 { font-size: clamp(2rem, 1.3rem + 3vw, 3.4rem); max-width: 22ch; margin: .5rem auto; }
+  .obs-lede { max-width: 38rem; margin: 0 auto .6rem; font-size: 1.12rem; }
+  .obs-what { font-size: .95rem; letter-spacing: .02em; }
+  .obs-sky { padding-bottom: 2rem !important; }
+  .obs-frame { position: relative; max-width: 1400px; margin: 0 auto; }
+  .obs-art { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent); }
+  .obs-stars { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+  .obs-stars li { position: absolute; translate: -50% -50%; }
+  .obs-star { position: relative; display: grid; width: 48px; height: 48px; place-items: center; text-decoration: none; border-radius: 999px; }
+  .obs-star i { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle, #FFF6DC 0 18%, rgba(255,230,170,.55) 30%, rgba(255,214,130,0) 70%); transition: transform .6s ease, filter .6s ease; }
+  .obs-star span { position: absolute; top: 80%; left: 50%; translate: -50% 0; font: 600 .9rem/1.2 var(--d, inherit); color: #F7EBCF; text-shadow: 0 1px 6px rgba(10,14,40,.95); white-space: nowrap; }
+  .edge-r .obs-star span { translate: -88% 0; } .edge-l .obs-star span { translate: -12% 0; }
+  .obs-star:hover i, .obs-star:focus-visible i, .obs-star.lit i { transform: scale(1.7); filter: drop-shadow(0 0 10px rgba(255,214,130,.9)); }
+  .obs-star.open i { transform: scale(2.1); }
+  .obs-star:focus-visible { outline: 3px solid #FFD27A; outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) { html:not(.calm) .obs-star.lit i { animation: obsTw 6s ease-in-out infinite; } }
+  @keyframes obsTw { 50% { filter: drop-shadow(0 0 16px rgba(255,214,130,1)); } }
+  .obs-mine { position: absolute; inset: 0; pointer-events: none; }
+  .my-star { position: absolute; translate: -50% -50%; display: grid; justify-items: center; gap: .2rem; }
+  .my-star i { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle, #FFFFFF 0 20%, rgba(217,215,255,.6) 35%, rgba(217,215,255,0) 70%); }
+  .my-star b { font: 500 .8rem/1.2 var(--d, inherit); color: var(--lilac); text-shadow: 0 1px 6px rgba(10,14,40,.95); max-width: 9rem; text-align: center; }
+  @media (prefers-reduced-motion: no-preference) { html:not(.calm) .my-star.new { animation: obsIn 4s ease both; } }
+  @keyframes obsIn { from { opacity: 0; } }
+  @media (max-width: 760px) { .obs-star span, .my-star b { display: none; } .obs-star i { width: 26px; height: 26px; } }
+  .obs-card { display: grid; grid-template-columns: minmax(0, 12rem) 1fr; gap: 1.4rem; align-items: start; max-width: 46rem; margin: 1.5rem auto 0; padding: 1.4rem; border-radius: 18px; border: 1.5px dashed rgba(213,163,75,.7); background: rgba(20,24,60,.7); }
+  .obs-card img, .trad-list img { width: 100%; height: auto; border-radius: 18px; }
+  .obs-card h2 { margin: 0 0 .3rem; font-size: 1.5rem; }
+  .obs-from { font-weight: 600; color: var(--lilac) !important; margin: 0 0 .6rem; }
+  .obs-card-act { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+  .obs-card:focus { outline: none; }
+  @media (max-width: 600px) { .obs-card { grid-template-columns: 1fr; } .obs-card img { max-width: 12rem; } }
+  .obs-ritual { margin: 1.5rem auto 0; }
+  .obs-list, .obs-views, .obs-wonder { padding: clamp(2rem, 5vw, 3.5rem) 0; }
+  .obs-list .wrap, .obs-views .wrap, .obs-wonder .wrap { max-width: 48rem; }
+  .trad-list { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 2rem; }
+  .trad-list li { display: grid; grid-template-columns: minmax(0, 10rem) 1fr; gap: 1.4rem; align-items: start; scroll-margin-top: 2rem; }
+  .trad-list h3 { margin: 0 0 .3rem; font-size: 1.3rem; }
+  .trad-list p { margin: 0 0 .5rem; }
+  .obs-src { font-size: .9rem; }
+  @media (max-width: 600px) { .trad-list li { grid-template-columns: 1fr; } .trad-list img { max-width: 10rem; } }
+  .views { list-style: none; padding: 0; display: grid; gap: .9rem; }
+  .views li { padding-left: 1.8rem; position: relative; }
+  .views li::before { content: ''; position: absolute; left: 0; top: .35rem; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle, #FFF6DC 0 25%, rgba(255,214,130,0) 70%); }
+  .views b { color: var(--moon); }
+  .wonder { list-style: none; padding: 0; display: grid; gap: .8rem; }
+  .wonder li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; padding: .8rem 1rem; border-radius: 18px; background: rgba(20,24,60,.55); }
+  .wonder span { font: 600 1.1rem/1.3 var(--d, inherit); color: var(--moon); }
+  .tips li { margin-bottom: .5rem; }
+  .obs-next { padding: 2rem 0 4rem; text-align: center; }
+  .obs-next .wrap { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; align-items: center; }
+  .obs-next p { width: 100%; margin: 0 0 .4rem; font: 700 1.3rem var(--d, inherit); color: var(--moon); }
+  html.simple .obs-art { -webkit-mask-image: none; mask-image: none; }
+</style>
