@@ -1,0 +1,15 @@
+---
+/* Choose your door: where the person died decides the first call. Shared by Help now and the chapter cover so
+   the first call is always said the same way. Every answer is visible; nothing hides behind a tap. */
+import { DOORS } from '../data/crossing';
+interface Props { level?: 2 | 3 }
+const H = Astro.props.level === 2 ? 'h2' : 'h3';
+---
+<ul class="doors">
+  {DOORS.map((d) => <li id={`door-${d.id}`}>
+    <img src={`/art/${d.img}.webp`} width="560" height="420" alt="" loading="lazy" />
+    <H>{d.label}</H>
+    <p>{d.first}</p>
+    {d.id === 'sudden' && <p class="tel"><a class="btn" href="tel:911">Call 911</a></p>}
+  </li>)}
+</ul>

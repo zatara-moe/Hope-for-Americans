@@ -3,21 +3,28 @@
    in Night, because the painting stays light. Step cards show one step per screen when script runs; without
    script, and with "Show all", they are one plain list. */
 
-/* Painted openings: the words sit in the painting's empty wall or sky */
+/* Painted openings. Phone: the wide painting, then the words below it, so step 1 is close.
+   Wide screens: the words sit in the painting's empty wall or sky, in dawn ink even in Night. */
 .cx-hero { position: relative; display: grid; overflow: hidden; }
-.cx-hero > * { grid-area: 1 / 1; }
 .cx-art { margin: 0; }
 .cx-art img { display: block; width: 100%; height: auto; max-height: 88vh; object-fit: cover; object-position: 70% 100%;
   -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
-.cx-words { align-self: start; z-index: 1; padding: 1.3rem 1.2rem 0; max-width: 36rem;
-  --ink: #262A57; --ink-2: #3E4270; --ink-3: #4D5178; --link: #383E8E; --paper: #F7F1E6; --card: #FFFDF8; color: #262A57; }
+.cx-words { align-self: start; z-index: 1; padding: 1rem 1.2rem 0; max-width: 36rem; }
 .cx-words h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.3rem); margin: .2rem 0 .5rem; }
-.cx-words .lede { color: #3E4270; margin: 0 0 1rem; }
-.cx-words .eyebrow { color: #4F4C9C; }
-.cx-meta { font-size: .95rem; color: #4D5178; margin: 0; }
+.cx-words .lede { margin: 0 0 .8rem; }
+.cx-meta { font-size: .95rem; color: var(--ink-3); margin: 0; }
+.cv .cx-words, .cx-hero .cx-over { --ink: #262A57; --ink-2: #3E4270; --ink-3: #4D5178; --link: #383E8E; --paper: #F7F1E6; --card: #FFFDF8; color: #262A57; }
+.cv .cx-words .eyebrow, .cx-hero .cx-over .eyebrow { color: #4F4C9C; }
+.cv .cx-words .lede, .cx-hero .cx-over .lede { color: #3E4270; }
+.cv .cx-words .cx-meta, .cx-hero .cx-over .cx-meta { color: #4D5178; }
 @media (min-width: 761px) {
-  .cx-words { padding: clamp(2rem, 5vw, 4.5rem) 1.5rem 0 max(1.5rem, calc((100vw - var(--wrap)) / 2 + 1.5rem)); max-width: min(46%, 34rem); box-sizing: content-box; }
+  .cx-hero > * { grid-area: 1 / 1; }
+  .cx-hero .cx-words { --ink: #262A57; --ink-2: #3E4270; --ink-3: #4D5178; --link: #383E8E; --paper: #F7F1E6; --card: #FFFDF8; color: #262A57;
+    padding: clamp(2rem, 5vw, 4.5rem) 1.5rem 0 max(1.5rem, calc((100vw - var(--wrap)) / 2 + 1.5rem)); max-width: min(46%, 34rem); box-sizing: content-box; }
+  .cx-hero .cx-words .eyebrow { color: #4F4C9C; } .cx-hero .cx-words .lede { color: #3E4270; } .cx-hero .cx-words .cx-meta { color: #4D5178; }
 }
+@media (max-width: 760px) { .cx-hero .cx-art img { -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); } }
+.cv .cx-words { padding: 1.3rem 1.2rem 0; }
 html.simple .cx-art { display: none; }
 html.simple .cx-words { padding-bottom: 1.5rem; }
 
@@ -93,6 +100,8 @@ html.simple .sc-icon { display: none; } html.simple .sc-card { grid-template-col
 .sc-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; margin: 2rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--line); }
 .sc-nav[hidden] { display: none; }
 .sc-pos { margin: 0; font-weight: 700; color: var(--ink-2); }
+.sc-list { margin: 0 0 1rem; padding-left: 1.2rem; display: grid; gap: .4rem; }
+@media (max-width: 560px) { .sc-pos { order: -1; width: 100%; } .sc-nav { margin-right: 4rem; } }
 .sc-nav .btn[disabled] { opacity: .45; cursor: default; }
 .sc-nav .btn[hidden] { display: none; }
 .sc-tools { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.5rem 0 0; }

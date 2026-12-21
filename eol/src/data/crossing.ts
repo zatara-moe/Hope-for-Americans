@@ -7,6 +7,7 @@ export interface Step {
   icon: string;            // /art/step-<icon>.webp
   title: string;
   body: string[];          // short plain paragraphs
+  list?: string[];         // a short list after the first paragraph
   can_wait?: string;       // what can wait, said plainly
   script?: { label: string; text: string };  // words to copy, for a hard call or message
   who?: string[];          // resource ids
@@ -35,10 +36,10 @@ const IDT = { name: 'New York Department of State', url: 'https://dos.ny.gov/key
 
 /** Choose your door: where the person died decides the first call. Every answer is visible without script. */
 export const DOORS = [
-  { id: 'home-expected', img: 'door-home', label: 'At home, and it was expected', first: 'If they were in hospice care, call the hospice team, not 911. A nurse will come, confirm the death and help with next steps. If there was no hospice, call their doctor or 911 and say the death was expected.' },
-  { id: 'hospital', img: 'door-hospital', label: 'In a hospital or care home', first: 'The staff will confirm the death and guide you. They will ask which funeral home to call. You can take time to say goodbye before anyone moves the person.' },
-  { id: 'hospice', img: 'door-hospice', label: 'In a hospice house', first: 'The hospice team is already with you. They will confirm the death, help you call family and contact the funeral home you choose.' },
-  { id: 'sudden', img: 'door-road', label: 'Suddenly, or you are not sure', first: 'Call 911. If you are not sure the person has died, the 911 operator will tell you what to do until help arrives. A sudden death may need a medical examiner or coroner, and the police may come. This is routine.' },
+  { id: 'home-expected', short: 'call the hospice team if they had one. If not, call their doctor, or 911 and say the death was expected.', img: 'door-home', label: 'At home, and it was expected', first: 'If they were in hospice care, call the hospice team, not 911. A nurse will come, confirm the death and help with next steps. If there was no hospice, call their doctor or 911 and say the death was expected.' },
+  { id: 'hospital', short: 'the staff will guide you.', img: 'door-hospital', label: 'In a hospital or care home', first: 'The staff will confirm the death and guide you. They will ask which funeral home to call. You can take time to say goodbye before anyone moves the person.' },
+  { id: 'hospice', short: 'the hospice team is with you and will guide you.', img: 'door-hospice', label: 'In a hospice house', first: 'The hospice team is already with you. They will confirm the death, help you call family and contact the funeral home you choose.' },
+  { id: 'sudden', short: 'call 911.', img: 'door-road', label: 'Suddenly, or you are not sure', first: 'Call 911. If you are not sure the person has died, the 911 operator will tell you what to do until help arrives. A sudden death may need a medical examiner or coroner, and the police may come. This is routine.' },
 ];
 
 export const PARTS: Part[] = [
@@ -48,7 +49,8 @@ export const PARTS: Part[] = [
     steps: [
       {
         id: 'call', icon: 'phone', title: 'Make the first call',
-        body: ['Who you call depends on where they died. If the person was in hospice, call the hospice team. If they died in a hospital or care home, the staff will guide you. If the death was sudden, or you are not sure the person has died, call 911.'],
+        body: ['Who you call first depends on where they died.'],
+        list: DOORS.map((d) => `${d.label}: ${d.short}`),
         can_wait: 'You do not need to call a funeral home in the first minutes. When a death was expected, there is usually no rush.',
         checked: [NIA, USAGOV],
       },

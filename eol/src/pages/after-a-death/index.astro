@@ -3,7 +3,8 @@
    (choose your door, every answer visible), and the contents: three short parts with reading times. */
 import Base from '../../layouts/Base.astro';
 import '../../styles/crossing.css';
-import { DOORS, PARTS, CHAPTER } from '../../data/crossing';
+import Doors from '../../components/Doors.astro';
+import { PARTS, CHAPTER } from '../../data/crossing';
 import { byId } from '../../data/resources';
 const total = PARTS.reduce((n, p) => n + p.steps.length, 0);
 const who = ['usagov-death', 'ftc-funeral', 'ssa-death', '988'].map(byId);
@@ -26,14 +27,7 @@ const first = PARTS[0];
     <div class="wrap">
       <h2 id="door">Where did they die?</h2>
       <p class="lede">The first call depends on where it happened. Find yours.</p>
-      <ul class="doors">
-        {DOORS.map((d) => <li id={`door-${d.id}`}>
-          <img src={`/art/${d.img}.webp`} width="560" height="420" alt="" loading="lazy" />
-          <h3>{d.label}</h3>
-          <p>{d.first}</p>
-          {d.id === 'sudden' && <p class="tel"><a class="btn" href="tel:911">Call 911</a></p>}
-        </li>)}
-      </ul>
+      <Doors />
       <p style="margin-top:1.5rem">If you are overwhelmed, call or text <a href="tel:988"><b>988</b></a>. Someone answers at any hour.</p>
     </div>
   </section>

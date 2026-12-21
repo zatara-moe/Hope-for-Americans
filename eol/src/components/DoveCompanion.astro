@@ -6,6 +6,7 @@ interface Props { say?: string }
 const path = Astro.url.pathname;
 const BY_PATH: [string, string][] = [
   ['/help-now/', "One step at a time. You don't have to do it all today."],
+  ['/after-a-death/', "One step at a time. You can stop anywhere."],
   ['/care/', 'Caring for someone is a lot. Go at your own pace.'],
   ['/resources/', 'Search by what you need, or just look around.'],
   ['/my-journey/', 'Your sky and your words stay on this device.'],
@@ -14,7 +15,7 @@ const BY_PATH: [string, string][] = [
 ];
 const say = Astro.props.say ?? (BY_PATH.find(([p]) => path === p)?.[1] || "Take your time. I'm right here.");
 // The pose fits the page: a candle where things are hardest, a note in the journal, otherwise the dove peeking in.
-const pose = path.startsWith('/help-now/') ? ['dove-candle', 380, 273] : path.startsWith('/my-journey/') ? ['dove-note', 380, 327] : ['dove-peek', 296, 326];
+const pose = (path.startsWith('/help-now/') || path.startsWith('/after-a-death/')) ? ['dove-candle', 380, 273] : path.startsWith('/my-journey/') ? ['dove-note', 380, 327] : ['dove-peek', 296, 326];
 ---
 <div class={`dc ${pose[0]}`} data-dc aria-hidden="true">
   <p class="dc-say" data-dc-say>{say}</p>

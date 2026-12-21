@@ -24,7 +24,6 @@ const tel = (s: string) => s.replace(/[^0-9]/g, '');
 <Base title={`${p.title} after a death`} description={`${p.lede} ${p.steps.map((s) => s.title).join('. ')}.`} schema={[how]} chapter={{ ...CHAPTER, part: `Part ${p.n} of ${PARTS.length}` }} next={next}>
   <header class="cx-hero">
     <picture class="cx-art">
-      <source media="(max-width: 760px)" srcset={`/art/${p.art}-phone.webp`} width="1024" height="1536" />
       <img src={`/art/${p.art}-wide.webp`} width="1536" height="1024" alt="" fetchpriority="high" />
     </picture>
     <div class="cx-words">
@@ -44,7 +43,7 @@ const tel = (s: string) => s.replace(/[^0-9]/g, '');
           <div class="sc-body">
             <p class="sc-num">Step {i + 1} of {p.steps.length}</p>
             <h2 tabindex="-1">{s.title}</h2>
-            {s.body.map((b) => <p>{b}</p>)}
+            {s.body.map((b, j) => <>{<p>{b}</p>}{j === 0 && s.list && <ul class="sc-list">{s.list.map((x) => <li>{x}</li>)}</ul>}</>)}
             {s.can_wait && <p class="sc-wait"><b>This can wait.</b> {s.can_wait}</p>}
             {s.script && <div class="sc-script"><p><b>{s.script.label}</b></p><q>{s.script.text}</q><p style="margin:.7rem 0 0"><button class="chip copy" type="button" data-copy={s.script.text} hidden>Copy these words</button></p></div>}
             {s.who && <details class="sc-who"><summary>Who can help</summary><ul>
@@ -74,7 +73,6 @@ const tel = (s: string) => s.replace(/[^0-9]/g, '');
     <div class="wrap">
       <h2 id="restH">That is enough for today.</h2>
       <p>The rest can wait until tomorrow, or next week. Grief has no deadline, and neither does this book.</p>
-      <p class="rest-act"><a class="btn" href="/river/">Light a lantern for them</a><a class="btn ghost" href="/after-a-death/">Back to the chapter</a></p>
     </div>
   </section>}
   <CopyScript />

@@ -84,7 +84,7 @@ const graph = [
     </div>
   </header>
   <main id="main" tabindex="-1">
-    {chapter && <p class="chapter-line"><span class="wrap"><a href={chapter.href}>Chapter {chapter.n} · {chapter.name}</a><span class="cl-plain"> · {chapter.plain}</span>{chapter.part && <span> · {chapter.part}</span>}</span></p>}
+    {chapter && <p class="chapter-line"><span class="wrap"><a href={chapter.href}><span class="cl-n">Chapter {chapter.n} · </span>{chapter.name}</a><span class="cl-plain"> · {chapter.plain}</span>{chapter.part && <span> · {chapter.part}</span>}</span></p>}
     <slot />
   </main>
   {!immersive && <nav class="turn" aria-label="Where to go next"><div class="wrap">

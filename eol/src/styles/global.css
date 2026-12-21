@@ -554,4 +554,4 @@ html:not(.immersive):not([data-theme='night']) body:has(.hero.has-room) { backgr
 .chapter-line .wrap { display: block; }
 .chapter-line a { font-weight: 700; color: var(--ink); }
 
-@media (max-width: 560px) { .chapter-line .cl-plain { display: none; } }
+@media (max-width: 560px) { .chapter-line .cl-n { display: none; } }

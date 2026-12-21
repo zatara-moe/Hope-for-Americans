@@ -1,10 +1,12 @@
 ---
 import Room from '../../components/Room.astro';
 import Base from '../../layouts/Base.astro';
-import ResourceCard from '../../components/ResourceCard.astro';
+import Doors from '../../components/Doors.astro';
+import { byId } from '../../data/resources';
 import CopyScript from '../../components/CopyScript.astro';
 import '../../styles/crossing.css';
 import { PARTS, CHAPTER } from '../../data/crossing';
+const who = ['usagov-death', 'ftc-funeral', 'ssa-death', '988'].map(byId);
 const how = { '@context': 'https://schema.org', '@type': 'HowTo', name: 'What to do first when someone dies', step: ['If the death was unexpected, call 911', 'If the person was in hospice, call the hospice team', 'Take the time you need', 'Choose a funeral home or cremation provider', 'Get death certificates and notify agencies'].map((n, i) => ({ '@type': 'HowToStep', position: i + 1, name: n })) };
 ---
 <Base title="Help now: what to do when someone has died" description="Plain first steps after a death: who to call, what can wait, your rights with funeral homes, death certificates and which agencies to notify." schema={[how]} urgent={false} chapter={CHAPTER} next={{ href: '/after-a-death/first-day/', label: 'Next: The first day', sub: '6 steps · about 4 minutes' }}>
@@ -14,15 +16,10 @@ const how = { '@context': 'https://schema.org', '@type': 'HowTo', name: 'What to
       <p class="crumbs"><a href="/">Home</a> › Help now</p>
       <h1>I'm so sorry. Here is what to do first.</h1>
       <p class="lede">Take a breath. Most things can wait. These are the only steps that matter in the first hours.</p>
-      <div class="first">
-        <h2 style="font-size:1.35rem">Right now</h2>
-        <ol>
-          <li><b>If the death was unexpected, or you are not sure the person has died, call <a class="call" href="tel:911">911</a>.</b></li>
-          <li><b>If the person was in hospice care,</b> call the hospice team's number instead of 911. A nurse will come, confirm the death and help with next steps.</li>
-          <li><b>If they died in a hospital or care home,</b> the staff will guide you.</li>
-          <li><b>There is usually no rush.</b> When a death was expected, you can sit with the person, call family or a faith leader, and say goodbye before anyone is moved.</li>
-        </ol>
-      </div>
+      <h2 id="door" style="margin-top:1.6rem">Where did they die?</h2>
+      <p>The first call depends on where it happened. Find yours.</p>
+      <Doors />
+      <p style="margin-top:1.5rem"><b>There is usually no rush.</b> When a death was expected, you can sit with the person, call family or a faith leader, and say goodbye before anyone is moved.</p>
       <p style="margin-top:1rem">If you are overwhelmed or having thoughts of harming yourself, call or text <a href="tel:988"><b>988</b></a>, or chat at <a href="https://chat.988lifeline.org/">chat.988lifeline.org</a>. Someone answers at any hour.</p>
     </div>
   </section>
@@ -39,10 +36,13 @@ const how = { '@context': 'https://schema.org', '@type': 'HowTo', name: 'What to
     </div>
   </section>
   <section aria-labelledby="res">
-    <div class="wrap">
-      <h2 id="res">Checked guides for each step</h2>
-      <div class="grid-2"><ResourceCard id="usagov-death" /><ResourceCard id="usagov-report" /><ResourceCard id="ftc-funeral" /><ResourceCard id="988" /></div>
-      <p class="small muted" style="margin-top:1rem">Educational information, not legal advice; rules for estates differ by state.</p>
+    <div class="wrap prose">
+      <h2 id="res">Who can help</h2>
+      <ul>
+        {who.map((r) => <li><a href={r.url} rel="noopener">{r.name}</a> · {r.by}{r.phone && <> · <a href={`tel:${r.phone.replace(/[^0-9]/g, '')}`}>{r.phone}</a></>}</li>)}
+      </ul>
+      <p><a href="/resources/?need=after-death">See everything for after a death in the Library of Hope</a></p>
+      <p class="small muted">Educational information, not legal advice; rules for estates differ by state.</p>
     </div>
   </section>
   <CopyScript />
