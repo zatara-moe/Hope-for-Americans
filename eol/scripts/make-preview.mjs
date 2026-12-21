@@ -6,13 +6,6 @@ const src = 'dist', out = 'preview';
 fs.rmSync(out, { recursive: true, force: true }); fs.cpSync(src, out, { recursive: true });
 // artifact hosts reserve names starting with _, so _astro/ becomes assets/
 if (fs.existsSync(path.join(out, '_astro'))) fs.renameSync(path.join(out, '_astro'), path.join(out, 'assets'));
-// Review build: the concept home becomes the preview's front page; the first version stays at classic/.
-if (fs.existsSync(path.join(out, 'concept/index.html'))) {
-  fs.mkdirSync(path.join(out, 'classic'), { recursive: true });
-  fs.renameSync(path.join(out, 'index.html'), path.join(out, 'classic/index.html'));
-  fs.renameSync(path.join(out, 'concept/index.html'), path.join(out, 'index.html'));
-  fs.rmdirSync(path.join(out, 'concept'));
-}
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 const fix = (u, pre) => {
   const m = u.match(/^\/([^?#]*)([?#].*)?$/); if (!m) return u;
@@ -24,6 +17,7 @@ for (const f of walk(out)) {
   const rel = path.relative(out, path.dirname(f)); const depth = rel ? rel.split(path.sep).length : 0; const pre = '../'.repeat(depth);
   if (f.endsWith('.html')) {
     let s = fs.readFileSync(f, 'utf8').replaceAll('/_astro/', '/assets/');
+    s = s.replace(/content="0;url=(\/[^"]*)"/g, (_, u) => `content="0;url=${fix(u, pre)}"`);
     s = s.replace(/(href|src|action)="(\/[^"\/][^"]*|\/)"/g, (_, a, u) => `${a}="${fix(u, pre)}"`);
     s = s.replace(/url\((['"]?)\/(fonts\/[^)'"]+)\1\)/g, (_, q, u) => `url(${q}${pre}${u}${q})`);
     s = s.replace("a.href='/learn/'+x[0]+'/'", `a.href='${pre}learn/'+x[0]+'/index.html'`);

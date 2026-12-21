@@ -85,7 +85,8 @@ export const RESOURCES: Resource[] = [
     summary: 'Which government agencies to notify, how to get death certificates, and survivor and burial benefits.',
     needs: ['after-death', 'financial'], cost: 'Free information', coverage: 'Nationwide',
     url: 'https://www.usa.gov/death-loved-one',
-    note: 'USAGov has announced that its phone and chat help ends on December 29, 2026. The website stays available.', verified: '2026-12-20',
+    // The note changes by itself on the first build after USAGov's phone and chat help ends.
+    note: new Date() < new Date('2026-12-30T00:00:00-08:00') ? 'USAGov has announced that its phone and chat help ends on December 29, 2026. The website stays available.' : 'USAGov no longer offers help by phone or chat. Everything on the website is still available.', verified: '2026-12-20',
   },
   {
     id: 'usagov-report', name: 'Agencies to notify when someone dies', by: 'USAGov', kind: 'Government',

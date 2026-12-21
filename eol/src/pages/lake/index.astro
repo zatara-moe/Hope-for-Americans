@@ -9,12 +9,12 @@ import Base from '../../layouts/Base.astro';
 import LakeStage from '../../components/LakeStage.astro';
 const DEMO = { tonight: 14, stars: 2140 };
 ---
-<Base title="The lake of lights" description="A quiet lake at night where anyone can set a lantern on the water to remember someone. Tonight's lanterns float; past lights become stars." immersive>
+<Base title="The lake of lights" description="A quiet lake at night where anyone can set a lantern on the water to remember someone. Touch the water, listen, and stay as long as you like." immersive>
   <section class="lk" aria-labelledby="lkH">
     <div class="lk-words">
       <p class="eyebrow">At the end of the river</p>
       <h1 id="lkH">The lake of lights</h1>
-      <p class="lk-lede">Every lantern here was set down by someone remembering someone. Tonight's float on the water. Past ones have become stars.</p>
+      <p class="lk-lede">A quiet place to remember someone. Set a lantern on the water for them, and stay as long as you like.</p>
     </div>
     <LakeStage fit controls demo={DEMO} label="A calm lake at night under a full moon, with low hills on the far shore and a small wooden dock where a white dove sleeps. An unlit paper lantern waits at the end of the dock. Lanterns float on the water and stars fill the sky.">
       <form class="lk-form" data-lk-form hidden>
@@ -27,9 +27,8 @@ const DEMO = { tonight: 14, stars: 2140 };
       <noscript><p>Lighting a lantern needs script. You can <a href="/my-journey/">write about them in your keepsakes</a> instead.</p></noscript>
     </LakeStage>
     <div class="lk-below">
-      <p class="lk-count" data-count>{DEMO.tonight} lanterns are on the lake tonight. {DEMO.stars.toLocaleString('en-US')} lights have become stars.</p>
       <p class="lk-up"><a href="/observatory/">Look up: how people everywhere remember</a></p>
-      <p class="lk-demo">Preview: the other lights are placeholders until the shared lake is switched on. Only your own lantern is real, and it stays on this device.</p>
+      <p class="lk-demo">The other lanterns and stars are part of the painting. Yours is real, and it stays on this device. Nothing is sent anywhere.</p>
     </div>
   </section>
   <script is:inline src="/lake.js"></script>

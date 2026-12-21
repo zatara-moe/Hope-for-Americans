@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../data/site';
+const KEPT = [
+  ['Comfort settings', 'text size, page color, simplified reading, reduced animation and the dove'],
+  ['Your keepsakes', 'lanterns you light, lines you write, stars you place and the pages you have read, so the tree can light them'],
+  ['Your ticks', 'the "I\'ve done this" boxes on step cards, and the caregiver needs list'],
+  ['Small preferences', 'whether the lake\'s sound is on, and whether you have seen a first-visit hint'],
+];
+---
+<Base title="Privacy" description="What Hope for Americans keeps, where it is kept, and how to erase it. Everything you write or light stays in your own browser.">
+  <section class="hero">
+    <div class="wrap prose">
+      <p class="eyebrow">Privacy</p>
+      <h1>What you write here stays with you</h1>
+      <p class="lede">What you light, write or tick is kept in your own browser on your own device. It is never sent to us, and we cannot see it.</p>
+    </div>
+  </section>
+  <section aria-labelledby="kept">
+    <div class="wrap prose">
+      <h2 id="kept">What is kept in your browser</h2>
+      <p>The site uses your browser's own storage, on your device only. We cannot see it.</p>
+      <ul>{KEPT.map(([a, b]) => <li><b>{a}:</b> {b}</li>)}</ul>
+      <p>Anyone who uses the same device and browser could see your keepsakes. To remove everything at once, open <a href="/my-journey/">your keepsakes</a> and choose Erase everything, or clear this site's data in your browser settings.</p>
+
+      <h2>What we do not do</h2>
+      <ul>
+        <li>No accounts, sign-ups or email lists.</li>
+        <li>No advertising, and no advertising or analytics trackers.</li>
+        <li>No cookies set by us.</li>
+        <li>Fonts and paintings are served from this site, not from other companies.</li>
+      </ul>
+
+      <h2>What our web host sees</h2>
+      <p>Like every website, our web host receives basic technical details when a page loads, such as your IP address, browser type and the page requested. These are used to keep the site running and secure, not to identify you.</p>
+
+      <h2>Links to other sites</h2>
+      <p>The Library of Hope links to government and nonprofit services. When you follow a link, that site's own privacy policy applies.</p>
+
+      <h2>If you write to us</h2>
+      <p>If you email <a href={`mailto:${SITE.corrections}`}>{SITE.corrections}</a>, we use your address only to reply, and we never share it.</p>
+
+      <h2>Children</h2>
+      <p>The site is for every age. It collects nothing from anyone, including children.</p>
+
+      <p class="small muted">Last updated December 21, 2026.</p>
+    </div>
+  </section>
+</Base>

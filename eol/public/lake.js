@@ -293,7 +293,7 @@
   var after = document.querySelector('[data-after]'), findBtn = document.querySelector('[data-find]');
   function say(name) {
     done.hidden = false; form.hidden = true; if (after) after.hidden = false;
-    done.textContent = (name ? 'Your lantern for ' + name : 'Your lantern') + ' is on the lake with ' + (lights.length - 1) + ' others tonight. Tomorrow it will be a star.';
+    done.textContent = (name ? 'Your lantern for ' + name : 'Your lantern') + ' is on the water tonight. You can find it again in your keepsakes.';
     if (hint) hint.textContent = 'Tap the water or a star. Drag across the water to draw moonlight.';
   }
   if (mine) { var sv = JSON.parse(g('hfa-lake') || '{}'); say(sv.n || ''); } else form.hidden = false;
@@ -316,7 +316,6 @@
       setTimeout(function () { var p = { x: (mine.from.x + mine.x0) / 2, y: (mine.from.y + mine.y) / 2 }; ripples.push({ x: p.x, y: p.y + 10, t: now(), k: .8 }); note(PENT[3], p.x, 'water'); }, (end * .45) * 1000);
       setTimeout(function () { ripples.push({ x: mine.cx || mine.x0, y: (mine.cy || mine.y) + 8, t: now(), k: .9 }); greet = now(); note(PENT[5], mine.x0, 'star'); }, end * 1000);
     }
-    cnt.textContent = lights.length + ' lanterns are on the lake tonight. ' + N.toLocaleString('en-US') + ' lights have become stars.';
     if (still) say(n); else setTimeout(function () { say(n); }, ((mine.from.t - t1) + mine.from.d) * 1000 - 1500); redraw();
   }
   if (findBtn) findBtn.addEventListener('click', function () { findT = now(); stage.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); go(); redraw(); });

@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../data/site';
+---
+<Base title="Accessibility" description="How Hope for Americans is built to be easy to read and use for every age and ability, what you can change in Comfort settings, and how to report a barrier.">
+  <section class="hero">
+    <div class="wrap prose">
+      <p class="eyebrow">Accessibility</p>
+      <h1>Made to be easy to read, for everyone</h1>
+      <p class="lede">We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA on every page, and to go further for people reading at a hard time.</p>
+    </div>
+  </section>
+  <section aria-labelledby="comfort">
+    <div class="wrap prose">
+      <h2 id="comfort">What you can change</h2>
+      <p>Open <b>Comfort settings</b> (<b>Aa Comfort</b> on a phone) on any page:</p>
+      <ul>
+        <li><b>Text size:</b> standard, large or extra large.</li>
+        <li><b>Page color:</b> warm paper, white, or night.</li>
+        <li><b>Simplified reading:</b> hides the paintings, adds space between lines, keeps lines shorter and underlines links.</li>
+        <li><b>Reduce animation:</b> stops every animation. The site also follows your device's reduce-motion setting.</li>
+        <li><b>The dove:</b> choose Quiet to hide the dove that keeps you company down the page.</li>
+      </ul>
+
+      <h2>How the site is built</h2>
+      <ul>
+        <li>Body text is 17px with generous line spacing, and no reading text is smaller than 16px.</li>
+        <li>Every page works without JavaScript. Step cards show every step at once if scripts are off.</li>
+        <li>Everything can be reached with a keyboard, with a clear focus outline.</li>
+        <li>Paintings are decorative and are not needed to understand any page. Nothing essential is hidden behind a tap, a hover or a sound.</li>
+        <li>Sound on the lake of lights is off until you turn it on.</li>
+        <li>Pages are checked with automated accessibility testing at five screen widths, from 320px phones to 1440px desktops.</li>
+      </ul>
+
+      <h2>Known limits</h2>
+      <ul>
+        <li>The lake of lights is an interactive painting. Everything it does, lighting a lantern, can also be done with the form below it.</li>
+        <li>On iPhone, full screen mode on the lake fills the browser window rather than the whole screen.</li>
+      </ul>
+
+      <h2>Tell us about a barrier</h2>
+      <p>If anything is hard to read or use, please email <a href={`mailto:${SITE.corrections}?subject=Accessibility`}>{SITE.corrections}</a>. Tell us the page and what happened, and we will fix it.</p>
+      <p class="small muted">Last reviewed December 21, 2026.</p>
+    </div>
+  </section>
+</Base>
