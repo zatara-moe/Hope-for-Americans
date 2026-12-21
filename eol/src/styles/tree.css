@@ -308,3 +308,9 @@ html:not([data-theme='night']) .hl-night { background: linear-gradient(#B9B9E4, 
 .tl-hint[hidden], .hl-seen[hidden] { display: none; }
 .tl-h-ph { display: none; }
 @media (max-width: 760px) { .tl-h-wide { display: none; } .tl-h-ph { display: inline; } }
+/* Titles line up across each row: the words start at the top beside the picture, not centred on it,
+   so a two-line description in one column never pushes its neighbour's title out of line. */
+.hl-choices a { grid-template-rows: auto auto auto 1fr; align-items: start; }
+.hl-choices b { grid-row: 1; padding-top: .45rem; } .hl-choices span { grid-row: 2; } .hl-choices small { grid-row: 3; }
+.hl-choices img { align-self: start; }
+html.simple .hl-choices b { grid-row: auto; } html.simple .hl-choices span, html.simple .hl-choices small { grid-row: auto; }
