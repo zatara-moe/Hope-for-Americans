@@ -5,11 +5,11 @@ import Base from '../../layouts/Base.astro';
 import '../../styles/concept.css';
 import { SITE, PATHS } from '../../data/site';
 // Where each choice hangs on the lantern path: desktop x/y (beside its painted lantern), phone side and y (level with its lantern).
-const LAMP: [number, number, string, number][] = [[15, 88, 'l', 13], [86, 88, 'r', 24], [28, 76.5, 'l', 36], [74, 76.5, 'r', 48], [37, 64, 'l', 61], [64, 64, 'r', 74]];
+const LAMP: [number, number, string, number][] = [[15, 69.8, 'l', 13], [86, 69.8, 'r', 24], [28, 59.6, 'l', 36], [74, 59.6, 'r', 48], [39, 53.6, 'l', 61], [62, 53.6, 'r', 74]];
 // Nearest lanterns first: the most urgent needs hang closest. Index into PATHS.
 const LORDER = [4, 5, 2, 3, 0, 1];
 // Each painted lantern's light (desktop x/y, phone x/y), in the same order as LAMP.
-const LGLOW = [[12.5, 76.8, 33.9, 13.5], [90, 77.6, 58.7, 24], [26.5, 63.2, 34.5, 36], [76.5, 64, 58.7, 48], [37.5, 50.4, 34.5, 61], [63.5, 51.2, 57.5, 74]];
+const LGLOW = [[12.5, 59.8, 33.9, 13.5], [90, 60.2, 58.7, 24], [26.5, 53.2, 34.5, 36], [76.5, 53.6, 58.7, 48], [37.5, 47, 34.5, 61], [63.5, 47.4, 57.5, 74]];
 ---
 <Base title="Home (concept)" description={SITE.description} noindex immersive>
 <div class="journey" data-journey>
@@ -18,45 +18,27 @@ const LGLOW = [[12.5, 76.8, 33.9, 13.5], [90, 77.6, 58.7, 24], [26.5, 63.2, 34.5
 
   <section class="sky" aria-labelledby="hTitle" data-stop="I carry a small light for anyone who needs one.">
     <span class="anchor a-hero" data-way></span><span class="anchor a-hero2" data-way></span>
-    <figure class="scene gate" aria-hidden="true">
-      <img src="/art/wide-gate.webp" width="1536" height="1024" alt="" fetchpriority="high" />
-      <span class="live d"><i class="glint big" style="left:49.2%;top:62.3%"></i><i class="moonglow" style="left:55.3%;top:67.2%"></i></span>
-    </figure>
     <div class="sky-text">
       <p class="eyebrow">Come in. Stay as long as you like.</p>
       <h1 id="hTitle">Understanding death. <em>Appreciating life.</em></h1>
-      <p class="lede">A gentle companion for living, preparing, caring, saying goodbye and remembering. Wherever you are with it, you don't have to find your way alone.</p>
+      <p class="lede">A gentle companion for living, preparing, caring, saying goodbye and remembering. Come through the gate and choose a lantern.</p>
       <div class="row">
-        <a class="btn" href="#doors">Find where to begin</a>
+        <a class="btn phone-only" href="#doors">Choose a lantern</a>
         <a class="btn soft" href="/help-now/">Go straight to help</a>
       </div>
       <p class="offer" data-offer hidden role="status">Prefer plainer pages? <button class="linkish" type="button" data-offer-on>Turn on Simplified reading</button></p>
     </div>
     <span class="dove-fly dv" aria-hidden="true"><img src="/art/dove-carry.webp" width="900" height="678" alt="" /><i class="glow"></i></span>
-  </section>
-
-  <section class="doors" id="doors" aria-labelledby="dTitle" data-stop="Wherever you start, I'll light the way a little.">
-    
-    <div class="wrap">
-      <h2 id="dTitle">What brings you <u class="brush">here today?</u></h2>
-      <p class="lede" style="margin-inline:auto">Choose a lantern. You can always come back and choose another.</p>
-    </div>
-    <div class="lpath">
-      <picture><source media="(max-width: 760px)" srcset="/art/lanterns-phone.webp" width="1024" height="1536" /><img class="lp-bg" src="/art/lanterns-wide.webp" width="1536" height="640" alt="" /></picture>
+    <div class="lpath" id="doors" role="group" aria-labelledby="dTitle">
+      <h2 id="dTitle" class="sr">What brings you here today?</h2>
+      <picture><source media="(max-width: 760px)" srcset="/art/lanterns-phone.webp" width="1024" height="1536" /><img class="lp-bg" src="/art/lantern-scene.webp" width="1536" height="1324" alt="" fetchpriority="high" /></picture>
       <span class="lglows" aria-hidden="true">{LGLOW.map(([x, y, mx, my], i) => <i class="lg" style={`--x:${x}%;--y:${y}%;--mx:${mx}%;--my:${my}%;animation-delay:-${(i * 1.7).toFixed(1)}s`}></i>)}</span>
       <span class="anchor a-perch1" data-way data-perch></span>
+      <img class="perch-still" src="/art/dove-stand.webp" width="410" height="373" alt="" aria-hidden="true" />
       <ul class="lamps">
         {LORDER.map((k) => PATHS[k]).map((p, i) => <li class={LAMP[i][2]} style={`--dx:${LAMP[i][0]}%;--dy:${LAMP[i][1]}%;--my:${LAMP[i][3]}%`}><a class="lamp" href={p.href}><span class="lt"><img src="/art/lantern-3.webp" width="300" height="330" alt="" /></span><span class="pname">{p.place}</span><b>{p.label}</b><small>{p.sub}</small></a></li>)}
       </ul>
-    </div>
-  </section>
-
-
-  <section class="onward" aria-labelledby="oTitle">
-    <div class="wrap">
-      <h2 id="oTitle">The path goes on</h2>
-      <p class="lede" style="margin-inline:auto">Past the lanterns the path climbs into the valley, where every place is open. At the bottom of the valley is the river.</p>
-      <div class="row"><a class="btn" href="/world/">Wander the valley</a><a class="btn soft" href="/river/">Go down to the river</a></div>
+      <nav class="signpost" aria-label="The path goes on"><span>The path goes on</span><span class="sp-row"><a href="/world/">Wander the valley</a><a href="/river/">Go down to the river</a></span></nav>
     </div>
   </section>
 

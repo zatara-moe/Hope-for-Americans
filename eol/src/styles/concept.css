@@ -665,3 +665,49 @@ html.travelling .traveller { transition: opacity .8s ease; }
 .valley-foot p.small { color: #D3CCBC; } @media (min-width: 761px) { .room-valley .world > .wrap .lede { background: radial-gradient(closest-side, rgba(251,245,236,.82), rgba(251,245,236,0)); } }
 @media (min-width: 761px) { .room-valley .world > .wrap .lede, html[data-theme='night'] .room-valley .world > .wrap .lede { color: #1C1F48; background: radial-gradient(closest-side, rgba(251,245,236,.9), rgba(251,245,236,0)); text-shadow: 0 0 10px rgba(251,245,236,1), 0 0 2px rgba(251,245,236,1); } }
 @media (max-width: 760px) { .valley-foot, .onward { padding-bottom: 7rem; } }
+
+/* ---- Landing as one picture (Dec 20, 6:45 PM): stand at the gate; the title is in the sky, the choices hang on the lanterns,
+   and the path carries you on into the valley or down to the river. ---- */
+.phone-only { display: none; }
+@media (max-width: 760px) { .phone-only { display: inline-flex; } }
+.lpath h2.sr { position: absolute; }
+.signpost { position: absolute; left: 50.5%; top: 45%; translate: -50% -50%; z-index: 3; display: grid; justify-items: center; gap: .15rem; padding: .45rem 1rem .55rem; border-radius: 18px; background: rgba(251,247,239,.94); box-shadow: 0 0 0 4px rgba(251,247,239,.5), 0 10px 22px -12px rgba(38,42,87,.45); }
+.signpost::after { content: ''; position: absolute; left: calc(50% - 6px); bottom: -5px; width: 12px; height: 12px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
+.signpost span { font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-ink); }
+.signpost a { font-family: var(--d); font-weight: 700; font-size: 1rem; color: var(--ink); background: none; text-decoration: none; padding: .15rem .4rem; border-radius: 999px; }
+.signpost a:hover, .signpost a:focus-visible { background: var(--ink); color: var(--paper); }
+html.immersive[data-theme='night'] .signpost { background: rgba(37,42,94,.94); box-shadow: 0 0 0 4px rgba(37,42,94,.45); }
+html.immersive[data-theme='night'] .signpost a { color: #F3EEE2; } html.immersive[data-theme='night'] .signpost span { color: #D9D7FF; }
+@media (min-width: 761px) {
+  .journey > .sky.sky { padding: 0; display: block; }
+  .sky .lpath { margin: 0; }
+  .sky .lp-bg { -webkit-mask-image: linear-gradient(#000 0, #000 92%, transparent 100%); mask-image: linear-gradient(#000 0, #000 92%, transparent 100%); }
+  .sky .sky-text { top: clamp(1.5rem, 3.2vw, 3.5rem); }
+  .sky .lede { max-width: 38rem; margin-inline: auto; }
+  .a-perch1 { left: 87.2%; top: 58.9%; }
+  .a-hero { right: 30%; top: 20%; } .a-hero2 { right: 12%; top: 40%; }
+}
+@media (max-width: 760px) {
+  .signpost { left: 50%; top: 92%; }
+  .signpost::after { bottom: auto; top: -5px; }
+  .sky .lpath { margin-top: 1rem; }
+}
+html.simple .signpost { position: static; translate: none; margin: 1rem auto; width: fit-content; }
+.signpost .sp-row { display: flex; gap: .4rem; font-size: inherit; letter-spacing: normal; text-transform: none; }
+@media (min-width: 761px) { .signpost { top: 40%; } }
+@media (max-width: 760px) { .signpost .sp-row { flex-direction: column; align-items: center; gap: .1rem; } }
+/* Without the travelling dove (phone, reduced motion, Quiet dove), the dove simply rests on the nearest right-hand lantern post. */
+.perch-still { position: absolute; left: 87.2%; top: 58.9%; width: 5.4%; height: auto; translate: -50% -94%; z-index: 2; pointer-events: none; filter: drop-shadow(0 6px 8px rgba(32,48,82,.18)); }
+html.travelling .perch-still { display: none; }
+@media (max-width: 760px) { .perch-still { left: 61%; top: 21.5%; width: 15%; } }
+html.simple .perch-still { display: none; }
+@media (max-width: 760px) {
+  .sky .lpath { width: 100vw; margin-left: calc(50% - 50vw); margin-right: 0; align-self: auto; }
+  .signpost { top: 93%; padding: .35rem .8rem .45rem; }
+  .signpost a { font-size: .95rem; white-space: nowrap; }
+  .journey > .sky.sky { padding-bottom: 0; }
+}
+@media (max-width: 760px) { .perch-still { left: 61.5%; top: 70.5%; } }
+.signpost a, html.immersive[data-theme='night'] .signpost a { background: none; box-shadow: none; text-decoration: none; }
+.signpost a:hover, .signpost a:focus-visible, html.immersive[data-theme='night'] .signpost a:hover, html.immersive[data-theme='night'] .signpost a:focus-visible { background: var(--ink); color: var(--paper); }
+@media (max-width: 760px) { .perch-still { left: 30.5%; top: 9.6%; } }
