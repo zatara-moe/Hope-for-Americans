@@ -555,3 +555,10 @@ html:not(.immersive):not([data-theme='night']) body:has(.hero.has-room) { backgr
 .chapter-line a { font-weight: 700; color: var(--ink); }
 
 @media (max-width: 560px) { .chapter-line .cl-n { display: none; } }
+
+/* Phone bar: "Aa Comfort" says it holds text size; the "Aa" stands in for the lamp so it fits on one line */
+@media (max-width: 760px) {
+  .cf-btn .cf-icon { display: none; }
+  .cf-short { white-space: nowrap; }
+  .cf-short > span { font-family: var(--d); font-size: 1.1em; }
+}

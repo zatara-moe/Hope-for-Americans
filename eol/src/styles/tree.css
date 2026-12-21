@@ -285,3 +285,14 @@ html:not([data-theme='night']) .hl-night { background: linear-gradient(#B9B9E4, 
 .hl-close blockquote.hl-light { margin: 0 auto !important; white-space: pre-line; }
 .hl-light-w { margin-top: .5rem; font: 700 .95rem/1.4 var(--f); color: #C9CCFF; }
 .hl-light-w:empty { display: none; }
+
+/* Phone: a shorter cover, so "Where are you today?" shows on the first screen. The tree keeps its lanterns,
+   dove and roots; only empty sky is cropped. The second sentence of the promise waits for wider screens. */
+@media (max-width: 560px) {
+  .tl-more { display: none; }
+  .tl-words { padding-top: 1.1rem; }
+  .tl-words h1 { margin-bottom: .2em; }
+  .tl-art { aspect-ratio: 1024 / 900; }
+  .tl-glows i { top: calc((var(--my) - 54%) * 2.1733); }
+  .hl-start { padding-top: 1.2rem; }
+}
