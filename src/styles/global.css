@@ -111,12 +111,12 @@ html[data-theme='night'] .painting.vignette img { border-radius: 50%; }
 .card h3 { margin-bottom: .3rem; }
 .card p:last-child { margin-bottom: 0; }
 a.door { display: flex; flex-direction: column; gap: .2rem; text-decoration: none; color: var(--ink); min-height: 5.5rem; justify-content: center; border-left: 5px solid var(--gold); }
-a.door b { font-family: var(--d); font-size: 1.2rem; font-weight: 700; }
+a.door b { font-family: var(--f); font-size: 1.2rem; font-weight: 700; }
 a.door span { color: var(--ink-3); }
 a.door:hover { border-color: var(--ink); }
 .two-doors { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
 .big-door { display: grid; gap: .3rem; padding: 1.4rem 1.5rem; border-radius: 18px; text-decoration: none; background: var(--card); border: 1.5px solid var(--line); color: var(--ink); box-shadow: var(--shadow); }
-.big-door b { font-family: var(--d); font-size: 1.45rem; font-weight: 700; }
+.big-door b { font-family: var(--f); font-size: 1.45rem; font-weight: 700; }
 .big-door:hover { border-color: var(--ink); }
 .big-door.dark { background: var(--indigo); color: var(--on-indigo); border-color: var(--indigo); }
 .big-door.dark b { color: var(--on-indigo); }
@@ -126,7 +126,7 @@ a.door:hover { border-color: var(--ink); }
 .place .thumb img { display: block; width: 100%; height: auto; }
 .place .body { padding: 1rem 1.15rem 1.15rem; display: grid; gap: .35rem; align-content: start; }
 .place .plain { font-weight: 700; color: var(--ink-2); }
-.place .name { font-family: var(--d); font-size: 1.3rem; font-weight: 700; margin: 0; }
+.place .name { font-family: var(--f); font-size: 1.3rem; font-weight: 700; margin: 0; }
 .tag { display: inline-block; font-size: .95rem; font-weight: 700; padding: .1rem .6rem; border-radius: 999px; background: var(--paper-2); color: var(--ink-2); border: 1px solid var(--line); }
 .tag.open { background: #E3ECD9; color: #2F4A2A; border-color: #C5D6B5; }
 html[data-theme='night'] .tag.open { background: #263A2B; color: #D8EBCF; border-color: #3E5A43; }
@@ -145,8 +145,8 @@ html[data-theme='night'] .tag.open { background: #263A2B; color: #D8EBCF; border
 .reflect { border-left: 5px solid var(--gold); background: var(--card); padding: 1rem 1.2rem; border-radius: 0 var(--r) var(--r) 0; }
 .lesson-list { display: grid; gap: .8rem; counter-reset: l; padding: 0; list-style: none; }
 .lesson-list a { display: grid; grid-template-columns: auto 1fr; gap: .2rem 1rem; text-decoration: none; color: var(--ink); align-items: start; }
-.lesson-list a::before { counter-increment: l; content: counter(l); grid-row: span 2; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; background: var(--indigo); color: var(--on-indigo); font-family: var(--d); font-weight: 600; }
-.lesson-list b { font-family: var(--d); font-size: 1.2rem; font-weight: 700; }
+.lesson-list a::before { counter-increment: l; content: counter(l); grid-row: span 2; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; background: var(--indigo); color: var(--on-indigo); font-family: var(--f); font-weight: 600; }
+.lesson-list b { font-family: var(--f); font-size: 1.2rem; font-weight: 700; }
 .lesson-list span { color: var(--ink-3); }
 
 /* Myth check and activity */
@@ -168,7 +168,7 @@ html[data-theme='night'] .tag.open { background: #263A2B; color: #D8EBCF; border
 /* Caregiver path */
 .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; counter-reset: s; }
 .step { position: relative; padding-left: 3.6rem; }
-.step::before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: .1rem; width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: #1F2740; font-family: var(--d); font-weight: 700; font-size: 1.15rem; }
+.step::before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: .1rem; width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: #1F2740; font-family: var(--f); font-weight: 700; font-size: 1.15rem; }
 .step h3 { margin-bottom: .25rem; }
 .checklist { list-style: none; padding: 0; display: grid; gap: .35rem; }
 .checklist label { display: flex; gap: .65rem; align-items: flex-start; min-height: 44px; padding: .35rem 0; cursor: pointer; }
@@ -217,7 +217,7 @@ textarea { width: 100%; min-height: 9rem; font: inherit; font-size: 1rem; paddin
 .fgrid { display: grid; gap: 1.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
 .foot nav { display: grid; gap: .2rem; align-content: start; }
 .foot nav a { min-height: 44px; display: inline-flex; align-items: center; }
-.foot b { font-family: var(--d); font-size: 1.15rem; }
+.foot b { font-family: var(--f); font-size: 1.15rem; }
 .fbase { border-top: 1px solid rgba(255,255,255,.16); margin-top: 1.75rem; padding-top: 1rem; font-size: .95rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; }
 
 /* Simplified reading: bigger line height, shorter lines, underlined links, no decoration, no art */
@@ -324,7 +324,7 @@ html[data-theme='night'] span.tag.open { background: none; color: #D8EBCF; }
 .place { display: grid; grid-template-rows: auto 1fr; padding: 0; text-align: center; }
 .place .thumb { max-width: 17rem; margin: 0 auto -.5rem; }
 .place .body { padding: 0 .5rem; justify-items: center; }
-.pname { display: block; font-family: var(--d); font-style: normal; font-size: 1rem; color: var(--gold-ink); }
+.pname { display: block; font-family: var(--f); font-style: normal; font-size: 1rem; color: var(--gold-ink); }
 .place .name { font-size: 1.35rem; }
 .place .state { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem .8rem; font-size: .95rem; margin: 0; }
 a.go { font-weight: 700; }
@@ -433,8 +433,8 @@ html[data-theme='night'] a:not([class]) { background: linear-gradient(transparen
 /* Turn the page: every inner page ends with the same three gentle ways on */
 .turn { padding-block: 2.5rem 1rem; }
 .turn ul { list-style: none; margin: .8rem 0 0; padding: 0; display: grid; gap: .4rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); max-width: 56rem; }
-.turn a.go { display: grid; gap: .1rem; padding: .7rem 0; font-family: var(--d); font-size: 1.15rem; font-weight: 700; color: var(--ink); background: none; }
-.turn a.go span { font-family: var(--f); font-size: .95rem; font-weight: 400; color: var(--ink-3); }
+.turn a.go { display: grid; gap: .1rem; padding: .7rem 0; font-family: var(--f); font-size: 1.15rem; font-weight: 700; color: var(--ink); background: none; }
+.turn a.go span { font-family: var(--f); font-size: .95rem; font-weight: 450; color: var(--ink-3); }
 .turn a.go::after { content: none; }
 .turn a.go:hover { color: var(--gold-ink); }
 @media print { .turn { display: none; } }
@@ -569,7 +569,7 @@ html:not(.immersive):not([data-theme='night']) body:has(.hero.has-room) { backgr
 @media (max-width: 760px) {
   .cf-btn .cf-icon { display: none; }
   .cf-short { white-space: nowrap; }
-  .cf-short > span { font-family: var(--d); font-size: 1.1em; }
+  .cf-short > span { font-family: var(--f); font-size: 1.1em; }
 }
 
 /* Night pages (the lake, your keepsakes, the observatory) share one night header, so no page breaks its night */
@@ -588,3 +588,14 @@ html:is(:has(.lk), :has(.ks), :has(.obs)) .top .cf-btn, html:is(:has(.lk), :has(
 .res .note, .res dd, .res p.verified { font-size: 1rem; }
 
 a[href^="tel:"] b, b a[href^="tel:"] { font-weight: 700; }
+
+/* Dec 21 2026, clear type (David: read like a phone app, not a book; the model is davidzatara.com).
+   The serif is kept for page and section titles, the logo and a few spoken or quoted lines.
+   Everything else, including card, step and list titles, is the plain sans at a slightly firmer weight. */
+body { font-weight: 450; line-height: 1.65; }
+h1, h2 { font-weight: 600; letter-spacing: -.012em; }
+h3, h4 { font-family: var(--f); font-weight: 700; letter-spacing: 0; line-height: 1.25; }
+.st-t-title, .hl-light, .rt-say, .lk-nudge { font-weight: 600 !important; }
+html.simple h1, html.simple h2 { font-family: var(--f); font-weight: 700; letter-spacing: 0; }
+main h1, main h2, .tl-words h1 { font-weight: 600 !important; }
+html.simple main h1, html.simple main h2 { font-weight: 700 !important; }
