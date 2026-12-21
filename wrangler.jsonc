@@ -17,5 +17,10 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Lake"] }],
   // At most 4 lanterns a minute from one connection. Cloudflare keeps this count, not us.
   "ratelimits": [{ "name": "LAKE_LIMIT", "namespace_id": "1001", "simple": { "limit": 4, "period": 60 } }],
+  // Pull request previews get their own lake and their own rate-limit count, never the live ones.
+  "previews": {
+    "durable_objects": { "bindings": [{ "name": "LAKE", "class_name": "Lake" }] },
+    "ratelimits": [{ "name": "LAKE_LIMIT", "namespace_id": "1002", "simple": { "limit": 4, "period": 60 } }]
+  },
   "observability": { "enabled": true }
 }
