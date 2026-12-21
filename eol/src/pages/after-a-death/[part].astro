@@ -1,0 +1,82 @@
+---
+/* One part of the After a death chapter: a painted opening in its own time of day, then step cards.
+   Without script every step shows as a plain list; with script, one step per screen and a choice to show all. */
+import Base from '../../layouts/Base.astro';
+import CopyScript from '../../components/CopyScript.astro';
+import '../../styles/crossing.css';
+import { PARTS, CHAPTER } from '../../data/crossing';
+import { byId } from '../../data/resources';
+
+export function getStaticPaths() {
+  return PARTS.map((p) => ({ params: { part: p.slug } }));
+}
+const { part } = Astro.params;
+const idx = PARTS.findIndex((p) => p.slug === part);
+const p = PARTS[idx];
+const after = PARTS[idx + 1];
+const last = !after;
+const next = after
+  ? { href: `/after-a-death/${after.slug}/`, label: `Next: ${after.title}`, sub: `${after.steps.length} steps · about ${after.mins} minutes` }
+  : { href: '/river/', label: 'Light a lantern for them', sub: 'A quiet moment at the river' };
+const how = { '@context': 'https://schema.org', '@type': 'HowTo', name: `After a death: ${p.title.toLowerCase()}`, step: p.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.body.join(' ') })) };
+const tel = (s: string) => s.replace(/[^0-9]/g, '');
+---
+<Base title={`${p.title} after a death`} description={`${p.lede} ${p.steps.map((s) => s.title).join('. ')}.`} schema={[how]} chapter={{ ...CHAPTER, part: `Part ${p.n} of ${PARTS.length}` }} next={next}>
+  <header class="cx-hero">
+    <picture class="cx-art">
+      <source media="(max-width: 760px)" srcset={`/art/${p.art}-phone.webp`} width="1024" height="1536" />
+      <img src={`/art/${p.art}-wide.webp`} width="1536" height="1024" alt="" fetchpriority="high" />
+    </picture>
+    <div class="cx-words">
+      <p class="eyebrow">Part {p.n} · {p.when}</p>
+      <h1>{p.title}</h1>
+      <p class="lede">{p.lede}</p>
+      <p class="cx-meta">{p.steps.length} steps · about {p.mins} minutes</p>
+    </div>
+  </header>
+
+  <section aria-label={`Steps for ${p.title.toLowerCase()}`} style="padding-top:1rem">
+    <div class="wrap sc-wrap" data-steps-root data-part={p.slug}>
+      <ol class="sc-dots" data-dots hidden aria-hidden="true">{p.steps.map(() => <li />)}</ol>
+      <ol class="sc" data-steps>
+        {p.steps.map((s, i) => <li class="sc-card" id={s.id}>
+          <img class="sc-icon" src={`/art/step-${s.icon}.webp`} width="300" height="300" alt="" loading={i ? 'lazy' : undefined} />
+          <div class="sc-body">
+            <p class="sc-num">Step {i + 1} of {p.steps.length}</p>
+            <h2 tabindex="-1">{s.title}</h2>
+            {s.body.map((b) => <p>{b}</p>)}
+            {s.can_wait && <p class="sc-wait"><b>This can wait.</b> {s.can_wait}</p>}
+            {s.script && <div class="sc-script"><p><b>{s.script.label}</b></p><q>{s.script.text}</q><p style="margin:.7rem 0 0"><button class="chip copy" type="button" data-copy={s.script.text} hidden>Copy these words</button></p></div>}
+            {s.who && <details class="sc-who"><summary>Who can help</summary><ul>
+              {s.who.map(byId).map((r) => <li><b><a href={r.url} rel="noopener">{r.name}</a></b><span>{r.by}{r.phone && <> · <a href={`tel:${tel(r.phone)}`}>{r.phone}</a></>}</span></li>)}
+            </ul></details>}
+            <p class="sc-checked">Checked against {s.checked.map((c, j) => <>{j > 0 && (j === s.checked.length - 1 ? ' and ' : ', ')}<a href={c.url} rel="noopener">{c.name}</a></>)}.</p>
+            <label class="sc-done"><input type="checkbox" data-done={`${p.slug}/${s.id}`} />I've done this</label>
+          </div>
+        </li>)}
+      </ol>
+      <div class="sc-nav" data-sc-nav hidden>
+        <button class="btn ghost" type="button" data-prev>Back</button>
+        <p class="sc-pos" data-pos aria-live="polite"></p>
+        <button class="btn" type="button" data-next>Next step</button>
+        <a class="btn" href={last ? '#rest' : next.href} data-onward hidden>{last ? 'Rest for a moment' : next.label}</a>
+      </div>
+      <div class="sc-tools" data-sc-tools hidden>
+        <button class="chip" type="button" data-all aria-pressed="false">Show all steps on one page</button>
+        <button class="chip" type="button" data-print>Print these steps</button>
+      </div>
+      <p class="small muted" style="margin-top:1.5rem">Ticks stay in this browser only. General information, not legal advice; rules differ by state.</p>
+    </div>
+  </section>
+
+  {last && <section class="rest-page" id="rest" aria-labelledby="restH">
+    <img src="/art/rest-tea.webp" width="1536" height="1024" alt="" loading="lazy" />
+    <div class="wrap">
+      <h2 id="restH">That is enough for today.</h2>
+      <p>The rest can wait until tomorrow, or next week. Grief has no deadline, and neither does this book.</p>
+      <p class="rest-act"><a class="btn" href="/river/">Light a lantern for them</a><a class="btn ghost" href="/after-a-death/">Back to the chapter</a></p>
+    </div>
+  </section>}
+  <CopyScript />
+  <script is:inline src="/steps.js"></script>
+</Base>

@@ -100,6 +100,25 @@ export const RESOURCES: Resource[] = [
     url: 'https://consumer.ftc.gov/articles/ftc-funeral-rule', verified: '2026-12-20',
   },
   {
+    id: 'ssa-death', name: 'When someone dies', by: 'Social Security Administration', kind: 'Government',
+    summary: 'How a death is reported to Social Security, survivor benefits for family, and the one-time $255 death payment for a spouse or some children.',
+    needs: ['after-death', 'financial'], cost: 'Free', coverage: 'Nationwide',
+    url: 'https://www.ssa.gov/personal-record/when-someone-dies', phone: '1-800-772-1213',
+    note: 'Funeral homes usually report the death for you. TTY: 1-800-325-0778.', verified: '2026-12-21',
+  },
+  {
+    id: 'va-burial', name: 'Burials and memorials', by: 'U.S. Department of Veterans Affairs', kind: 'Government',
+    summary: 'Burial in a VA national cemetery, a headstone or marker, a Presidential Memorial Certificate, and a burial allowance toward funeral and burial costs.',
+    needs: ['after-death', 'financial'], cost: 'Free', coverage: 'Nationwide', eligibility: 'Veterans and some family members',
+    url: 'https://www.va.gov/burials-memorials/', phone: '1-800-827-1000', verified: '2026-12-21',
+  },
+  {
+    id: 'cfpb-debt', name: 'Debts of a relative who has died', by: 'Consumer Financial Protection Bureau', kind: 'Government',
+    summary: 'Whether you have to pay a relative\'s debts (usually not), the exceptions, and what debt collectors may and may not say to you.',
+    needs: ['after-death', 'financial', 'legal'], cost: 'Free information', coverage: 'Nationwide',
+    url: 'https://www.consumerfinance.gov/ask-cfpb/can-i-be-personally-responsible-for-paying-deceased-relatives-debts-can-debt-collector-contact-me-about-those-debts-en-1469/', verified: '2026-12-21',
+  },
+  {
     id: 'nia-eol', name: 'End of life', by: 'National Institute on Aging (NIH)', kind: 'Government',
     summary: 'Plain, reviewed articles: what end-of-life care is, what happens when someone dies, what to do after, and getting help for grief.',
     needs: ['learn', 'hospice', 'grief'], cost: 'Free information', coverage: 'Nationwide',

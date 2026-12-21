@@ -3,9 +3,11 @@ import Room from '../../components/Room.astro';
 import Base from '../../layouts/Base.astro';
 import ResourceCard from '../../components/ResourceCard.astro';
 import CopyScript from '../../components/CopyScript.astro';
+import '../../styles/crossing.css';
+import { PARTS, CHAPTER } from '../../data/crossing';
 const how = { '@context': 'https://schema.org', '@type': 'HowTo', name: 'What to do first when someone dies', step: ['If the death was unexpected, call 911', 'If the person was in hospice, call the hospice team', 'Take the time you need', 'Choose a funeral home or cremation provider', 'Get death certificates and notify agencies'].map((n, i) => ({ '@type': 'HowToStep', position: i + 1, name: n })) };
 ---
-<Base title="Help now: what to do when someone has died" description="Plain first steps after a death: who to call, what can wait, your rights with funeral homes, death certificates and which agencies to notify." schema={[how]} urgent={false}>
+<Base title="Help now: what to do when someone has died" description="Plain first steps after a death: who to call, what can wait, your rights with funeral homes, death certificates and which agencies to notify." schema={[how]} urgent={false} chapter={CHAPTER} next={{ href: '/after-a-death/first-day/', label: 'Next: The first day', sub: '6 steps · about 4 minutes' }}>
   <section class="hero has-room room-quiet">
     <Room scene="crossing" />
     <div class="wrap prose">
@@ -26,17 +28,13 @@ const how = { '@context': 'https://schema.org', '@type': 'HowTo', name: 'What to
   </section>
   <section class="band" aria-labelledby="days">
     <div class="wrap prose">
-      <h2 id="days">In the next day or two</h2>
-      <ol>
-        <li><p><b>Choose a funeral home or cremation provider.</b> You do not have to use the first one you call. By law, funeral homes must give you prices by phone and an itemized price list, and you can buy only what you want. Embalming is not required by law for routine deaths.</p></li>
-        <li><p><b>Look for written wishes.</b> A will, a prepaid funeral plan or notes about burial or cremation may be with personal papers.</p></li>
-        <li><p><b>Order several certified death certificates.</b> Banks, insurers and agencies each may need one. The funeral home can usually order them for you.</p></li>
-      </ol>
-      <h2>In the weeks after</h2>
-      <ol>
-        <li><p><b>Notify agencies.</b> Funeral homes usually report the death to Social Security; ask yours to be sure. Others to tell include Medicare, the VA if the person was a Veteran, banks, insurers and the post office.</p></li>
-        <li><p><b>Ask about benefits.</b> Some survivors qualify for Social Security survivor benefits, and Veterans may be eligible for burial benefits.</p></li>
-        <li><p><b>Be gentle with yourself.</b> Grief can make it hard to focus. Ask someone to help with calls and paperwork.</p></li>
+      <h2 id="days">When you're ready, one step at a time</h2>
+      <p>The rest is in the After a death chapter, in three short parts. Each step is one screen, and you can stop anywhere.</p>
+      <ol class="contents">
+        {PARTS.map((p) => <li><a href={`/after-a-death/${p.slug}/`}>
+          <img src={`/art/${p.art}-phone.webp`} width="1024" height="1536" alt="" loading="lazy" />
+          <span><b>{p.title}</b><span>{p.lede}</span><small>{p.steps.length} steps · about {p.mins} minutes</small></span>
+        </a></li>)}
       </ol>
     </div>
   </section>

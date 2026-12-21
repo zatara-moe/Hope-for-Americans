@@ -12,7 +12,7 @@ const after = LESSONS[idx] ? { href: `/learn/${LESSONS[idx].slug}/`, label: `Nex
 const D = [['simply', 'Simply', l.simply], ['explore', 'Explore', l.explore], ['deep', 'In depth', l.deep]] as const;
 const article = { '@context': 'https://schema.org', '@type': 'LearningResource', name: l.title, description: l.summary, educationalLevel: 'All ages', inLanguage: 'en-US', isAccessibleForFree: true, timeRequired: `PT${l.minutes}M` };
 ---
-<Base title={l.title} description={l.summary} schema={[article]} next={after}>
+<Base title={l.title} description={l.summary} schema={[article]} next={after} chapter={{ n: 2, name: 'House of Life', plain: 'Learn about life and death', href: '/learn/', part: `Lesson ${idx} of ${LESSONS.length}` }}>
   <section class="hero has-room">
     <Room scene="learn" />
     <div class="wrap prose">

@@ -548,3 +548,10 @@ html:not(.immersive):not([data-theme='night']) body:has(.hero.has-room) { backgr
 .mm-crisis a { font-weight: 700; }
 .foot-crisis { margin: .6rem 0; font-weight: 600; }
 .foot-crisis a { font-weight: 700; }
+
+/* Chapter line, shown under the header on every page of a chapter */
+.chapter-line { margin: 0; padding: .55rem 0; font-size: .95rem; color: var(--ink-3); border-bottom: 1px solid var(--line); background: var(--paper); }
+.chapter-line .wrap { display: block; }
+.chapter-line a { font-weight: 700; color: var(--ink); }
+
+@media (max-width: 560px) { .chapter-line .cl-plain { display: none; } }
