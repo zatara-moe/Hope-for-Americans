@@ -452,3 +452,28 @@ html.immersive[data-theme='night'] .night { background: linear-gradient(rgba(60,
 }
 @media (max-width: 760px) { html[data-theme='night'] .sky .eyebrow { color: #E2E0FF; } }
 @media (min-width: 761px) { html.immersive[data-theme='night'] .sky .sky-text .btn.soft { background: rgba(255,253,248,.85); border-color: rgba(38,42,87,.3); } }
+
+/* ---- Map, Dec 20 evening: the hillside runs edge to edge like the gate, labels sit beside their places. ---- */
+@media (min-width: 761px) {
+  .hill { width: 100%; max-width: none; margin-top: .5rem; }
+  .hill img, .hill::after { -webkit-mask-image: linear-gradient(transparent 0, #000 9%, #000 84%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 9%, #000 84%, transparent 100%); }
+  .hill img { filter: saturate(.9); }
+  .hill::after { background: linear-gradient(rgba(142,140,200,.16), rgba(233,201,207,0) 40%); }
+  .journey > .night.night { margin-top: -6rem; padding-top: 9rem; position: relative; z-index: 1; }
+  .hill { z-index: 2; }
+}
+.pin i { display: none; }
+.tagp b { font-size: 1.15rem; }
+.tagp small { font-size: .9rem; color: var(--ink-2); }
+.pin .tagp { position: relative; padding: .45rem 1rem .5rem; }
+.pin .tagp::after { content: ''; position: absolute; width: 12px; height: 12px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
+.pin.to-l .tagp::after { left: -5px; top: calc(50% - 6px); }
+.pin.to-r .tagp::after { right: -5px; top: calc(50% - 6px); }
+.pin.to-u .tagp::after { top: -5px; left: calc(50% - 6px); }
+.tagp .start { font-style: normal; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-ink); }
+.pin:hover .tagp .start, .pin:focus-visible .tagp .start { color: var(--paper); }
+html.immersive[data-theme='night'] .tagp .start { color: #D9D7FF; }
+.trailmap .tagp .start { display: block; }
+.pin.to-d .tagp::after { bottom: -5px; left: calc(50% - 6px); }
+@media (min-width: 761px) { .journey > .night.night { margin-top: -8rem; } }
+.pin .tagp { padding-inline: 1.25rem; }

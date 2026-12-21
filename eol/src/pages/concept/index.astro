@@ -5,10 +5,10 @@ import Base from '../../layouts/Base.astro';
 import '../../styles/concept.css';
 import { SITE, PATHS } from '../../data/site';
 import { PLACES } from '../../data/places';
-// Where each place sits on the hillside: valley = daily life, river = the Crossing, slopes, summit = the Observatory.
-const POS: Record<string, [number, number]> = {
-  'welcome-garden': [48, 85], 'house-of-life': [16, 64], workshop: [14, 40], village: [88, 64],
-  crossing: [48.5, 51], sanctuary: [85, 37], 'memory-garden': [20, 26], observatory: [86.5, 7],
+// Each label sits in open grass beside its painted place; the notch points toward the place (l, r or u).
+const POS: Record<string, [number, number, string]> = {
+  'welcome-garden': [36, 80, 'r'], 'house-of-life': [33, 58, 'l'], workshop: [33, 46, 'l'], village: [67, 75, 'r'],
+  crossing: [48, 46, 'd'], sanctuary: [67, 45, 'r'], 'memory-garden': [27, 34, 'u'], observatory: [72, 10, 'r'],
 };
 // Where each place sits on its phone path panel (centre of the empty clearing in each painting).
 const SPOT: Record<string, [number, number]> = {
@@ -63,8 +63,8 @@ const PIC: Record<string, string> = { 'welcome-garden': 'welcome-garden', 'house
     </div>
     <nav class="hill" aria-label="Places in the world">
       <img src="/art/map-hillside.webp" width="1536" height="1024" alt="" />
-      <span class="anchor a-world" data-anchor style={`left:${POS.observatory[0] - 8}%;top:${POS.observatory[1] + 8}%`}></span>
-      {PLACES.map((p) => <a class="pin" href={p.href} style={`left:${POS[p.id][0]}%;top:${POS[p.id][1]}%`}><i aria-hidden="true"></i><span class="tagp"><b>{p.name}</b><small>{p.plain}</small></span></a>)}
+      <span class="anchor a-world" data-way style="left:58%;top:8%"></span>
+      {PLACES.map((p) => <a class={`pin to-${POS[p.id][2]}`} href={p.href} style={`left:${POS[p.id][0]}%;top:${POS[p.id][1]}%`}><span class="tagp">{p.id === 'welcome-garden' && <em class="start">Start here</em>}<b>{p.name}</b><small>{p.plain}</small></span></a>)}
     </nav>
     <nav class="trailmap" aria-label="Places in the world">
       <ol>
