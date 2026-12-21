@@ -3,7 +3,8 @@
    Four still paintings stacked as one picture (sky, moon and hills, water, near shore) and two light layers drawn
    by /lake.js: shared stars behind the hills, tonight's lanterns and the moon-path shimmer on the water.
    Only light moves, nothing faster than 4 seconds, nothing rises. Calm or reduced motion = one still frame.
-   PREVIEW: the shared count is not switched on yet, so the other lights are clearly labelled placeholders.
+   Shared lake: worker/index.js writes the real counts into data-demo on this page and reveals the [data-lake-shared] parts.
+   Without the worker (preview, plain static host) the painted placeholder numbers below are used and labelled as such.
    Your own lantern is kept on this device only (hfa-lake for today, and hfa-lanterns for your keepsakes). */
 import Base from '../../layouts/Base.astro';
 import LakeStage from '../../components/LakeStage.astro';
@@ -21,14 +22,22 @@ const DEMO = { tonight: 14, stars: 2140 };
         <label for="lkName">Who is this light for?</label>
         <p class="lk-note" id="lkNameNote">A name, a word, or nothing at all. It stays on this device and is never sent.</p>
         <div class="lk-row"><input id="lkName" maxlength="40" autocomplete="off" aria-describedby="lkNameNote" /><button class="btn gold" type="submit">Light it</button></div>
+        <p class="lk-share" data-lake-shared hidden><input type="checkbox" id="lkShare" checked /><label for="lkShare">Add my light to the shared lake. Only the light is shared, never the name.</label></p>
       </form>
       <p class="lk-done" data-lk-done hidden aria-live="polite"></p>
       <p class="lk-act" data-after hidden><button class="btn ghost" type="button" data-find>Find my lantern</button><a class="btn ghost" href="/my-journey/?prompt=What%20would%20you%20tell%20them%20tonight%3F#jH">Write one line for them</a><a class="btn ghost" href="/my-journey/">Your keepsakes</a></p>
-      <noscript><p>Lighting a lantern needs script. You can <a href="/my-journey/">write about them in your keepsakes</a> instead.</p></noscript>
+      <p class="lk-nojs" data-lake-static>Lighting a lantern needs script. You can <a href="/my-journey/">write about them in your keepsakes</a> instead.</p>
+      <div class="lk-nojs" data-lake-shared hidden>
+        <p class="lk-done" data-lake-lit hidden>Your light is on the shared lake tonight.</p>
+        <form method="post" action="/api/lake" class="lk-row"><button class="btn gold" type="submit">Set a light on the shared lake</button></form>
+        <p class="lk-note">No name or words are sent, only the light.</p>
+      </div>
     </LakeStage>
     <div class="lk-below">
       <p class="lk-up"><a href="/observatory/">Look up: how people everywhere remember</a></p>
-      <p class="lk-demo">The other lanterns and stars are part of the painting. Yours is real, and it stays on this device. Nothing is sent anywhere.</p>
+      <p class="lk-count" data-lake-line hidden aria-live="polite"></p>
+      <p class="lk-demo" data-lake-static>The other lanterns and stars are part of the painting. Yours is real, and it stays on this device. Nothing is sent anywhere.</p>
+      <p class="lk-demo" data-lake-shared hidden>Every lantern on the water was set down by someone in the last day, and every star is a lantern from an earlier night. Only the light is shared. Names stay on the devices where they were written. <a href="/privacy/#lake">How the shared lake works</a></p>
     </div>
   </section>
   <script is:inline src="/lake.js"></script>
@@ -42,6 +51,13 @@ const DEMO = { tonight: 14, stars: 2140 };
     .lk-below { padding-top: 2.4rem; padding-bottom: 3rem; }
     .lk-note { margin: 0 0 .7rem; font-size: .95rem; color: #C9CCFF; }
     .lk-form label { font-family: var(--d); font-size: 1.3rem; }
+    html.js .lk-nojs { display: none !important; }
+    .lk-nojs { margin-top: 1.6rem; }
+    .lk-share { display: flex; gap: .7rem; align-items: center; margin: 1rem 0 0; }
+    .lk-share[hidden] { display: none; }
+    .lk-share input { width: 24px; height: 24px; flex: none; accent-color: #E6B45A; }
+    .lk-form .lk-share label { display: inline; font-family: inherit; font-size: 1rem; font-weight: 400; margin: 0; color: #E4E2FA; }
+    [data-lake-shared][hidden], [data-lake-line][hidden], [data-lake-lit][hidden] { display: none; }
     .lk-act[hidden] { display: none; }
     .lk-demo, .lk-count { font-size: .95rem; }
     .lk-count { font-size: 1.05rem; line-height: 1.5; color: #E4E2FA; margin: 0; }

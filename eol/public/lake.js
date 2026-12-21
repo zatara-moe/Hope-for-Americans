@@ -302,6 +302,14 @@
     var n = form.querySelector('input').value.trim().slice(0, 40);
     s('hfa-lake', JSON.stringify({ d: today, n: n }));
     var keep = arr('hfa-lanterns'); keep.push({ n: n, d: today, lake: 1 }); s('hfa-lanterns', JSON.stringify(keep));
+    /* Shared lake: only the light is sent, never the name. */
+    var share = document.getElementById('lkShare');
+    if (stage.getAttribute('data-live') && share && share.checked && window.fetch) {
+      fetch('/api/lake', { method: 'POST', headers: { accept: 'application/json' }, keepalive: true }).then(function (r) { return r.json(); }).then(function (c) {
+        var line = document.querySelector('[data-lake-line]'); if (!line || !c || typeof c.tonight !== 'number') return;
+        line.textContent = c.tonight === 1 ? 'Yours is the only lantern set down on the shared lake in the last day.' : 'Yours is one of ' + c.tonight.toLocaleString('en-US') + ' lanterns set down on the shared lake in the last day.';
+      }).catch(function () {});
+    }
     mine = lantern(777, true);
     var t1 = now();
     if (at) { mine.x0 = Math.max(200, Math.min(W - 200, at.x)); mine.y = Math.max(860, Math.min(1180, at.y)); mine.w = 26 + 92 * (mine.y - 800) / 420; mine.from = { t: t1, d: 3, x: at.x, y: at.y, w: mine.w * 1.2 }; }

@@ -23,6 +23,10 @@ const KEPT = [
       <ul>{KEPT.map(([a, b]) => <li><b>{a}:</b> {b}</li>)}</ul>
       <p>Anyone who uses the same device and browser could see your keepsakes. To remove everything at once, open <a href="/my-journey/">your keepsakes</a> and choose Erase everything, or clear this site's data in your browser settings.</p>
 
+      <h2 id="lake">The shared lake</h2>
+      <p>When you set a lantern on the lake of lights, you can add its light to the shared lake. The box is ticked unless you untick it. If you do, we keep only the time the light was set down, so everyone can see how many lanterns are on the water tonight. The name you wrote is never sent. We keep no device id, no cookie and no IP address with it. Times older than two days are deleted, and only the running total remains, which becomes the stars.</p>
+      <p>To stop sharing, untick the box before you light the lantern. Your lantern still floats on your own lake.</p>
+
       <h2>What we do not do</h2>
       <ul>
         <li>No accounts, sign-ups or email lists.</li>
@@ -32,7 +36,7 @@ const KEPT = [
       </ul>
 
       <h2>What our web host sees</h2>
-      <p>Like every website, our web host receives basic technical details when a page loads, such as your IP address, browser type and the page requested. These are used to keep the site running and secure, not to identify you.</p>
+      <p>Our web host is Cloudflare. Like every website, it receives basic technical details when a page loads, such as your IP address, browser type and the page requested. These are used to keep the site running and secure, not to identify you. To stop one person from flooding the shared lake, Cloudflare briefly counts how many lights come from one connection in a minute. We never see or keep that count.</p>
 
       <h2>Links to other sites</h2>
       <p>The Library of Hope links to government and nonprofit services. When you follow a link, that site's own privacy policy applies.</p>
@@ -41,7 +45,7 @@ const KEPT = [
       <p>If you email <a href={`mailto:${SITE.corrections}`}>{SITE.corrections}</a>, we use your address only to reply, and we never share it.</p>
 
       <h2>Children</h2>
-      <p>The site is for every age. It collects nothing from anyone, including children.</p>
+      <p>The site is for every age. It asks no one for personal details, including children.</p>
 
       <p class="small muted">Last updated December 21, 2026.</p>
     </div>
