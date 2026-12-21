@@ -46,9 +46,6 @@ const graph = [
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  {urgent && <div class="urgent" role="region" aria-label="Urgent help">
-    <div class="wrap"><span class="u-l">Has someone just died?</span><span class="u-l"><a href="/help-now/">What to do first</a></span><span class="dot u-l" aria-hidden="true">·</span><span>In crisis? Call or text <a href="tel:988">988</a><span class="u-l">, any hour</span>.</span></div>
-  </div>}
   <header class="top">
     <div class="wrap">
       <a class="brand" href="/">
@@ -57,7 +54,7 @@ const graph = [
       </a>
       <nav class="menu" aria-label="Main">
         <span class="links">{NAV.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}</span>
-        <details class="mmenu"><summary>Menu</summary><div>{NAV.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}</div></details>
+        <details class="mmenu"><summary>Menu</summary><div>{NAV.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}<p class="mm-crisis">In crisis? Call or text <a href="tel:988">988</a>, any hour.</p></div></details>
         <a class="now" href="/help-now/" aria-current={isCurrent('/help-now/') ? 'page' : undefined}>Help now</a>
         <button class="cf-btn" id="cfBtn" type="button" aria-expanded="false" aria-controls="comfort" hidden>
           <img class="cf-icon" src="/art/reading-lamp.webp" width="480" height="421" alt="" />
@@ -100,7 +97,7 @@ const graph = [
   <footer class="foot">
     <img class="foot-dove" src="/art/dove-asleep.webp" width="360" height="461" alt="" loading="lazy" aria-hidden="true" />
     <div class="wrap fgrid">
-      <div><b>{SITE.name}</b><p>{SITE.tagline} {SITE.promise}</p><p class="small">Educational information only. Not medical, legal or financial advice.</p></div>
+      <div><b>{SITE.name}</b><p>{SITE.tagline} {SITE.promise}</p><p class="foot-crisis">In crisis? Call or text <a href="tel:988">988</a>, any hour.</p><p class="small">Educational information only. Not medical, legal or financial advice.</p></div>
       <nav aria-label="Learn and prepare"><b>Learn and prepare</b><a href="/learn/">House of Life lessons</a><a href="/learn/who-would-speak-for-you/">Who would speak for you?</a><a href="/world/">Explore the world</a><a href="/my-journey/">My journey</a></nav>
       <nav aria-label="Get help"><b>Get help</b><a href="/help-now/">Help now</a><a href="/care/">Caregiver path</a><a href="/resources/">Library of Hope</a></nav>
       <nav aria-label="Trust"><b>Trust</b><a href="/our-sources/">Our sources and standards</a><a href={`mailto:${SITE.corrections}?subject=Correction`}>Report a mistake</a></nav>

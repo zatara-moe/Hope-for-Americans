@@ -543,3 +543,8 @@ html:not(.immersive):not([data-theme='night']) body:has(.hero.has-room) { backgr
 @keyframes room-kb { from { transform: scale(1); } to { transform: scale(1.04); } }
 /* The dove keeps company without speech cards (Dec 20): nothing covers it. */
 .dc-say { display: none !important; }
+/* Crisis line lives in the Help now pill, the menu and the footer instead of a banner over the story (Dec 20). */
+.mm-crisis { margin: .4rem 0 0; padding-top: .6rem; border-top: 1px dashed rgba(201,162,92,.6); font-size: .92rem; color: var(--ink-2); text-align: center; }
+.mm-crisis a { font-weight: 700; }
+.foot-crisis { margin: .6rem 0; font-weight: 600; }
+.foot-crisis a { font-weight: 700; }
