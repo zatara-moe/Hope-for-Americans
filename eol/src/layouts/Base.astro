@@ -10,7 +10,7 @@ const { title, description, schema = [], noindex = false, urgent = true, immersi
 import Ritual from '../components/Ritual.astro';
 const path = Astro.url.pathname;
 const canonical = new URL(path, SITE.url).href;
-const OG: [string, string][] = [['/after-a-death/','after-a-death'],['/first-','after-a-death'],['/help-now/','help-now'],['/grief/','grief'],['/serious-illness/','serious-illness'],['/prepare/','prepare'],['/who-would-speak/','prepare'],['/care/','care'],['/learn/','learn'],['/lessons/','learn'],['/resources/','resources'],['/observatory/','observatory'],['/world/','world'],['/lake/','lake']];
+const OG: [string, string][] = [['/after-a-death/','after-a-death'],['/first-','after-a-death'],['/help-now/','help-now'],['/grief/','grief'],['/serious-illness/','serious-illness'],['/bedside/','serious-illness'],['/prepare/','prepare'],['/who-would-speak/','prepare'],['/care/','care'],['/learn/','learn'],['/lessons/','learn'],['/resources/','resources'],['/observatory/','observatory'],['/world/','world'],['/lake/','lake']];
 const ogName = OG.find(([pre]) => path.startsWith(pre))?.[1] ?? 'home';
 const ogImage = new URL(`/og/${ogName}.jpg`, SITE.url).href;
 const full = path === '/' ? `${SITE.name}: a free guide to death, caregiving and grief` : `${title} | ${SITE.name}`;
@@ -116,7 +116,7 @@ const graph = [
     <div class="wrap fgrid">
       <div><b>{SITE.name}</b><p>{SITE.tagline} {SITE.promise}</p><p class="foot-crisis">In crisis? Call or text <a href="tel:988">988</a>, any hour.</p><p class="small">Educational information only. Not medical, legal or financial advice.</p></div>
       <nav aria-label="Learn and prepare"><b>Learn and prepare</b><a href="/learn/">House of Life lessons</a><a href="/prepare/">Prepare your wishes</a><a href="/stories/">Stories that help</a><a href="/world/">Explore the valley</a><a href="/lake/">The lake of lights</a><a href="/my-journey/">Your keepsakes</a></nav>
-      <nav aria-label="Get help"><b>Get help</b><a href="/help-now/">Help now</a><a href="/grief/">Living with grief</a><a href="/serious-illness/">Facing a serious illness</a><a href="/care/">Caregiver path</a><a href="/resources/">Library of Hope</a></nav>
+      <nav aria-label="Get help"><b>Get help</b><a href="/help-now/">Help now</a><a href="/grief/">Living with grief</a><a href="/serious-illness/">Facing a serious illness</a><a href="/bedside/">At the bedside</a><a href="/care/">Caregiver path</a><a href="/resources/">Library of Hope</a></nav>
       <nav aria-label="Trust"><b>Trust</b><a href="/our-sources/">Our sources and standards</a><a href="/privacy/">Privacy</a><a href="/accessibility/">Accessibility</a><a href={`mailto:${SITE.corrections}?subject=Correction`}>Report a mistake</a></nav>
     </div>
     <div class="wrap fbase"><span>© {new Date().getFullYear()} {SITE.name}</span><span>Built by <a href={SITE.maker.url}>{SITE.maker.name}</a></span></div>

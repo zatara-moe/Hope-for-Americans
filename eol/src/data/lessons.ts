@@ -3,7 +3,7 @@
    Medical lines follow the National Institute on Aging; nothing here is medical or legal advice. */
 
 export interface Lesson {
-  slug: string; meta?: string; title: string; question: string; star: string; minutes: number; summary: string;
+  slug: string; meta?: string; also?: { href: string; label: string }; title: string; question: string; star: string; minutes: number; summary: string;
   simply: string[]; explore: string[]; deep: string[];
   reflect: string; review?: string; resources: string[]; sources: { label: string; url: string }[]; next: string[];
 }
@@ -34,7 +34,7 @@ export const LESSONS: Lesson[] = [
     resources: ['nia-eol'], sources: [NIA], next: ['what-happens-near-the-end', 'how-people-remember'],
   },
   {
-    slug: 'what-happens-near-the-end', meta: 'What happens in the body near the end of life: sleep, eating, breathing and other common changes, how families can comfort, and when to call for help.', star: 'body', minutes: 5,
+    slug: 'what-happens-near-the-end', also: { href: '/bedside/', label: 'What to say when someone is dying' }, meta: 'What happens in the body near the end of life: sleep, eating, breathing and other common changes, how families can comfort, and when to call for help.', star: 'body', minutes: 5,
     title: 'What happens in the body near the end of life?', question: 'What changes can a family expect when someone is dying?',
     summary: 'Knowing the common changes near the end of life helps families stay calm, offer comfort and know when to ask for help.',
     simply: [

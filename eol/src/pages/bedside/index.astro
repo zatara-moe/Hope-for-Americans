@@ -1,0 +1,108 @@
+---
+/* What to say at the bedside (Dec 21 2026). Search Console on Digital Lutheran Church showed "Prayers for the Dying" is
+   its most visited page: people arrive at a bedside and want words. This is the every-belief version. Each tradition gets
+   a short, checked description and a link to a source from inside it; the Lutheran link goes to the sister site.
+   Sources checked 2026-12-21: NIA, HSE intercultural guide (Islam, Hinduism, Buddhism), My Jewish Learning, USCCB,
+   42 CFR 418.64 (hospice must offer spiritual counseling). Never quote long sacred texts here; link to them. */
+import Base from '../../layouts/Base.astro';
+import Room from '../../components/Room.astro';
+const ANYONE = [
+  'I love you.',
+  'Thank you for everything you gave me.',
+  'I am here. You are not alone.',
+  'We will look after each other.',
+  'It is all right to rest now.',
+];
+const FAITHS = [
+  {
+    id: 'christian', name: 'Lutheran and other Protestant Christians',
+    text: 'Families often pray the Lord\'s Prayer, read Psalm 23 slowly, and say a short commendation, giving the person into God\'s care. Any Christian can say these prayers; a pastor is not required, but you can call one at any hour.',
+    link: { href: 'https://www.digitallutheranchurch.com/care/dying/', label: 'Prayers for the Dying', from: 'Digital Lutheran Church, a sister site' },
+  },
+  {
+    id: 'catholic', name: 'Catholic Christians',
+    text: 'Call the parish or the hospital chaplain to ask for a priest. A priest can give the Anointing of the Sick and Holy Communion, often called the last rites. Family can pray the Our Father, the Hail Mary or the rosary at the bedside.',
+    link: { href: 'https://www.usccb.org/prayer-and-worship/sacraments-and-sacramentals/anointing-of-the-sick', label: 'Anointing of the Sick', from: 'U.S. Conference of Catholic Bishops' },
+  },
+  {
+    id: 'jewish', name: 'Jewish families',
+    text: 'Many families say the Shema with or for the person, and the Viddui, a short prayer of confession and trust, can be read aloud for them. A rabbi or Jewish chaplain can help, and the community\'s chevra kadisha cares for the body after death.',
+    link: { href: 'https://www.myjewishlearning.com/article/what-to-do-when-a-loved-one-is-dying/', label: 'What to do when a loved one is dying', from: 'My Jewish Learning' },
+  },
+  {
+    id: 'muslim', name: 'Muslim families',
+    text: 'Family often help the person say the Shahadah, the declaration of faith, recite from the Qur\'an, and pray for a peaceful passing. Many turn the person to face Mecca if it is comfortable. Call the family\'s imam or mosque.',
+    link: { href: 'https://www.hse.ie/eng/services/publications/socialinclusion/interculturalguide/islam/care-dying.html', label: 'Care of the dying: Islam', from: 'Ireland\'s Health Service intercultural guide' },
+  },
+  {
+    id: 'hindu', name: 'Hindu families',
+    text: 'Family may read from holy texts, say the names of God, and give a few drops of Ganges water or a tulsi leaf. Call family and the family\'s priest, who can lead the traditional prayers.',
+    link: { href: 'https://www.hse.ie/eng/services/publications/socialinclusion/interculturalguide/hinduism/care-dying.html', label: 'Care of the dying: Hinduism', from: 'Ireland\'s Health Service intercultural guide' },
+  },
+  {
+    id: 'buddhist', name: 'Buddhist families',
+    text: 'A calm, quiet room matters, and some people ask to keep their mind as clear as they can. Call their teacher or temple so prayers can begin. Some traditions ask that the body be left undisturbed for a time after death.',
+    link: { href: 'https://www.hse.ie/eng/services/publications/socialinclusion/interculturalguide/buddhism/care-dying.html', label: 'Care of the dying: Buddhism', from: 'Ireland\'s Health Service intercultural guide' },
+  },
+  {
+    id: 'none', name: 'If they were not religious',
+    text: 'Read a favorite poem, play the music they loved, tell the stories of their life, or simply sit together in quiet. Words of love and thanks are enough.',
+  },
+];
+const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
+  { '@type': 'Question', name: 'What do you say to someone who is dying?', acceptedAnswer: { '@type': 'Answer', text: 'Simple words are enough: I love you, thank you, I am here, and it is all right to rest. Say their name, hold their hand and speak gently. Many people believe hearing lasts a long time.' } },
+  { '@type': 'Question', name: 'Can anyone pray with a dying person?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. In most traditions family members can pray or read at the bedside. You can also call a chaplain, pastor, priest, rabbi, imam or teacher. Hospice teams must offer spiritual support to people of every faith and none.' } },
+] };
+---
+<Base title="What to say to someone who is dying: words and prayers" description="What to say at the bedside of someone who is dying: simple words anyone can say, and prayers and customs from many faiths, with who to call." schema={[faq]} chapter={{ n: 5, name: 'The Sanctuary', plain: 'Facing a serious illness', href: '/serious-illness/', part: 'At the bedside' }} next={{ href: '/help-now/', label: 'Help now', sub: 'What to do in the first hours after a death' }} ritual="What do you want them to hear?">
+  <section class="hero has-room room-quiet">
+    <Room scene="sanctuary" src="/art/hospice-room-wide.webp" />
+    <div class="wrap prose">
+      <p class="eyebrow">At the bedside</p>
+      <h1>What to say when someone is dying</h1>
+      <p class="lede">You don't need perfect words. Your voice, your hand and your being there are what matter most.</p>
+    </div>
+  </section>
+  <section aria-labelledby="anyone">
+    <div class="wrap prose">
+      <h2 id="anyone">Words anyone can say</h2>
+      <p>Many people believe hearing lasts a long time, even when someone can no longer answer. Say their name, hold their hand, and speak gently and slowly. Short, simple words are enough.</p>
+      <ul class="bs-words">{ANYONE.map((w) => <li>{w}</li>)}</ul>
+      <p>If there is very little time, say just one thing: their name, and that you love them.</p>
+      <p>Some people also find it helps to say four things: please forgive me, I forgive you, thank you, and I love you. Palliative care doctor Ira Byock writes about these in his book <cite>The Four Things That Matter Most</cite>.</p>
+    </div>
+  </section>
+  <section aria-labelledby="faiths">
+    <div class="wrap prose">
+      <h2 id="faiths">Prayers and customs from many faiths</h2>
+      <p>Follow what they believed, not what you think you should do. If you are not sure, ask family, or ask the hospice chaplain, who serves people of every faith and none. Every Medicare hospice must offer spiritual support.</p>
+      <div class="bs-faiths">
+        {FAITHS.map((f) => (
+          <section id={f.id} aria-labelledby={`h-${f.id}`}>
+            <h3 id={`h-${f.id}`}>{f.name}</h3>
+            <p>{f.text}</p>
+            {f.link && <p class="bs-link"><a href={f.link.href}>{f.link.label}</a> <span>from {f.link.from}</span></p>}
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section aria-labelledby="after">
+    <div class="wrap prose">
+      <h2 id="after">When it is over</h2>
+      <p>There is no hurry. You can sit with them for as long as you need. When you are ready, <a href="/help-now/">Help now</a> shows who to call first, wherever they died, and <a href="/after-a-death/first-day/">the first day</a> walks you through the next few hours.</p>
+      <p>Be gentle with yourself. Eat something, drink some water, and call someone who can be with you.</p>
+      <p class="small muted">Checked December 21, 2026 against the National Institute on Aging and the sources named above. Customs differ between families and places; the people who share their faith are the best guide.</p>
+    </div>
+  </section>
+  <style>
+    .bs-words { list-style: none; padding: 0; margin: 1rem 0 1.4rem; display: grid; gap: .5rem; }
+    .bs-words li { font: 700 1.25rem/1.35 var(--d); color: var(--ink); padding-left: 1.4rem; position: relative; }
+    .bs-words li::before { content: ''; position: absolute; left: 0; top: .5rem; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle, #FFF6DC 0 30%, #E6B45A 45%, rgba(230,180,90,0) 72%); }
+    .bs-faiths { display: grid; gap: 1.6rem; margin-top: 1.4rem; }
+    .bs-faiths section { padding: 0; border-top: 1px solid var(--line); padding-top: 1.2rem; }
+    .bs-faiths h3 { margin: 0 0 .4rem; font-size: 1.3rem; }
+    .bs-faiths p { margin: 0 0 .5rem; }
+    .bs-link span { color: var(--ink-3); font-size: .95rem; }
+  </style>
+</Base>
