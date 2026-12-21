@@ -1,0 +1,61 @@
+---
+/* Stories that help: a shelf of films, shows and books about death, grief and remembering.
+   Our own words only; no scenes or lines reproduced; not connected to any studio, network or author. */
+import Base from '../../layouts/Base.astro';
+import '../../styles/stories.css';
+import { SHELVES } from '../../data/stories';
+const COUNT = SHELVES.reduce((n, s) => n + s.stories.length, 0);
+---
+<Base title="Stories that help: films, shows and books about death and grief" description="Films, TV episodes and books that help people of every age talk about death, grief and remembering, with the right age and one question to share after each.">
+  <section class="st-cover" aria-labelledby="stH">
+    <div class="st-col">
+      <p class="eyebrow">Stories that help</p>
+      <h1 id="stH">Some things are easier to feel in a story</h1>
+      <p class="lede">{COUNT} films, shows and books that talk about death, grief and remembering. For each one: who it suits, what it offers, and one question to share afterwards.</p>
+      <p class="st-act"><a class="btn" href="#little">Find a story</a><a class="btn ghost" href="#together">How to watch together</a></p>
+    </div>
+    <img class="st-art" src="/art/dove-book.webp" width="480" height="295" alt="" />
+  </section>
+
+  <nav class="st-shelves" aria-label="Shelves">
+    <ul>{SHELVES.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}<li><a href="#together">Watching together</a></li></ul>
+  </nav>
+
+  {SHELVES.map((s) => (
+    <section class="st-shelf" id={s.id} aria-labelledby={`${s.id}-h`}>
+      <div class="st-col">
+        <h2 id={`${s.id}-h`}>{s.title}</h2>
+        <p class="st-line">{s.line}</p>
+        <ul class="st-list">
+          {s.stories.map((t) => (
+            <li class="st-story" id={t.id}>
+              <h3>{t.title}</h3>
+              <p class="st-meta">{t.kind} · {t.year} · {t.by}{t.rating && <> · Rated {t.rating}</>}</p>
+              <p>{t.offers}</p>
+              {t.note && <p class="st-note">Good to know: {t.note}</p>}
+              <p class="st-ask"><b>To talk about afterwards</b>{t.ask}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <section class="st-shelf st-together" id="together" aria-labelledby="togH">
+    <div class="st-col">
+      <h2 id="togH">Watching together</h2>
+      <p class="st-line">A story opens the door. These three steps help you walk through it with someone you love.</p>
+      <ol class="st-steps">
+        <li><b>Before</b><span>Watch it yourself first if you can. Tell a child that it is a sad story with a hopeful ending, and that you will be right there.</span></li>
+        <li><b>During</b><span>Let them pause, leave the room or ask questions. Tears are welcome, theirs and yours.</span></li>
+        <li><b>After</b><span>Ask one question, then listen more than you talk. "I don't know" is an honest answer. Come back to it another day.</span></li>
+      </ol>
+      <div class="st-if">
+        <p class="st-if-k">If a child asks "Will you die?"</p>
+        <p>"Everyone dies one day, but I expect to be here for a very, very long time. I am taking care of myself so I can take care of you. And there are lots of people who love you."</p>
+      </div>
+      <p class="st-small">Hope for Americans is not connected to any of these studios, networks or authors. Descriptions are our own. Ratings are the official ones; every child is different, so check the content yourself if you are unsure.</p>
+      <p class="st-act"><a class="btn" href="/learn/why-death-brings-feelings/">Read: why death brings feelings</a><a class="btn ghost" href="/resources/?need=grief">Find grief support</a></p>
+    </div>
+  </section>
+</Base>

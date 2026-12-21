@@ -1,0 +1,33 @@
+/* Stories that help: one column, one left edge, the same parts in the same order for every story. */
+.st-col { max-width: 46rem; margin: 0 auto; padding: 0 1.2rem; }
+.st-cover { position: relative; padding: clamp(2rem, 6vw, 4.5rem) 0 1.5rem; }
+.st-cover h1 { max-width: 18ch; }
+.st-cover .lede { max-width: 38rem; }
+.st-art { display: block; width: min(16rem, 60%); height: auto; margin: 1rem auto 0 max(1.2rem, calc((100% - 46rem) / 2 + 1.2rem)); }
+.st-act { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.4rem 0 0; }
+.st-shelves { position: sticky; top: 0; z-index: 5; background: var(--paper); border-block: 1px solid var(--line); }
+.st-shelves ul { list-style: none; margin: 0 auto; padding: .4rem 1.2rem; max-width: 46rem; display: flex; gap: .2rem .4rem; overflow-x: auto; scrollbar-width: none; }
+.st-shelves a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .9rem; border-radius: 999px; white-space: nowrap; font-weight: 700; color: var(--ink); background: none; text-decoration: none; }
+.st-shelves a:hover, .st-shelves a:focus-visible { background: var(--ink); color: var(--paper); }
+.st-shelf { padding: clamp(2.5rem, 6vw, 4rem) 0 1rem; scroll-margin-top: 4rem; }
+.st-line { color: var(--ink-2); margin: 0 0 1.4rem; }
+.st-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; }
+.st-story { padding-top: 1.4rem; border-top: 1px solid var(--line); scroll-margin-top: 4rem; }
+.st-story h3 { margin: 0 0 .2rem; font-size: 1.3rem; }
+.st-meta { margin: 0 0 .6rem; font-weight: 700; font-size: .95rem; color: #4F4C9C; }
+.st-story p { margin: 0 0 .7rem; }
+.st-note { color: var(--ink-2); }
+.st-ask { display: grid; gap: .2rem; margin-top: .4rem !important; padding: .8rem 1rem; border: 2px dashed #C9A25C; border-radius: 18px; }
+.st-ask b { font-size: .95rem; }
+html[data-theme='night'] .st-meta { color: #C9CCFF; }
+.st-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+.st-steps li { display: grid; gap: .15rem; }
+.st-steps b { font-family: var(--d); font-size: 1.3rem; }
+.st-if { margin: 2rem 0 1rem; padding: 1rem 1.2rem; border: 2px dashed #C9A25C; border-radius: 18px; }
+.st-if p { margin: 0; }
+.st-if-k { font-weight: 700; margin-bottom: .3rem !important; }
+.st-small { font-size: .95rem; color: var(--ink-3); }
+.st-together { padding-bottom: 3rem; }
+html.simple .st-art { display: none; }
+@media print { .st-shelves, .st-act, .st-art { display: none; } }
+.st-shelves li { flex: none; }

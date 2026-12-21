@@ -1,0 +1,92 @@
+/* Stories that help: films, shows and books that talk about death, grief and remembering.
+   Every description is our own words; we never reproduce a scene or a line, and we are not connected to any studio,
+   network or author. Ratings are the official ones (MPA for films, TV Parental Guidelines for shows) as of Dec 2026.
+   Ages are a gentle guide, not a rule: a parent knows their child. */
+export type Story = { id: string; title: string; year: number; kind: 'Film' | 'TV episode' | 'Picture book' | 'Book'; by: string; rating?: string;
+  offers: string; ask: string; note?: string };
+export type Shelf = { id: string; title: string; line: string; stories: Story[] };
+
+export const SHELVES: Shelf[] = [
+  { id: 'little', title: 'For young children', line: 'Gentle, short and honest. Watch or read together and stay close afterwards.', stories: [
+    { id: 'hooper', title: 'Sesame Street: "Goodbye, Mr. Hooper"', year: 1983, kind: 'TV episode', by: 'Children\'s Television Workshop',
+      offers: 'Big Bird learns that Mr. Hooper has died and will not come back. The grown-ups answer his questions plainly and lovingly, and admit what they do not know.',
+      ask: 'What do you remember about someone we miss?' },
+    { id: 'copycat', title: 'Bluey: "Copycat"', year: 2018, kind: 'TV episode', by: 'Ludo Studio', rating: 'TV-Y',
+      offers: 'Bluey and her dad find a hurt bird, and Bluey works through what happened by playing it out. It shows that play is one of the ways children grieve.',
+      ask: 'When you feel sad, what do you like to play?' },
+    { id: 'string', title: 'The Invisible String', year: 2000, kind: 'Picture book', by: 'Patrice Karst',
+      offers: 'An invisible string of love connects us to the people we love, wherever they are. A comfort for children who miss someone, whether they have died or moved away.',
+      ask: 'Who is on the other end of your strings?' },
+    { id: 'badger', title: 'Badger\'s Parting Gifts', year: 1984, kind: 'Picture book', by: 'Susan Varley',
+      offers: 'After old Badger dies, his friends find that each of them still carries something he taught them. Grief turns slowly into remembering.',
+      ask: 'What did they teach you that you still do?' },
+    { id: 'lifetimes', title: 'Lifetimes', year: 1983, kind: 'Picture book', by: 'Bryan Mellonie and Robert Ingpen',
+      offers: 'Plants, animals and people all have a beginning, a living in between, and an ending. Calm and factual, with no belief attached.',
+      ask: 'What living things have you watched grow?' },
+  ] },
+  { id: 'family', title: 'For children and families', line: 'Films to watch together, then talk about. Each one ends somewhere hopeful.', stories: [
+    { id: 'coco', title: 'Coco', year: 2017, kind: 'Film', by: 'Pixar', rating: 'PG',
+      offers: 'A boy travels into the Land of the Dead during Día de Muertos and learns why families keep photographs, stories and songs. Remembering is shown as an act of love.',
+      ask: 'Whose photo would you put on a remembrance table, and what story goes with it?' },
+    { id: 'up', title: 'Up', year: 2009, kind: 'Film', by: 'Pixar', rating: 'PG',
+      offers: 'An old man who has lost his wife sets off on the adventure they always planned, and finds that the life they shared was the adventure. The opening minutes are very moving.',
+      ask: 'What ordinary days with someone you love would you call an adventure?', note: 'The death happens in the first ten minutes.' },
+    { id: 'inside-out', title: 'Inside Out', year: 2015, kind: 'Film', by: 'Pixar', rating: 'PG',
+      offers: 'Not about death, but about why sadness matters: it is how other people know to come close. A good way to give children words for big feelings.',
+      ask: 'When you were sad, who came close to you?' },
+    { id: 'soul', title: 'Soul', year: 2020, kind: 'Film', by: 'Pixar', rating: 'PG',
+      offers: 'A musician gets a second look at his life and discovers that its meaning was never one big purpose, but the small moments he kept rushing past.',
+      ask: 'What small moment today was worth living for?' },
+    { id: 'lion-king', title: 'The Lion King', year: 1994, kind: 'Film', by: 'Disney', rating: 'G',
+      offers: 'A young lion loses his father, runs from his grief, and learns that the people we lose live on in who we become.',
+      ask: 'What part of someone you love do you see in yourself?', note: 'The death scene can frighten young children. Watch it with them.' },
+    { id: 'charlotte', title: 'Charlotte\'s Web', year: 1952, kind: 'Book', by: 'E. B. White (also a 1973 film, rated G)',
+      offers: 'A spider saves her friend, then dies at the end of her season, leaving her children behind. Friendship, the cycle of life, and a sadness that does not cancel joy.',
+      ask: 'How did Charlotte keep being part of Wilbur\'s life?' },
+    { id: 'kubo', title: 'Kubo and the Two Strings', year: 2016, kind: 'Film', by: 'Laika', rating: 'PG',
+      offers: 'A boy on a quest discovers that memories are the strongest thing we have. It ends with a lantern festival for the dead, much like the river on this site.',
+      ask: 'Which memory would you want to keep forever?' },
+  ] },
+  { id: 'older', title: 'For teens and adults', line: 'Stories that sit with the hard parts honestly, and still leave a light on.', stories: [
+    { id: 'rotk', title: 'The Lord of the Rings: The Return of the King', year: 2003, kind: 'Film', by: 'New Line Cinema', rating: 'PG-13',
+      offers: 'Trapped in a besieged city, Pippin fears this is the end. Gandalf tells him that death is not the end but another path, one we all must take. A scene many people return to when they are afraid.',
+      ask: 'What helps you when you are afraid of losing someone, or of dying yourself?', note: 'Gandalf speaks from the world of the story; people of every belief find comfort in the scene.' },
+    { id: 'monster', title: 'A Monster Calls', year: 2016, kind: 'Film', by: 'based on the novel by Patrick Ness', rating: 'PG-13',
+      offers: 'A boy whose mother is dying is visited by a monster who makes him face the truth he is most afraid to say. Honest about anticipatory grief and about mixed feelings.',
+      ask: 'Is there something you feel that you have been afraid to say out loud?' },
+    { id: 'terabithia', title: 'Bridge to Terabithia', year: 2007, kind: 'Film', by: 'based on the novel by Katherine Paterson (1977)', rating: 'PG',
+      offers: 'A friendship and a sudden loss, from a child\'s point of view, including the guilt that often comes with grief.',
+      ask: 'What would you want to tell someone who thinks a loss was their fault?', note: 'The death is sudden and unexpected.' },
+    { id: 'big-fish', title: 'Big Fish', year: 2003, kind: 'Film', by: 'Tim Burton', rating: 'PG-13',
+      offers: 'A son sits with his dying father and finally understands the tall tales the man told all his life. About the stories we leave behind.',
+      ask: 'What story about you would you want people to keep telling?' },
+    { id: 'farewell', title: 'The Farewell', year: 2019, kind: 'Film', by: 'Lulu Wang', rating: 'PG',
+      offers: 'A family gathers around a grandmother who has been told she is not seriously ill. Funny and tender about how cultures differ in talking about dying.',
+      ask: 'In your family, how is dying talked about, or not talked about?' },
+    { id: 'morrie', title: 'Tuesdays with Morrie', year: 1997, kind: 'Book', by: 'Mitch Albom',
+      offers: 'A former student visits his dying teacher each week, and they talk about love, work, regret and how to live. Short, warm and easy to read.',
+      ask: 'Whose visits would you want, and what would you ask them?' },
+  ] },
+];
+
+/* A light for today: words that are free to share (published long enough ago to be in the public domain),
+   always named. Some days the dove's own words. */
+export type Light = { text: string; who?: string; from?: string };
+export const LIGHTS: Light[] = [
+  { text: '"Hope" is the thing with feathers,\nthat perches in the soul.', who: 'Emily Dickinson', from: 'about 1861' },
+  { text: 'Love does not end when a life does. It changes shape, and keeps going.' },
+  { text: 'To live in hearts we leave behind\nis not to die.', who: 'Thomas Campbell', from: 'Hallowed Ground, 1825' },
+  { text: 'You do not have to be strong today. You only have to be here.' },
+  { text: 'Our dead are never dead to us, until we have forgotten them.', who: 'George Eliot', from: 'Adam Bede, 1859' },
+  { text: 'Small things still count: a glass of water, a short walk, one message back.' },
+  { text: 'The smallest sprout shows there is really no death.', who: 'Walt Whitman', from: 'Song of Myself, 1855' },
+  { text: 'Say their name. Tell one story. That is how memory stays warm.' },
+  { text: '\'Tis better to have loved and lost\nthan never to have loved at all.', who: 'Alfred Tennyson', from: 'In Memoriam, 1850' },
+  { text: 'Rest is not giving up. Rest is how you keep going.' },
+  { text: 'Unable are the Loved to die,\nfor Love is Immortality.', who: 'Emily Dickinson', from: 'about 1865' },
+  { text: 'It is all right to laugh again. It does not mean you have forgotten.' },
+  { text: 'Better by far you should forget and smile\nthan that you should remember and be sad.', who: 'Christina Rossetti', from: 'Remember, 1862' },
+  { text: 'For we are very lucky, with a lamp before the door,\nand Leerie stops to light it as he lights so many more.', who: 'Robert Louis Stevenson', from: 'The Lamplighter, 1885' },
+  { text: 'You are not walking this alone. Someone walked it before you and left a light.' },
+  { text: 'So long as men can breathe, or eyes can see,\nso long lives this, and this gives life to thee.', who: 'William Shakespeare', from: 'Sonnet 18, 1609' },
+];

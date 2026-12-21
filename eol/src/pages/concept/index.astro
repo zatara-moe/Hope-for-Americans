@@ -19,22 +19,7 @@ const CHOICES = [
   { href: '/learn/who-would-speak-for-you/', art: 'place-workshop', label: 'I want to prepare', find: 'Choose who would speak for you if you could not.', meta: 'A two-minute activity' },
   { href: '/learn/', art: 'place-house-of-life', label: "I'm curious about death", find: 'Five honest lessons, for any age, read simply or in depth.', meta: '5 lessons, about 4 minutes each' },
 ];
-const LIGHTS = [
-  'Love does not end when a life does. It changes shape, and keeps going.',
-  'You do not have to be strong today. You only have to be here.',
-  'Small things still count: a glass of water, a short walk, one message back.',
-  'The people we lose are carried forward in how we live.',
-  'It is all right to laugh again. It does not mean you have forgotten.',
-  'Every evening ends in light somewhere: a window, a lamp, a star.',
-  'Ask for one thing today. People often want to help and do not know how.',
-  'Caring for someone is a kind of love that does not need words.',
-  'Planning ahead is a gift to the people you love.',
-  'Some days are heavy. Tomorrow is a new page.',
-  'Say their name. Tell one story. That is how memory stays warm.',
-  'Rest is not giving up. Rest is how you keep going.',
-  'Hope is not pretending things are fine. It is trusting they can become gentler.',
-  'You are not walking this alone. Someone has walked it before you and left a light.',
-];
+import { LIGHTS } from '../../data/stories';
 ---
 <Base title="Home (concept)" description={SITE.description} noindex immersive>
   <section class="tl" aria-labelledby="hTitle">
@@ -68,6 +53,7 @@ const LIGHTS = [
           <b>{c.label}</b><span>{c.find}</span><small>{c.meta}</small>
         </a></li>)}
       </ul>
+      <p class="hl-act"><a class="btn ghost" href="/stories/">Or start with a story you know</a></p>
     </div>
   </section>
 
@@ -140,7 +126,7 @@ const LIGHTS = [
   <section class="hl-close" aria-label="The end of the first page">
     <img src="/art/dove-asleep.webp" width="360" height="461" alt="" loading="lazy" />
     <p class="hl-light-k">A light for today</p>
-    <p class="hl-light" data-light data-lights={JSON.stringify(LIGHTS)}>{LIGHTS[0]}</p>
+    <figure class="hl-light-f" data-light data-lights={JSON.stringify(LIGHTS)}><blockquote class="hl-light">{LIGHTS[0].text}</blockquote><figcaption class="hl-light-w">{LIGHTS[0].who && `${LIGHTS[0].who}, ${LIGHTS[0].from}`}</figcaption></figure>
     <p class="hl-light-s">A new one waits here each day. The book stays open. Come back any time.</p>
   </section>
   <script is:inline>
@@ -149,7 +135,7 @@ const LIGHTS = [
       var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-lit');io.unobserve(e.target);}});},{rootMargin:'0px 0px -35% 0px'});
       document.querySelectorAll('.hl, .hl-night').forEach(function(s){io.observe(s);});})();
     /* A different light each day, the same one all day. */
-    (function(){var el=document.querySelector('[data-light]');if(!el)return;try{var L=JSON.parse(el.getAttribute('data-lights'));var d=new Date();var n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);el.textContent=L[n%L.length];}catch(e){}})();
+    (function(){var el=document.querySelector('[data-light]');if(!el)return;try{var L=JSON.parse(el.getAttribute('data-lights'));var d=new Date();var n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);var l=L[n%L.length];el.querySelector('blockquote').textContent=l.text;el.querySelector('figcaption').textContent=l.who?l.who+', '+l.from:'';}catch(e){}})();
     /* Welcome back: only from what this device already keeps. Nothing is sent anywhere. */
     (function(){var b=document.querySelector('[data-back]');if(!b)return;function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
       var last=null;try{last=JSON.parse(g('hfa-last')||'null')}catch(e){}

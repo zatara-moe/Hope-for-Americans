@@ -281,3 +281,7 @@ html.simple .hl-pass { display: none; }
 /* Dusk into night without an edge: the river painting fades in at the top and out at the bottom into the dove's night */
 html:not([data-theme='night']) .hl-night { background: linear-gradient(#B9B9E4, #2A3380 6rem, #263078 55%, #1C2560); }
 @media (min-width: 761px) { .hl-night picture img { -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 78%, transparent); } }
+.hl-light-f { margin: 0 auto; max-width: 32rem; }
+.hl-close blockquote.hl-light { margin: 0 auto !important; white-space: pre-line; }
+.hl-light-w { margin-top: .5rem; font: 700 .95rem/1.4 var(--f); color: #C9CCFF; }
+.hl-light-w:empty { display: none; }
