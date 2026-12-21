@@ -10,7 +10,7 @@ const meta = (t: (typeof ALL_STORIES)[number]) => [t.kind, t.year, t.rating ? `R
 const write = (t: (typeof ALL_STORIES)[number]) => `/my-journey/?prompt=${encodeURIComponent(`${t.ask} (after ${t.title})`)}#jH`;
 const first = ALL_STORIES[0];
 ---
-<Base title="Stories that help: films, shows and books about death and grief" description="Films, TV, books and a game that help people of every age talk about death, grief and remembering, with a plain content note and one question for each." ritual="Which story would you share with someone you love, and why?">
+<Base title="Films, shows and books about death and grief" description="Films, TV, books and a game that help people of every age talk about death, grief and remembering, with a plain content note and one question for each." ritual="Which story would you share with someone you love, and why?">
   <section class="st-cover" aria-labelledby="stH">
     <div class="st-col">
       <p class="eyebrow">Stories that help</p>

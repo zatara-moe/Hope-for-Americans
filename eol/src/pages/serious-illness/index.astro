@@ -18,7 +18,7 @@ const STEPS: PathStep[] = [
 ];
 const how = { '@context': 'https://schema.org', '@type': 'HowTo', name: 'Facing a serious illness, one step at a time', step: STEPS.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.body.join(' ') })) };
 ---
-<Base title="Facing a serious illness: comfort care and hospice" description="Plain steps for a serious illness: questions to ask, palliative care alongside treatment, how hospice and Medicare work, saying what matters, and help for caregivers." schema={[how]} chapter={{ n: 5, name: 'The Sanctuary', plain: 'Facing a serious illness', href: '/serious-illness/' }} ritual="What would make tomorrow a good day?">
+<Base title="Facing a serious illness: palliative care and hospice" description="Plain steps for a serious illness: questions to ask, palliative care alongside treatment, how hospice and Medicare work, and help for caregivers." schema={[how]} chapter={{ n: 5, name: 'The Sanctuary', plain: 'Facing a serious illness', href: '/serious-illness/' }} ritual="What would make tomorrow a good day?">
   <section class="hero has-room">
     <Room scene="sanctuary" />
     <div class="wrap">

@@ -5,7 +5,7 @@ export const SITE = {
   tagline: 'A companion for life, death and remembrance.',
   promise: 'For every generation and every belief.',
   description:
-    'Hope for Americans is a free guide to life, death and remembrance: plain lessons about death, help for caregivers, practical steps after a loss and a checked directory of free U.S. resources.',
+    'A free, illustrated guide to death, caregiving and grief for every age and belief: steps after a loss, help for caregivers and checked free U.S. resources.',
   corrections: 'hello@hopeforamericans.net',
   maker: { name: 'David Zatara', url: 'https://davidzatara.com/' },
   /** The date the slice's resource links were last checked by hand. */

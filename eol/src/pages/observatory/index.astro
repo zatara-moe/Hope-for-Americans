@@ -127,7 +127,7 @@ const ask = (q: string) => `/my-journey/?prompt=${encodeURIComponent(q)}`;
   .obs-stars li { position: absolute; translate: -50% -50%; }
   .obs-star { position: relative; display: grid; width: 48px; height: 48px; place-items: center; text-decoration: none; border-radius: 999px; }
   .obs-star i { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle, #FFF6DC 0 18%, rgba(255,230,170,.55) 30%, rgba(255,214,130,0) 70%); transition: transform .6s ease, filter .6s ease; }
-  .obs-star span { position: absolute; top: 80%; left: 50%; translate: -50% 0; font: 600 .95rem/1.2 var(--d, inherit); color: #F7EBCF; text-shadow: 0 1px 6px rgba(10,14,40,.95); white-space: nowrap; }
+  .obs-star span { position: absolute; top: 80%; left: 50%; translate: -50% 0; font: 700 .95rem/1.2 var(--d, inherit); color: #F7EBCF; text-shadow: 0 1px 6px rgba(10,14,40,.95); white-space: nowrap; }
   .edge-r .obs-star span { translate: -88% 0; } .edge-l .obs-star span { translate: -12% 0; }
   .obs-star:hover i, .obs-star:focus-visible i, .obs-star.lit i { transform: scale(1.7); filter: drop-shadow(0 0 10px rgba(255,214,130,.9)); }
   .obs-star.open i { transform: scale(2.1); }
@@ -144,7 +144,7 @@ const ask = (q: string) => `/my-journey/?prompt=${encodeURIComponent(q)}`;
   .obs-card { display: grid; grid-template-columns: minmax(0, 12rem) 1fr; gap: 1.4rem; align-items: start; max-width: 46rem; margin: 1.5rem 0 0; padding: 1.4rem; border-radius: 18px; border: 1.5px dashed rgba(213,163,75,.7); background: rgba(20,24,60,.7); }
   .obs-card img, .trad-list img { width: 100%; height: auto; border-radius: 18px; }
   .obs-card h2 { margin: 0 0 .3rem; font-size: 1.5rem; }
-  .obs-from { font-weight: 600; color: var(--lilac) !important; margin: 0 0 .6rem; }
+  .obs-from { font-weight: 700; color: var(--lilac) !important; margin: 0 0 .6rem; }
   .obs-card-act { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
   .obs-card:focus { outline: none; }
   @media (max-width: 600px) { .obs-card { grid-template-columns: 1fr; } .obs-card img { max-width: 12rem; } }
@@ -167,7 +167,7 @@ const ask = (q: string) => `/my-journey/?prompt=${encodeURIComponent(q)}`;
   .views b { color: var(--moon); }
   .wonder { list-style: none; padding: 0; display: grid; gap: .8rem; }
   .wonder li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; padding: .8rem 0; border-top: 1px solid rgba(217,215,255,.18); }
-  .wonder span { font: 600 1.1rem/1.3 var(--d, inherit); color: var(--moon); }
+  .wonder span { font: 700 1.1rem/1.3 var(--d, inherit); color: var(--moon); }
   .tips li { margin-bottom: .5rem; }
   .obs-next { padding: 2rem 0 4rem; }
   .obs-next .wrap { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; }

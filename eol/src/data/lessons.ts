@@ -3,7 +3,7 @@
    Medical lines follow the National Institute on Aging; nothing here is medical or legal advice. */
 
 export interface Lesson {
-  slug: string; title: string; question: string; star: string; minutes: number; summary: string;
+  slug: string; meta?: string; title: string; question: string; star: string; minutes: number; summary: string;
   simply: string[]; explore: string[]; deep: string[];
   reflect: string; review?: string; resources: string[]; sources: { label: string; url: string }[]; next: string[];
 }
@@ -12,7 +12,7 @@ const NIA = { label: 'National Institute on Aging: End of life', url: 'https://w
 
 export const LESSONS: Lesson[] = [
   {
-    slug: 'why-living-things-die', star: 'life', minutes: 4,
+    slug: 'why-living-things-die', meta: 'A gentle explanation of why living things die, for children and adults: life cycles, what death means for the body, and why questions are good.', star: 'life', minutes: 4,
     title: 'Why do living things die?', question: 'Why does everything that lives also end?',
     summary: 'Every living thing has a life cycle. Understanding it can make death less frightening and life more precious.',
     simply: [
@@ -34,7 +34,7 @@ export const LESSONS: Lesson[] = [
     resources: ['nia-eol'], sources: [NIA], next: ['what-happens-near-the-end', 'how-people-remember'],
   },
   {
-    slug: 'what-happens-near-the-end', star: 'body', minutes: 5,
+    slug: 'what-happens-near-the-end', meta: 'What happens in the body near the end of life: sleep, eating, breathing and other common changes, how families can comfort, and when to call for help.', star: 'body', minutes: 5,
     title: 'What happens in the body near the end of life?', question: 'What changes can a family expect when someone is dying?',
     summary: 'Knowing the common changes near the end of life helps families stay calm, offer comfort and know when to ask for help.',
     simply: [
@@ -57,7 +57,7 @@ export const LESSONS: Lesson[] = [
     resources: ['nia-eol', 'medicare-hospice'], sources: [NIA, { label: 'Medicare.gov: Hospice care', url: 'https://www.medicare.gov/coverage/hospice-care' }], next: ['why-death-brings-feelings', 'who-would-speak-for-you'],
   },
   {
-    slug: 'why-death-brings-feelings', star: 'grief', minutes: 4,
+    slug: 'why-death-brings-feelings', meta: 'Why grief brings sadness, anger, numbness and even relief, why it has no right order or deadline, and when to reach out for support.', star: 'grief', minutes: 4,
     title: 'Why does death bring so many feelings?', question: 'Why does grief feel the way it does?',
     summary: 'Grief is how love continues after a loss. It has no right order, no deadline and no score.',
     simply: [
@@ -79,7 +79,7 @@ export const LESSONS: Lesson[] = [
     resources: ['nia-eol', 'dougy', '988'], sources: [NIA, { label: 'Dougy Center: Grief resources', url: 'https://www.dougy.org/grief-resources/' }], next: ['myths-about-death', 'how-people-remember'],
   },
   {
-    slug: 'myths-about-death', star: 'myths', minutes: 4,
+    slug: 'myths-about-death', meta: 'Five common myths about death and dying, such as hospice meaning giving up, and what Medicare, the NIA and other sources say instead.', star: 'myths', minutes: 4,
     title: 'Common myths about death and dying', question: 'What do many people believe about death that is not quite true?',
     summary: 'Five things many people believe about death and dying, and what reviewed sources say instead.',
     simply: [

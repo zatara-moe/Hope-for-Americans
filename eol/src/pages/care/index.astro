@@ -19,7 +19,7 @@ const STEPS: S[] = [
 const NEEDS = ['Bathing, dressing or moving around', 'Meals and groceries', 'Medicines and appointments', 'Rides', 'Bills, money and paperwork', 'Safety at home', 'Company and conversation', 'Time off for me'];
 const how = { '@context': 'https://schema.org', '@type': 'HowTo', name: 'A path for family caregivers', step: STEPS.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.body.join(' ') })) };
 ---
-<Base title="The Village: a path for caregivers" description="A step-by-step path for family caregivers: what help you need, free local services through the Eldercare Locator, respite, Veteran caregiver support, hospice, and looking after yourself." schema={[how]} chapter={{ n: 4, name: 'The Village', plain: 'Caregiving and community help', href: '/care/' }} ritual="What did you do today that took care of you?">
+<Base title="Help for family caregivers, one step at a time" description="A step-by-step path for family caregivers: finding free local help, respite, Veteran caregiver support, hospice, and looking after yourself." schema={[how]} chapter={{ n: 4, name: 'The Village', plain: 'Caregiving and community help', href: '/care/' }} ritual="What did you do today that took care of you?">
   <section class="hero has-room">
     <Room scene="village" />
     <div class="wrap">

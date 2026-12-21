@@ -10,7 +10,7 @@ const who = ['usagov-death', 'ftc-funeral', 'ssa-death', '988'].map(byId);
 const how = { '@context': 'https://schema.org', '@type': 'HowTo', name: 'What to do after someone dies', step: PARTS.flatMap((p) => p.steps.map((s) => s.title)).map((n, i) => ({ '@type': 'HowToStep', position: i + 1, name: n })) };
 const first = PARTS[0];
 ---
-<Base title="After a death: what to do, one step at a time" description="A gentle guide to the first day, the first week and the first month after someone dies: who to call first, funeral prices and your rights, death certificates, Social Security and protecting their identity." schema={[how]} chapter={CHAPTER} next={{ href: `/after-a-death/${first.slug}/`, label: `Begin: ${first.title}`, sub: `${first.steps.length} steps · about ${first.mins} minutes` }}>
+<Base title="What to do when someone dies: a step-by-step guide" description="What to do when someone dies, step by step: the first day, the first week and the first month. Who to call, funeral rights, certificates and Social Security." schema={[how]} chapter={CHAPTER} next={{ href: `/after-a-death/${first.slug}/`, label: `Begin: ${first.title}`, sub: `${first.steps.length} steps · about ${first.mins} minutes` }}>
   <section class="cv" aria-labelledby="cvH">
     <figure class="cx-art"><img src="/art/room-crossing.webp" width="1024" height="1536" alt="" fetchpriority="high" /></figure>
     <div class="cx-words">

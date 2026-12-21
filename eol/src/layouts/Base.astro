@@ -13,10 +13,11 @@ const canonical = new URL(path, SITE.url).href;
 const OG: [string, string][] = [['/after-a-death/','after-a-death'],['/first-','after-a-death'],['/help-now/','help-now'],['/grief/','grief'],['/serious-illness/','serious-illness'],['/prepare/','prepare'],['/who-would-speak/','prepare'],['/care/','care'],['/learn/','learn'],['/lessons/','learn'],['/resources/','resources'],['/observatory/','observatory'],['/world/','world'],['/lake/','lake']];
 const ogName = OG.find(([pre]) => path.startsWith(pre))?.[1] ?? 'home';
 const ogImage = new URL(`/og/${ogName}.jpg`, SITE.url).href;
-const full = path === '/' ? `${SITE.name}: ${SITE.tagline}` : `${title} | ${SITE.name}`;
+const full = path === '/' ? `${SITE.name}: a free guide to death, caregiving and grief` : `${title} | ${SITE.name}`;
 const isCurrent = (h: string) => path.startsWith(h);
 const graph = [
   { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.name, url: `${SITE.url}/`, description: SITE.description },
+  { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${canonical}#page`, url: canonical, name: full, description, inLanguage: 'en-US', isPartOf: { '@id': `${SITE.url}/#site` }, dateModified: SITE.checked, primaryImageOfPage: ogImage },
   { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#site`, name: SITE.name, url: `${SITE.url}/`, inLanguage: 'en-US', publisher: { '@id': `${SITE.url}/#org` } },
   ...schema,
 ];

@@ -29,6 +29,7 @@ html { scroll-padding-top: 1rem; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: no-preference) { html:not(.calm) { scroll-behavior: smooth; } }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.6 var(--f); letter-spacing: .005em; overflow-x: clip; }
 img, svg { max-width: 100%; height: auto; }
+p, li, dd { text-wrap: pretty; }
 h1, h2, h3, h4 { font-family: var(--d); font-weight: 700; line-height: 1.12; letter-spacing: -.005em; margin: 0 0 .5em; color: var(--ink); text-wrap: balance; }
 h1 { font-size: clamp(2.1rem, 1.4rem + 3vw, 3.3rem); }
 h2 { font-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.2rem); }
@@ -581,3 +582,9 @@ html:is(:has(.lk), :has(.ks), :has(.obs)) .top .cf-btn, html:is(:has(.lk), :has(
 @media (max-width: 760px) { html:is(:has(.lk), :has(.ks), :has(.obs)) .menu { background: rgba(19,34,106,.94); border-top-color: rgba(217,215,255,.2); } }
 /* The phone bar keeps its three pills on one row at every text size: larger text grows the page, not the bar */
 @media (max-width: 760px) { html[data-size] .menu { font-size: 17px; } }
+
+/* Readability pass (Dec 21): reading text in the Library of Hope and the ritual question at full body size;
+   one weight each for titles (Fraunces 700) and emphasis (Source Sans 700). */
+.res .note, .res dd, .res p.verified { font-size: 1rem; }
+
+a[href^="tel:"] b, b a[href^="tel:"] { font-weight: 700; }

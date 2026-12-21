@@ -20,9 +20,14 @@ const next = after
   : { href: '/lake/', label: 'Light a lantern for them', sub: 'At the lake of lights' };
 const how = { '@context': 'https://schema.org', '@type': 'HowTo', name: `After a death: ${p.title.toLowerCase()}`, step: p.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.body.join(' ') })) };
 const RIT: Record<string, string> = { 'first-day': 'What do you want to remember about today?', 'first-week': 'Who or what helped you this week?', 'first-month': 'What would you tell them, if you could?' };
+const META: Record<string, [string, string]> = {
+  'first-day': ['What to do in the first 24 hours after a death', 'What to do in the first day after someone dies: who to call first, taking your time, telling family, finding their wishes and caring for yourself.'],
+  'first-week': ['What to do in the first week after a death', 'The first week after a death: choosing a funeral home, your rights and prices, death certificates, planning a goodbye and letting people help.'],
+  'first-month': ['What to do in the first month after a death', 'The first month after a death: telling Social Security and other agencies, protecting their identity, debts, the estate and giving grief time.'],
+};
 const tel = (s: string) => s.replace(/[^0-9]/g, '');
 ---
-<Base title={`${p.title} after a death`} description={`${p.lede} ${p.steps.map((s) => s.title).join('. ')}.`} schema={[how]} chapter={{ ...CHAPTER, part: `Part ${p.n} of ${PARTS.length}` }} next={next} ritual={RIT[p.slug]}>
+<Base title={META[p.slug]?.[0] ?? `${p.title} after a death`} description={META[p.slug]?.[1] ?? p.lede} schema={[how]} chapter={{ ...CHAPTER, part: `Part ${p.n} of ${PARTS.length}` }} next={next} ritual={RIT[p.slug]}>
   <header class="cx-hero">
     <picture class="cx-art">
       <img src={`/art/${p.art}-wide.webp`} width="1536" height="1024" alt="" fetchpriority="high" />

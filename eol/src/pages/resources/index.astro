@@ -7,7 +7,7 @@ import { RESOURCES, NEEDS } from '../../data/resources';
 import { SITE } from '../../data/site';
 const list = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Library of Hope', itemListElement: RESOURCES.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.name, url: r.url })) };
 ---
-<Base title="Library of Hope: free end-of-life resources" description="A checked directory of free national services for caregivers, serious illness and hospice, advance directives, grief support and the practical steps after a death." schema={[list]}>
+<Base title="Library of Hope: free end-of-life resources" description="A checked directory of free U.S. services for caregivers, serious illness and hospice, advance directives, grief support and the steps after a death." schema={[list]}>
   <section class="hero has-room">
     <Room scene="library" />
     <div class="wrap">
