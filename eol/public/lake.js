@@ -44,8 +44,19 @@
   var shim = []; for (var m = 0; m < 34; m++) { var yy = HORIZON + 10 + rng(m + 4e3) * 520, spread = 30 + (yy - HORIZON) * .32; shim.push({ x: MOON[0] + (rng(m + 5e3) - .5) * 2 * spread, y: yy, l: 18 + rng(m + 6e3) * 50 * (1 + (yy - HORIZON) / 400), p: 8 + rng(m + 7e3) * 4, ph: rng(m + 8e3) * 6.28 }); }
   var flies = []; for (var f2 = 0; f2 < 7; f2++) { var left = f2 % 2 === 0; flies.push({ cx: left ? 80 + rng(f2 + 9e3) * 330 : 1260 + rng(f2 + 9e3) * 330, cy: 1000 + rng(f2 + 9.5e3) * 330, ph: rng(f2 + 9.7e3) * 6.28, p: 5 + (f2 % 3) }); }
 
-  var sky = stage.querySelector('.lk-sky');
+  var sky = stage.querySelector('.lk-sky'), cc = stage.querySelector('[data-clouds]'), cx = null;
   var img = new Image(); img.src = ((sky && sky.getAttribute('src')) || '/art/lake-sky.webp').replace('lake-sky.webp', 'lake-lantern.webp');
+  /* Clouds: four thin wisps crossing the sky, in front of the moon, each at its own pace (6 to 10 minutes) */
+  var CL = [[1, 60, .55, 420, .34], [2, 250, .7, 560, .28], [3, 430, .5, 360, .3], [4, 560, .62, 600, .24]].map(function (c, i) {
+    var im = new Image(); im.src = img.src.replace('lake-lantern.webp', 'lake-cloud-' + c[0] + '.webp'); im.onload = function () { redraw(); };
+    return { img: im, y: c[1], k: c[2], T: c[3], a: c[4], off: [.15, .62, .38, .85][i] };
+  });
+  function drawClouds(t) {
+    if (!cx) return; cx.clearRect(0, 0, W, H);
+    CL.forEach(function (c) { if (!c.img.complete || !c.img.naturalWidth) return; var w = c.img.naturalWidth * c.k, h = c.img.naturalHeight * c.k, span = W + w, q = ((still ? 0 : t) / c.T + c.off) % 1, x = -w + q * span;
+      cx.globalAlpha = c.a; cx.drawImage(c.img, x, c.y, w, h); });
+    cx.globalAlpha = 1;
+  }
   var today = new Date().toISOString().slice(0, 10), mine = null;
   try { var saved = JSON.parse(g('hfa-lake') || 'null'); if (!MINE && saved && saved.d === today) mine = lantern(777, true); } catch (e) {}
   if (mine) lights.push(mine);
@@ -56,7 +67,7 @@
   /* ---------- Canvas sizing: every canvas covers the whole painting box, so units map the same way. ---------- */
   var sx, lx, fx, dpr = Math.min(window.devicePixelRatio || 1, 2);
   function fit(cv, k) { var r = cv.getBoundingClientRect(); cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr)); var ctx = cv.getContext('2d'); ctx.setTransform(dpr * r.width / W, 0, 0, dpr * r.width / W, 0, 0); return ctx; }
-  function size() { sx = fit(sc); lx = fit(lc); if (fc) fx = fit(fc); }
+  function size() { sx = fit(sc); lx = fit(lc); if (fc) fx = fit(fc); if (cc) cx = fit(cc); }
   function units(e) { var r = cbox.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.width * W }; }
 
   /* ---------- Drawing ---------- */
@@ -135,7 +146,7 @@
 
   var t0 = performance.now(), last = t0, run = false, raf = 0, vis = true;
   function now() { return (performance.now() - t0) / 1000; }
-  function frame(ts) { var t = (ts - t0) / 1000, dt = Math.min(.1, (ts - last) / 1000); last = ts; minutes(t); drawStars(t); drawLights(t); drawFx(t, dt); if (run) raf = requestAnimationFrame(frame); }
+  function frame(ts) { var t = (ts - t0) / 1000, dt = Math.min(.1, (ts - last) / 1000); last = ts; minutes(t); drawStars(t); drawClouds(t); drawLights(t); drawFx(t, dt); if (run) raf = requestAnimationFrame(frame); }
   function go() { if (still) { frame(performance.now()); return; } if (!run && vis && !document.hidden && !dimmed) { run = true; last = performance.now(); raf = requestAnimationFrame(frame); } }
   function stop() { run = false; cancelAnimationFrame(raf); }
   function redraw() { if (!run) frame(performance.now()); }
