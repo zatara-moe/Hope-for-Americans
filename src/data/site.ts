@@ -14,11 +14,31 @@ export const SITE = {
 
 /** The main menu. Plain words, always visible; nothing essential hides behind the illustrated world. */
 export const NAV = [
-  { href: '/learn/', label: 'Learn' },
+  { href: '/grief/', label: 'Grief' },
+  { href: '/serious-illness/', label: 'Illness' },
   { href: '/care/', label: 'Caregiving' },
+  { href: '/learn/', label: 'Learn' },
   { href: '/resources/', label: 'Find help' },
-  { href: '/world/', label: 'Explore' },
   { href: '/my-journey/', label: 'Keepsakes' },
+];
+
+/** The phone menu: every chapter by need, then the quieter places. Plain words, no place names. */
+export const MENU = [
+  { title: 'Start with what you need', items: [
+    { href: '/after-a-death/', label: 'Someone has died' },
+    { href: '/grief/', label: 'Grief' },
+    { href: '/serious-illness/', label: 'Serious illness' },
+    { href: '/care/', label: 'Caregiving' },
+    { href: '/prepare/', label: 'Prepare your wishes' },
+    { href: '/learn/', label: 'Learn about death' },
+  ] },
+  { title: 'More', items: [
+    { href: '/resources/', label: 'Find help near you' },
+    { href: '/stories/', label: 'Stories that help' },
+    { href: '/lake/', label: 'The lake of lights' },
+    { href: '/my-journey/', label: 'Your keepsakes' },
+    { href: '/world/', label: 'Explore the valley' },
+  ] },
 ];
 
 /** "What brings you here today?" Every door is an ordinary link, so it works without script. */
