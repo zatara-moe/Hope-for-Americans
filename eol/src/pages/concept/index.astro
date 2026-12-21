@@ -16,7 +16,9 @@ const SPOT: Record<string, [number, number]> = {
   sanctuary: [26, 20], crossing: [72, 72], 'memory-garden': [26, 20], observatory: [72, 76],
 };
 // Where the lit lanterns, star and moon sit in the two river paintings (percent of the image), for the gentle glow layer.
-const SHORE = { d: [[15.7, 68.7], [18.4, 67.6], [21.5, 65.7], [24.6, 63]], m: [[13.4, 72.4], [18, 71.5], [23.1, 70], [28.3, 67.4]] };
+// Where each choice hangs on the lantern path: desktop x/y (beside its painted lantern), phone side and y (level with its lantern).
+const LAMP: [number, number, string, number][] = [[15, 89, 'l', 13], [86, 89, 'r', 24], [28, 70, 'l', 36], [74, 70, 'r', 48], [37, 58.5, 'l', 61], [64, 58.5, 'r', 74]];
+const SHORE = { d: [[14.9, 69.5], [17.4, 68.7], [19.9, 67.4], [22.5, 65.6], [24.7, 63.6]], m: [[34.8, 66.7], [39.7, 66.1], [44.6, 64.8], [49.9, 63.3], [54.4, 61.3]] };
 const PIC: Record<string, string> = { 'welcome-garden': 'welcome-garden', 'house-of-life': 'house-of-life', workshop: 'workshop', village: 'village', sanctuary: 'sanctuary', crossing: 'crossing', 'memory-garden': 'memory-garden', observatory: 'observatory' };
 ---
 <Base title="Home (concept)" description={SITE.description} noindex immersive>
@@ -44,12 +46,15 @@ const PIC: Record<string, string> = { 'welcome-garden': 'welcome-garden', 'house
   </section>
 
   <section class="doors" id="doors" aria-labelledby="dTitle" data-stop="Wherever you start, I'll light the way a little.">
-    <span class="anchor a-doors" data-anchor></span><span class="anchor a-doors2" data-way></span>
+    <span class="anchor a-doors" data-way></span><span class="anchor a-doors2" data-way></span>
     <div class="wrap">
       <h2 id="dTitle">What brings you <u class="brush">here today?</u></h2>
       <p class="lede" style="margin-inline:auto">Choose a lantern. You can always come back and choose another.</p>
+    </div>
+    <div class="lpath">
+      <picture><source media="(max-width: 760px)" srcset="/art/lanterns-phone.webp" width="1024" height="1536" /><img class="lp-bg" src="/art/lanterns-wide.webp" width="1536" height="700" alt="" /></picture>
       <ul class="lamps">
-        {PATHS.map((p) => <li><a class="lamp" href={p.href}><span class="lt"><img src="/art/lantern-3.webp" width="300" height="330" alt="" /></span><span class="pname">{p.place}</span><b>{p.label}</b><small>{p.sub}</small></a></li>)}
+        {PATHS.map((p, i) => <li class={LAMP[i][2]} style={`--dx:${LAMP[i][0]}%;--dy:${LAMP[i][1]}%;--my:${LAMP[i][3]}%`}><a class="lamp" href={p.href}><span class="lt"><img src="/art/lantern-3.webp" width="300" height="330" alt="" /></span><span class="pname">{p.place}</span><b>{p.label}</b><small>{p.sub}</small></a></li>)}
       </ul>
     </div>
   </section>
@@ -94,9 +99,9 @@ const PIC: Record<string, string> = { 'welcome-garden': 'welcome-garden', 'house
       <p class="night-more"><a href="/my-journey/">See my constellation</a></p>
     </div>
     <figure class="scene shore" aria-hidden="true">
-      <picture><source media="(max-width: 760px)" srcset="/art/cross-shore.webp" /><img src="/art/wide-shore.webp" width="1536" height="1024" alt="" loading="lazy" /></picture>
-      <span class="live d">{SHORE.d.map(([x, y], i) => <i class="glint" style={`left:${x}%;top:${y}%;animation-delay:-${i * 1.3}s`}></i>)}<i class="shimmer" style="left:21%;top:78%"></i></span>
-      <span class="live m">{SHORE.m.map(([x, y], i) => <i class="glint" style={`left:${x}%;top:${y}%;animation-delay:-${i * 1.3}s`}></i>)}<i class="shimmer" style="left:21%;top:82%"></i></span>
+      <picture><source media="(max-width: 760px)" srcset="/art/night-phone.webp" width="1024" height="1536" /><img src="/art/night-wide.webp" width="1536" height="1024" alt="" loading="lazy" /></picture>
+      <span class="live d">{SHORE.d.map(([x, y], i) => <i class="glint" style={`left:${x}%;top:${y}%;animation-delay:-${i * 1.3}s`}></i>)}<i class="shimmer" style="left:20%;top:80%"></i><i class="moonglow" style="left:89.1%;top:13.2%"></i></span>
+      <span class="live m">{SHORE.m.map(([x, y], i) => <i class="glint" style={`left:${x}%;top:${y}%;animation-delay:-${i * 1.3}s`}></i>)}<i class="shimmer" style="left:45%;top:80%"></i><i class="moonglow" style="left:86.4%;top:8.8%"></i></span>
     </figure>
   </section>
 </div>

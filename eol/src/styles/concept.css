@@ -523,3 +523,70 @@ body:has(.journey .night) .foot-dove { display: none; }
   .world > .wrap h2, html[data-theme='night'] .world > .wrap h2 { color: #262A57; }
   .world > .wrap .lede, html[data-theme='night'] .world > .wrap .lede { color: #262A57; text-shadow: 0 0 12px rgba(251,245,236,.9), 0 0 3px rgba(251,245,236,.8); }
 }
+
+/* ---- The lantern path (Dec 20 night): just past the gate, each choice hangs beside its own painted lantern. ---- */
+.lpath { position: relative; z-index: 2; }
+.lp-bg { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(transparent 0, #000 7%, #000 90%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 7%, #000 90%, transparent 100%); }
+.lpath .lamps { position: absolute; inset: 0; margin: 0; padding: 0; max-width: none; display: block; }
+.lpath li { position: absolute; left: var(--dx); top: var(--dy); transform: translate(-50%, -50%); }
+.lpath .lamp { display: grid; justify-items: center; gap: 0; padding: .45rem 1.1rem .55rem; border-radius: 18px; border: 0; background: rgba(251,247,239,.94); box-shadow: 0 0 0 4px rgba(251,247,239,.5), 0 10px 22px -12px rgba(38,42,87,.45); text-align: center; white-space: nowrap; }
+.lpath .lamp .lt { display: none; }
+.lpath .lamp .pname { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-ink); }
+.lpath .lamp b { font-size: 1.12rem; line-height: 1.25; }
+.lpath .lamp small { font-size: .9rem; color: var(--ink-2); }
+.lpath .lamp:hover, .lpath .lamp:focus-visible { background: var(--ink); }
+.lpath .lamp:hover *, .lpath .lamp:focus-visible * { color: var(--paper); }
+html.immersive[data-theme='night'] .lpath .lamp { background: rgba(37,42,94,.94); box-shadow: 0 0 0 4px rgba(37,42,94,.45); }
+html.immersive[data-theme='night'] .lpath .lamp b { color: #F3EEE2; } html.immersive[data-theme='night'] .lpath .lamp small { color: #D8D4EA; } html.immersive[data-theme='night'] .lpath .lamp .pname { color: #D9D7FF; }
+@media (min-width: 761px) {
+  .journey > .doors.doors { padding: 0; }
+  .doors > .wrap { position: absolute; left: 0; right: 0; top: clamp(1.5rem, 3vw, 3rem); z-index: 3; pointer-events: none; }
+  .doors > .wrap h2, html[data-theme='night'] .doors > .wrap h2 { color: #262A57; margin-top: 0; }
+  .doors > .wrap .lede, html[data-theme='night'] .doors > .wrap .lede { color: #262A57; text-shadow: 0 0 12px rgba(251,245,236,.9), 0 0 3px rgba(251,245,236,.8); }
+}
+@media (max-width: 760px) {
+  .lpath { margin-top: .5rem; }
+  .lpath li { left: auto; right: auto; top: var(--my); transform: translateY(-50%); }
+  .lpath li.l { left: 44%; right: 2%; } .lpath li.r { left: 2%; right: 48%; }
+  .lpath .lamp { white-space: normal; padding: .4rem .75rem .45rem; justify-items: start; text-align: left; border-bottom: 0; }
+  .lpath li.r .lamp { justify-items: end; text-align: right; }
+  .lpath .lamp .pname { display: none; }
+  .lpath .lamp b { font-size: 1rem; line-height: 1.2; } .lpath .lamp small { font-size: .82rem; line-height: 1.25; }
+}
+html.simple .lp-bg { display: none; }
+html.simple .lpath .lamps { position: static; display: grid; } html.simple .lpath li { position: static; transform: none; }
+html.simple .lpath .lamp { white-space: normal; }
+/* The painting shows the places by its lanterns; the labels carry the plain words only, kept small so every lantern stays visible. */
+.lpath .lamp .pname { display: none; }
+.lpath .lamp { padding: .35rem .95rem .45rem; }
+.lpath .lamp b { font-size: 1.02rem; } .lpath .lamp small { font-size: .84rem; }
+.lp-bg { -webkit-mask-image: linear-gradient(transparent 0, #000 7%, #000 93%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 7%, #000 93%, transparent 100%); }
+@media (max-width: 760px) {
+  .lpath { aspect-ratio: 1024 / 1900; }
+  .lpath picture, .lpath .lp-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .lpath .lp-bg { object-fit: cover; }
+  .lpath li.l { left: 39%; right: 2%; } .lpath li.r { left: 2%; right: 47%; }
+  .lpath .lamp b { font-size: .98rem; } .lpath .lamp small { font-size: .8rem; }
+}
+html.simple .lpath { aspect-ratio: auto; }
+.lpath li { width: max-content; }
+.lpath .lamp { grid-template-columns: none; grid-template-rows: none; }
+.lpath .lamp b, .lpath .lamp small { grid-column: auto; text-wrap: pretty; }
+@media (min-width: 761px) { .lp-bg { -webkit-mask-image: linear-gradient(transparent 0, #000 7%, #000 84%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 7%, #000 84%, transparent 100%); } }
+@media (max-width: 760px) { .lpath li { width: auto; } .lpath .lamp { width: fit-content; max-width: 100%; } .lpath li.r .lamp { margin-left: auto; } }
+
+/* ---- River at real night (Dec 20 night): the words sit in the painted sky, the moon high on the right, the boat below. ---- */
+.night .scene .moonglow { width: 9%; opacity: .8; }
+@media (min-width: 761px) {
+  .hill::after { background: linear-gradient(rgba(142,140,200,.14), rgba(142,140,200,0) 35%, rgba(39,53,122,0) 64%, rgba(39,53,122,.45) 80%, rgba(39,53,122,.85) 92%, #27357A 100%); }
+  .journey > .night.night, html.immersive[data-theme='night'] .journey > .night.night { background: #27357A; padding-top: 3.5rem; min-height: calc(100vw * 1024 / 1536); }
+  .night .scene { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; z-index: 1; }
+  .night .scene img { -webkit-mask-image: none; mask-image: none; }
+}
+@media (max-width: 760px) {
+  .trailmap .panel:last-child::after { background: linear-gradient(rgba(42,57,133,0), rgba(42,57,133,.7) 55%, #2A3985); }
+  .journey > .night.night, html.immersive[data-theme='night'] .journey > .night.night { background: #2A3985; }
+  .night .scene { margin-top: -40%; }
+  .night .scene img { -webkit-mask-image: none; mask-image: none; }
+}
+@media (max-width: 760px) { .night .scene { margin-top: 0; } }
