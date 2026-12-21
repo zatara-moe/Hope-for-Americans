@@ -131,6 +131,36 @@ export const RESOURCES: Resource[] = [
     url: 'https://www.dougy.org/grief-resources/', verified: '2026-12-20',
   },
   {
+    id: 'nia-grief', name: 'Coping with grief and loss', by: 'National Institute on Aging (NIH)', kind: 'Government',
+    summary: 'What grief can feel like, ways to cope day to day, and the signs that grief has become too heavy to carry alone.',
+    needs: ['grief', 'learn'], cost: 'Free information', coverage: 'Nationwide',
+    url: 'https://www.nia.nih.gov/health/grief-and-mourning/coping-grief-and-loss', verified: '2026-12-21',
+  },
+  {
+    id: 'compassionate-friends', name: 'The Compassionate Friends', by: 'The Compassionate Friends (nonprofit)', kind: 'Nonprofit',
+    summary: 'Peer support for parents, grandparents and siblings after the death of a child of any age, from any cause. Local chapters, online chat and groups.',
+    needs: ['grief', 'near-me'], cost: 'Free', coverage: 'Over 500 chapters in every state, D.C. and Puerto Rico',
+    url: 'https://www.compassionatefriends.org/when-a-child-dies/', phone: '877-969-0010', verified: '2026-12-21',
+  },
+  {
+    id: 'taps', name: 'TAPS', by: 'Tragedy Assistance Program for Survivors', kind: 'Nonprofit',
+    summary: 'Care for anyone grieving someone who served in the U.S. armed forces: family, friends and fellow service members.',
+    needs: ['grief', 'crisis'], cost: 'Free', coverage: 'Nationwide', hours: '24 hours a day, every day', eligibility: 'Anyone grieving a military or Veteran death',
+    url: 'https://www.taps.org/faq/', phone: '800-959-8277', verified: '2026-12-21',
+  },
+  {
+    id: 'nia-palliative', name: 'What are palliative care and hospice care?', by: 'National Institute on Aging (NIH)', kind: 'Government',
+    summary: 'The difference between palliative care, which can start at diagnosis alongside treatment, and hospice, which focuses on comfort.',
+    needs: ['hospice', 'learn'], cost: 'Free information', coverage: 'Nationwide',
+    url: 'https://www.nia.nih.gov/health/hospice-and-palliative-care/what-are-palliative-care-and-hospice-care', verified: '2026-12-21',
+  },
+  {
+    id: 'palliative-directory', name: 'Palliative Care Provider Directory', by: 'Center to Advance Palliative Care', kind: 'Nonprofit',
+    summary: 'Search for palliative care teams near you, in hospitals, nursing homes, clinics or at home.',
+    needs: ['hospice', 'near-me'], cost: 'Free to search', coverage: 'Nationwide',
+    url: 'https://getpalliativecare.org/howtoget/find-a-palliative-care-team/', verified: '2026-12-21',
+  },
+  {
     id: '988', name: '988 Suicide & Crisis Lifeline', by: 'SAMHSA and local crisis centers', kind: 'Government',
     summary: 'Call or text 988, or chat online, any time. For emotional distress of any kind, including overwhelming grief, not only thoughts of suicide.',
     needs: ['crisis', 'grief'], cost: 'Free', coverage: 'Nationwide', hours: '24 hours a day, every day', languages: 'English and Spanish, interpreters by phone',

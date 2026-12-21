@@ -127,3 +127,4 @@ html.simple .rest-page img { display: none; }
   .sc-who ul { display: grid !important; }
 }
 
+.rest-page.rest-small img { width: min(100% - 2rem, 22rem); max-width: none; margin-left: max(1rem, (100% - var(--wrap)) / 2); -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent); mask-image: radial-gradient(closest-side, #000 70%, transparent); }
