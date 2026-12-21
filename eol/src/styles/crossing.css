@@ -125,4 +125,3 @@ html.simple .rest-page img { display: none; }
   .sc-who ul { display: grid !important; }
 }
 
-html[data-theme='night'] .sc-icon, html[data-theme='night'] .doors img { border-radius: 18px; }

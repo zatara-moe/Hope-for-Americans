@@ -8,7 +8,7 @@ html.immersive body:has(.tl)::before { display: none; }
 body:has(.tl) .top .brand b, body:has(.tl) .top .brand span span, body:has(.tl) .top .menu .links a { color: #262A57; }
 
 .tl { position: relative; padding: 0 !important; }
-@media (min-width: 1100px) { .tl { background: linear-gradient(#B7B7F6 0, #B7B7F8 20%, #D1B5E9 30%, #F7B3C7 40%, #FDB69D 50%, #FCBD94 60%, #FDBE99 70%, #E7BEA3 79%, #B7AE72 86%, #A7A058 90%, #8B925D 100%); } }
+@media (min-width: 1100px) { .tl { background: linear-gradient(#B7B7F6 0, #B7B7F8 20%, #D1B5E9 30%, #F7B3C7 40%, #FDB69D 50%, #FCBD94 60%, #FDBE99 70%, #E7BEA3 79%, #B7AE72 86%, #A7A058 90%, #F3ECDD 100%); } }
 .tl-scene { position: relative; margin: 0 auto; }
 .tl picture { display: block; }
 .tl-art { display: block; width: 100%; height: auto; }
@@ -55,7 +55,7 @@ body:has(.tl) .top .brand b, body:has(.tl) .top .brand span span, body:has(.tl) 
 /* Wide screens: one picture, words in its sky, each choice hanging under its own lantern */
 @media (min-width: 1100px) {
   .tl-scene { width: min(100%, calc((100svh - 4.6rem) * 1672 / 1161)); min-width: 1060px; max-width: 1700px; }
-  .tl-art { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%); }
+  .tl-art { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%), linear-gradient(#000 86%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%), linear-gradient(#000 86%, transparent); mask-composite: intersect; }
   .tl-words { position: absolute; left: 50%; top: 2.5%; translate: -50% 0; width: min(92%, 52rem); }
   .tl-words h1 { font-size: clamp(2.3rem, .6rem + 2.5vw + 1.2vh, 4rem); }
   .tl-words .lede { max-width: 46rem; }
@@ -103,3 +103,100 @@ html.immersive[data-theme='night'] .tl-words .btn.soft { background: rgba(255,25
 html.immersive .tl .tl-sign a, html.immersive[data-theme='night'] .tl .tl-sign a { background: none; }
 html.immersive .tl .tl-sign a:hover, html.immersive .tl .tl-sign a:focus-visible { background: #262A57; color: #FFFDF8; }
 html.immersive[data-theme='night'] .tl-below .tl-sign a:hover, html.immersive[data-theme='night'] .tl-below .tl-sign a:focus-visible { background: #EEE8DA; color: #191C42; }
+
+/* Cover buttons */
+.tl-act { margin: 0 0 .5rem; }
+.tl-words .btn:not(.soft) { background: #262A57; border-color: #262A57; color: #FFFDF8; }
+.tl-urgent { margin: 0; }
+.tl-urgent a { display: inline-flex; align-items: center; min-height: 44px; padding: .2rem .9rem; border-radius: 999px; background: rgba(251,247,239,.82); color: #262A57; font-weight: 700; text-decoration: none; }
+.tl-urgent a:hover, .tl-urgent a:focus-visible { background: #262A57; color: #FFFDF8; }
+@media (max-width: 1099px) { .tl-scene { margin-bottom: -3rem; } }
+
+/* The scroll below the cover: golden hour into dusk, then night */
+.hl { position: relative; padding: clamp(3rem, 7vw, 5.5rem) 1.2rem; }
+.hl-wrap { max-width: 68rem; margin: 0 auto; text-align: center; }
+.hl h2 { font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3rem); margin: .2rem 0 .5rem; }
+.hl .eyebrow { margin: 0; }
+.hl-lede { max-width: 38rem; margin: 0 auto 2rem; color: var(--ink-2); font-size: 1.12rem; }
+html:not([data-theme='night']) .hl-start { background: linear-gradient(#F3ECDD, #F7EEE6); }
+html:not([data-theme='night']) .hl-how { background: linear-gradient(#F7EEE6, #F4E4E4); }
+html:not([data-theme='night']) .hl-inside { background: linear-gradient(#F4E4E4, #ECE3EF); }
+html:not([data-theme='night']) .hl-care { background: linear-gradient(#ECE3EF, #DCD9F0 85%, #B9B9E4); }
+html[data-theme='white'] .hl-start, html[data-theme='white'] .hl-how, html[data-theme='white'] .hl-inside { background: #fff; }
+
+/* Six painted choices */
+.hl-choices { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.2rem 2rem; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center; }
+.hl-choices a { display: grid; justify-items: center; gap: .3rem; padding: .6rem .6rem 1rem; border-radius: 18px; text-decoration: none; color: var(--ink); background: none; transition: background-color .25s ease; }
+.hl-choices img { width: min(13rem, 80%); height: auto; aspect-ratio: 1; margin-bottom: .2rem; transition: scale .6s ease; }
+.hl-choices b { font-family: var(--d); font-size: 1.35rem; line-height: 1.2; }
+.hl-choices b::after { content: '\00a0→'; color: var(--gold-ink); }
+.hl-choices span { color: var(--ink-2); max-width: 22rem; }
+.hl-choices small { color: var(--gold-ink); font-weight: 700; font-size: .92rem; }
+.hl-choices a:hover, .hl-choices a:focus-visible { background: rgba(255,253,248,.7); }
+@media (prefers-reduced-motion: no-preference) { html:not(.calm) .hl-choices a:hover img { scale: 1.04; } }
+html[data-theme='night'] .hl-choices a:hover, html[data-theme='night'] .hl-choices a:focus-visible { background: var(--card); }
+
+/* How it works and Made with care: three beats */
+.hl-beats, .hl-trust { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 2rem; grid-template-columns: repeat(3, minmax(0, 1fr)); counter-reset: beat; }
+.hl-beats li, .hl-trust li { display: grid; justify-items: center; align-content: start; gap: .4rem; }
+.hl-beats img, .hl-trust img { height: 6.5rem; width: auto; max-width: 9rem; object-fit: contain; margin-bottom: .3rem; }
+.hl-beats b, .hl-trust b { font-family: var(--d); font-size: 1.3rem; line-height: 1.2; }
+.hl-beats li b::before { counter-increment: beat; content: counter(beat) '. '; color: var(--gold-ink); }
+.hl-beats span, .hl-trust span { color: var(--ink-2); max-width: 21rem; }
+
+/* A look inside: an open book, two pages */
+.hl-spread { display: grid; grid-template-columns: 1fr 1fr; max-width: 60rem; margin: 2rem auto 0; text-align: left; border-radius: 18px; box-shadow: 0 30px 60px -36px rgba(38,42,87,.5); overflow: hidden; }
+.hl-page { position: relative; display: grid; align-content: start; gap: .45rem; padding: 1.8rem 1.8rem 1.6rem; text-decoration: none; color: #262A57; background: #FFFDF8; }
+.hl-page b { font-family: var(--d); font-size: 1.45rem; line-height: 1.2; color: #262A57; }
+.hl-page > span { color: #3E4270; }
+.hl-step { background: linear-gradient(90deg, #FFFDF8 88%, #F1E8DC); }
+.hl-step img { width: 4.6rem; height: auto; }
+.hl-tag { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #4F4C9C !important; }
+.hl-num { font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #4F4C9C !important; }
+.hl-script { display: grid; gap: .2rem; margin: .4rem 0; padding: .8rem 1rem; border: 2px dashed #C9A25C; border-radius: 18px; background: #FFFDF8; }
+.hl-script em { font-style: normal; font-weight: 700; color: #262A57; }
+.hl-go { margin-top: .4rem; font-weight: 700; color: #262A57 !important; }
+.hl-go::after { content: '\00a0→'; color: #4F4C9C; }
+.hl-page:hover .hl-go, .hl-page:focus-visible .hl-go { text-decoration: underline; text-underline-offset: .25em; }
+.hl-sky { background: #262A57; color: #EEE8DA; padding-top: 0; }
+.hl-sky img { width: calc(100% + 3.6rem); max-width: none; margin: 0 -1.8rem .6rem; height: 15rem; object-fit: cover; object-position: 50% 30%; }
+.hl-sky b { color: #FFFDF8; } .hl-sky > span { color: #D3CCBC; } .hl-sky .hl-tag { color: #C9CCFF !important; } .hl-sky .hl-go { color: #FFFDF8 !important; } .hl-sky .hl-go::after { color: #C9CCFF; }
+
+/* Night at the river, then the sleeping dove */
+.hl-night { position: relative; display: grid; background: #262F7B; color: #EEE8DA; }
+.hl-night > * { grid-area: 1 / 1; }
+.hl-night picture { display: block; }
+.hl-night img { display: block; width: 100%; height: auto; max-height: 90vh; object-fit: cover; object-position: 50% 100%; }
+.hl-night-words { align-self: start; z-index: 1; text-align: left; padding: clamp(2rem, 6vw, 5rem) 1.2rem 0 max(1.2rem, calc((100vw - 68rem) / 2)); max-width: 34rem; }
+.hl-night-words .eyebrow { color: #C9CCFF; margin: 0; }
+.hl-night-words h2 { color: #FFFDF8; font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3rem); margin: .2rem 0 .5rem; }
+.hl-night-words p { color: #D3CCBC; }
+.hl-night-act { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.2rem; }
+.hl-night .hl-night-act .btn.ghost { background: transparent; color: #FFFDF8; border-color: rgba(238,232,218,.6); }
+.hl-night-act .btn.ghost:hover { background: rgba(238,232,218,.15); }
+.hl-close { text-align: center; padding: 1rem 1.2rem 3rem; background: linear-gradient(#18286C, #1C2560); color: #D3CCBC; }
+.hl-close img { width: 7.5rem; height: auto; display: block; margin: 0 auto .4rem; filter: drop-shadow(0 0 22px rgba(255,214,130,.25)); }
+.hl-close p { margin: 0; font-family: var(--d); font-size: 1.3rem; color: #EEE8DA; }
+html:not([data-theme='night']) .hl-night { background: linear-gradient(#B9B9E4, #2A3380 6rem); }
+
+@media (max-width: 900px) {
+  .hl-choices { grid-template-columns: 1fr 1fr; }
+  .hl-beats, .hl-trust { grid-template-columns: 1fr; gap: 2.2rem; }
+  .hl-spread { grid-template-columns: 1fr; }
+  .hl-step { background: #FFFDF8; }
+}
+@media (max-width: 560px) {
+  .hl-choices { grid-template-columns: 1fr; gap: .4rem; text-align: left; }
+  .hl-choices a { grid-template-columns: 5.5rem 1fr; justify-items: start; align-items: center; column-gap: 1rem; row-gap: .1rem; padding: .6rem .4rem; }
+  .hl-choices img { grid-row: 1 / span 3; width: 5.5rem; margin: 0; }
+  .hl-choices b { font-size: 1.15rem; } .hl-choices span { font-size: .98rem; } .hl-choices small { font-size: .88rem; }
+  .hl-night-words { padding-top: 2.2rem; }
+}
+html.simple .hl img, html.simple .hl-night picture, html.simple .hl-close img { display: none; }
+html.simple .hl-choices a { grid-template-columns: 1fr; }
+html.simple .hl-night-words { padding-bottom: 3rem; }
+@media (max-width: 1099px) {
+  .tl-words .lede { font-size: 1.05rem; }
+  .tl-urgent a { font-size: .95rem; }
+  .tl-words .offer { display: none; }
+}

@@ -1,52 +1,121 @@
 ---
-/* Home: the tree of life at golden hour (Dec 21 2026). One painting: spring blossom on the left branches,
-   summer in the middle, autumn on the right. Six lanterns hang in it, one for each reason people come;
-   each choice hangs just under its own lantern on wide screens, and sits below the tree on phones and tablets.
-   Nothing is hidden behind an interaction; every choice is an ordinary link. */
+/* Home: one storybook scroll from golden hour to night (Dec 21 2026).
+   1 Cover: the tree of life, a plain promise, one main button.  2 Where are you today: six painted choices.
+   3 How this book works.  4 A look inside: a real step card and the Observatory sky.  5 Made with care.
+   6 Night at the river, then the sleeping dove.  Time of day only moves forward down the page.
+   Every choice is an ordinary link; nothing hides behind an interaction. */
 import Base from '../../layouts/Base.astro';
 import '../../styles/concept.css';
 import '../../styles/tree.css';
-import { SITE, PATHS } from '../../data/site';
-// Lanterns in the painting (percent of the wide and phone paintings), and where each choice hangs on wide screens.
-// Spring side: learning, preparing, caring. Autumn side: illness, a death, grief.
-// a = how the pill hangs from its lantern: c centred, l starting at the lantern, r ending at it.
-const LAMPS = [
-  { path: 0, x: 31.5, y: 55.0, py: 58.2, a: 'c', mx: 27.3, my: 59.1 },
-  { path: 1, x: 14.3, y: 67.2, py: 70.4, a: 'c', mx: 13.5, my: 68.0 },
-  { path: 2, x: 28.2, y: 76.5, py: 79.7, a: 'c', mx: 25.2, my: 74.5 },
-  { path: 3, x: 71.5, y: 55.3, py: 58.5, a: 'c', mx: 72.6, my: 59.8 },
-  { path: 5, x: 85.3, y: 67.2, py: 70.4, a: 'c', mx: 85.9, my: 67.6 },
-  { path: 4, x: 65.2, y: 75.2, py: 78.4, a: 'c', mx: 67.4, my: 73.8 },
+import { SITE } from '../../data/site';
+// Lantern light over the painting (wide x/y, phone x/y), so the tree glows softly.
+const GLOW = [[31.5, 55.0, 27.3, 59.1], [14.3, 67.2, 13.5, 68.0], [28.2, 76.5, 25.2, 74.5], [71.5, 55.3, 72.6, 59.8], [85.3, 67.2, 85.9, 67.6], [65.2, 75.2, 67.4, 73.8]];
+// The six reasons people come, most urgent first, each with its painted place and what waits inside.
+const CHOICES = [
+  { href: '/help-now/', art: 'place-crossing', label: 'Someone has died', find: 'Who to call first, then the first day, week and month.', meta: '17 short steps' },
+  { href: '/resources/?need=grief', art: 'place-memory-garden', label: "I'm living with grief", find: 'Support lines, groups, and help for children and teens.', meta: 'Checked services' },
+  { href: '/resources/?need=hospice', art: 'place-sanctuary', label: "I'm facing serious illness", find: 'Hospice, comfort care and what Medicare covers.', meta: 'Checked services' },
+  { href: '/care/', art: 'place-village', label: "I'm caring for someone", find: 'A path for family caregivers, with free local help.', meta: '8 steps' },
+  { href: '/learn/who-would-speak-for-you/', art: 'place-workshop', label: 'I want to prepare', find: 'Choose who would speak for you if you could not.', meta: 'A two-minute activity' },
+  { href: '/learn/', art: 'place-house-of-life', label: "I'm curious about death", find: 'Five honest lessons, for any age, read simply or in depth.', meta: '5 lessons, about 4 minutes each' },
 ];
-// Reading order on phones: the most urgent first.
-const LIST = [4, 5, 3, 2, 1, 0];
 ---
 <Base title="Home (concept)" description={SITE.description} noindex immersive>
   <section class="tl" aria-labelledby="hTitle">
     <div class="tl-scene">
       <picture>
         <source media="(max-width: 1099px)" srcset="/art/tree-phone.webp" width="1024" height="1956" />
-        <img class="tl-art" src="/art/tree-wide.webp" width="1672" height="1161" alt="A great tree at golden hour, with spring blossom on one side and autumn leaves on the other. Six paper lanterns glow in its branches and a white dove rests on a low bough." fetchpriority="high" />
+        <img class="tl-art" src="/art/tree-wide.webp" width="1672" height="1161" alt="A great tree at golden hour, with spring blossom on one side and autumn leaves on the other. Paper lanterns glow in its branches and a white dove rests on a low bough." fetchpriority="high" />
       </picture>
-      <span class="tl-glows" aria-hidden="true">{LAMPS.map((l, i) => <i style={`--x:${l.x}%;--y:${l.y}%;--mx:${l.mx}%;--my:${l.my}%;animation-delay:-${(i * 1.9).toFixed(1)}s`}></i>)}</span>
+      <span class="tl-glows" aria-hidden="true">{GLOW.map(([x, y, mx, my], i) => <i style={`--x:${x}%;--y:${y}%;--mx:${mx}%;--my:${my}%;animation-delay:-${(i * 1.9).toFixed(1)}s`}></i>)}</span>
       <div class="tl-words">
         <p class="eyebrow">Come in. Stay as long as you like.</p>
         <h1 id="hTitle">Understanding death. <span>Appreciating life.</span></h1>
-        <p class="lede">A gentle companion for living, preparing, caring, saying goodbye and remembering. Choose a lantern.</p>
-        <p class="tl-act"><a class="btn soft" href="/help-now/">Someone has just died? Go straight to help</a></p>
+        <p class="lede">An illustrated guide to death, caregiving and grief, for every age and every belief. Plain steps when you need them, gentle pages when you have time.</p>
+        <p class="tl-act"><a class="btn" href="#start">Find where to start</a></p>
+        <p class="tl-urgent"><a href="/help-now/">Someone just died? Get help now</a></p>
         <p class="offer" data-offer hidden role="status">Prefer plainer pages? <button class="linkish" type="button" data-offer-on>Turn on Simplified reading</button></p>
       </div>
-      <ul class="tl-hang" aria-label="What brings you here today?">
-        {LAMPS.map((l) => { const p = PATHS[l.path]; return <li class={`a-${l.a}`} style={`--x:${l.x}%;--py:${l.py}%`}><a class="tl-pill" href={p.href}><b>{p.label}</b><small>{p.sub}</small></a></li>; })}
-      </ul>
-      <nav class="tl-sign" aria-label="The path goes on"><span>The path goes on</span><a href="/world/">Wander the valley</a><a href="/river/">Go down to the river</a></nav>
     </div>
-    <div class="tl-below">
-      <h2>What brings you here today?</h2>
-      <ul class="tl-list">
-        {LIST.map((k) => PATHS[k]).map((p) => <li><a class="tl-pill" href={p.href}><img src="/art/lantern-3.webp" width="300" height="330" alt="" /><span><b>{p.label}</b><small>{p.sub}</small></span></a></li>)}
+  </section>
+
+  <section class="hl hl-start" id="start" aria-labelledby="startH">
+    <div class="hl-wrap">
+      <p class="eyebrow">Each lantern opens a chapter</p>
+      <h2 id="startH">Where are you today?</h2>
+      <p class="hl-lede">Start with what fits. You can come back for any other part, in any order.</p>
+      <ul class="hl-choices">
+        {CHOICES.map((c) => <li><a href={c.href}>
+          <img src={`/art/${c.art}.webp`} width="760" height="760" alt="" loading="lazy" />
+          <b>{c.label}</b><span>{c.find}</span><small>{c.meta}</small>
+        </a></li>)}
       </ul>
-      <nav class="tl-sign" aria-label="The path goes on"><span>The path goes on</span><a href="/world/">Wander the valley</a><a href="/river/">Go down to the river</a></nav>
     </div>
+  </section>
+
+  <section class="hl hl-how" aria-labelledby="howH">
+    <div class="hl-wrap">
+      <p class="eyebrow">How this book works</p>
+      <h2 id="howH">One gentle page at a time</h2>
+      <ol class="hl-beats">
+        <li><img src="/art/lantern-on.webp" width="240" height="292" alt="" loading="lazy" /><b>Choose what fits today</b><span>Each lantern opens a chapter: after a death, grief, illness, caregiving, planning or simply learning.</span></li>
+        <li><img src="/art/dove-book.webp" width="480" height="295" alt="" loading="lazy" /><b>Read at your own pace</b><span>Short step cards and lessons you can read simply, explore, or take in depth. Stop anywhere.</span></li>
+        <li><img src="/art/star-2.webp" width="244" height="232" alt="" loading="lazy" /><b>Keep what matters</b><span>Light a lantern for someone, write a note, or place a star. It stays only on your device.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="hl hl-inside" aria-labelledby="inH">
+    <div class="hl-wrap">
+      <p class="eyebrow">A look inside</p>
+      <h2 id="inH">Plain help, beautifully told</h2>
+      <div class="hl-spread">
+        <a class="hl-page hl-step" href="/after-a-death/first-day/#tell">
+          <span class="hl-tag">From After a death · The first day</span>
+          <img src="/art/step-photo.webp" width="314" height="323" alt="" loading="lazy" />
+          <span class="hl-num">Step 3 of 6</span>
+          <b>Tell the people closest to them</b>
+          <span>Call two or three people first. Then ask one of them to tell everyone else, so you do not have to say it again and again.</span>
+          <span class="hl-script"><em>Words you can use</em>"I have some sad news. [Name] died today. I wanted you to hear it from me."</span>
+          <span class="hl-go">Read the first day</span>
+        </a>
+        <a class="hl-page hl-sky" href="/observatory/">
+          <img src="/art/observatory-wide.webp" width="1536" height="1024" alt="" loading="lazy" />
+          <span class="hl-tag">From the Observatory</span>
+          <b>How people remember, side by side</b>
+          <span>Tap a star to meet a custom from another tradition: a candle in the window, stones on a grave, a quilt made from old clothes.</span>
+          <span class="hl-go">Look up at the night sky</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="hl hl-care" aria-labelledby="careH">
+    <div class="hl-wrap">
+      <p class="eyebrow">Made with care</p>
+      <h2 id="careH">You can trust what you read here</h2>
+      <ul class="hl-trust">
+        <li><img src="/art/step-document.webp" width="261" height="313" alt="" loading="lazy" /><b>Checked against official sources</b><span>Every step names where it comes from: Medicare, the National Institute on Aging, the FTC, Social Security, the VA. <a href="/our-sources/">How we check</a></span></li>
+        <li><img src="/art/reading-lamp.webp" width="480" height="421" alt="" loading="lazy" /><b>Made for every mind</b><span>Comfort settings give you larger text, simplified pages, a calm night theme and no motion. One step per screen, always the same buttons.</span></li>
+        <li><img src="/art/star-5.webp" width="224" height="212" alt="" loading="lazy" /><b>For every belief, and none</b><span>Customs and beliefs are shown side by side, without telling you what to believe.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="hl-night" aria-labelledby="nightH">
+    <picture>
+      <source media="(max-width: 760px)" srcset="/art/night-phone.webp" width="1024" height="1536" />
+      <img src="/art/night-wide.webp" width="1536" height="1024" alt="" loading="lazy" />
+    </picture>
+    <div class="hl-night-words">
+      <p class="eyebrow">When you are ready</p>
+      <h2 id="nightH">Light a lantern for someone</h2>
+      <p>At the river, you can name someone you love and let a small light go. It stays here, on your device, among the others.</p>
+      <p class="hl-night-act"><a class="btn gold" href="/river/">Go down to the river</a><a class="btn ghost" href="/world/">Wander the valley</a></p>
+    </div>
+  </section>
+  <section class="hl-close" aria-label="The end of the first page">
+    <img src="/art/dove-asleep.webp" width="360" height="461" alt="" loading="lazy" />
+    <p>The book stays open. Come back any time.</p>
   </section>
 </Base>
