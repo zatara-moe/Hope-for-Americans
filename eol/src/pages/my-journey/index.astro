@@ -123,7 +123,7 @@ import { CHOICES } from '../../data/choices';
     .ks a:not(.btn) { color: #D9D7FF; }
     .ks .eyebrow { color: #C9CCFF; margin: 0; display: flex; align-items: center; gap: .5rem; }
     .ks h1, .ks h2 { color: #FFFDF8; }
-    .ks-col { max-width: 46rem; margin: 0 auto; padding: 0 var(--gutter, 1.2rem); }
+    .ks-col { width: min(100% - 2rem, 46rem); margin-left: max(1rem, (100% - var(--wrap, 1180px)) / 2); margin-right: auto; }
     .ks-top { padding: 2.2rem 0 0; }
     .ks-top h1 { margin: .3rem 0 .5rem; font-size: clamp(2.1rem, 1.4rem + 3vw, 3.6rem); }
     .ks-lede { margin: 0; color: #E4E2FA; }

@@ -13,6 +13,7 @@
 .cx-words h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.3rem); margin: .2rem 0 .5rem; }
 .cx-words .lede { margin: 0 0 .8rem; }
 .cx-meta { font-size: .95rem; color: var(--ink-3); margin: 0; }
+.cx-urgent { margin: .9rem 0 0; font-size: 1rem; }
 .cv .cx-words, .cx-hero .cx-over { --ink: #262A57; --ink-2: #3E4270; --ink-3: #4D5178; --link: #383E8E; --paper: #F7F1E6; --card: #FFFDF8; color: #262A57; }
 .cv .cx-words .eyebrow, .cx-hero .cx-over .eyebrow { color: #4F4C9C; }
 .cv .cx-words .lede, .cx-hero .cx-over .lede { color: #3E4270; }
@@ -20,7 +21,7 @@
 @media (min-width: 761px) {
   .cx-hero > * { grid-area: 1 / 1; }
   .cx-hero .cx-words { --ink: #262A57; --ink-2: #3E4270; --ink-3: #4D5178; --link: #383E8E; --paper: #F7F1E6; --card: #FFFDF8; color: #262A57;
-    padding: clamp(2rem, 5vw, 4.5rem) 1.5rem 0 max(1.5rem, calc((100vw - var(--wrap)) / 2 + 1.5rem)); max-width: min(46%, 34rem); box-sizing: content-box; }
+    padding: clamp(2rem, 5vw, 4.5rem) 1.5rem 0 max(1rem, calc((100% - var(--wrap)) / 2)); max-width: min(46%, 34rem); box-sizing: content-box; }
   .cx-hero .cx-words .eyebrow { color: #4F4C9C; } .cx-hero .cx-words .lede { color: #3E4270; } .cx-hero .cx-words .cx-meta { color: #4D5178; }
 }
 @media (max-width: 760px) { .cx-hero .cx-art img { -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); } }
@@ -33,10 +34,11 @@ html.simple .cx-words { padding-bottom: 1.5rem; }
 .cv > * { grid-area: 1 / 1; }
 .cv .cx-art img { max-height: none; aspect-ratio: 2 / 3; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
 @media (min-width: 761px) {
-  .cv { grid-template-columns: 1fr minmax(20rem, 34%); max-width: var(--wrap); margin: 0 auto; padding: 0 1.5rem; gap: 2.5rem; }
+  .cv { grid-template-columns: 1fr minmax(20rem, 46%); width: min(100% - 2rem, var(--wrap)); margin-left: max(1rem, (100% - var(--wrap)) / 2); margin-right: auto; padding: 0; gap: 2.5rem; }
   .cv > * { grid-area: auto; }
   .cv .cx-art { grid-column: 2; grid-row: 1; }
-  .cv .cx-art img { -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 58%, transparent); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 58%, transparent); }
+  /* The painting bleeds in from the right like every other room, never framed in an oval */
+  .cv .cx-art img { max-height: 40rem; aspect-ratio: 5 / 4; object-position: 60% 80%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30%, #000 75%, transparent), linear-gradient(transparent 0, #000 12%, #000 72%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 30%, #000 75%, transparent), linear-gradient(transparent 0, #000 12%, #000 72%, transparent 100%); mask-composite: intersect; }
   .cv .cx-words { grid-column: 1; grid-row: 1; padding: clamp(2.5rem, 6vw, 5rem) 0 0; max-width: 36rem; align-self: center; }
 }
 html[data-theme='night'] .cv .cx-words { --ink: #EEE8DA; --ink-2: #D3CCBC; --ink-3: #BDB6A6; --paper: #191C42; color: #EEE8DA; }
@@ -64,7 +66,7 @@ html.simple .doors img { display: none; }
 html.simple .contents a { grid-template-columns: 1fr; } html.simple .contents img { display: none; }
 
 /* Step cards */
-.sc-wrap { max-width: 44rem; margin: 0 auto; }
+.sc-wrap { max-width: 44rem; }
 .sc { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.8rem; }
 .sc-card { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0 1.4rem; scroll-margin-top: 1rem; }
 .sc-card[hidden] { display: none; }
@@ -112,11 +114,11 @@ html.simple .sc-icon { display: none; } html.simple .sc-card { grid-template-col
 .sc-dots li[aria-current='step'] { background: var(--ink); }
 
 /* Rest endpaper at the end of the chapter */
-.rest-page { text-align: center; padding: 0 0 2rem; }
+.rest-page { padding: 0 0 2rem; }
 .rest-page img { display: block; width: 100%; max-width: 54rem; height: auto; margin: 0 auto; -webkit-mask-image: radial-gradient(ellipse 70% 66% at 50% 50%, #000 60%, transparent); mask-image: radial-gradient(ellipse 70% 66% at 50% 50%, #000 60%, transparent); }
 .rest-page h2 { margin: .5rem 0 .4rem; font-size: clamp(1.7rem, 1.2rem + 2vw, 2.4rem); }
-.rest-page p { max-width: 32rem; margin: 0 auto; color: var(--ink-2); }
-.rest-act { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; margin-top: 1.2rem !important; }
+.rest-page p { max-width: 32rem; margin: 0; color: var(--ink-2); }
+.rest-act { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.2rem !important; }
 html.simple .rest-page img { display: none; }
 
 @media print {

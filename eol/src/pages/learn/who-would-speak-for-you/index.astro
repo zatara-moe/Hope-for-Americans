@@ -25,10 +25,9 @@ const CHOICES = [
   <section class="hero has-room">
     <Room scene="workshop" />
     <div class="wrap">
-      <p class="crumbs"><a href="/">Home</a> › <a href="/learn/">House of Life</a> › Activity</p>
       <div class="hero-grid">
         <div class="prose">
-          <p class="eyebrow">The Workshop · A moment to learn</p>
+          <p class="eyebrow">A two-minute activity</p>
           <h1>Who would speak for you?</h1>
           <p class="lede">Imagine you became seriously ill and could not tell your doctors what you want. Who would you want to help make decisions for you?</p>
           <div class="choices" role="group" aria-label="Choose one answer" data-choices hidden>
@@ -56,7 +55,7 @@ const CHOICES = [
           <li>Tell them what matters most to you, not only which treatments you would want.</li>
           <li>Fill in your state's free form, follow its witness or notary rules, and give copies to them and your doctor.</li>
         </ol>
-        <p class="row no-print"><button class="btn ghost" type="button" data-star="wishes" aria-pressed="false" hidden>Add a star to my constellation</button><span class="status" role="status" data-star-status></span></p>
+        <p class="row no-print"><button class="btn ghost" type="button" data-star="wishes" aria-pressed="false" hidden>Keep this as a star</button><span class="status" role="status" data-star-status></span></p>
       </div>
     </div>
   </section>
@@ -78,7 +77,7 @@ const CHOICES = [
       })});
       var s=document.querySelector('[data-star]'),st=document.querySelector('[data-star-status]');
       function get(){try{return JSON.parse(localStorage.getItem('hfa-stars')||'[]')}catch(e){return []}}
-      function sync(){var on=get().indexOf('wishes')>-1;s.setAttribute('aria-pressed',String(on));s.textContent=on?'A star is in your constellation':'Add a star to my constellation'}
+      function sync(){var on=get().indexOf('wishes')>-1;s.setAttribute('aria-pressed',String(on));s.textContent=on?'This is a star in your keepsakes':'Keep this as a star'}
       s.hidden=false;sync();s.addEventListener('click',function(){var a=get(),i=a.indexOf('wishes');if(i>-1)a.splice(i,1);else a.push('wishes');try{localStorage.setItem('hfa-stars',JSON.stringify(a));st.textContent=i>-1?'Star removed.':'Star added, on this device only.'}catch(e){}sync()});
     })();
   </script>

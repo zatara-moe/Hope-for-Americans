@@ -59,7 +59,7 @@ html.immersive[data-theme='night'] .btn.soft { background: rgba(28,39,66,.6); co
 .lamp:hover b { color: var(--gold-ink); }
 
 /* The hillside world */
-.world { text-align: center; padding-bottom: 0; }
+.world { text-align: left; padding-bottom: 0; }
 .world h2 { font-weight: 700; }
 .hill { position: relative; z-index: 2; width: min(100% - 1rem, 1500px); margin: 1.5rem auto 0; }
 .hill img { display: block; width: 100%; height: auto; -webkit-mask-image: radial-gradient(ellipse 75% 72% at 50% 50%, #000 72%, transparent 100%); mask-image: radial-gradient(ellipse 75% 72% at 50% 50%, #000 72%, transparent 100%); }
@@ -652,12 +652,12 @@ html.travelling .traveller { transition: opacity .8s ease; }
 @media (min-width: 761px) {
   .world > .wrap h1, html[data-theme='night'] .world > .wrap h1 { color: #262A57; text-shadow: 0 0 14px rgba(251,245,236,.75); margin-top: 0; font-size: clamp(2.2rem, 1.4rem + 2.2vw, 3.2rem); }
 }
-.valley-foot { text-align: center; color: #EEE8DA; background: #27357A; padding: 1rem 0 5rem; margin-top: -1px; }
+.valley-foot { text-align: left; color: #EEE8DA; background: #27357A; padding: 1rem 0 5rem; margin-top: -1px; }
 @media (max-width: 760px) { .valley-foot { background: #2A3985; padding-top: 2rem; } }
 .valley-foot h2 { color: #EEE8DA; font-weight: 700; }
-.valley-foot p { color: #E4DED0; max-width: 34rem; margin-inline: auto; }
+.valley-foot p { color: #E4DED0; max-width: 34rem; }
 .valley-foot .small { color: #D3CCBC; font-size: .92rem; margin-top: 2rem; }
-.valley-foot .hero-act { justify-content: center; display: flex; }
+.valley-foot .hero-act { display: flex; }
 .valley-foot .btn { background: #F7F1E6; color: #262A57; border-color: #F7F1E6; }
 .valley-foot .btn:hover { background: #fff; border-color: #fff; }
 .room-river > .night.night { margin-top: 0; }

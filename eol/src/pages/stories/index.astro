@@ -43,7 +43,7 @@ const first = ALL_STORIES[0];
         <h2 id={`${s.id}-h`}>{s.title}</h2>
         <p class="st-line">{s.line}</p>
         <ul class="st-list">
-          {s.stories.map((t) => (
+          {s.stories.slice(0, 3).map((t) => (
             <li class="st-story" id={t.id}>
               <img src={`/art/${t.art}.webp`} alt="" width="120" height="120" loading="lazy" />
               <div class="st-body">
@@ -56,6 +56,23 @@ const first = ALL_STORIES[0];
             </li>
           ))}
         </ul>
+        {s.stories.length > 3 && <details class="st-more">
+          <summary class="btn ghost">Show {s.stories.length - 3} more</summary>
+          <ul class="st-list">
+            {s.stories.slice(3).map((t) => (
+            <li class="st-story" id={t.id}>
+              <img src={`/art/${t.art}.webp`} alt="" width="120" height="120" loading="lazy" />
+              <div class="st-body">
+                <h3>{t.title}</h3>
+                <p class="st-meta">{meta(t)}</p>
+                <p>{t.offers}</p>
+                <p class="st-know"><b>What to know</b> {t.know}</p>
+                <p class="st-ask"><b>Afterwards</b> {t.ask} <a class="st-write" href={write(t)}>Write your answer</a></p>
+              </div>
+            </li>
+            ))}
+          </ul>
+        </details>}
       </div>
     </section>
   ))}
@@ -78,6 +95,8 @@ const first = ALL_STORIES[0];
     </div>
   </section>
   <script is:inline>
+    /* A link to a story inside a closed shelf opens that shelf first */
+    (function(){function op(){var h=location.hash&&document.getElementById(location.hash.slice(1));var d=h&&h.closest&&h.closest('details');if(d&&!d.open){d.open=true;h.scrollIntoView()}}window.addEventListener('hashchange',op);op()})();
     /* Tonight's story: a different one each day, the same one all day. */
     (function(){var s=document.querySelector('[data-tonight]');if(!s)return;try{var L=JSON.parse(s.getAttribute('data-stories'));var d=new Date();var n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);var t=L[(n*7)%L.length];
       var im=s.querySelector('[data-t-art]');im.src=im.src.replace(/[^\/]+\.webp$/,t.art+'.webp');

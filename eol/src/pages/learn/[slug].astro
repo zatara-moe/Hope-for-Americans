@@ -16,8 +16,7 @@ const article = { '@context': 'https://schema.org', '@type': 'LearningResource',
   <section class="hero has-room">
     <Room scene="learn" />
     <div class="wrap prose">
-      <p class="crumbs"><a href="/">Home</a> › <a href="/learn/">House of Life</a> › Lesson {idx} of {LESSONS.length}</p>
-      <p class="eyebrow">House of Life · About {l.minutes} minutes</p>
+      <p class="eyebrow">Lesson {idx} · about {l.minutes} minutes</p>
       <h1>{l.title}</h1>
       <p class="lede">{l.summary}</p>
       <div class="depth-tabs no-print" role="group" aria-label="How deep to go" data-tabs hidden>
@@ -45,10 +44,10 @@ const article = { '@context': 'https://schema.org', '@type': 'LearningResource',
       <div class="reflect" data-dove-say="There is no wrong answer here.">
         <p class="eyebrow" style="margin:0 0 .2rem">A question to sit with</p>
         <p style="margin:0">{l.reflect}</p>
-        <p class="small" style="margin:.6rem 0 0"><a href={`/my-journey/?prompt=${encodeURIComponent(l.reflect)}`}>Write about it in your private journal</a></p>
+        <p class="small" style="margin:.6rem 0 0"><a href={`/my-journey/?prompt=${encodeURIComponent(l.reflect)}`}>Write about it in your keepsakes</a></p>
       </div>
       <p class="row no-print" style="margin-top:1rem">
-        <button class="btn ghost" type="button" data-star={l.star} aria-pressed="false" hidden>Add a star to my constellation</button>
+        <button class="btn ghost" type="button" data-star={l.star} aria-pressed="false" hidden>Keep this lesson as a star</button>
         <span class="status" role="status" data-star-status></span>
       </p>
       {l.review && <p class="note card small">{l.review}</p>}
@@ -82,7 +81,7 @@ const article = { '@context': 'https://schema.org', '@type': 'LearningResource',
         show(pref==='explore'||pref==='deep'?pref:'simply');}
       var s=document.querySelector('[data-star]'),st=document.querySelector('[data-star-status]');if(!s)return;
       function get(){try{return JSON.parse(localStorage.getItem('hfa-stars')||'[]')}catch(e){return []}}
-      function sync(){var on=get().indexOf(s.dataset.star)>-1;s.setAttribute('aria-pressed',String(on));s.textContent=on?'A star is in your constellation':'Add a star to my constellation'}
+      function sync(){var on=get().indexOf(s.dataset.star)>-1;s.setAttribute('aria-pressed',String(on));s.textContent=on?'This lesson is a star in your keepsakes':'Keep this lesson as a star'}
       s.hidden=false;sync();
       s.addEventListener('click',function(){var a=get(),i=a.indexOf(s.dataset.star);if(i>-1)a.splice(i,1);else a.push(s.dataset.star);
         try{localStorage.setItem('hfa-stars',JSON.stringify(a));st.textContent=i>-1?'Star removed.':'Star added. It is saved on this device only.'}catch(e){st.textContent='This browser is not saving, so the star will not be kept.'}sync()});

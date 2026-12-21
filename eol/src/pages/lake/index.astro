@@ -24,27 +24,19 @@ const DEMO = { tonight: 14, stars: 2140 };
       </form>
       <p class="lk-done" data-lk-done hidden aria-live="polite"></p>
       <p class="lk-act" data-after hidden><button class="btn ghost" type="button" data-find>Find my lantern</button><a class="btn ghost" href="/my-journey/?prompt=What%20would%20you%20tell%20them%20tonight%3F#jH">Write one line for them</a><a class="btn ghost" href="/my-journey/">Your keepsakes</a></p>
-      <noscript><p>Lighting a lantern needs script. You can <a href="/my-journey/">write about them in your private journal</a> instead.</p></noscript>
+      <noscript><p>Lighting a lantern needs script. You can <a href="/my-journey/">write about them in your keepsakes</a> instead.</p></noscript>
     </LakeStage>
     <div class="lk-below">
       <p class="lk-count" data-count>{DEMO.tonight} lanterns are on the lake tonight. {DEMO.stars.toLocaleString('en-US')} lights have become stars.</p>
+      <p class="lk-up"><a href="/observatory/">Look up: how people everywhere remember</a></p>
       <p class="lk-demo">Preview: the other lights are placeholders until the shared lake is switched on. Only your own lantern is real, and it stays on this device.</p>
     </div>
   </section>
   <script is:inline src="/lake.js"></script>
-  <style is:global>
-    /* Night header on the lake, so the page does not break the night */
-    html:has(.lk) .top { --paper: #13226A; --ink: #F3EEFF; --ink-2: #E4E2FA; --ink-3: #C9CCFF; --card: #1E2B72; --line: rgba(217,215,255,.22); --outline: rgba(217,215,255,.45); --link: #D9D7FF; background: #13226A; border-bottom-color: rgba(217,215,255,.12); color: #F3EEFF; }
-    html:has(.lk) .top .brand, html:has(.lk) .top .brand b, html:has(.lk) .top .menu .links a { color: #F3EEFF; }
-    html:has(.lk) .top .brand span span { color: #C9CCFF; }
-    html:has(.lk) .top .menu a.now { background: #D9D7FF; color: #1F2240; border-color: #D9D7FF; }
-    html:has(.lk) .top .cf-btn, html:has(.lk) .top .mmenu summary { background: transparent; color: #F3EEFF; border-color: rgba(217,215,255,.45); }
-    @media (max-width: 760px) { html:has(.lk) .menu { background: rgba(19,34,106,.94); border-top-color: rgba(217,215,255,.2); } }
-  </style>
   <style>
     .lk { --lk-top: #13226A; --lk-low: #1A2547; background: linear-gradient(var(--lk-top), var(--lk-top)) top / 100% 50% no-repeat, var(--lk-low); color: #F3EEFF; padding-top: 0; }
     .lk a:not(.btn) { color: #D9D7FF; }
-    .lk-words, .lk-below { max-width: var(--col, 68rem); margin: 0 auto; padding: 1.4rem var(--gutter, 1.2rem) 1rem; }
+    .lk-words, .lk-below { width: min(100% - 2rem, 68rem); margin-left: max(1rem, (100% - var(--wrap, 1180px)) / 2); margin-right: auto; padding: 1.4rem 0 1rem; }
     .lk-words .eyebrow { color: #C9CCFF; margin: 0; }
     .lk-words h1 { color: #FFFDF8; margin: .2rem 0 .4rem; font-size: clamp(2rem, 1.4rem + 2.2vw, 3.2rem); }
     .lk-lede { color: #E4E2FA; max-width: 38rem; margin: 0; }

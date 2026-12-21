@@ -1,5 +1,5 @@
 /* Stories that help: one column, one left edge; every story has the same parts in the same order. */
-.st-col { max-width: 46rem; margin: 0 auto; padding: 0 1.2rem; }
+.st-col { width: min(100% - 2rem, 46rem); margin-left: max(1rem, (100% - var(--wrap, 1180px)) / 2); margin-right: auto; }
 .st-cover { padding: clamp(2rem, 6vw, 4rem) 0 1rem; }
 .st-cover h1 { max-width: 18ch; }
 .st-cover .lede { max-width: 38rem; margin: 0; }
@@ -60,3 +60,10 @@ html.simple .st-story, html.simple .st-tonight-in { grid-template-columns: 1fr; 
 .st-list { gap: 1.3rem; } .st-story { padding-top: 1.2rem; } .st-body p:last-child { margin-bottom: 0; }
 .st-body p { text-wrap: pretty; }
 .st-write { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Each shelf shows three stories; the rest wait behind one pill, so the page ends (Dec 21 2026) */
+.st-more { margin-top: 1rem; }
+.st-more > summary { list-style: none; display: inline-flex; cursor: pointer; }
+.st-more > summary::-webkit-details-marker { display: none; }
+.st-more[open] > summary { display: none; }
+@media print { .st-more > summary { display: none; } .st-more > .st-list { display: block; } }

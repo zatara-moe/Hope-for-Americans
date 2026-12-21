@@ -17,7 +17,7 @@ const after = PARTS[idx + 1];
 const last = !after;
 const next = after
   ? { href: `/after-a-death/${after.slug}/`, label: `Next: ${after.title}`, sub: `${after.steps.length} steps · about ${after.mins} minutes` }
-  : { href: '/river/', label: 'Light a lantern for them', sub: 'A quiet moment at the river' };
+  : { href: '/lake/', label: 'Light a lantern for them', sub: 'At the lake of lights' };
 const how = { '@context': 'https://schema.org', '@type': 'HowTo', name: `After a death: ${p.title.toLowerCase()}`, step: p.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.body.join(' ') })) };
 const RIT: Record<string, string> = { 'first-day': 'What do you want to remember about today?', 'first-week': 'Who or what helped you this week?', 'first-month': 'What would you tell them, if you could?' };
 const tel = (s: string) => s.replace(/[^0-9]/g, '');

@@ -88,7 +88,7 @@ const graph = [
     <script is:inline>try{var k='hfa-seen',u=location.pathname+location.search,a=JSON.parse(localStorage.getItem(k)||'[]');if(a.indexOf(u)<0){a.push(u);localStorage.setItem(k,JSON.stringify(a.slice(-80)))}}catch(e){}</script>
     {chapter && <script is:inline define:vars={{ cl: chapter.plain, sub: !!chapter.part }}>document.addEventListener('DOMContentLoaded',function(){var h=document.querySelector('main h1');var n=cl+(sub&&h&&h.textContent.trim()!==cl?', '+h.textContent.trim():'');try{localStorage.setItem('hfa-last',JSON.stringify({h:location.pathname,n:n}))}catch(e){}});</script>}
 
-    {chapter && <p class="chapter-line"><span class="wrap"><a href={chapter.href}><span class="cl-n">Chapter {chapter.n} · </span>{chapter.name}</a><span class="cl-plain"> · {chapter.plain}</span>{chapter.part && <span> · {chapter.part}</span>}</span></p>}
+    {chapter && <p class="chapter-line"><span class="wrap"><a href={chapter.href}>{chapter.plain}</a><span class="cl-plain"> · {chapter.name}</span>{chapter.part && <span> · {chapter.part}</span>}</span></p>}
     <slot />
     {ritual && <Ritual prompt={ritual} />}
   </main>
@@ -96,10 +96,8 @@ const graph = [
     <p class="eyebrow">Turn the page</p>
     <ul>
       {next && <li><a class="go" href={next.href} rel="next">{next.label}<span>{next.sub}</span></a></li>}
-      {chapter && chapter.part && <li><a class="go" href={chapter.href}>Back to the chapter<span>{chapter.name} · {chapter.plain}</span></a></li>}
-      {!(chapter && chapter.part && next) && <li><a class="go" href="/#start">Back to the lanterns<span>Choose another place to start</span></a></li>}
-      {!next && <li><a class="go" href="/river/">Light a lantern for someone<span>A quiet moment to remember</span></a></li>}
-      {isCurrent('/help-now/') ? <li><a class="go" href="/resources/?need=grief">Grief support<span>People and places that can help</span></a></li> : <li><a class="go" href="/help-now/">Help now<span>What to do first, and who to call</span></a></li>}
+      {chapter && chapter.part ? <li><a class="go" href={chapter.href}>Back to the chapter<span>{chapter.plain}</span></a></li> : <li><a class="go" href="/#start">Back to the tree<span>Choose another place to start</span></a></li>}
+      {isCurrent('/help-now/') ? <li><a class="go" href="/resources/?need=grief">Grief support<span>People and places that can help</span></a></li> : !(next && next.href === '/lake/') && <li><a class="go" href="/lake/">Light a lantern for someone<span>At the lake of lights</span></a></li>}
     </ul>
   </div></nav>}
   {!immersive && <div class="dusk-foot" aria-hidden="true"><img src="/art/bg-dusk.webp" width="2000" height="667" alt="" loading="lazy" /></div>}
@@ -108,7 +106,7 @@ const graph = [
     <img class="foot-dove" src="/art/dove-asleep.webp" width="360" height="461" alt="" loading="lazy" aria-hidden="true" />
     <div class="wrap fgrid">
       <div><b>{SITE.name}</b><p>{SITE.tagline} {SITE.promise}</p><p class="foot-crisis">In crisis? Call or text <a href="tel:988">988</a>, any hour.</p><p class="small">Educational information only. Not medical, legal or financial advice.</p></div>
-      <nav aria-label="Learn and prepare"><b>Learn and prepare</b><a href="/learn/">House of Life lessons</a><a href="/learn/who-would-speak-for-you/">Who would speak for you?</a><a href="/stories/">Stories that help</a><a href="/world/">Explore the world</a><a href="/lake/">The lake of lights</a><a href="/my-journey/">Your keepsakes</a></nav>
+      <nav aria-label="Learn and prepare"><b>Learn and prepare</b><a href="/learn/">House of Life lessons</a><a href="/learn/who-would-speak-for-you/">Who would speak for you?</a><a href="/stories/">Stories that help</a><a href="/world/">Explore the valley</a><a href="/lake/">The lake of lights</a><a href="/my-journey/">Your keepsakes</a></nav>
       <nav aria-label="Get help"><b>Get help</b><a href="/help-now/">Help now</a><a href="/care/">Caregiver path</a><a href="/resources/">Library of Hope</a></nav>
       <nav aria-label="Trust"><b>Trust</b><a href="/our-sources/">Our sources and standards</a><a href={`mailto:${SITE.corrections}?subject=Correction`}>Report a mistake</a></nav>
     </div>

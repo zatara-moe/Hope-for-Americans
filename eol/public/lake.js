@@ -20,7 +20,7 @@
   function rng(i) { var x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); }
   function ease(q) { q = Math.max(0, Math.min(1, q)); return q * q * (3 - 2 * q); }
   /* Your keepsakes: only your own lights. Lanterns you lit float; every line you wrote and star you placed shines. */
-  if (MINE) demo = { tonight: arr('hfa-lanterns').length, stars: arr('hfa-journal').length + arr('hfa-mystars').length + arr('hfa-obs').length };
+  if (MINE) demo = { tonight: arr('hfa-lanterns').length, stars: arr('hfa-journal').length + arr('hfa-stars').length + arr('hfa-mystars').length + arr('hfa-obs').length };
 
   /* ---------- Stars: about half along the faint river of stars, never on the moon. Fixed places forever. ---------- */
   var N = demo.stars || 0, stars = [];
