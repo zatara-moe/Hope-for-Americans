@@ -27,6 +27,19 @@ const SHORE = { d: [[14.9, 69.5], [17.4, 68.7], [19.9, 67.4], [22.5, 65.6], [24.
       <span class="live m">{SHORE.m.map(([x, y], i) => <i class="glint" style={`left:${x}%;top:${y}%;animation-delay:-${i * 1.3}s`}></i>)}<i class="shimmer" style="left:45%;top:80%"></i><i class="moonglow" style="left:86.4%;top:8.8%"></i></span>
     </figure>
   </section>
+  <section class="close-page" aria-labelledby="closeH">
+    <img src="/art/dove-asleep.webp" width="360" height="461" alt="" loading="lazy" />
+    <h2 id="closeH">The book stays open.</h2>
+    <p>Come back any time, to any page. Your lanterns will still be here.</p>
+    <p class="close-act"><a class="btn soft" href="/">Back to the garden gate</a><a class="btn soft" href="/my-journey/">See my constellation</a></p>
+  </section>
 </div>
+<style is:global>
+  .close-page { position: relative; z-index: 3; text-align: center; padding: 1rem 1.2rem 4rem; background: linear-gradient(#1C2150, #262A57); color: #EEE8DA; }
+  .close-page img { width: 8.5rem; height: auto; margin: 0 auto .5rem; display: block; filter: drop-shadow(0 0 22px rgba(255,214,130,.25)); }
+  .close-page h2 { color: #EEE8DA; font-weight: 700; font-size: clamp(1.7rem, 1.2rem + 2vw, 2.4rem); margin: 0 0 .4rem; }
+  .close-page p { color: #D3CCBC; max-width: 30rem; margin: 0 auto; }
+  .close-act { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; margin-top: 1.2rem !important; }
+</style>
 <script is:inline src="/lanterns.js"></script>
 </Base>

@@ -5,8 +5,8 @@
 import '../styles/global.css';
 import { SITE, NAV } from '../data/site';
 import DoveCompanion from '../components/DoveCompanion.astro';
-interface Props { title: string; description: string; schema?: object[]; noindex?: boolean; urgent?: boolean; immersive?: boolean }
-const { title, description, schema = [], noindex = false, urgent = true, immersive = false } = Astro.props;
+interface Props { title: string; description: string; schema?: object[]; noindex?: boolean; urgent?: boolean; immersive?: boolean; next?: { href: string; label: string; sub: string } }
+const { title, description, schema = [], noindex = false, urgent = true, immersive = false, next } = Astro.props;
 const path = Astro.url.pathname;
 const canonical = new URL(path, SITE.url).href;
 const full = path === '/' ? `${SITE.name}: ${SITE.tagline}` : `${title} | ${SITE.name}`;
@@ -87,8 +87,9 @@ const graph = [
   {!immersive && <nav class="turn" aria-label="Where to go next"><div class="wrap">
     <p class="eyebrow">Turn the page</p>
     <ul>
+      {next && <li><a class="go" href={next.href} rel="next">{next.label}<span>{next.sub}</span></a></li>}
       <li><a class="go" href="/#doors">Back to the lanterns<span>Choose another place to start</span></a></li>
-      <li><a class="go" href="/#light">Light a lantern for someone<span>A quiet moment to remember</span></a></li>
+      {!next && <li><a class="go" href="/river/">Light a lantern for someone<span>A quiet moment to remember</span></a></li>}
       {isCurrent('/help-now/') ? <li><a class="go" href="/resources/?need=grief">Grief support<span>People and places that can help</span></a></li> : <li><a class="go" href="/help-now/">Help now<span>What to do first, and who to call</span></a></li>}
     </ul>
   </div></nav>}

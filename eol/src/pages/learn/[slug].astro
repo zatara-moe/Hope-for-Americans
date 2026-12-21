@@ -1,7 +1,6 @@
 ---
 import Room from '../../components/Room.astro';
 import Base from '../../layouts/Base.astro';
-import Guide from '../../components/Guide.astro';
 import ResourceCard from '../../components/ResourceCard.astro';
 import CopyScript from '../../components/CopyScript.astro';
 import { LESSONS, MYTHS, getLesson, type Lesson } from '../../data/lessons';
@@ -9,10 +8,11 @@ export function getStaticPaths() { return LESSONS.map((l) => ({ params: { slug: 
 const { lesson: l } = Astro.props as { lesson: Lesson };
 const idx = LESSONS.indexOf(l) + 1;
 const next = l.next.map((s) => getLesson(s) ?? (s === 'who-would-speak-for-you' ? { slug: s, title: 'Activity: Who would speak for you?', summary: 'Choose someone to make health care decisions if you cannot.' } : null)).filter(Boolean) as { slug: string; title: string; summary: string }[];
+const after = LESSONS[idx] ? { href: `/learn/${LESSONS[idx].slug}/`, label: `Next lesson: ${LESSONS[idx].title}`, sub: `Lesson ${idx + 1} of ${LESSONS.length} \u00b7 about ${LESSONS[idx].minutes} minutes` } : { href: '/learn/who-would-speak-for-you/', label: 'Next: Who would speak for you?', sub: 'A two-minute activity' };
 const D = [['simply', 'Simply', l.simply], ['explore', 'Explore', l.explore], ['deep', 'In depth', l.deep]] as const;
 const article = { '@context': 'https://schema.org', '@type': 'LearningResource', name: l.title, description: l.summary, educationalLevel: 'All ages', inLanguage: 'en-US', isAccessibleForFree: true, timeRequired: `PT${l.minutes}M` };
 ---
-<Base title={l.title} description={l.summary} schema={[article]}>
+<Base title={l.title} description={l.summary} schema={[article]} next={after}>
   <section class="hero has-room">
     <Room scene="learn" />
     <div class="wrap prose">
@@ -70,7 +70,6 @@ const article = { '@context': 'https://schema.org', '@type': 'LearningResource',
       <h2 data-dove-say="Rest whenever you need to. I'll be here." id="nextH" style="font-size:1.3rem;margin-top:1.5rem">Continue exploring</h2>
       <div class="grid">{next.map((n) => <a class="card door" href={`/learn/${n.slug}/`}><b>{n.title}</b><span>{n.summary}</span></a>)}</div>
       <p style="margin-top:1rem"><a href="/learn/">All House of Life lessons</a></p>
-      <Guide name="The Steward" note="life, preparation and responsibility" />
     </div>
   </section>
   <CopyScript />
