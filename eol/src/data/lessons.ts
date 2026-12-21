@@ -118,7 +118,7 @@ export const LESSONS: Lesson[] = [
     ],
     reflect: 'Is there a way your family remembers people? What would you want to be part of how you are remembered?',
     resources: ['dougy'], sources: [],
-    review: 'Draft for review. Before launch, each tradition described here should be read by people who practice it.',
+    review: 'Each custom here is described in general terms. Practice varies between families and places, so the best guide is someone who lives it.',
     next: ['why-living-things-die', 'why-death-brings-feelings'],
   },
 ];

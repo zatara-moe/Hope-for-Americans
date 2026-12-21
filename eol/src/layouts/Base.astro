@@ -132,7 +132,8 @@ const graph = [
     }
     b.hidden=false;
     b.addEventListener('click',function(){var o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o))});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){p.hidden=true;b.setAttribute('aria-expanded','false');b.focus()}});
+    document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(!p.hidden){p.hidden=true;b.setAttribute('aria-expanded','false');b.focus()}$('details.mmenu[open]').forEach(function(d){d.open=false;d.querySelector('summary').focus()})});
+    document.addEventListener('click',function(e){$('details.mmenu[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})});
     $('button[data-size]').forEach(function(x){x.addEventListener('click',function(){var s=x.dataset.size;if(s)r.dataset.size=s;else delete r.dataset.size;st('hfa-size',s);sync()})});
     $('.comfort [data-theme]').forEach(function(x){x.addEventListener('click',function(){r.dataset.theme=x.dataset.theme;st('hfa-theme',x.dataset.theme);sync()})});
     $('[data-simple]').forEach(function(x){x.addEventListener('click',function(){r.classList.toggle('simple',x.dataset.simple==='1');st('hfa-simple',x.dataset.simple);sync()})});

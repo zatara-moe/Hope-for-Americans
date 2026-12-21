@@ -33,7 +33,7 @@ const ask = (q: string) => `/my-journey/?prompt=${encodeURIComponent(q)}`;
     </div>
     <div class="wrap">
       <article class="obs-card" data-card hidden tabindex="-1" aria-live="polite">
-        <img data-card-img src="" width="400" height="440" alt="" />
+        <img data-card-img width="400" height="440" alt="" />
         <div>
           <h2 data-card-title></h2>
           <p class="obs-from" data-card-from></p>
@@ -150,12 +150,15 @@ const ask = (q: string) => `/my-journey/?prompt=${encodeURIComponent(q)}`;
   @media (max-width: 600px) { .obs-card { grid-template-columns: 1fr; } .obs-card img { max-width: 12rem; } }
   .obs .obs-ritual { margin: 1.5rem 0 0; text-align: left; justify-items: start; }
   .obs .obs-ritual .ritual-row { justify-content: flex-start; }
-  .obs-list, .obs-views, .obs-wonder { padding: clamp(2rem, 5vw, 3.5rem) 0; }
+  .obs > .obs-list, .obs > .obs-views, .obs > .obs-wonder { padding: clamp(2rem, 5vw, 3.5rem) 0; }
   .obs-list .wrap, .obs-views .wrap, .obs-wonder .wrap { max-width: 48rem; }
   .trad-list { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 2rem; }
   .trad-list li { display: grid; grid-template-columns: minmax(0, 10rem) 1fr; gap: 1.4rem; align-items: start; scroll-margin-top: 2rem; }
   .trad-list h3 { margin: 0 0 .3rem; font-size: 1.3rem; }
   .trad-list p { margin: 0 0 .5rem; }
+  /* paintings melt into the night instead of sitting on it as paper cards */
+  .trad-list img, .obs-card img { -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); border-radius: 0; }
+  html.simple .trad-list img, html.simple .obs-card img { -webkit-mask-image: none; mask-image: none; }
   .obs-src { font-size: .95rem; }
   @media (max-width: 600px) { .trad-list li { grid-template-columns: 1fr; } .trad-list img { max-width: 10rem; } }
   .views { list-style: none; padding: 0; display: grid; gap: .9rem; }

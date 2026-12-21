@@ -26,7 +26,9 @@
   }
   stars.forEach(function (s, i) { s.addEventListener('click', function (e) { e.preventDefault(); open(i); }); });
   card.querySelector('[data-next]').addEventListener('click', function () { open((cur + 1) % stars.length); });
-  card.querySelector('[data-close]').addEventListener('click', function () { card.hidden = true; if (cur > -1) { stars[cur].classList.remove('open'); stars[cur].focus(); } });
+  function closeCard() { card.hidden = true; if (cur > -1) { stars[cur].classList.remove('open'); stars[cur].focus(); } }
+  card.querySelector('[data-close]').addEventListener('click', closeCard);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !card.hidden) closeCard(); });
   lightAll();
 
   /* Stars of your own, placed in open sky away from the moon, the dove and the eight custom stars. */
