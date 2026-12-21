@@ -14,7 +14,7 @@ const article = { '@context': 'https://schema.org', '@type': 'LearningResource',
 ---
 <Base title={l.title} description={l.summary} schema={[article]} next={after} chapter={{ n: 2, name: 'House of Life', plain: 'Learn about life and death', href: '/learn/', part: `Lesson ${idx} of ${LESSONS.length}` }} ritual="What stayed with you from this lesson?">
   <section class="hero has-room">
-    <Room scene="learn" />
+    <Room scene="learn" src={`/art/lesson-${l.slug}.webp`} />
     <div class="wrap prose">
       <p class="eyebrow">Lesson {idx} · about {l.minutes} minutes</p>
       <h1>{l.title}</h1>

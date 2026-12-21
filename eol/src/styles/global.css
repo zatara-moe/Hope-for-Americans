@@ -536,6 +536,7 @@ html[data-theme='night'] .offer .linkish { color: #D9D7FF; }
   .room { height: min(78vw, 26rem); margin: -1.6rem 0 -3.2rem; }
   .room img { object-position: center 55%; -webkit-mask-image: linear-gradient(transparent 0, #000 14%, #000 58%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 14%, #000 58%, transparent 100%); }
   .room-quiet .room { height: min(52vw, 17rem); }
+  .room-lesson { margin-bottom: -1.2rem; } /* lesson paintings keep their subject low, so words start below the fade */
   .room-quiet .room img { object-position: center 62%; }
   .has-room > .wrap { position: relative; z-index: 1; }
 }
