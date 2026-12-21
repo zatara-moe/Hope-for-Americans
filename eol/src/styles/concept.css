@@ -643,3 +643,25 @@ html.travelling .traveller { transition: opacity .8s ease; }
 .a-perch1 { left: 87.2%; top: 75%; }
 @media (min-width: 761px) { .world > .wrap { top: 7.5rem; } .hill img, .hill::after { -webkit-mask-image: linear-gradient(transparent 0, #000 12%); mask-image: linear-gradient(transparent 0, #000 12%); } .world > .wrap h2 { text-shadow: 0 0 14px rgba(251,245,236,.75); } }
 @media (min-width: 761px) { .world > .wrap { top: 5rem; } .hill img, .hill::after { -webkit-mask-image: linear-gradient(transparent 0, #000 9%); mask-image: linear-gradient(transparent 0, #000 9%); } .world > .wrap .lede, html[data-theme='night'] .world > .wrap .lede { background: radial-gradient(closest-side, rgba(251,245,236,.6), rgba(251,245,236,0)); padding: .6rem 2rem; } }
+
+/* ---- Rooms (Dec 20 evening): home = the gate and the lantern path; the valley and the river are rooms of their own. ---- */
+.onward { text-align: center; padding: 2.5rem 0 5rem; position: relative; z-index: 3; }
+.onward h2 { font-weight: 700; margin-bottom: .4rem; }
+.onward .row { justify-content: center; margin-top: 1.25rem; }
+.room-valley > .world.world { margin-top: 0; }
+@media (min-width: 761px) {
+  .world > .wrap h1, html[data-theme='night'] .world > .wrap h1 { color: #262A57; text-shadow: 0 0 14px rgba(251,245,236,.75); margin-top: 0; font-size: clamp(2.2rem, 1.4rem + 2.2vw, 3.2rem); }
+}
+.valley-foot { text-align: center; color: #EEE8DA; background: #27357A; padding: 1rem 0 5rem; margin-top: -1px; }
+@media (max-width: 760px) { .valley-foot { background: #2A3985; padding-top: 2rem; } }
+.valley-foot h2 { color: #EEE8DA; font-weight: 700; }
+.valley-foot p { color: #E4DED0; max-width: 34rem; margin-inline: auto; }
+.valley-foot .small { color: #D3CCBC; font-size: .92rem; margin-top: 2rem; }
+.valley-foot .hero-act { justify-content: center; display: flex; }
+.valley-foot .btn { background: #F7F1E6; color: #262A57; border-color: #F7F1E6; }
+.valley-foot .btn:hover { background: #fff; border-color: #fff; }
+.room-river > .night.night { margin-top: 0; }
+.room-river .night h1 { color: #EEE8DA; font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); max-width: 30rem; margin: 0 auto; }
+.valley-foot p.small { color: #D3CCBC; } @media (min-width: 761px) { .room-valley .world > .wrap .lede { background: radial-gradient(closest-side, rgba(251,245,236,.82), rgba(251,245,236,0)); } }
+@media (min-width: 761px) { .room-valley .world > .wrap .lede, html[data-theme='night'] .room-valley .world > .wrap .lede { color: #1C1F48; background: radial-gradient(closest-side, rgba(251,245,236,.9), rgba(251,245,236,0)); text-shadow: 0 0 10px rgba(251,245,236,1), 0 0 2px rgba(251,245,236,1); } }
+@media (max-width: 760px) { .valley-foot, .onward { padding-bottom: 7rem; } }

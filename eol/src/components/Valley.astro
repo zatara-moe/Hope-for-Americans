@@ -1,0 +1,27 @@
+---
+/* The valley: one painted hillside with every place on it (desktop), or four path panels (phone). Used by the Explore room. */
+import { PLACES } from '../data/places';
+// Each label sits in open grass beside its painted place; the notch points toward the place (l, r or u).
+const POS: Record<string, [number, number, string]> = {
+  'welcome-garden': [36, 80, 'r'], 'house-of-life': [33, 58, 'l'], workshop: [33, 46, 'l'], village: [67, 75, 'r'],
+  crossing: [48, 46, 'd'], sanctuary: [67, 45, 'r'], 'memory-garden': [27, 34, 'u'], observatory: [80, 24, 'u'],
+};
+// Where each place sits on its phone path panel (centre of the empty clearing in each painting).
+const SPOT: Record<string, [number, number]> = {
+  'welcome-garden': [27, 44], 'house-of-life': [72, 70], workshop: [26, 22], village: [72, 70],
+  sanctuary: [26, 20], crossing: [72, 72], 'memory-garden': [26, 20], observatory: [72, 76],
+};
+const PIC: Record<string, string> = { 'welcome-garden': 'welcome-garden', 'house-of-life': 'house-of-life', workshop: 'workshop', village: 'village', sanctuary: 'sanctuary', crossing: 'crossing', 'memory-garden': 'memory-garden', observatory: 'observatory' };
+---
+    <nav class="hill" aria-label="Places in the world">
+      <img src="/art/map-hillside.webp" width="1536" height="1024" alt="" />
+      <span class="anchor a-bridge" data-way data-perch style="left:53.5%;top:57%"></span>
+      {PLACES.map((p) => <a class={`pin to-${POS[p.id][2]}`} href={p.href} style={`left:${POS[p.id][0]}%;top:${POS[p.id][1]}%`}><span class="tagp">{p.id === 'welcome-garden' && <em class="start">Start here</em>}<b>{p.name}</b><small>{p.plain}</small></span></a>)}
+    </nav>
+    <nav class="trailmap" aria-label="Places in the world">
+      <ol>
+        {[0, 2, 4, 6].map((k, i) => <li class="panel"><img class="pbg" src={`/art/path-${['1-dawn', '2-hills', '3-stream', '4-dusk'][i]}.webp`} width="800" height="1200" alt="" loading="lazy" /><span class="flies" aria-hidden="true">{[[18, 30], [64, 22], [44, 52], [82, 46], [30, 84], [58, 90]].map(([x, y], j) => <i style={`left:${x}%;top:${y}%;animation-delay:-${(j * 2.3 + i).toFixed(1)}s`}></i>)}</span>
+          <ol>{[PLACES[k], PLACES[k + 1]].map((p, j) => <li class={j ? 'r' : 'l'} style={`--x:${SPOT[p.id][0]}%;--y:${SPOT[p.id][1]}%`}><a class="tm-a" href={p.href}><img src={`/art/place-${PIC[p.id]}.webp`} width="760" height="760" alt="" loading="lazy" /><span class="tagp"><b>{p.name}</b><small>{p.plain}</small></span></a></li>)}</ol>
+        </li>)}
+      </ol>
+    </nav>

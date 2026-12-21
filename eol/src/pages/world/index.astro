@@ -1,52 +1,24 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Painting from '../../components/Painting.astro';
-import Guide from '../../components/Guide.astro';
-import { PLACES } from '../../data/places';
-const garden = PLACES[0];
-const rest = PLACES.slice(1);
+import Valley from '../../components/Valley.astro';
+import '../../styles/concept.css';
 ---
-<Base title="Explore the world of Hope" description="An illustrated world between earth and sky. Eight places, each about one part of living, caring, dying and remembering. Every place is open; none is a level to complete.">
-  <section class="hero">
+<Base title="Explore the valley" description="An illustrated valley with eight places, each about one part of living, caring, dying and remembering. Every place is open; none is a level to finish." immersive>
+<div class="journey room-valley">
+  <section class="world" aria-labelledby="wTitle">
     <div class="wrap">
-      <p class="crumbs"><a href="/">Home</a> › Explore</p>
-      <div class="hero-grid">
-        <div>
-          <p class="eyebrow">{garden.name} · {garden.plain}</p>
-          <h1>A world between earth and sky</h1>
-          <p class="lede">Eight places, from the garden to the stars. Go wherever you need; none is a level to finish.</p>
-          <p class="hero-act"><a class="btn" href="#map">See the places</a></p>
-          <Guide name={garden.guide} note={garden.guideNote}>Not sure where to go? <a href="/#doors">Tell us what brings you here</a>.</Guide>
-          <p style="margin-top:1rem">Prefer a plain list? <a href="/resources/">Skip the world and go straight to help</a>.</p>
-        </div>
-        <Painting scene="world" seed={7} alt="A watercolor world at dusk. A path leaves a garden of lanterns and flowers, passes a river, a village and a quiet house, and climbs to an observatory under the stars." />
-      </div>
+      <h1 id="wTitle">Follow the path, <u class="brush">or wander</u></h1>
+      <p class="lede" style="margin-inline:auto">Eight places in one valley, from the garden gate to the observatory. Every place is open, in any order.</p>
     </div>
+    <Valley />
   </section>
-  <section class="band" aria-labelledby="map">
+  <section class="valley-foot" aria-labelledby="vfTitle">
     <div class="wrap">
-      <h2 id="map">The places</h2>
-      <p class="lede">Each place says plainly what you will find there, and every one opens.</p>
-      <ul class="grid" style="list-style:none;padding:0;margin:0">
-        {rest.map((p) => (
-          <li class="place">
-            <div class="thumb"><Painting scene={p.scene} h={420} seed={p.id.length} /></div>
-            <div class="body">
-              <small class="pname">{p.name}</small>
-              <h3 class="name">{p.plain}</h3>
-              <p>{p.about}</p>
-              <a class="btn" href={p.href}>{p.cta}</a>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <h2 id="vfTitle">At the bottom of the valley, the river</h2>
+      <p>When you are ready, follow the stream down to the water and light a lantern for someone you carry with you.</p>
+      <p class="hero-act"><a class="btn" href="/river/">Go down to the river</a></p>
+      <p class="small">The valley is an invitation, not an obstacle. Every place also has a plain page with its own address, and people of every belief, and none, are welcome.</p>
     </div>
   </section>
-  <section aria-labelledby="rules">
-    <div class="wrap prose">
-      <h2 id="rules">How this world is made</h2>
-      <p>The world is an invitation, not an obstacle. Everything you can reach through it also has a plain page with its own address, so you can share it, print it or find it from a search.</p>
-      <p>The guides are illustrated companions, not spirits or religious authorities. They never claim to know what happens after death. The design is spiritual without being doctrinal, and people of every belief, and none, are welcome.</p>
-    </div>
-  </section>
+</div>
 </Base>

@@ -2,7 +2,7 @@
    never sent anywhere. Each lantern appears softly at the edge of the night sky and stays there on later visits. */
 (function () {
   var f = document.querySelector('[data-ritual]'), sky = document.querySelector('[data-sky]'); if (!f || !sky) return;
-  var li = document.querySelector('.lamp img'), SRC = li ? li.getAttribute('src').replace('lantern-3', 'lantern-float') : '';
+  var SRC = '/art/lantern-float.webp';
   var K = 'hfa-lanterns', inp = f.querySelector('input'), st = f.querySelector('[data-ritual-status]'), clr = f.querySelector('[data-ritual-clear]');
   var SPOTS = [[10, 34], [88, 46], [16, 58], [82, 24], [6, 50], [93, 64], [19, 26], [79, 70], [12, 76], [91, 30], [22, 44], [84, 56]];
   function get() { try { return JSON.parse(localStorage.getItem(K) || '[]'); } catch (e) { return []; } }
