@@ -1,34 +1,83 @@
 ---
-/* The lake painting: four still layers and two light layers drawn by /lake.js. `mine` shows only the reader's
-   own lights (Your keepsakes); otherwise everyone's lights for tonight and the shared stars. */
-interface Props { mine?: boolean; demo?: { tonight: number; stars: number }; label: string }
-const { mine = false, demo, label } = Astro.props;
+/* The lake painting: four still layers, three light layers drawn by /lake.js and a touch layer.
+   `mine` shows only the reader's own lights (Your keepsakes); otherwise everyone's lights tonight and the shared
+   stars. `controls` adds the band under the painting: Stay a while (full screen, words fade when idle, sleep
+   timer) and Sound. Those buttons appear only when script can run them. */
+interface Props { mine?: boolean; demo?: { tonight: number; stars: number }; label: string; controls?: boolean }
+const { mine = false, demo, label, controls = false } = Astro.props;
 ---
-<div class="lk-stage" data-lake data-mine={mine ? '1' : undefined} data-demo={demo ? JSON.stringify(demo) : undefined}>
-      <div class="lk-c">
-        <img class="lk-sky" src="/art/lake-sky.webp" width="1672" height="941" alt="" />
-        <canvas class="lk-stars" data-stars aria-hidden="true"></canvas>
-        <img class="lk-hills" src="/art/lake-hills.webp" width="1672" height="941" alt="" />
-        <img class="lk-water" src="/art/lake-water.webp" width="1672" height="941" alt="" />
-        <canvas class="lk-lights" data-lights aria-hidden="true"></canvas>
-        <img class="lk-shore" src="/art/lake-shore.webp" width="1672" height="941" alt="" />
-      </div>
-      <p class="sr">{label}</p>
+<div class="lk-wrap" data-lake-wrap>
+  <div class="lk-stage" data-lake data-mine={mine ? '1' : undefined} data-demo={demo ? JSON.stringify(demo) : undefined}>
+    <div class="lk-c">
+      <img class="lk-sky" src="/art/lake-sky.webp" width="1672" height="941" alt="" />
+      <canvas class="lk-stars" data-stars aria-hidden="true"></canvas>
+      <img class="lk-hills" src="/art/lake-hills.webp" width="1672" height="941" alt="" />
+      <img class="lk-water" src="/art/lake-water.webp" width="1672" height="941" alt="" />
+      <canvas class="lk-lights" data-lights aria-hidden="true"></canvas>
+      <img class="lk-shore" src="/art/lake-shore.webp" width="1672" height="941" alt="" />
+      <canvas class="lk-fx" data-fx aria-hidden="true"></canvas>
+      <div class="lk-touch" data-touch aria-hidden="true"></div>
     </div>
+    <p class="sr">{label}</p>
+  </div>
+  {controls && <div class="lk-bar">
+    <p class="lk-hint" data-hint>Tap the water or a star. Press and hold the water to set your lantern.</p>
+    <div class="lk-btns">
+      <button class="btn lk-stay-btn" type="button" data-stay data-js hidden>Stay a while</button>
+      <button class="btn ghost" type="button" data-sound data-js hidden aria-pressed="false"><span data-sound-word>Sound off</span></button>
+      <span class="lk-in-stay" data-js hidden>
+        <button class="btn ghost" type="button" data-timer-cycle aria-describedby="lkTimerNote"><span data-timer-word>No sleep timer</span></button>
+        <button class="btn ghost" type="button" data-leave>Leave</button>
+      </span>
+    </div>
+    <p class="sr" id="lkTimerNote">Each press changes how long until the lake slowly dims to dark: no timer, 3, 10 or 30 minutes.</p>
+    <p class="lk-tip">Best with headphones. Sound starts only when you turn it on.</p>
+  </div>}
+  <div class="lk-dim" data-dim aria-hidden="true"></div>
+</div>
 <style>
-    /* One picture from four paintings. Canvas units: 1672 x 1450 (the top 150 of the sky is cropped).
-       Phones see the middle 900 units, tablets 1300, wide screens all of it. */
-    .lk-stage { --vis: 900; position: relative; overflow: hidden; aspect-ratio: var(--vis) / 1450; margin-top: -1px; }
-    @media (min-width: 700px) { .lk-stage { --vis: 1300; } }
-    @media (min-width: 1100px) { .lk-stage { --vis: 1672; } }
-    .lk-c { position: absolute; top: 0; bottom: 0; width: calc(1672 / var(--vis) * 100%); left: calc((var(--vis) - 1672) / 2 / var(--vis) * 100%); }
-    .lk-c > * { position: absolute; left: 0; width: 100%; display: block; }
-    .lk-sky, .lk-hills { top: -10.345%; height: 64.9%; }
-    .lk-hills { -webkit-mask-image: linear-gradient(#000 95%, transparent); mask-image: linear-gradient(#000 95%, transparent); }
-    .lk-sky { -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); }
-    .lk-stars { top: 0; height: 55%; }
-    .lk-water { top: 51.72%; height: 64.9%; }
-    .lk-lights { top: 0; height: 100%; }
-    .lk-shore { top: 35.1%; height: 64.9%; -webkit-mask-image: linear-gradient(#000 92%, transparent); mask-image: linear-gradient(#000 92%, transparent); }
+  /* One picture from four paintings. Canvas units: 1672 x 1450 (the top 150 of the sky is cropped).
+     Phones see the middle 900 units, tablets 1300, wide screens all of it. */
+  .lk-stage { --vis: 900; position: relative; overflow: hidden; aspect-ratio: var(--vis) / 1450; margin-top: -1px; }
+  @media (min-width: 700px) { .lk-stage { --vis: 1300; } }
+  @media (min-width: 1100px) { .lk-stage { --vis: 1672; } }
+  .lk-c { position: absolute; top: 0; bottom: 0; width: calc(1672 / var(--vis) * 100%); left: calc((var(--vis) - 1672) / 2 / var(--vis) * 100%); }
+  .lk-c > * { position: absolute; left: 0; width: 100%; display: block; }
+  .lk-sky, .lk-hills { top: -10.345%; height: 64.9%; }
+  .lk-hills { -webkit-mask-image: linear-gradient(#000 95%, transparent); mask-image: linear-gradient(#000 95%, transparent); }
+  .lk-sky { -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); }
+  .lk-stars { top: 0; height: 55%; }
+  .lk-water { top: 51.72%; height: 64.9%; }
+  .lk-lights, .lk-fx, .lk-touch { top: 0; height: 100%; }
+  .lk-touch { touch-action: pan-y; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .lk-shore { top: 35.1%; height: 64.9%; -webkit-mask-image: linear-gradient(#000 92%, transparent); mask-image: linear-gradient(#000 92%, transparent); }
+  .lk-bar { max-width: var(--col, 68rem); margin: 0 auto; padding: 1.2rem var(--gutter, 1.2rem) 0; color: #E4E2FA; }
+  .lk-hint { margin: 0; color: #E4E2FA; }
+  .lk-tip { margin: .6rem 0 0; font-size: .95rem; color: #C9CCFF; }
+  .lk-btns { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; margin-top: 1rem; }
+  .lk-btns [hidden] { display: none !important; }
+  .lk-in-stay { display: none; gap: .5rem; flex-wrap: wrap; align-items: center; }
+  .lk-btns .btn.lk-stay-btn { background: #FFFDF8; color: #262A57; border-color: #FFFDF8; }
+  .lk-btns .btn.ghost { background: transparent; color: #FFFDF8; border-color: rgba(217,215,255,.55); }
+  .lk-btns .chip { background: transparent; color: #FFFDF8; border-color: rgba(217,215,255,.45); }
+  .lk-btns .chip[aria-pressed='true'], .lk-btns .btn.ghost[aria-pressed='true'] { background: rgba(255,253,248,.16); border-color: #FFFDF8; }
+  .lk-dim { position: fixed; inset: 0; background: #05081A; opacity: 0; pointer-events: none; transition: opacity 60s linear; z-index: 210; display: none; }
+
+  /* Stay a while: the lake covers the screen; the band floats at the bottom and fades after 20 idle seconds */
+  :global(html.lk-staying) { overflow: hidden; }
+  :global(html.lk-staying) .lk-wrap { position: fixed; inset: 0; z-index: 200; background: #13226A; }
+  :global(html.lk-staying) .lk-stage { position: absolute; inset: 0; aspect-ratio: auto; margin: 0; }
+  :global(html.lk-staying) .lk-c { --cw: max(100vw, calc(100vh * 1672 / 1450)); left: 50%; translate: -50% 0; width: var(--cw); height: calc(var(--cw) * 1450 / 1672); top: calc((100vh - var(--cw) * 1450 / 1672) * .2); bottom: auto; }
+  :global(html.lk-staying) .lk-touch { touch-action: none; }
+  :global(html.lk-staying) .lk-bar { position: absolute; left: 0; right: 0; bottom: 0; max-width: none; padding: 2.5rem max(var(--gutter, 1.2rem), calc((100vw - var(--col, 68rem)) / 2)) max(1rem, env(safe-area-inset-bottom)); background: linear-gradient(rgba(16,22,58,0), rgba(16,22,58,.82) 45%); transition: opacity 1.5s ease; }
+  :global(html.lk-staying) .lk-stay-btn, :global(html.lk-staying) .lk-tip { display: none !important; }
+  :global(html.lk-staying) .lk-in-stay { display: inline-flex; }
+  :global(html.lk-staying) .lk-btns { margin-top: .6rem; gap: .5rem; }
+  :global(html.lk-staying) .lk-hint { font-size: .95rem; }
+  :global(html.lk-staying) .lk-dim { display: block; }
+  :global(html.lk-staying) .lk-dim:global(.on) { opacity: .97; }
+  :global(html.lk-idle) .lk-bar { opacity: 0; pointer-events: none; }
+  :global(html.lk-idle) .lk-touch { cursor: none; }
   :global(html.simple) .lk-stage { display: none; }
+  @media (prefers-reduced-motion: reduce) { :global(html.lk-staying) .lk-bar { transition: none; } }
 </style>

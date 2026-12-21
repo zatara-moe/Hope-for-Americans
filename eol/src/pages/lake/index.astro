@@ -16,7 +16,7 @@ const DEMO = { tonight: 14, stars: 2140 };
       <h1 id="lkH">The lake of lights</h1>
       <p class="lk-lede">Every lantern here was set down by someone remembering someone. Tonight's float on the water. Past ones have become stars.</p>
     </div>
-    <LakeStage demo={DEMO} label="A calm lake at night under a full moon, with low hills on the far shore and a small wooden dock where a white dove sleeps. Paper lanterns float on the water and stars fill the sky." />
+    <LakeStage controls demo={DEMO} label="A calm lake at night under a full moon, with low hills on the far shore and a small wooden dock where a white dove sleeps. Paper lanterns float on the water and stars fill the sky." />
     <div class="lk-below">
       <p class="lk-count" data-count aria-live="polite">{DEMO.tonight} lanterns are on the lake tonight. {DEMO.stars.toLocaleString('en-US')} lights have become stars.</p>
       <p class="lk-demo">Preview: the other lights are placeholders until the shared lake is switched on. Only your own lantern is real, and it stays on this device.</p>
@@ -37,8 +37,8 @@ const DEMO = { tonight: 14, stars: 2140 };
     .lk-words .eyebrow { color: #C9CCFF; margin: 0; }
     .lk-words h1 { color: #FFFDF8; margin: .3rem 0 .5rem; font-size: clamp(2.1rem, 1.4rem + 3vw, 3.8rem); }
     .lk-lede { color: #E4E2FA; max-width: 38rem; margin: 0; }
-    .lk-below { padding-top: 1.4rem; padding-bottom: 3rem; }
-    .lk-count { font-family: var(--d); font-weight: 700; font-size: 1.3rem; line-height: 1.35; color: #FFFDF8; margin: 0; }
+    .lk-below { padding-top: 2.2rem; padding-bottom: 3rem; }
+    .lk-count { font-size: 1.05rem; line-height: 1.5; color: #E4E2FA; margin: 0; }
     .lk-demo { font-size: .95rem; color: #C9CCFF; margin: .5rem 0 0; max-width: 40rem; }
     .lk-form { margin: 1.6rem 0 0; }
     .lk-form[hidden], .lk-done[hidden] { display: none; }
