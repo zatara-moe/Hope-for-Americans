@@ -1,54 +1,18 @@
 # Hope for Americans
 
-> Hope for Americans is a collection of free websites for everyday life in America. Every site is free and has no ads. Funded by the people who find a site worth keeping, never by advertisers and never by selling data. Built to be forked: the whole library is driven by one data file, so another community can take the code and change the details.
+> Hope for Americans is a free, illustrated guide to death, caregiving and grief for every age and every belief. It gives plain steps after a death, help for family caregivers and people facing serious illness, gentle lessons about death, and a hand-checked list of free U.S. resources. No sign-up. Notes a visitor writes stay on their own device.
 
-The hub is at https://hopeforamericans.net. It groups the websites into shelves by what a visitor wants to do, and gives each website its own page with a plain description and answers to common questions. Each website is a separate site with its own address and its own purpose. The team is a small group of volunteers from the Lutheran tradition, and everyone is welcome whatever they believe. The hub is developed by Sherwood Digital (https://sherwooddigital.org).
+Pages are checked against official sources such as Medicare, the National Institute on Aging, the CDC and the FTC. They are not medical, legal or financial advice. In a crisis in the U.S., call or text 988.
 
-## Faith
+## Start here
 
-- [Fable Pixels](https://fablepixels.com): interactive Bible stories for kids about 4 to 12. The child chooses what they would do, then hears what really happened. Read aloud, with puzzles. No ads, no account. Also in Spanish at https://fablepixels.com/es
-- [Free Scripture](https://freescripture.org): Bible stories in plain words, one scene at a time, plus the whole Bible in four translations. Free.
-- [Luther's World](https://luthersworld.com): lessons, games and a plain-language glossary for learning the Small Catechism. Built for confirmation students, newcomers and neurodivergent learners. Also in Spanish at https://luthersworld.com/es
-- [Digital Lutheran Church](https://digitallutheranchurch.com): a digital worshiping community with daily prayer, the appointed readings and a source-checked library of Lutheran writing.
-
-## Family
-
-- [Mama Shepherd](https://mamashepherd.com): plain answers for mothers anywhere in the U.S., from pregnancy through the school years, sorted by the child's age, with a verse for the hard moment and help near you. Also in Spanish at https://mamashepherd.com/es
-- [MOEx](https://ilovemoe.com): two free guides. For parents of neurodivergent children: a quiz, provider questions and a map of what comes next. For autistic adults: plain answers on late diagnosis and burnout. Also in Spanish at https://ilovemoe.com/es
-
-## Help nearby
-
-- [Shepherd Flagstaff](https://shepherdflagstaff.com): free local resources in Flagstaff, Arizona: food, shelter, money help and health care, each entry dated.
-- Anywhere in the U.S.: 211 (local help), 988 (crisis), the Maternal Mental Health Hotline 1-833-852-6262, and Poison Control 1-800-222-1222 are listed on the hub under Help nearby.
-
-## Read and explore
-
-- [Free Constitution](https://freeconstitution.org): the founding documents in full, searchable and in plain order.
-- [Numbers World](https://numbersworld.org): the Pythagorean numerology system, sourced and explained.
-
-## Pages on the hub
-
-- [Home](https://hopeforamericans.net/): every website, grouped by shelf
-- [How we work](https://hopeforamericans.net/how-we-work): why the sites are free, how they are chosen, and what happens to them over time
-- [Support](https://hopeforamericans.net/support): how the work is paid for
-- [En español](https://hopeforamericans.net/es): the four websites with a full Spanish edition (Fable Pixels, Luther's World, Mama Shepherd, MOEx)
-- [Share](https://hopeforamericans.net/share): a one-page printable handout of every website
-- [Privacy](https://hopeforamericans.net/privacy): the hub stores nothing about visitors; no account, ads, trackers, analytics or cookies
-- Each website has a page at https://hopeforamericans.net/tools/ followed by its name, for example https://hopeforamericans.net/tools/free-scripture
-
-## What the team is building
-
-Made in Flagstaff (a directory of locally owned kitchens with allergen detail), NeighborTable, Bless Americans, and First People's Library (an index of what Native nations publish about themselves). None is open yet.
-
-## Principles
-
-- Free always: no site sits behind a subscription or a cost that could rise later
-- No ads, and nothing learned about a visitor is sold or shared
-- The hub itself needs no account and stores nothing on a server
-- Forkable: the town and state are constants in one file
-
-## What Hope for Americans does not do
-
-- Does not run ads or sell data
-- Does not charge for any site, now or later
-- Does not staff a support line; it is a small volunteer team
+- [Help now](https://hopeforamericans.net/help-now/): who to call first when someone has just died.
+- [After a death](https://hopeforamericans.net/after-a-death/): the first day, first week and first month, one step at a time.
+- [Grief](https://hopeforamericans.net/grief/): what grief feels like, hard days, a child's grief and where to find support.
+- [Serious illness](https://hopeforamericans.net/serious-illness/): palliative care, hospice and what Medicare covers.
+- [At the bedside](https://hopeforamericans.net/bedside/): what to say when someone is dying, with prayers and customs from many faiths.
+- [Caregiving](https://hopeforamericans.net/care/): a step-by-step path for family caregivers.
+- [Prepare](https://hopeforamericans.net/prepare/): choosing who would speak for you, writing down wishes, papers and pets.
+- [Learn](https://hopeforamericans.net/learn/): five honest lessons about death for any age.
+- [Find help](https://hopeforamericans.net/resources/): free national services, checked by hand.
+- [Our sources](https://hopeforamericans.net/our-sources/): how pages are checked.
