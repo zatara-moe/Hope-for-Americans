@@ -127,7 +127,7 @@ const ask = (q: string) => `/my-journey/?prompt=${encodeURIComponent(q)}`;
   .obs-stars li { position: absolute; translate: -50% -50%; }
   .obs-star { position: relative; display: grid; width: 48px; height: 48px; place-items: center; text-decoration: none; border-radius: 999px; }
   .obs-star i { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle, #FFF6DC 0 18%, rgba(255,230,170,.55) 30%, rgba(255,214,130,0) 70%); transition: transform .6s ease, filter .6s ease; }
-  .obs-star span { position: absolute; top: 80%; left: 50%; translate: -50% 0; font: 600 .9rem/1.2 var(--d, inherit); color: #F7EBCF; text-shadow: 0 1px 6px rgba(10,14,40,.95); white-space: nowrap; }
+  .obs-star span { position: absolute; top: 80%; left: 50%; translate: -50% 0; font: 600 .95rem/1.2 var(--d, inherit); color: #F7EBCF; text-shadow: 0 1px 6px rgba(10,14,40,.95); white-space: nowrap; }
   .edge-r .obs-star span { translate: -88% 0; } .edge-l .obs-star span { translate: -12% 0; }
   .obs-star:hover i, .obs-star:focus-visible i, .obs-star.lit i { transform: scale(1.7); filter: drop-shadow(0 0 10px rgba(255,214,130,.9)); }
   .obs-star.open i { transform: scale(2.1); }
@@ -137,7 +137,7 @@ const ask = (q: string) => `/my-journey/?prompt=${encodeURIComponent(q)}`;
   .obs-mine { position: absolute; inset: 0; pointer-events: none; }
   .my-star { position: absolute; translate: -50% -50%; display: grid; justify-items: center; gap: .2rem; }
   .my-star i { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle, #FFFFFF 0 20%, rgba(217,215,255,.6) 35%, rgba(217,215,255,0) 70%); }
-  .my-star b { font: 500 .8rem/1.2 var(--d, inherit); color: var(--lilac); text-shadow: 0 1px 6px rgba(10,14,40,.95); max-width: 9rem; text-align: center; }
+  .my-star b { font: 500 .95rem/1.2 var(--d, inherit); color: var(--lilac); text-shadow: 0 1px 6px rgba(10,14,40,.95); max-width: 9rem; text-align: center; }
   @media (prefers-reduced-motion: no-preference) { html:not(.calm) .my-star.new { animation: obsIn 4s ease both; } }
   @keyframes obsIn { from { opacity: 0; } }
   @media (max-width: 760px) { .obs-star span, .my-star b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .obs-star i { width: 26px; height: 26px; } }
@@ -156,7 +156,7 @@ const ask = (q: string) => `/my-journey/?prompt=${encodeURIComponent(q)}`;
   .trad-list li { display: grid; grid-template-columns: minmax(0, 10rem) 1fr; gap: 1.4rem; align-items: start; scroll-margin-top: 2rem; }
   .trad-list h3 { margin: 0 0 .3rem; font-size: 1.3rem; }
   .trad-list p { margin: 0 0 .5rem; }
-  .obs-src { font-size: .9rem; }
+  .obs-src { font-size: .95rem; }
   @media (max-width: 600px) { .trad-list li { grid-template-columns: 1fr; } .trad-list img { max-width: 10rem; } }
   .views { list-style: none; padding: 0; display: grid; gap: .9rem; }
   .views li { padding-left: 1.8rem; position: relative; }

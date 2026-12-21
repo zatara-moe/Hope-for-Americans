@@ -18,9 +18,10 @@ html[data-theme='night'] .st-k, html[data-theme='night'] .st-meta { color: #C9CC
 .st-t-meta { margin: .3rem 0 .2rem; font-weight: 700; font-size: .95rem; color: var(--ink-3); }
 .st-t-why { margin: 0; color: var(--ink-2); font-size: 1.08rem; }
 /* What do you need? */
-.st-shelves { position: sticky; top: 0; z-index: 5; background: var(--paper); border-block: 1px solid var(--line); padding: .6rem 0; }
+/* Every shelf is visible at once: the chips wrap, nothing scrolls sideways out of sight */
+.st-shelves { background: var(--paper); border-block: 1px solid var(--line); padding: .6rem 0; }
 .st-shelves .st-k { margin: 0 0 .2rem; }
-.st-shelves ul { list-style: none; margin: 0; padding: 0; display: flex; gap: .3rem .4rem; overflow-x: auto; scrollbar-width: none; }
+.st-shelves ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
 .st-shelves li { flex: none; }
 .st-shelves a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .95rem; border-radius: 999px; white-space: nowrap; font-weight: 700; color: var(--ink); background: none; border: 1.5px solid var(--line); text-decoration: none; }
 .st-shelves a:hover, .st-shelves a:focus-visible { background: var(--ink); border-color: var(--ink); color: var(--paper); }
@@ -47,10 +48,10 @@ html[data-theme='night'] .st-k, html[data-theme='night'] .st-meta { color: #C9CC
 .st-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
 .st-steps li { display: grid; gap: .15rem; }
 .st-steps b { font-family: var(--d); font-size: 1.3rem; }
-.st-if { margin: 2rem 0 1rem; padding: 1rem 1.2rem; border: 2px dashed #C9A25C; border-radius: 18px; }
+.st-if { max-width: 33rem; margin: 2rem 0 1rem; padding: 1rem 1.2rem; border: 2px dashed #C9A25C; border-radius: 18px; }
 .st-if p { margin: 0; }
 .st-if-k { font-weight: 700; margin-bottom: .3rem !important; }
-.st-small { font-size: .95rem; color: var(--ink-3); }
+.st-small { font-size: .95rem; color: var(--ink-3); max-width: 33rem; }
 .st-together { padding-bottom: 3rem; }
 html.simple .st-story > img, html.simple .st-tonight img { display: none; }
 html.simple .st-story, html.simple .st-tonight-in { grid-template-columns: 1fr; }
