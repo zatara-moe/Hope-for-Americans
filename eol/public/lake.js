@@ -307,6 +307,9 @@
     if (at) { mine.x0 = Math.max(200, Math.min(W - 200, at.x)); mine.y = Math.max(860, Math.min(1180, at.y)); mine.w = 26 + 92 * (mine.y - 800) / 420; mine.from = { t: t1, d: 3, x: at.x, y: at.y, w: mine.w * 1.2 }; }
     else mine.from = { t: t1 + 1.2, d: 8, x: WAIT[0], y: WAIT[1] - 20, w: 64 };
     lights.push(mine); lightSound(mine.x0); form.hidden = true;
+    /* the dove wakes as the lantern leaves the dock, watches it settle, then goes back to sleep */
+    var wakeAt = Math.max(0, mine.from.t - t1) * 1000, wakeFor = (mine.from.d + 9) * 1000;
+    setTimeout(function () { stage.classList.add('lk-awake'); setTimeout(function () { stage.classList.remove('lk-awake'); }, wakeFor); }, wakeAt);
     /* the ceremony: the flame catches, the lantern glides out, rings spread, and every lantern brightens to greet it */
     if (!still) {
       var end = (mine.from.t - t1) + mine.from.d;

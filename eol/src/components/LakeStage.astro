@@ -17,6 +17,8 @@ const { mine = false, demo, label, controls = false, fit = false } = Astro.props
       <img class="lk-water" src="/art/lake-water.webp" width="1672" height="941" alt="" />
       <canvas class="lk-lights" data-lights aria-hidden="true"></canvas>
       <img class="lk-shore" src="/art/lake-shore-bare.webp" width="1672" height="941" alt="" />
+      <img class="lk-dove lk-dove-s" src="/art/lake-dove-sleep.webp" width="150" height="185" alt="" />
+      <img class="lk-dove lk-dove-a" src="/art/lake-dove-awake.webp" width="150" height="185" alt="" />
       <img class="lk-shore lk-reeds lk-reeds-l" src="/art/lake-reeds-left.webp" width="1672" height="941" alt="" />
       <img class="lk-shore lk-reeds lk-reeds-r" src="/art/lake-reeds-right.webp" width="1672" height="941" alt="" />
       <canvas class="lk-fx" data-fx aria-hidden="true"></canvas>
@@ -56,6 +58,14 @@ const { mine = false, demo, label, controls = false, fit = false } = Astro.props
   .lk-lights, .lk-fx, .lk-touch { top: 0; height: 100%; }
   .lk-touch { touch-action: pan-y; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .lk-shore { top: 35.1%; height: 64.9%; -webkit-mask-image: linear-gradient(#000 92%, transparent); mask-image: linear-gradient(#000 92%, transparent); }
+  /* The dove on the post sleeps, and lifts its head to watch a new lantern go out (a slow 4s cross-fade) */
+  .lk-c > .lk-dove { left: 56.22%; top: 65.448%; width: 8.971%; height: 12.759%; }
+  .lk-dove-a { opacity: 0; }
+  .lk-awake .lk-dove-a { opacity: 1; }
+  .lk-awake .lk-dove-s { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not(.calm)) .lk-dove { transition: opacity 4s ease-in-out; }
+  }
   /* Reeds sway from their roots, slowly and never in step (8 and 11 seconds) */
   .lk-reeds { transform-origin: 20% 92%; }
   .lk-reeds-r { transform-origin: 85% 92%; }
