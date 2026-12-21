@@ -79,7 +79,7 @@ html[data-theme='white'] .hl-start, html[data-theme='white'] .hl-how, html[data-
 .hl-choices { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.2rem 2rem; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center; }
 .hl-choices a { display: grid; justify-items: center; gap: .3rem; padding: .6rem .6rem 1rem; border-radius: 18px; text-decoration: none; color: var(--ink); background: none; transition: background-color .25s ease; }
 .hl-choices img { width: min(13rem, 80%); height: auto; aspect-ratio: 1; margin-bottom: .2rem; transition: scale .6s ease; }
-.hl-choices b { font-family: var(--d); font-size: 1.35rem; line-height: 1.2; }
+.hl-choices b { font-family: var(--f); font-size: 1.35rem; line-height: 1.2; }
 .hl-choices b::after { content: '\00a0→'; color: var(--gold-ink); }
 .hl-choices span { color: var(--ink-2); max-width: 22rem; }
 .hl-choices small { color: var(--gold-ink); font-weight: 700; font-size: .95rem; }
@@ -91,14 +91,14 @@ html[data-theme='night'] .hl-choices a:hover, html[data-theme='night'] .hl-choic
 .hl-beats, .hl-trust { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 2rem; grid-template-columns: repeat(3, minmax(0, 1fr)); counter-reset: beat; }
 .hl-beats li, .hl-trust li { display: grid; justify-items: center; align-content: start; gap: .4rem; }
 .hl-beats img, .hl-trust img { height: 6.5rem; width: auto; max-width: 9rem; object-fit: contain; margin-bottom: .3rem; }
-.hl-beats b, .hl-trust b { font-family: var(--d); font-size: 1.3rem; line-height: 1.2; }
+.hl-beats b, .hl-trust b { font-family: var(--f); font-size: 1.3rem; line-height: 1.2; }
 .hl-beats li b::before { counter-increment: beat; content: counter(beat) '. '; color: var(--gold-ink); }
 .hl-beats span, .hl-trust span { color: var(--ink-2); max-width: 21rem; }
 
 /* A look inside: an open book, two pages */
 .hl-spread { display: grid; grid-template-columns: 1fr 1fr; max-width: 60rem; margin: 2rem auto 0; text-align: left; border-radius: 18px; box-shadow: 0 30px 60px -36px rgba(38,42,87,.5); overflow: hidden; }
 .hl-page { position: relative; display: grid; align-content: start; gap: .45rem; padding: 1.8rem 1.8rem 1.6rem; text-decoration: none; color: #262A57; background: #FFFDF8; }
-.hl-page b { font-family: var(--d); font-size: 1.45rem; line-height: 1.2; color: #262A57; }
+.hl-page b { font-family: var(--f); font-size: 1.45rem; line-height: 1.2; color: #262A57; }
 .hl-page > span { color: #3E4270; }
 .hl-step { background: linear-gradient(90deg, #FFFDF8 88%, #F1E8DC); }
 .hl-step img { width: 4.6rem; height: auto; }
@@ -127,7 +127,7 @@ html[data-theme='night'] .hl-choices a:hover, html[data-theme='night'] .hl-choic
 .hl-night-act .btn.ghost:hover { background: rgba(238,232,218,.15); }
 .hl-close { text-align: center; padding: 1rem 1.2rem 3rem; background: linear-gradient(#18286C, #1C2560); color: #D3CCBC; }
 .hl-close img { width: 7.5rem; height: auto; display: block; margin: 0 auto .4rem; filter: drop-shadow(0 0 22px rgba(255,214,130,.25)); }
-.hl-close p { margin: 0; font-family: var(--d); font-size: 1.3rem; color: #EEE8DA; }
+.hl-close p { margin: 0; font-family: var(--f); font-size: 1.3rem; color: #EEE8DA; }
 html:not([data-theme='night']) .hl-night { background: linear-gradient(#B9B9E4, #2A3380 6rem); }
 
 @media (max-width: 900px) {
@@ -174,8 +174,8 @@ html.simple .hl-night-words { padding-bottom: 3rem; }
 }
 
 /* Titles: one family, one weight, three sizes (page, section, item) */
-.hl-choices b, .hl-beats b, .hl-trust b, .hl-page b, .hl-close p { font-family: var(--d); font-weight: 700; font-size: 1.3rem; line-height: 1.2; }
-.hl-choices span, .hl-beats span, .hl-trust span, .hl-page > span { font-weight: 400; font-size: 1rem; line-height: 1.6; }
+.hl-choices b, .hl-beats b, .hl-trust b, .hl-page b, .hl-close p { font-family: var(--f); font-weight: 700; font-size: 1.3rem; line-height: 1.2; }
+.hl-choices span, .hl-beats span, .hl-trust span, .hl-page > span { font-weight: 450; font-size: 1rem; line-height: 1.6; }
 .hl-choices small { font-size: .95rem; font-weight: 700; color: #4F4C9C; }
 .hl-beats li b::before { color: #4F4C9C; }
 .hl-choices b::after { color: #4F4C9C; }
