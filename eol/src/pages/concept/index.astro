@@ -1,47 +1,52 @@
 ---
-/* Home page concept for review: the same content as "/", told as one luminous world instead of stacked cards.
-   noindex until David approves; then it replaces "/". */
+/* Home: the tree of life at golden hour (Dec 21 2026). One painting: spring blossom on the left branches,
+   summer in the middle, autumn on the right. Six lanterns hang in it, one for each reason people come;
+   each choice hangs just under its own lantern on wide screens, and sits below the tree on phones and tablets.
+   Nothing is hidden behind an interaction; every choice is an ordinary link. */
 import Base from '../../layouts/Base.astro';
 import '../../styles/concept.css';
+import '../../styles/tree.css';
 import { SITE, PATHS } from '../../data/site';
-// Where each choice hangs on the lantern path: desktop x/y (beside its painted lantern), phone side and y (level with its lantern).
-const LAMP: [number, number, string, number][] = [[15, 69.8, 'l', 13], [86, 69.8, 'r', 24], [28, 59.6, 'l', 36], [74, 59.6, 'r', 48], [39, 53.6, 'l', 61], [62, 53.6, 'r', 74]];
-// Nearest lanterns first: the most urgent needs hang closest. Index into PATHS.
-const LORDER = [4, 5, 2, 3, 0, 1];
-// Each painted lantern's light (desktop x/y, phone x/y), in the same order as LAMP.
-const LGLOW = [[12.5, 59.8, 33.9, 13.5], [90, 60.2, 58.7, 24], [26.5, 53.2, 34.5, 36], [76.5, 53.6, 58.7, 48], [37.5, 47, 34.5, 61], [63.5, 47.4, 57.5, 74]];
+// Lanterns in the painting (percent of the wide and phone paintings), and where each choice hangs on wide screens.
+// Spring side: learning, preparing, caring. Autumn side: illness, a death, grief.
+// a = how the pill hangs from its lantern: c centred, l starting at the lantern, r ending at it.
+const LAMPS = [
+  { path: 0, x: 31.5, y: 55.0, py: 58.2, a: 'c', mx: 27.3, my: 59.1 },
+  { path: 1, x: 14.3, y: 67.2, py: 70.4, a: 'c', mx: 13.5, my: 68.0 },
+  { path: 2, x: 28.2, y: 76.5, py: 79.7, a: 'c', mx: 25.2, my: 74.5 },
+  { path: 3, x: 71.5, y: 55.3, py: 58.5, a: 'c', mx: 72.6, my: 59.8 },
+  { path: 5, x: 85.3, y: 67.2, py: 70.4, a: 'c', mx: 85.9, my: 67.6 },
+  { path: 4, x: 65.2, y: 75.2, py: 78.4, a: 'c', mx: 67.4, my: 73.8 },
+];
+// Reading order on phones: the most urgent first.
+const LIST = [4, 5, 3, 2, 1, 0];
 ---
 <Base title="Home (concept)" description={SITE.description} noindex immersive>
-<div class="journey" data-journey>
-  <svg class="trail" aria-hidden="true" focusable="false"><path class="tr-lit" d="" /></svg>
-  <div class="traveller" aria-hidden="true" data-traveller><p class="tag" data-tag></p><span class="dv"><img src="/art/dove-carry.webp" width="900" height="678" alt="" /><img class="perch" src="/art/dove-stand.webp" width="410" height="373" alt="" /><i class="glow"></i></span></div>
-
-  <section class="sky" aria-labelledby="hTitle" data-stop="I carry a small light for anyone who needs one.">
-    <span class="anchor a-hero" data-way></span><span class="anchor a-hero2" data-way></span>
-    <div class="sky-text">
-      <p class="eyebrow">Come in. Stay as long as you like.</p>
-      <h1 id="hTitle">Understanding death. <em>Appreciating life.</em></h1>
-      <p class="lede">A gentle companion for living, preparing, caring, saying goodbye and remembering. Come through the gate and choose a lantern.</p>
-      <div class="row">
-        <a class="btn phone-only" href="#doors">Choose a lantern</a>
-        <a class="btn soft" href="/help-now/">Go straight to help</a>
+  <section class="tl" aria-labelledby="hTitle">
+    <div class="tl-scene">
+      <picture>
+        <source media="(max-width: 1099px)" srcset="/art/tree-phone.webp" width="1024" height="1956" />
+        <img class="tl-art" src="/art/tree-wide.webp" width="1672" height="1161" alt="A great tree at golden hour, with spring blossom on one side and autumn leaves on the other. Six paper lanterns glow in its branches and a white dove rests on a low bough." fetchpriority="high" />
+      </picture>
+      <span class="tl-glows" aria-hidden="true">{LAMPS.map((l, i) => <i style={`--x:${l.x}%;--y:${l.y}%;--mx:${l.mx}%;--my:${l.my}%;animation-delay:-${(i * 1.9).toFixed(1)}s`}></i>)}</span>
+      <div class="tl-words">
+        <p class="eyebrow">Come in. Stay as long as you like.</p>
+        <h1 id="hTitle">Understanding death. <span>Appreciating life.</span></h1>
+        <p class="lede">A gentle companion for living, preparing, caring, saying goodbye and remembering. Choose a lantern.</p>
+        <p class="tl-act"><a class="btn soft" href="/help-now/">Someone has just died? Go straight to help</a></p>
+        <p class="offer" data-offer hidden role="status">Prefer plainer pages? <button class="linkish" type="button" data-offer-on>Turn on Simplified reading</button></p>
       </div>
-      <p class="offer" data-offer hidden role="status">Prefer plainer pages? <button class="linkish" type="button" data-offer-on>Turn on Simplified reading</button></p>
-    </div>
-    <span class="dove-fly dv" aria-hidden="true"><img src="/art/dove-carry.webp" width="900" height="678" alt="" /><i class="glow"></i></span>
-    <div class="lpath" id="doors" role="group" aria-labelledby="dTitle">
-      <h2 id="dTitle" class="sr">What brings you here today?</h2>
-      <picture><source media="(max-width: 760px)" srcset="/art/lanterns-phone.webp" width="1024" height="1536" /><img class="lp-bg" src="/art/lantern-scene.webp" width="1536" height="1324" alt="" fetchpriority="high" /></picture>
-      <span class="lglows" aria-hidden="true">{LGLOW.map(([x, y, mx, my], i) => <i class="lg" style={`--x:${x}%;--y:${y}%;--mx:${mx}%;--my:${my}%;animation-delay:-${(i * 1.7).toFixed(1)}s`}></i>)}</span>
-      <span class="anchor a-perch1" data-way data-perch></span>
-      <img class="perch-still" src="/art/dove-stand.webp" width="410" height="373" alt="" aria-hidden="true" />
-      <ul class="lamps">
-        {LORDER.map((k) => PATHS[k]).map((p, i) => <li class={LAMP[i][2]} style={`--dx:${LAMP[i][0]}%;--dy:${LAMP[i][1]}%;--my:${LAMP[i][3]}%`}><a class="lamp" href={p.href}><span class="lt"><img src="/art/lantern-3.webp" width="300" height="330" alt="" /></span><span class="pname">{p.place}</span><b>{p.label}</b><small>{p.sub}</small></a></li>)}
+      <ul class="tl-hang" aria-label="What brings you here today?">
+        {LAMPS.map((l) => { const p = PATHS[l.path]; return <li class={`a-${l.a}`} style={`--x:${l.x}%;--py:${l.py}%`}><a class="tl-pill" href={p.href}><b>{p.label}</b><small>{p.sub}</small></a></li>; })}
       </ul>
-      <nav class="signpost" aria-label="The path goes on"><span>The path goes on</span><span class="sp-row"><a href="/world/">Wander the valley</a><a href="/river/">Go down to the river</a></span></nav>
+      <nav class="tl-sign" aria-label="The path goes on"><span>The path goes on</span><a href="/world/">Wander the valley</a><a href="/river/">Go down to the river</a></nav>
+    </div>
+    <div class="tl-below">
+      <h2>What brings you here today?</h2>
+      <ul class="tl-list">
+        {LIST.map((k) => PATHS[k]).map((p) => <li><a class="tl-pill" href={p.href}><img src="/art/lantern-3.webp" width="300" height="330" alt="" /><span><b>{p.label}</b><small>{p.sub}</small></span></a></li>)}
+      </ul>
+      <nav class="tl-sign" aria-label="The path goes on"><span>The path goes on</span><a href="/world/">Wander the valley</a><a href="/river/">Go down to the river</a></nav>
     </div>
   </section>
-
-</div>
-  <script is:inline src="/trail.js"></script>
 </Base>
