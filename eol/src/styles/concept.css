@@ -477,3 +477,34 @@ html.immersive[data-theme='night'] .tagp .start { color: #D9D7FF; }
 .pin.to-d .tagp::after { bottom: -5px; left: calc(50% - 6px); }
 @media (min-width: 761px) { .journey > .night.night { margin-top: -8rem; } }
 .pin .tagp { padding-inline: 1.25rem; }
+/* ---- River, Dec 20 evening: one sky. Darkest behind the words, then brightening toward the painted horizon; no flat band. ---- */
+.journey > .night.night, html.immersive[data-theme='night'] .journey > .night.night {
+  background: linear-gradient(rgba(52,63,140,0) 0, rgba(52,63,140,.7) 5rem, #343F8C 10rem, #36428F 55%, #4353A4 100%); }
+.night .scene img { -webkit-mask-image: linear-gradient(transparent 0, #000 26%, #000 86%, transparent 99%); mask-image: linear-gradient(transparent 0, #000 26%, #000 86%, transparent 99%); }
+/* Stars from lit lanterns gather at the sides of the sky, never behind the words. */
+.night .sky-lanterns { -webkit-mask-image: linear-gradient(90deg, #000 0, #000 20%, transparent 30%, transparent 70%, #000 80%); mask-image: linear-gradient(90deg, #000 0, #000 20%, transparent 30%, transparent 70%, #000 80%); }
+/* Evening falls over the meadow: the night sky starts while the flowers are still showing. */
+@media (min-width: 761px) {
+  .journey > .night.night { margin-top: -16rem; padding-top: 17rem; }
+  .journey > .night.night, html.immersive[data-theme='night'] .journey > .night.night {
+    background: linear-gradient(rgba(52,63,140,0) 0, rgba(52,63,140,.35) 6rem, rgba(52,63,140,.8) 11rem, #343F8C 15rem, #36428F 55%, #4353A4 100%); }
+  .hill img, .hill::after { -webkit-mask-image: linear-gradient(transparent 0, #000 9%, #000 78%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 9%, #000 78%, transparent 100%); }
+}
+/* Dusk falls over the bottom of the meadow itself, so the hillside darkens straight into the river sky. */
+@media (min-width: 761px) {
+  .hill::after { mix-blend-mode: normal; background: linear-gradient(rgba(142,140,200,.14), rgba(142,140,200,0) 35%, rgba(52,63,140,0) 64%, rgba(52,63,140,.45) 80%, rgba(52,63,140,.85) 92%, #343F8C 100%);
+    -webkit-mask-image: linear-gradient(transparent 0, #000 9%); mask-image: linear-gradient(transparent 0, #000 9%); }
+  .hill img { -webkit-mask-image: linear-gradient(transparent 0, #000 9%); mask-image: linear-gradient(transparent 0, #000 9%); }
+  .journey > .night.night { margin-top: -2px; padding-top: 4rem; }
+  .journey > .night.night, html.immersive[data-theme='night'] .journey > .night.night { background: linear-gradient(#343F8C 0, #36428F 55%, #4353A4 100%); }
+}
+@media (min-width: 761px) { .journey > .world.world { padding-bottom: 0; } }
+/* Phone: the last path panel darkens straight into the river sky too. */
+@media (max-width: 760px) {
+  .trailmap .panel:last-child .pbg { -webkit-mask-image: linear-gradient(transparent 0, #000 9%), linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 9%), linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); }
+  .trailmap .panel:last-child::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 34%; z-index: 0; pointer-events: none; background: linear-gradient(rgba(52,63,140,0), rgba(52,63,140,.7) 55%, #343F8C); }
+  .trailmap .panel:last-child > ol { z-index: 1; }
+  .trailmap, .journey > .world.world, .world .wrap { padding-bottom: 0; margin-bottom: 0; }
+  .journey > .night.night { margin-top: -1px; padding-top: 3rem; }
+  .journey > .night.night, html.immersive[data-theme='night'] .journey > .night.night { background: linear-gradient(#343F8C 0, #36428F 55%, #4353A4 100%); }
+}
