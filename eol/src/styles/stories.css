@@ -59,3 +59,4 @@ html.simple .st-story, html.simple .st-tonight-in { grid-template-columns: 1fr; 
 .st-write::after { content: '\00a0→'; color: #4F4C9C; }
 .st-list { gap: 1.3rem; } .st-story { padding-top: 1.2rem; } .st-body p:last-child { margin-bottom: 0; }
 .st-body p { text-wrap: pretty; }
+.st-write { display: inline-flex; align-items: center; min-height: 44px; }

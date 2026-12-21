@@ -115,7 +115,7 @@ const graph = [
     (function(){var r=document.documentElement,$=function(s){return document.querySelectorAll(s)},b=document.getElementById('cfBtn'),p=document.getElementById('comfort');
     function st(k,v){try{localStorage.setItem(k,v)}catch(e){}}
     function sync(){
-      $('[data-size]').forEach(function(x){x.setAttribute('aria-pressed',String((r.dataset.size||'')===x.dataset.size))});
+      $('button[data-size]').forEach(function(x){x.setAttribute('aria-pressed',String((r.dataset.size||'')===x.dataset.size))});
       $('.comfort [data-theme]').forEach(function(x){x.setAttribute('aria-pressed',String((r.dataset.theme||'paper')===x.dataset.theme))});
       $('[data-simple]').forEach(function(x){x.setAttribute('aria-pressed',String(r.classList.contains('simple')===(x.dataset.simple==='1')))});
       $('[data-calm]').forEach(function(x){x.setAttribute('aria-pressed',String(r.classList.contains('calm')===(x.dataset.calm==='1')))});
@@ -124,7 +124,7 @@ const graph = [
     b.hidden=false;
     b.addEventListener('click',function(){var o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o))});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){p.hidden=true;b.setAttribute('aria-expanded','false');b.focus()}});
-    $('[data-size]').forEach(function(x){x.addEventListener('click',function(){var s=x.dataset.size;if(s)r.dataset.size=s;else delete r.dataset.size;st('hfa-size',s);sync()})});
+    $('button[data-size]').forEach(function(x){x.addEventListener('click',function(){var s=x.dataset.size;if(s)r.dataset.size=s;else delete r.dataset.size;st('hfa-size',s);sync()})});
     $('.comfort [data-theme]').forEach(function(x){x.addEventListener('click',function(){r.dataset.theme=x.dataset.theme;st('hfa-theme',x.dataset.theme);sync()})});
     $('[data-simple]').forEach(function(x){x.addEventListener('click',function(){r.classList.toggle('simple',x.dataset.simple==='1');st('hfa-simple',x.dataset.simple);sync()})});
     $('[data-calm]').forEach(function(x){x.addEventListener('click',function(){r.classList.toggle('calm',x.dataset.calm==='1');st('hfa-calm',x.dataset.calm);sync()})});
