@@ -16,28 +16,43 @@ const DEMO = { tonight: 14, stars: 2140 };
       <h1 id="lkH">The lake of lights</h1>
       <p class="lk-lede">Every lantern here was set down by someone remembering someone. Tonight's float on the water. Past ones have become stars.</p>
     </div>
-    <LakeStage controls demo={DEMO} label="A calm lake at night under a full moon, with low hills on the far shore and a small wooden dock where a white dove sleeps. Paper lanterns float on the water and stars fill the sky." />
-    <div class="lk-below">
-      <p class="lk-count" data-count aria-live="polite">{DEMO.tonight} lanterns are on the lake tonight. {DEMO.stars.toLocaleString('en-US')} lights have become stars.</p>
-      <p class="lk-demo">Preview: the other lights are placeholders until the shared lake is switched on. Only your own lantern is real, and it stays on this device.</p>
+    <LakeStage fit controls demo={DEMO} label="A calm lake at night under a full moon, with low hills on the far shore and a small wooden dock where a white dove sleeps. An unlit paper lantern waits at the end of the dock. Lanterns float on the water and stars fill the sky.">
       <form class="lk-form" data-lk-form hidden>
-        <label for="lkName">Who is it for? <span>(optional, never sent)</span></label>
-        <div class="lk-row"><input id="lkName" maxlength="40" autocomplete="off" /><button class="btn gold" type="submit">Set a lantern on the water</button></div>
+        <label for="lkName">Who is this light for?</label>
+        <p class="lk-note" id="lkNameNote">A name, a word, or nothing at all. It stays on this device and is never sent.</p>
+        <div class="lk-row"><input id="lkName" maxlength="40" autocomplete="off" aria-describedby="lkNameNote" /><button class="btn gold" type="submit">Light it</button></div>
       </form>
-      <p class="lk-done" data-lk-done hidden></p>
-      <noscript><p>Setting a lantern on the water needs script. You can <a href="/my-journey/">write about them in your private journal</a> instead.</p></noscript>
-      <p class="lk-act"><a class="btn ghost" href="/my-journey/?prompt=What%20would%20you%20tell%20them%20tonight%3F#jH">Write one line for them</a><a class="btn ghost" href="/my-journey/">See your keepsakes</a></p>
+      <p class="lk-done" data-lk-done hidden aria-live="polite"></p>
+      <p class="lk-act" data-after hidden><button class="btn ghost" type="button" data-find>Find my lantern</button><a class="btn ghost" href="/my-journey/?prompt=What%20would%20you%20tell%20them%20tonight%3F#jH">Write one line for them</a><a class="btn ghost" href="/my-journey/">Your keepsakes</a></p>
+      <noscript><p>Lighting a lantern needs script. You can <a href="/my-journey/">write about them in your private journal</a> instead.</p></noscript>
+    </LakeStage>
+    <div class="lk-below">
+      <p class="lk-count" data-count>{DEMO.tonight} lanterns are on the lake tonight. {DEMO.stars.toLocaleString('en-US')} lights have become stars.</p>
+      <p class="lk-demo">Preview: the other lights are placeholders until the shared lake is switched on. Only your own lantern is real, and it stays on this device.</p>
     </div>
   </section>
   <script is:inline src="/lake.js"></script>
+  <style is:global>
+    /* Night header on the lake, so the page does not break the night */
+    html:has(.lk) .top { --paper: #13226A; --ink: #F3EEFF; --ink-2: #E4E2FA; --ink-3: #C9CCFF; --card: #1E2B72; --line: rgba(217,215,255,.22); --outline: rgba(217,215,255,.45); --link: #D9D7FF; background: #13226A; border-bottom-color: rgba(217,215,255,.12); color: #F3EEFF; }
+    html:has(.lk) .top .brand, html:has(.lk) .top .brand b, html:has(.lk) .top .menu .links a { color: #F3EEFF; }
+    html:has(.lk) .top .brand span span { color: #C9CCFF; }
+    html:has(.lk) .top .menu a.now { background: #D9D7FF; color: #1F2240; border-color: #D9D7FF; }
+    html:has(.lk) .top .cf-btn, html:has(.lk) .top .mmenu summary { background: transparent; color: #F3EEFF; border-color: rgba(217,215,255,.45); }
+    @media (max-width: 760px) { html:has(.lk) .menu { background: rgba(19,34,106,.94); border-top-color: rgba(217,215,255,.2); } }
+  </style>
   <style>
     .lk { --lk-top: #13226A; --lk-low: #1A2547; background: linear-gradient(var(--lk-top), var(--lk-top)) top / 100% 50% no-repeat, var(--lk-low); color: #F3EEFF; padding-top: 0; }
     .lk a:not(.btn) { color: #D9D7FF; }
-    .lk-words, .lk-below { max-width: var(--col, 68rem); margin: 0 auto; padding: 2.2rem var(--gutter, 1.2rem) 0; }
+    .lk-words, .lk-below { max-width: var(--col, 68rem); margin: 0 auto; padding: 1.4rem var(--gutter, 1.2rem) 1rem; }
     .lk-words .eyebrow { color: #C9CCFF; margin: 0; }
-    .lk-words h1 { color: #FFFDF8; margin: .3rem 0 .5rem; font-size: clamp(2.1rem, 1.4rem + 3vw, 3.8rem); }
+    .lk-words h1 { color: #FFFDF8; margin: .2rem 0 .4rem; font-size: clamp(2rem, 1.4rem + 2.2vw, 3.2rem); }
     .lk-lede { color: #E4E2FA; max-width: 38rem; margin: 0; }
-    .lk-below { padding-top: 2.2rem; padding-bottom: 3rem; }
+    .lk-below { padding-top: 2.4rem; padding-bottom: 3rem; }
+    .lk-note { margin: 0 0 .7rem; font-size: .95rem; color: #C9CCFF; }
+    .lk-form label { font-family: var(--d); font-size: 1.3rem; }
+    .lk-act[hidden] { display: none; }
+    .lk-demo, .lk-count { font-size: .95rem; }
     .lk-count { font-size: 1.05rem; line-height: 1.5; color: #E4E2FA; margin: 0; }
     .lk-demo { font-size: .95rem; color: #C9CCFF; margin: .5rem 0 0; max-width: 40rem; }
     .lk-form { margin: 1.6rem 0 0; }

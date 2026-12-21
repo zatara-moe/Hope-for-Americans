@@ -57,6 +57,8 @@
       cx.globalAlpha = c.a; cx.drawImage(c.img, x, c.y, w, h); });
     cx.globalAlpha = 1;
   }
+  var imgOff = new Image(); imgOff.src = img.src.replace('lake-lantern.webp', 'lake-lantern-off.webp'); imgOff.onload = function () { redraw(); };
+  var WAIT = [760, 1262], greet = -99, findT = -99;
   var today = new Date().toISOString().slice(0, 10), mine = null;
   try { var saved = JSON.parse(g('hfa-lake') || 'null'); if (!MINE && saved && saved.d === today) mine = lantern(777, true); } catch (e) {}
   if (mine) lights.push(mine);
@@ -117,16 +119,22 @@
     var hz = lx.createLinearGradient(0, HORIZON - 30, 0, HORIZON + 60); hz.addColorStop(0, 'rgba(64,74,150,0)'); hz.addColorStop(.3, 'rgba(64,74,150,.75)'); hz.addColorStop(1, 'rgba(40,52,112,0)');
     lx.fillStyle = hz; lx.fillRect(0, HORIZON - 30, W, 90);
     var order = lights.slice().sort(function (a, b) { return a.y - b.y; });
-    for (var j = 0; j < order.length; j++) {
-      var L = order[j], x = L.x0 + (still ? 0 : L.A * Math.sin(t * 6.283 / L.P + L.ph)), y = L.y + (still ? 0 : 2.5 * Math.sin(t * 6.283 / 7 + L.ph)), w = L.w;
-      if (L.from && !still) { var gq = ease((t - L.from.t) / L.from.d); x = L.from.x + (x - L.from.x) * gq; y = L.from.y + (y - L.from.y) * gq; w = L.w * (L.from.s + (1 - L.from.s) * gq); }
-      var br = .7 + .3 * (still ? .6 : Math.sin(t * 6.283 / 6 + L.fl));
-      var glow = lx.createRadialGradient(x, y, 0, x, y, w * 1.3); glow.addColorStop(0, 'rgba(255,214,130,' + .38 * br + ')'); glow.addColorStop(1, 'rgba(255,214,130,0)');
-      lx.fillStyle = glow; lx.beginPath(); lx.arc(x, y, w * 1.3, 0, 6.283); lx.fill();
-      lx.save(); lx.translate(x, y + w * .55); lx.scale(1, 2.4); var rf = lx.createRadialGradient(0, 0, 0, 0, 0, w * .5); rf.addColorStop(0, 'rgba(255,220,150,' + .24 * br + ')'); rf.addColorStop(1, 'rgba(255,220,150,0)'); lx.fillStyle = rf; lx.beginPath(); lx.arc(0, 0, w * .5, 0, 6.283); lx.fill(); lx.restore();
-      if (img.complete && img.naturalWidth) { var hgt = w * img.naturalHeight / img.naturalWidth; lx.globalAlpha = .85 + .15 * br; lx.drawImage(img, x - w / 2, y - hgt * .55, w, hgt); lx.globalAlpha = 1; }
-      if (L.mine) { lx.strokeStyle = 'rgba(244,196,98,.45)'; lx.lineWidth = 1.5; lx.beginPath(); lx.ellipse(x, y + w * .12, w * .85, w * .32, 0, 0, 6.283); lx.stroke(); }
-    }
+    for (var j = 0; j < order.length; j++) if (!gliding(order[j], t)) drawOne(lx, order[j], t);
+  }
+  function gliding(L, t) { return L.from && !still && t < L.from.t + L.from.d; }
+  /* one lantern: warm glow, a stretched reflection, the painted lantern, and a soft gold ring if it is yours */
+  function drawOne(ctx, L, t) {
+    var x = L.x0 + (still ? 0 : L.A * Math.sin(t * 6.283 / L.P + L.ph)), y = L.y + (still ? 0 : 2.5 * Math.sin(t * 6.283 / 7 + L.ph)), w = L.w;
+    if (L.from && !still) { var gq = ease((t - L.from.t) / L.from.d); x = L.from.x + (x - L.from.x) * gq; y = L.from.y + (y - L.from.y) * gq; w = L.from.w ? L.from.w + (L.w - L.from.w) * gq : L.w; }
+    L.cx = x; L.cy = y;
+    var br = .7 + .3 * (still ? .6 : Math.sin(t * 6.283 / 6 + L.fl)), gq2 = (t - greet) / 4;
+    if (gq2 > 0 && gq2 < 1 && !L.mine) br += .55 * Math.sin(Math.PI * gq2);
+    var glow = ctx.createRadialGradient(x, y, 0, x, y, w * 1.3); glow.addColorStop(0, 'rgba(255,214,130,' + Math.min(.7, .38 * br) + ')'); glow.addColorStop(1, 'rgba(255,214,130,0)');
+    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(x, y, w * 1.3, 0, 6.283); ctx.fill();
+    ctx.save(); ctx.translate(x, y + w * .55); ctx.scale(1, 2.4); var rf = ctx.createRadialGradient(0, 0, 0, 0, 0, w * .5); rf.addColorStop(0, 'rgba(255,220,150,' + Math.min(.5, .24 * br) + ')'); rf.addColorStop(1, 'rgba(255,220,150,0)'); ctx.fillStyle = rf; ctx.beginPath(); ctx.arc(0, 0, w * .5, 0, 6.283); ctx.fill(); ctx.restore();
+    if (img.complete && img.naturalWidth) { var hgt = w * img.naturalHeight / img.naturalWidth; ctx.globalAlpha = Math.min(1, .85 + .15 * br); ctx.drawImage(img, x - w / 2, y - hgt * .55, w, hgt); ctx.globalAlpha = 1; }
+    if (L.mine) { var fq = (t - findT) / 6, extra = fq > 0 && fq < 1 ? Math.sin(Math.PI * fq) : 0;
+      ctx.strokeStyle = 'rgba(244,196,98,' + (.45 + .5 * extra) + ')'; ctx.lineWidth = 1.5 + 1.5 * extra; ctx.beginPath(); ctx.ellipse(x, y + w * .12, w * (.85 + .5 * extra), w * (.32 + .18 * extra), 0, 0, 6.283); ctx.stroke(); }
   }
 
   function dot(ctx, x, y, r, a) { var gl = ctx.createRadialGradient(x, y, 0, x, y, r * 5); gl.addColorStop(0, 'rgba(255,236,170,' + a + ')'); gl.addColorStop(.25, 'rgba(255,226,140,' + a * .45 + ')'); gl.addColorStop(1, 'rgba(255,226,140,0)'); ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(x, y, r * 5, 0, 6.283); ctx.fill(); }
@@ -134,6 +142,13 @@
     if (!fx) return; fx.clearRect(0, 0, W, H);
     if (!still) flies.forEach(function (f, i) { var a = Math.pow(Math.max(0, Math.sin(t * 6.283 / f.p + f.ph)), 2) * .85; if (a < .02) return; dot(fx, f.cx + 55 * Math.sin(t / (9 + i) + f.ph), f.cy + 32 * Math.sin(t / (7 + i) + f.ph * 2), 2.6, a); });
     if (fly && ptr && !still) { var kq = Math.min(1, dt * 1.3); fly.x += (ptr.x - fly.x) * kq; fly.y += (ptr.y - fly.y) * kq; dot(fx, fly.x, fly.y, 2.8, .8 + .15 * Math.sin(t * 6.283 / 4)); }
+    if (form && !mine && imgOff.complete && imgOff.naturalWidth) {
+      var ww = 84, wh = ww * imgOff.naturalHeight / imgOff.naturalWidth, pulse = still ? .5 : .5 + .5 * Math.sin(t * 6.283 / 6);
+      var wg = fx.createRadialGradient(WAIT[0], WAIT[1] - wh * .3, 0, WAIT[0], WAIT[1] - wh * .3, 90); wg.addColorStop(0, 'rgba(255,226,160,' + (.16 + .2 * pulse) + ')'); wg.addColorStop(1, 'rgba(255,226,160,0)');
+      fx.fillStyle = wg; fx.beginPath(); fx.arc(WAIT[0], WAIT[1] - wh * .3, 90, 0, 6.283); fx.fill();
+      fx.drawImage(imgOff, WAIT[0] - ww / 2, WAIT[1] - wh, ww, wh);
+    }
+    lights.forEach(function (L) { if (gliding(L, t)) drawOne(fx, L, t); });
     if (hold) { var hq = Math.min(1, (t - hold.t) / 1.4); dot(fx, hold.x, hold.y, 4 + 10 * hq, .3 + .6 * hq); }
   }
 
@@ -195,6 +210,7 @@
   function waterNote(p) { return PENT[Math.max(0, Math.min(PENT.length - 1, Math.floor(p.x / W * PENT.length)))]; }
   function tapAt(p) {
     var t = now();
+    if (form && !mine && Math.abs(p.x - WAIT[0]) < 70 && p.y > WAIT[1] - 110 && p.y < WAIT[1] + 20) { var inp = form.querySelector('input'); inp.focus({ preventScroll: true }); form.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); return; }
     if (p.y > HORIZON + 8) { var k = .35 + (p.y - HORIZON) / 560; if (!still) ripples.push({ x: p.x, y: p.y, t: t, k: k }); note(waterNote(p), p.x, 'water'); }
     else { var best = null, bd = 60 * 60; stars.forEach(function (st) { var d = (st.x - p.x) * (st.x - p.x) + (st.y - p.y) * (st.y - p.y); if (d < bd) { bd = d; best = st; } });
       if (best) { best.boost = t; var near = stars.filter(function (o) { return o !== best; }).sort(function (a, b) { return Math.hypot(a.x - best.x, a.y - best.y) - Math.hypot(b.x - best.x, b.y - best.y); }).slice(0, 3); tapped = { s: best, n: near, t: t }; note(PENT[Math.max(0, Math.min(8, 8 - Math.floor(best.y / HORIZON * 9)))] * 2, best.x, 'star'); } }
@@ -222,6 +238,14 @@
     touch.addEventListener('pointercancel', function () { down = null; hold = null; });
     /* a held press sets the lantern as soon as the flame has caught, without waiting for the finger to lift */
     setInterval(function () { if (hold && down && !down.moved && now() - hold.t >= 1.4) { var h = hold; hold = null; down = null; setLantern(h); } }, 120);
+  }
+
+  /* ---------- First visit: one ring spreads once, and a small line says "Touch the water" until the first touch ---------- */
+  var nudge = wrap.querySelector('[data-nudge]');
+  if (nudge && !g('hfa-lake-touched')) {
+    nudge.hidden = false;
+    if (!still) setTimeout(function () { ripples.push({ x: 620, y: 1010, t: now(), k: .8 }); }, 3000);
+    if (touch) touch.addEventListener('pointerdown', function () { s('hfa-lake-touched', '1'); nudge.hidden = true; }, { once: true });
   }
 
   /* ---------- Stay a while: the lake fills the screen, words fade when idle, optional sleep timer ---------- */
@@ -266,8 +290,9 @@
   /* ---------- Your lantern: one a day. Set down from the form (from the dock) or by holding the water. ---------- */
   if (!form) return;
   var done = document.querySelector('[data-lk-done]'), cnt = document.querySelector('[data-count]');
+  var after = document.querySelector('[data-after]'), findBtn = document.querySelector('[data-find]');
   function say(name) {
-    done.hidden = false; form.hidden = true;
+    done.hidden = false; form.hidden = true; if (after) after.hidden = false;
     done.textContent = (name ? 'Your lantern for ' + name : 'Your lantern') + ' is on the lake with ' + (lights.length - 1) + ' others tonight. Tomorrow it will be a star.';
     if (hint) hint.textContent = 'Tap the water or a star. Drag across the water to draw moonlight.';
   }
@@ -278,11 +303,19 @@
     s('hfa-lake', JSON.stringify({ d: today, n: n }));
     var keep = arr('hfa-lanterns'); keep.push({ n: n, d: today, lake: 1 }); s('hfa-lanterns', JSON.stringify(keep));
     mine = lantern(777, true);
-    if (at) { mine.x0 = Math.max(200, Math.min(W - 200, at.x)); mine.y = Math.max(860, Math.min(1180, at.y)); mine.w = 26 + 92 * (mine.y - 800) / 420; mine.from = { t: now(), d: 3, x: at.x, y: at.y, s: 1.2 }; }
-    else mine.from = { t: now(), d: 8, x: DOCK[0], y: DOCK[1], s: 1.15 };
-    lights.push(mine); lightSound(mine.x0);
+    var t1 = now();
+    if (at) { mine.x0 = Math.max(200, Math.min(W - 200, at.x)); mine.y = Math.max(860, Math.min(1180, at.y)); mine.w = 26 + 92 * (mine.y - 800) / 420; mine.from = { t: t1, d: 3, x: at.x, y: at.y, w: mine.w * 1.2 }; }
+    else mine.from = { t: t1 + 1.2, d: 8, x: WAIT[0], y: WAIT[1] - 20, w: 64 };
+    lights.push(mine); lightSound(mine.x0); form.hidden = true;
+    /* the ceremony: the flame catches, the lantern glides out, rings spread, and every lantern brightens to greet it */
+    if (!still) {
+      var end = (mine.from.t - t1) + mine.from.d;
+      setTimeout(function () { var p = { x: (mine.from.x + mine.x0) / 2, y: (mine.from.y + mine.y) / 2 }; ripples.push({ x: p.x, y: p.y + 10, t: now(), k: .8 }); note(PENT[3], p.x, 'water'); }, (end * .45) * 1000);
+      setTimeout(function () { ripples.push({ x: mine.cx || mine.x0, y: (mine.cy || mine.y) + 8, t: now(), k: .9 }); greet = now(); note(PENT[5], mine.x0, 'star'); }, end * 1000);
+    }
     cnt.textContent = lights.length + ' lanterns are on the lake tonight. ' + N.toLocaleString('en-US') + ' lights have become stars.';
-    say(n); redraw();
+    if (still) say(n); else setTimeout(function () { say(n); }, ((mine.from.t - t1) + mine.from.d) * 1000 - 1500); redraw();
   }
+  if (findBtn) findBtn.addEventListener('click', function () { findT = now(); stage.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); go(); redraw(); });
   form.addEventListener('submit', function (e) { e.preventDefault(); setLantern(null); });
 })();
