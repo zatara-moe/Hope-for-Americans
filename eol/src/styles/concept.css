@@ -427,3 +427,28 @@ html.immersive[data-theme='night'] .night { background: linear-gradient(rgba(60,
 .night { padding-top: 11rem; } @media (max-width: 760px) { .night { padding-top: 8.5rem; } }
 .journey > .night.night { padding-top: 11rem; padding-bottom: 0; } @media (max-width: 760px) { .journey > .night.night { padding-top: 8.5rem; } }
 @media (min-width: 761px) { .journey > .night.night { background: linear-gradient(rgba(60,74,151,0) 0, rgba(60,74,151,.55) 4rem, #3C4A97 10rem, #3C4A97 100%); } }
+
+/* Desktop cover: first light at the garden gate (Dec 20). Phone keeps the open dawn sky, since its path begins at the same gate. */
+.scene.gate { display: none; }
+@media (min-width: 761px) {
+  .journey > .sky.sky { padding: 0; display: block; }
+  .scene.gate { display: block; }
+  .scene.gate img { -webkit-mask-image: linear-gradient(transparent 0, #000 10%, #000 88%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 10%, #000 88%, transparent 100%); }
+  .sky .sky-text { position: absolute; z-index: 3; left: 0; right: 0; top: clamp(2rem, 4vw, 4.5rem); max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+  .sky h1 { font-size: clamp(2.6rem, 1.2rem + 3.2vw, 4.4rem); line-height: 1.03; }
+  .sky h1 em { display: block; }
+  .sky .lede { max-width: 34rem; }
+  .sky .dove-fly { display: none; }
+}
+.glint.big { width: 7%; }
+/* On the cover the painted dove is the one at the gate; the travelling dove joins once you start down the path. */
+.traveller { transition: opacity .8s ease; } .traveller.home { opacity: 0; }
+@media (min-width: 761px) { .sky .eyebrow { color: var(--ink-2); } }
+/* The gate is painted at dawn in every theme, so its words keep dawn ink even in Night. */
+@media (min-width: 761px) {
+  html[data-theme='night'] .sky .sky-text { --ink: #262A57; --ink-2: #3E4270; --ink-3: #4D5178; --gold-ink: #4F4C9C; --link: #3B3F8F; --card: #FFFDF8; --line: #DDD8CF; --paper: #F7F1E6; --paper-2: #F1E7E2; --focus: #B3410E; color: #262A57; }
+  html[data-theme='night'] .scene.gate img { mask-image: linear-gradient(transparent 0, #000 4%, #000 88%, transparent 100%); }
+  html[data-theme='night'] .sky .sky-text h1 em { color: #4F4C9C; }
+}
+@media (max-width: 760px) { html[data-theme='night'] .sky .eyebrow { color: #E2E0FF; } }
+@media (min-width: 761px) { html.immersive[data-theme='night'] .sky .sky-text .btn.soft { background: rgba(255,253,248,.85); border-color: rgba(38,42,87,.3); } }

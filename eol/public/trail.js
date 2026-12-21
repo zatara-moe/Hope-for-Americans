@@ -38,6 +38,7 @@
     stops.forEach(function (s) { s.classList.toggle('is-here', !!near && near.s === s); });
     pts.forEach(function (p, n) { if (hung[n] && y >= p.y - 40) hung[n].classList.add('on'); });
     tv.classList.toggle('is-landed', !!near && near.s.hasAttribute('data-land') && Math.abs(near.y - y) < 110);
+    tv.classList.toggle('home', scrollY < innerHeight * .45);
     tv.classList.toggle('flip', dir < -3);
     tv.classList.toggle('tag-left', x > j.clientWidth / 2);
     tv.classList.toggle('talk', !!near);
