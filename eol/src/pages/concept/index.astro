@@ -23,18 +23,18 @@ const CHOICES = [
 <Base title="Home (concept)" description={SITE.description} noindex immersive>
   <section class="tl" aria-labelledby="hTitle">
     <div class="tl-scene">
-      <picture>
-        <source media="(max-width: 1099px)" srcset="/art/tree-phone.webp" width="1024" height="1956" />
-        <img class="tl-art" src="/art/tree-wide.webp" width="1672" height="1161" alt="A great tree at golden hour, with spring blossom on one side and autumn leaves on the other. Paper lanterns glow in its branches and a white dove rests on a low bough." fetchpriority="high" />
-      </picture>
-      <span class="tl-glows" aria-hidden="true">{GLOW.map(([x, y, mx, my], i) => <i style={`--x:${x}%;--y:${y}%;--mx:${mx}%;--my:${my}%;animation-delay:-${(i * 1.9).toFixed(1)}s`}></i>)}</span>
       <div class="tl-words">
         <p class="eyebrow">Come in. Stay as long as you like.</p>
         <h1 id="hTitle">Understanding death. <span>Appreciating life.</span></h1>
         <p class="lede">An illustrated guide to death, caregiving and grief, for every age and every belief. Plain steps when you need them, gentle pages when you have time.</p>
         <p class="tl-act"><a class="btn" href="#start">Find where to start</a></p>
-        <p class="tl-urgent"><a href="/help-now/">Someone just died? Get help now</a></p>
-        <p class="offer" data-offer hidden role="status">Prefer plainer pages? <button class="linkish" type="button" data-offer-on>Turn on Simplified reading</button></p>
+      </div>
+      <div class="tl-paint">
+        <picture>
+          <source media="(max-width: 1099px)" srcset="/art/tree-phone.webp" width="1024" height="1956" />
+          <img class="tl-art" src="/art/tree-wide.webp" width="1672" height="1161" alt="A great tree at golden hour, with spring blossom on one side and autumn leaves on the other. Paper lanterns glow in its branches and a white dove rests on a low bough." fetchpriority="high" />
+        </picture>
+        <span class="tl-glows" aria-hidden="true">{GLOW.map(([x, y, mx, my], i) => <i style={`--x:${x}%;--y:${y}%;--mx:${mx}%;--my:${my}%;animation-delay:-${(i * 1.9).toFixed(1)}s`}></i>)}</span>
       </div>
     </div>
   </section>
@@ -44,6 +44,7 @@ const CHOICES = [
       <p class="eyebrow">Each lantern opens a chapter</p>
       <h2 id="startH">Where are you today?</h2>
       <p class="hl-lede">Start with what fits. You can come back for any other part, in any order.</p>
+      <p class="offer" data-offer hidden role="status">Prefer plainer pages? <button class="linkish" type="button" data-offer-on>Turn on Simplified reading</button></p>
       <ul class="hl-choices">
         {CHOICES.map((c) => <li><a href={c.href}>
           <img src={`/art/${c.art}.webp`} width="760" height="760" alt="" loading="lazy" />

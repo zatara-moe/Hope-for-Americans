@@ -470,7 +470,7 @@ html.immersive[data-theme='night'] .night { background: linear-gradient(rgba(60,
 .pin.to-l .tagp::after { left: -5px; top: calc(50% - 6px); }
 .pin.to-r .tagp::after { right: -5px; top: calc(50% - 6px); }
 .pin.to-u .tagp::after { top: -5px; left: calc(50% - 6px); }
-.tagp .start { font-style: normal; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-ink); }
+.tagp .start { font-style: normal; font-size: .95rem; font-weight: 700; letter-spacing: .01em; color: var(--gold-ink); }
 .pin:hover .tagp .start, .pin:focus-visible .tagp .start { color: var(--paper); }
 html.immersive[data-theme='night'] .tagp .start { color: #D9D7FF; }
 .trailmap .tagp .start { display: block; }
@@ -531,7 +531,7 @@ body:has(.journey .night) .foot-dove { display: none; }
 .lpath li { position: absolute; left: var(--dx); top: var(--dy); transform: translate(-50%, -50%); }
 .lpath .lamp { display: grid; justify-items: center; gap: 0; padding: .45rem 1.1rem .55rem; border-radius: 18px; border: 0; background: rgba(251,247,239,.94); box-shadow: 0 0 0 4px rgba(251,247,239,.5), 0 10px 22px -12px rgba(38,42,87,.45); text-align: center; white-space: nowrap; }
 .lpath .lamp .lt { display: none; }
-.lpath .lamp .pname { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-ink); }
+.lpath .lamp .pname { font-size: .95rem; font-weight: 700; letter-spacing: .01em; color: var(--gold-ink); }
 .lpath .lamp b { font-size: 1.12rem; line-height: 1.25; }
 .lpath .lamp small { font-size: .9rem; color: var(--ink-2); }
 .lpath .lamp:hover, .lpath .lamp:focus-visible { background: var(--ink); }
@@ -673,7 +673,7 @@ html.travelling .traveller { transition: opacity .8s ease; }
 .lpath h2.sr { position: absolute; }
 .signpost { position: absolute; left: 50.5%; top: 45%; translate: -50% -50%; z-index: 3; display: grid; justify-items: center; gap: .15rem; padding: .45rem 1rem .55rem; border-radius: 18px; background: rgba(251,247,239,.94); box-shadow: 0 0 0 4px rgba(251,247,239,.5), 0 10px 22px -12px rgba(38,42,87,.45); }
 .signpost::after { content: ''; position: absolute; left: calc(50% - 6px); bottom: -5px; width: 12px; height: 12px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
-.signpost span { font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-ink); }
+.signpost span { font-size: .95rem; font-weight: 700; letter-spacing: .01em; color: var(--gold-ink); }
 .signpost a { font-family: var(--d); font-weight: 700; font-size: 1rem; color: var(--ink); background: none; text-decoration: none; padding: .15rem .4rem; border-radius: 999px; }
 .signpost a:hover, .signpost a:focus-visible { background: var(--ink); color: var(--paper); }
 html.immersive[data-theme='night'] .signpost { background: rgba(37,42,94,.94); box-shadow: 0 0 0 4px rgba(37,42,94,.45); }

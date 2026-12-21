@@ -70,7 +70,7 @@ html.simple .contents a { grid-template-columns: 1fr; } html.simple .contents im
 .sc-card[hidden] { display: none; }
 .sc-icon { width: 5.5rem; height: auto; margin-top: .3rem; }
 .sc-body > :last-child { margin-bottom: 0; }
-.sc-num { margin: 0 0 .2rem; font-size: .9rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-ink); }
+.sc-num { margin: 0 0 .2rem; font-size: .95rem; font-weight: 700; letter-spacing: .01em; color: var(--gold-ink); }
 .sc-card h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); margin: 0 0 .6rem; outline: none; }
 .sc-card p { max-width: 60ch; }
 .sc-wait { padding-left: 1rem; border-left: 3px solid var(--peri); color: var(--ink-2); }

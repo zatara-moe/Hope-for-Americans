@@ -397,8 +397,8 @@ html.simple a { text-decoration: underline; background: none; }
 .menu .links a[aria-current='page'], .mmenu a[aria-current='page'] { background: rgba(213,163,75,.3); border-radius: 999px; }
 .foot nav a:not([class]) { background: none; color: #D9D7FF; }
 .foot nav a:not([class]):hover { color: #FFF3D6; background: none; }
-/* Spaced gold capitals for small labels, like gold foil on a card */
-.eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: .78rem; font-weight: 700; }
+/* Small labels: sentence case, normal spacing, readable size. Spaced capitals were hard to read for dyslexic readers (Dec 21 2026). */
+.eyebrow { text-transform: none; letter-spacing: .01em; font-size: .95rem; font-weight: 700; line-height: 1.4; }
 
 /* ── Phones: a clean top, and a bottom bar within thumb reach ── */
 @media (max-width: 760px) {
