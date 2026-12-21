@@ -508,3 +508,18 @@ html.immersive[data-theme='night'] .tagp .start { color: #D9D7FF; }
   .journey > .night.night { margin-top: -1px; padding-top: 3rem; }
   .journey > .night.night, html.immersive[data-theme='night'] .journey > .night.night { background: linear-gradient(#343F8C 0, #36428F 55%, #4353A4 100%); }
 }
+/* Words live inside the pictures: the map's heading is written into its sky, and the choices drop the web arrows. */
+.lamp b::after { content: none; }
+@media (min-width: 761px) {
+  .journey > .world.world { position: relative; }
+  .world > .wrap { position: absolute; left: 0; right: 0; top: clamp(2.5rem, 4.5vw, 4.5rem); z-index: 3; pointer-events: none; }
+  .world > .wrap a { pointer-events: auto; }
+  .hill { margin-top: 0; }
+  .hill img, .hill::after { -webkit-mask-image: linear-gradient(transparent 0, #000 6%); mask-image: linear-gradient(transparent 0, #000 6%); }
+}
+/* On the home page the story ends with the dove on the boat, so the footer dove rests elsewhere. */
+body:has(.journey .night) .foot-dove { display: none; }
+@media (min-width: 761px) {
+  .world > .wrap h2, html[data-theme='night'] .world > .wrap h2 { color: #262A57; }
+  .world > .wrap .lede, html[data-theme='night'] .world > .wrap .lede { color: #262A57; text-shadow: 0 0 12px rgba(251,245,236,.9), 0 0 3px rgba(251,245,236,.8); }
+}
