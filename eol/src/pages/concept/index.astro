@@ -17,7 +17,6 @@ const SPOT: Record<string, [number, number]> = {
 };
 // Where the lit lanterns, star and moon sit in the two river paintings (percent of the image), for the gentle glow layer.
 const SHORE = { d: [[15.7, 68.7], [18.4, 67.6], [21.5, 65.7], [24.6, 63]], m: [[13.4, 72.4], [18, 71.5], [23.1, 70], [28.3, 67.4]] };
-const FAR = { d: [[77.8, 73.4], [81, 72], [84, 70], [86.9, 67.4]], m: [[16.3, 77.1], [21.1, 75.9], [25.3, 74.4], [29.4, 72.6]] };
 const PIC: Record<string, string> = { 'welcome-garden': 'welcome-garden', 'house-of-life': 'house-of-life', workshop: 'workshop', village: 'village', sanctuary: 'sanctuary', crossing: 'crossing', 'memory-garden': 'memory-garden', observatory: 'observatory' };
 ---
 <Base title="Home (concept)" description={SITE.description} noindex immersive>
@@ -27,11 +26,6 @@ const PIC: Record<string, string> = { 'welcome-garden': 'welcome-garden', 'house
 
   <section class="sky" aria-labelledby="hTitle" data-stop="I carry a small light for anyone who needs one.">
     <span class="anchor a-hero" data-anchor></span><span class="anchor a-hero2" data-way></span>
-    <figure class="scene shore" aria-hidden="true">
-      <picture><source media="(max-width: 760px)" srcset="/art/cross-shore.webp" /><img src="/art/wide-shore.webp" width="1536" height="1024" alt="" fetchpriority="high" /></picture>
-      <span class="live d">{SHORE.d.map(([x, y], i) => <i class="glint" style={`left:${x}%;top:${y}%;animation-delay:-${i * 1.3}s`}></i>)}<i class="star" style="left:89.7%;top:9.4%"></i><i class="shimmer" style="left:21%;top:78%"></i></span>
-      <span class="live m">{SHORE.m.map(([x, y], i) => <i class="glint" style={`left:${x}%;top:${y}%;animation-delay:-${i * 1.3}s`}></i>)}<i class="star" style="left:80%;top:8.3%"></i><i class="shimmer" style="left:21%;top:82%"></i></span>
-    </figure>
     <div class="sky-text">
       <p class="eyebrow">Come in. Stay as long as you like.</p>
       <h1 id="hTitle">Understanding death. <em>Appreciating life.</em></h1>
@@ -42,6 +36,7 @@ const PIC: Record<string, string> = { 'welcome-garden': 'welcome-garden', 'house
       </div>
       <p class="offer" data-offer hidden role="status">Prefer plainer pages? <button class="linkish" type="button" data-offer-on>Turn on Simplified reading</button></p>
     </div>
+    <span class="dove-fly dv" aria-hidden="true"><img src="/art/dove-carry.webp" width="900" height="678" alt="" /><i class="glow"></i></span>
   </section>
 
   <section class="doors" id="doors" aria-labelledby="dTitle" data-stop="Wherever you start, I'll light the way a little.">
@@ -59,8 +54,8 @@ const PIC: Record<string, string> = { 'welcome-garden': 'welcome-garden', 'house
   <section class="world" aria-labelledby="wTitle" data-stop="Every place here holds someone's story. Go anywhere.">
     <span class="anchor a-w1" data-way></span>
     <div class="wrap">
-      <h2 id="wTitle">A world between <u class="brush">earth and sky</u></h2>
-      <p class="lede" style="margin-inline:auto">Every place is open. Go anywhere, in any order.</p>
+      <h2 id="wTitle">Follow the path, <u class="brush">or wander</u></h2>
+      <p class="lede" style="margin-inline:auto">From the garden gate at dawn to the river at night. Every place is open, in any order.</p>
     </div>
     <nav class="hill" aria-label="Places in the world">
       <img src="/art/map-hillside.webp" width="1536" height="1024" alt="" />
@@ -77,18 +72,12 @@ const PIC: Record<string, string> = { 'welcome-garden': 'welcome-garden', 'house
   </section>
 
 
-  <figure class="dusk lane"><img src="/art/bg-lane.webp" width="2000" height="667" alt="" loading="lazy" /><figcaption><q>For we are very lucky, with a lamp before the door,<br />And Leerie stops to light it as he lights so many more.</q><cite>Robert Louis Stevenson, <i>The Lamplighter</i>, 1885</cite></figcaption></figure>
 
   <section class="night" id="light" aria-labelledby="nTitle" data-stop="Every light you carry becomes a star." data-land>
-    <figure class="scene far" aria-hidden="true">
-      <picture><source media="(max-width: 760px)" srcset="/art/cross-far.webp" /><img src="/art/wide-far.webp" width="1536" height="1024" alt="" loading="lazy" /></picture>
-      <span class="live d">{FAR.d.map(([x, y], i) => <i class="glint" style={`left:${x}%;top:${y}%;animation-delay:-${i * 1.1}s`}></i>)}<i class="moonglow" style="left:10.9%;top:55.2%"></i></span>
-      <span class="live m">{FAR.m.map(([x, y], i) => <i class="glint" style={`left:${x}%;top:${y}%;animation-delay:-${i * 1.1}s`}></i>)}<i class="moonglow" style="left:15.6%;top:50.2%"></i></span>
-      <span class="floaters">{[[14, 0], [24, 9], [71, 4], [83, 13], [62, 19], [32, 23]].map(([x, d]) => <img src="/art/lantern-float.webp" alt="" style={`left:${x}%;animation-delay:-${d}s`} />)}</span>
-    </figure>
     <span class="sky-lanterns" aria-hidden="true" data-sky></span>
     <div class="wrap">
-      <span class="perch"><span class="anchor a-night" data-anchor></span><img class="pose" src="/art/dove-offer.webp" width="900" height="609" alt="A white dove holding a glowing paper lantern out toward you" /></span>
+      <span class="anchor a-night" data-anchor></span>
+      <p class="eyebrow">At the end of the path, the river</p>
       <h2 id="nTitle">Light a lantern for someone you carry with you.</h2>
       <p>In many places, people light a lamp, a candle or a paper lantern to remember someone. You can light one here. Write a name, or just a word, or nothing at all.</p>
       <form class="ritual" data-ritual hidden>
@@ -100,6 +89,11 @@ const PIC: Record<string, string> = { 'welcome-garden': 'welcome-garden', 'house
       <noscript><p><a href="/my-journey/">Write about them in your private journal</a></p></noscript>
       <p class="night-more"><a href="/my-journey/">See my constellation</a></p>
     </div>
+    <figure class="scene shore" aria-hidden="true">
+      <picture><source media="(max-width: 760px)" srcset="/art/cross-shore.webp" /><img src="/art/wide-shore.webp" width="1536" height="1024" alt="" loading="lazy" /></picture>
+      <span class="live d">{SHORE.d.map(([x, y], i) => <i class="glint" style={`left:${x}%;top:${y}%;animation-delay:-${i * 1.3}s`}></i>)}<i class="star" style="left:89.7%;top:9.4%"></i><i class="shimmer" style="left:21%;top:78%"></i></span>
+      <span class="live m">{SHORE.m.map(([x, y], i) => <i class="glint" style={`left:${x}%;top:${y}%;animation-delay:-${i * 1.3}s`}></i>)}<i class="star" style="left:80%;top:8.3%"></i><i class="shimmer" style="left:21%;top:82%"></i></span>
+    </figure>
   </section>
 </div>
   <script is:inline src="/trail.js"></script>

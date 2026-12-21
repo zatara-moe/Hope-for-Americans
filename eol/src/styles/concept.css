@@ -381,32 +381,6 @@ html.simple .trailmap .panel > ol > li { position: static; transform: none; widt
 .scene .live.m { display: none; }
 @media (max-width: 760px) { .scene { aspect-ratio: 2 / 3; } .scene .live.d { display: none; } .scene .live.m { display: block; } }
 
-.journey > .sky.sky { padding: 0; display: block; background: #3C4A97; color: #FBF6EC; }
-.sky .scene { margin-top: -9%; }
-.sky .scene img { -webkit-mask-image: linear-gradient(transparent 0, #000 16%); mask-image: linear-gradient(transparent 0, #000 16%); }
-.sky { background: linear-gradient(var(--paper) 0, #3C4A97 9rem) !important; }
-.sky .sky-text { position: absolute; z-index: 3; left: 0; right: 0; top: clamp(2.5rem, 7vw, 6rem); max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
-.sky .eyebrow { color: #E9C9CF; }
-.sky h1 { color: #FBF6EC; text-shadow: 0 2px 18px rgba(30,36,90,.45); }
-.sky h1 em { color: #D9D7FF; }
-html.immersive[data-theme='night'] .sky h1 em { color: #D9D7FF; }
-.sky .lede { color: #F1EDF8; text-shadow: 0 1px 10px rgba(30,36,90,.55); }
-.sky .btn { background: #FBF6EC; color: var(--ink); border-color: #FBF6EC; }
-.sky .btn.soft { background: transparent; color: #FBF6EC; border: 1.5px solid rgba(251,246,236,.75); }
-.sky .btn:hover { background: #fff; } .sky .btn.soft:hover { background: rgba(251,246,236,.14); }
-.sky .offer { color: #F1EDF8; } .sky .offer .linkish { color: #FBF6EC; background: linear-gradient(transparent 60%, rgba(217,215,255,.35) 60%); }
-.sky .dove-fly, .sky .mote { display: none; }
-@media (max-width: 760px) {
-  .sky { background: linear-gradient(var(--paper) 0, #3C4A97 4rem) !important; }
-  .sky .sky-text { position: relative; top: 0; padding: 2.6rem 1.25rem 0; }
-  .sky .scene { margin-top: -48%; }
-  .sky .scene img { -webkit-mask-image: none; mask-image: none; }
-}
-
-.night { background: #2E357D; }
-.night .scene { position: absolute; top: 0; left: 0; z-index: 0; }
-.night .scene img { -webkit-mask-image: linear-gradient(transparent 0, #000 12%, #000 62%, transparent 96%); mask-image: linear-gradient(transparent 0, #000 12%, #000 62%, transparent 96%); }
-.night .perch::before { display: none; }
 
 /* Gentle life: light breathes, it never moves fast. Nothing loops quicker than four seconds, and all of it stops with Reduce animation. */
 .glint { position: absolute; width: 4.2%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,226,150,.85), rgba(255,206,120,.35) 45%, rgba(255,206,120,0)); mix-blend-mode: screen; opacity: .55; }
@@ -435,19 +409,21 @@ html.immersive[data-theme='night'] .sky h1 em { color: #D9D7FF; }
 @keyframes float-up { 0% { transform: translateY(0) translateX(0); opacity: 0; } 10% { opacity: .9; } 50% { transform: translateY(-45vh) translateX(10px); } 90% { opacity: .6; } 100% { transform: translateY(-90vh) translateX(-6px); opacity: 0; } }
 @keyframes firefly { 0%, 100% { opacity: 0; transform: translate(0, 0); } 30% { opacity: .9; } 60% { opacity: .5; transform: translate(14px, -18px); } 80% { opacity: .9; transform: translate(-6px, -26px); } }
 html.simple .scene .live, html.simple .floaters, html.simple .flies { display: none; }
-.sky .scene { margin-top: 0; }
-.sky .sky-text { top: clamp(2rem, 4.5vw, 5rem); }
-.sky h1 { font-size: clamp(2.3rem, 1.1rem + 3.1vw, 4rem); line-height: 1.04; }
-.sky h1 em { display: block; }
-.sky .lede { max-width: 34rem; margin-inline: auto; }
-@media (max-width: 760px) {
-  .journey > .sky.sky { display: flex; flex-direction: column; }
-  .sky .sky-text { order: -1; z-index: 3; }
-  .sky .scene { margin-top: -42%; z-index: 1; }
-  .sky .scene img { -webkit-mask-image: linear-gradient(transparent 0, #000 22%); mask-image: linear-gradient(transparent 0, #000 22%); }
-  .sky { background: linear-gradient(var(--paper) 0, #3C4A97 3rem) !important; }
-}
-/* A soft dusk veil behind the night words so they read on any part of the painting. */
-.night .wrap::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 32%; width: min(100%, 46rem); height: 80%; translate: -50% 0; background: radial-gradient(closest-side, rgba(40,46,118,.72), rgba(40,46,118,.45) 60%, rgba(40,46,118,0)); pointer-events: none; }
 .night p, .night label, .ritual-note { text-shadow: 0 1px 8px rgba(30,36,90,.8); }
-@media (min-width: 761px) { .night .scene { top: 5rem; } }
+
+/* ---- One day, one walk (Dec 20 evening): dawn cover, the path through the places, and the river at night. ---- */
+.traveller .tag { display: none !important; }
+.night { background: linear-gradient(rgba(60,74,151,0) 0, #3C4A97 11rem, #3C4A97 100%); padding-top: 10rem; padding-bottom: 0; }
+html.immersive[data-theme='night'] .night { background: linear-gradient(rgba(60,74,151,0) 0, #3C4A97 11rem, #3C4A97 100%); }
+.night .wrap { z-index: 3; }
+.night .eyebrow { color: #E9C9CF; margin: 0; }
+.night .scene { z-index: 1; margin-top: -30%; }
+.night .scene img { -webkit-mask-image: linear-gradient(transparent 0, #000 30%); mask-image: linear-gradient(transparent 0, #000 30%); }
+@media (max-width: 760px) { .night { padding-top: 6rem; } .night .scene { margin-top: -52%; } }
+.night p, .night label, .ritual-note { text-shadow: 0 1px 8px rgba(30,36,90,.6); }
+.night .sky-lanterns { inset: 0 0 45% 0; }
+.night, html.immersive[data-theme='night'] .night { background: linear-gradient(rgba(60,74,151,0) 0, #3C4A97 6.5rem, #3C4A97 100%); }
+.night .scene img { -webkit-mask-image: linear-gradient(transparent 0, #000 30%, #000 86%, transparent 99%); mask-image: linear-gradient(transparent 0, #000 30%, #000 86%, transparent 99%); }
+.night { padding-top: 11rem; } @media (max-width: 760px) { .night { padding-top: 8.5rem; } }
+.journey > .night.night { padding-top: 11rem; padding-bottom: 0; } @media (max-width: 760px) { .journey > .night.night { padding-top: 8.5rem; } }
+@media (min-width: 761px) { .journey > .night.night { background: linear-gradient(rgba(60,74,151,0) 0, rgba(60,74,151,.55) 4rem, #3C4A97 10rem, #3C4A97 100%); } }
