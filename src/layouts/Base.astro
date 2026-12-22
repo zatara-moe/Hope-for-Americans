@@ -18,7 +18,7 @@ const isCurrent = (h: string) => path.startsWith(h);
 const graph = [
   { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.name, url: `${SITE.url}/`, description: SITE.description },
   { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${canonical}#page`, url: canonical, name: full, description, inLanguage: 'en-US', isPartOf: { '@id': `${SITE.url}/#site` }, dateModified: SITE.checked, primaryImageOfPage: ogImage },
-  { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#site`, name: SITE.name, url: `${SITE.url}/`, inLanguage: 'en-US', publisher: { '@id': `${SITE.url}/#org` } },
+  { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#site`, name: SITE.name, alternateName: ['hopeforamericans.net'], url: `${SITE.url}/`, inLanguage: 'en-US', publisher: { '@id': `${SITE.url}/#org` } },
   ...schema,
 ];
 ---
@@ -39,7 +39,7 @@ const graph = [
   <meta property="og:image" content={ogImage} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="A watercolor painting from Hope for Americans" />
+  <meta property="og:image:alt" content={path === '/' ? 'Hope for Americans: a free guide to death, caregiving and grief. A blossoming tree hung with lanterns at dusk.' : 'A watercolor painting from Hope for Americans'} />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="/fonts/fraunces-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
