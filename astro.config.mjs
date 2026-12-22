@@ -7,7 +7,7 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://hopeforamericans.net',
   trailingSlash: 'always',
-  integrations: [sitemap({ lastmod: new Date('2026-12-21'), filter: (p) => !/\/(404|river|concept|how-we-work|who-builds-these|support|share|es|tools)(\/|$)/.test(new URL(p).pathname) })],
+  integrations: [sitemap({ lastmod: new Date('2026-12-21'), filter: (p) => !/\/(404|river|concept|how-we-work|who-builds-these|support|share|es|tools|my-journey)(\/|$)/.test(new URL(p).pathname) })],
   build: { inlineStylesheets: 'auto' },
   // The river is the walk down to the lake now: one place to light a lantern.
   redirects: {
